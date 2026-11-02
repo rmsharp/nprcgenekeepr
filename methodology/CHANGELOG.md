@@ -32,6 +32,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 Losslessness is proved by [`methodology/archive/CHANGELOG-through-2026-10-27.md.verify.sh`](archive/CHANGELOG-through-2026-10-27.md.verify.sh), which re-derives L1/L2/L3 from git; run it rather
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
+### 2026-11-02 · [ad hoc] S1123 claim (in progress): standalone pedigree package plan Phase 1 steps 4-5, timing, memory and capacity for kinship2, Pedixplorer, BGmisc and nprcgenekeepr (`docs/research/pedigree-package-comparison-2026-11.md` section 7; Mark's pick, picker option 1).
+
 ### 2026-11-02 · [ad hoc] S1122 DONE: standalone pedigree package plan Phase 1, first session (Mark's pick; claim `8ea447dfd`): `docs/research/pedigree-package-comparison-2026-11.md` Part A, a function table, input checks (13 cases) and agreement (160 rows, ten pedigrees up to 100,000 animals) across kinship2, Pedixplorer, ggpedigree/BGmisc and nprcgenekeepr; scripts in `tools/pedigreeComparison/` (TDD: RED `913d1b74c`, GREEN `dda7dd89b`, REFACTOR `62212c5f5`; 36 tests beside the scripts, Mark's ruling); also `4aa84e16c`, `27db08d5d`, `10243a94d`, `e4041e95b`, `00f91ffaa`. Found: kinship2, Pedixplorer and nprcgenekeepr agree exactly; BGmisc `ped2add()` gives K(X,X) 0.53125 for 0.5. Timing, memory and capacity are left (doc section 7); the `BACKLOG.md` item points there. Learning 1087. Not pushed.
 
 ### 2026-11-02 · [ad hoc] S1122 claim (in progress): standalone pedigree package plan Phase 1, the computation comparison with kinship2, Pedixplorer and ggpedigree, including timing, memory and capacity (Mark's pick, picker option 1).
