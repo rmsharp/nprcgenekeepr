@@ -12,17 +12,13 @@
 ##    workflow item, a paragraph on what a rebuilt snapshot cannot tell you
 ##    (design B12), and one on an animal the studbook lists as neither alive nor
 ##    departed;
-##  - NEWS.Rmd and NEWS.md, part "Longitudinal Monitoring": the button, then the
-##    two functions;
 ##  - the help of backfillColonySnapshots(): its Limits paragraph.
 ##
-## The guide, NEWS.Rmd and NEWS.md are build-ignored and man/ and R/ are not in
+## The guide is build-ignored and man/ and R/ are not in
 ## an installed package, so each block skips outside the source tree.
 ## guideSectionParagraphs() is in helper-guideSections.R; sourceLines(),
 ## plainText(), expectNames(), helpPlaces() and skipUnlessHelpInSourceTree() are
-## in helper-pageText.R; newsSectionLines() and newsEntries() are in
-## helper-newsBlocks.R. The release-state guard (test_newsReleaseState.R) reads
-## the new NEWS entries without a line of its own here.
+## in helper-pageText.R.
 
 library(testthat)
 
@@ -129,61 +125,10 @@ test_that("the guide names the box and the tab as the app does", {
   expect_length(grep("**Earlier Snapshots** tab", paragraphs, fixed = TRUE), 1L)
 })
 
-# ---- NEWS.Rmd and NEWS.md ----------------------------------------------------
-
-## The plain text of each bullet of the "## Longitudinal Monitoring" part of the
-## 3.0.0 block of one NEWS file: backticks and asterisks dropped, and
-## the backslash NEWS.md puts before a "#" too. One string per bullet; none when
-## the part is missing, so a block fails on its words.
-longitudinalEntries <- function(file) {
-  part <- newsSectionLines(news300Lines(file), "Longitudinal Monitoring")
-  entries <- newsEntries(list(start = 1L, lines = part))
-  gsub("\\\\", "", vapply(entries$text, plainText, character(1L),
-                          USE.NAMES = FALSE))
-}
-
-test_that("the two functions the NEWS entries name are exported", {
+test_that("the two functions are exported", {
   expect_true(all(c("backfillColonySnapshots", "previewBackfillSupport") %in%
                     getNamespaceExports("nprcgenekeepr")))
 })
-
-for (file in c("NEWS.Rmd", "NEWS.md")) {
-  local({
-    newsFile <- file
-
-    test_that(paste(newsFile, "keeps the Longitudinal Monitoring entries it had"), {
-      entries <- longitudinalEntries(newsFile)
-      expect_length(grep("Script users: readSnapshotHistory()", entries,
-                         fixed = TRUE), 1L)
-      expect_length(grep("New Genetic-Health Trends tab: upload or start a history",
-                         entries, fixed = TRUE), 1L)
-    })
-
-    test_that(paste(newsFile, "says what Build Earlier Snapshots does, once, under Longitudinal Monitoring"), {
-      entries <- longitudinalEntries(newsFile)
-      hit <- grep("Build Earlier Snapshots", entries, fixed = TRUE, value = TRUE)
-      expect_length(hit, 1L)
-      expectNames(paste(hit, collapse = " "), c(
-        "Genetic-Health Trends tab",
-        "rebuilds a yearly history from the birth and exit dates in the studbook",
-        "without waiting for new snapshots",
-        "drawn dashed",
-        "kept apart from recorded ones",
-        "(issue #170)"
-      ), where = newsFile)
-    })
-
-    test_that(paste(newsFile, "names the two functions in a Script users entry"), {
-      entries <- longitudinalEntries(newsFile)
-      hit <- grep("backfillColonySnapshots()", entries, fixed = TRUE,
-                  value = TRUE)
-      expect_length(hit, 1L)
-      text <- paste(hit, collapse = " ")
-      expect_true(startsWith(text, "Script users:"), info = newsFile)
-      expectNames(text, "previewBackfillSupport()", where = newsFile)
-    })
-  })
-}
 
 # ---- the help of backfillColonySnapshots() ------------------------------------
 

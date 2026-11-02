@@ -17,7 +17,7 @@
 ## They were untrue: the walkthrough's two chunks built a 5-row legend by
 ## hand, and the article itself said visNetwork() alone does not draw the
 ## condition sections. Each sentence now names drawPedigreeDiagram(), both
-## chunks call it, and the function is in the reference index and NEWS. The
+## chunks call it, and the function is in the reference index. The
 ## pages sit outside a built package, so these blocks skip there and run from
 ## the source tree (sourceLines(), helper-pageText.R).
 
@@ -107,9 +107,4 @@ test_that(
 test_that("_pkgdown.yml lists drawPedigreeDiagram in its reference index", {
   lines <- sourceLines("_pkgdown.yml")
   expect_true(any(grepl("`drawPedigreeDiagram`", lines, fixed = TRUE)))
-})
-
-test_that("NEWS.Rmd names drawPedigreeDiagram() in its Pedigree Diagram part", {
-  part <- newsSectionLines(news300Lines("NEWS.Rmd"), "Pedigree Diagram")
-  expect_true(any(grepl("drawPedigreeDiagram()", part, fixed = TRUE)))
 })

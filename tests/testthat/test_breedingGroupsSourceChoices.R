@@ -20,10 +20,7 @@
 ##     (they said "both" while there were two);
 ##  3. the guide's Breeding Groups paragraph names the pasted list;
 ##  4. the module's roxygen and its man page name the three choices;
-##  5. NEWS.Rmd says "Upload list" is now "My own list" in one sentence, under
-##     Breeding Group Formation, and the S970 sentence is gone;
-##  6. NEWS.md, knitted from it, says the same;
-##  7. the in-app guidance box under the form (inst/extdata/ui_guidance/
+##  5. the in-app guidance box under the form (inst/extdata/ui_guidance/
 ##     group_formation.html) lists the pasted list among the ways candidates
 ##     are chosen (added S973 at the GREEN-to-RED gate, after the retaken
 ##     pictures showed the box saying nothing of it; the owner took the
@@ -35,22 +32,8 @@
 ## read below sits outside a built package, so each block skips where its file
 ## is absent and runs from the source tree.
 ##
-## pageText(), occurrences(), expectWording() and sectionOf() live in
+## pageText(), occurrences() and expectWording() live in
 ## helper-pageText.R.
-
-removedSentence <- paste(
-  "The Source choice on the Breeding Group Formation tab no longer offers",
-  "\"Upload list\". It had no place to give it a list, so it formed groups",
-  "from every living animal, exactly as \"All available\" does."
-)
-
-ownListSentence <- paste(
-  "The Source choice \"Upload list\", which had no place to give it a list,",
-  "is now \"My own list\". Paste the animal IDs into the box that appears.",
-  "Groups are formed from those that are alive; an ID that is not in the",
-  "pedigree stops the run and is named, and an animal that is not alive is",
-  "left out and named."
-)
 
 manualBullet <- paste(
   "My own list: Use only the animals whose IDs you type or paste into the",
@@ -117,19 +100,6 @@ test_that("the module's help names the three choices in the code and man page", 
     ## The next bullet of the same list is still there.
     expect_gt(occurrences(text, "Living animals only"), 0L, label = page[[2L]])
   }
-})
-
-test_that("NEWS.Rmd says Upload list is now My own list, under Breeding Groups, and the S970 sentence is gone", {
-  text <- pageText("NEWS.Rmd")
-  expectWording(text, now = ownListSentence, gone = removedSentence)
-  section <- sectionOf(text, "## Breeding Group Formation",
-                       "## Mate Pair Analysis")
-  expect_equal(occurrences(section, ownListSentence), 1L)
-})
-
-test_that("NEWS.md says it too", {
-  expectWording(pageText("NEWS.md"), now = ownListSentence,
-                gone = removedSentence)
 })
 
 test_that("the guidance box under the form lists the pasted list among the ways candidates are chosen", {

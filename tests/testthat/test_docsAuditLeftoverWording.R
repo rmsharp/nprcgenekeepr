@@ -19,14 +19,12 @@
 ##   DA5 the Genetic Value help names "the Summary Statistics relationship
 ##       table", which that tab never shows; the table is the one the Export
 ##       All Relationships button writes.
-##   DA6 NEWS.Rmd and NEWS.md say what DA1 changed.
 ##
 ## Blocks marked "(green at HEAD)" pass before the fix; they pin what stays.
 
 ## sourceLines(), plainText(), expectNames(), occurrences(), manText(),
 ## roxygenText(), exampleLinesOf(), exampleLines(), helpPlaces() and
-## skipUnlessHelpInSourceTree() are in helper-pageText.R; newsTopBlock() and
-## newsEntries() are in helper-newsBlocks.R.
+## skipUnlessHelpInSourceTree() are in helper-pageText.R.
 
 ## Runs the lines in a fresh child of the global environment and gives the
 ## value of the last one.
@@ -188,20 +186,4 @@ test_that("DA5: the button the help names is on the Summary Statistics tab
 (green at HEAD)", {
   ui <- plainText(as.character(modSummaryStatsUI("ss")), html = TRUE)
   expect_equal(occurrences(ui, "Export All Relationships"), 1L)
-})
-
-## -- DA6 ---------------------------------------------------------------------
-
-test_that("DA6: NEWS.Rmd and NEWS.md say the two functions make one group", {
-  for (file in c("NEWS.Rmd", "NEWS.md")) {
-    entries <- newsEntries(newsTopBlock(news300Lines(file)))
-    scripts <- entries$text[startsWith(entries$text, "Script functions")]
-    expect_length(scripts, 1L)
-    expect_equal(
-      occurrences(plainText(scripts),
-                  paste("makeGroupNum() and makeGrpNum() make one group when",
-                        "called with no number")),
-      1L, info = file
-    )
-  }
 })

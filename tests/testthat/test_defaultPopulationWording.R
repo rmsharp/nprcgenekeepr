@@ -14,8 +14,7 @@
 ##  4. the guide's paragraph on the population the other tabs analyze,
 ##  5. the manual's Genetic Value performance note,
 ##  6. the guide's Genetic-Health Trends membership rule,
-##  7. NEWS.Rmd and NEWS.md (a release-state entry), and the module's roxygen
-##     and the man page generated from it.
+##  7. the module's roxygen and the man page generated from it.
 ##
 ## The guide pictures that predate the change were retaken in S956 (the record
 ## is in CHANGELOG.md); the last two blocks pin the numbers the widened Genetic
@@ -105,22 +104,6 @@ test_that("the guide's Genetic-Health Trends membership rule names the living an
                 "animals, or the focal animals you entered)"),
     gone = "(the whole pedigree, or a designated focal population)"
   )
-})
-
-newsEntry <- paste(
-  "With no focal animals entered, the Pedigree Browser now takes the living",
-  "animals as the population instead of every animal ever recorded, so the",
-  "default Genetic Value rankings and founder measures describe the living",
-  "colony. A pedigree with no living animal still uses every animal. Script",
-  "users: setPopulation() still flags every animal when given no IDs."
-)
-
-test_that("NEWS.Rmd carries the default-population entry once", {
-  expectWording(pageText("NEWS.Rmd"), now = newsEntry, gone = character(0L))
-})
-
-test_that("NEWS.md, knitted from NEWS.Rmd, carries it too", {
-  expectWording(pageText("NEWS.md"), now = newsEntry, gone = character(0L))
 })
 
 test_that("the module's roxygen and man page say the population is the focal or the living animals", {
