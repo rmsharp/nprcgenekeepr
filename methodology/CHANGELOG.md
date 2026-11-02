@@ -32,6 +32,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 Losslessness is proved by [`methodology/archive/CHANGELOG-through-2026-10-27.md.verify.sh`](archive/CHANGELOG-through-2026-10-27.md.verify.sh), which re-derives L1/L2/L3 from git; run it rather
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
+### 2026-11-01 · [ad hoc] S1115 DONE: the tests that only guarded the finished 3.0.0 notes are retired (`BACKLOG.md` item removed). 53, not S1114's "about 30": 48 removed, 5 narrowed to their other pages; 17 self-tests of helpers only they used went too, and `test_newsGeneralFixesGrouped.R` is gone. A correct new note failed 8 tests before and 0 now. Mark's picks: all 53; his rulings written in `CLOSEOUT_CHECKLISTS.md`; `test_newsReleaseState.R` refuses any other test file naming the notes. Two code checks moved to the code's tests. RED `afa2480cc`, GREEN `c2a9bd41a` to `6f90a75aa`, REFACTOR `ff1bd81a6`. 4,548 test blocks, 0 failed; lint 0; check 0/0/0. Not pushed.
+
 ### 2026-11-01 · [ad hoc] S1115 claim (in progress): Retire the tests that only guard the finished 3.0.0 notes (picked at the S1115 picker, recommended option; Mark's question at S1114).
 
 ### 2026-11-01 · [ad hoc] S1114 DONE: CRAN plan Phase 10 except reading CRAN's check page (now a `BACKLOG.md` item; the CRAN item came off). Version 3.0.0.9000, heading-only NEWS block, README, roadmap (`e40e68a64` `ddf248c44`); `test_contributingGuide.R` moved to `tests/testthat/` (RED `76637a93e`, GREEN `795be8aab`); 30 NEWS tests read 3.0.0 by name, Mark's pick (`4d7cc56b2`); REFACTOR `8facdcf57`; record `b15247ba4`. 4,609 tests 0 failed, lint 0, check 0/0/0, gates 12/12. BACKLOG adds retiring those tests, after Mark's question.

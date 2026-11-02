@@ -99,22 +99,23 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1115 Did
-**Deliverable:** Retire the tests that only guard the finished 3.0.0 notes (IN PROGRESS; S1115 picker, recommended option). **Ledger:** `CHANGELOG: pending`.
+**Deliverable: the tests that only guarded the finished 3.0.0 notes are retired.** 53, not "about 30": 31 read the block by name, 22 search the whole file. 48 removed, 5 narrowed to their other pages,
+17 self-tests of helpers only they used removed, `test_newsGeneralFixesGrouped.R` deleted. Local, not pushed.
+Claim `e5adf1279`, RED `afa2480cc`, GREEN `c2a9bd41a` `727ef679a` `0d3d58571` `1b86ec2fb` `5bcd4a80c` `6f90a75aa`, REFACTOR `ff1bd81a6`.
+**Mark's picks:** all 53; his rulings written in `docs/conventions/CLOSEOUT_CHECKLISTS.md:15`; one check that refuses new ones (`filesNamingNews()`, `test_newsReleaseState.R`); all three gates.
+**Found:** a correct new note under Breeding Group Formation or Genetic Value Analysis failed 8 tests; after the change, a note under all 17 sections fails none (scratch copy). Two code checks moved:
+no straight residual (`test_resolveEdgeNodeCollisions.R`), no `orderBySex` (`test_makePedigreeMatingLayout.R`).
+**Verified:** 4,548 test blocks, 0 failed, 0 errors, 225 skipped; lint 0; `devtools::check()` 0/0/0. **Runtime:** `R/` unchanged, the app not launched.
+**Mark asked why `TECH_DEBT_AUDIT_2026-05-30.md`, `PED_GV_AUDIT_2026-05-30.md` and `PROJECT_LEARNINGS.md` sit at the root.** Answer: no record gives a reason; the audits predate `docs/audits/`
+(2026-06-12) and were never moved; the learnings file was split out of `CLAUDE.md` beside it. Nothing moved, no BACKLOG item. Found then: `PROJECT_LEARNINGS.md` is 3.58 MB; 143 tracked files name it.
+**Handoff evaluation of S1114: 7/10.** Helped: "Count them first", the duplicate-node risk, the helper's path. Wrong: "only the no-milestone-phrases rule reads" a new entry (8 more did); "about 30" missed 22.
+**Self: 8/10.** + measured the class before asking; moved the code facts; answered Mark's root question after checking. - nudged three times for silence in research and scripted edits; a scratch `saveRDS()` landed in the repo for one call.
+**Gotchas:** a test may no longer name `NEWS.Rmd` or `NEWS.md` outside the three files in `notesFilesAllowed`; `BACKLOG.md`'s tutorial-pin item cites `test_docsAuditSixRulings.R:92`, the phrase is at `:80`.
+**Next:** read CRAN's check page from about 2026-11-04 (`BACKLOG.md:8`). Until then the READY items: the Chrome/Quarto test skips, the tutorial pin. Mark: ask centers about use, review the outreach drafts.
 
-### What Session 1114 Did
-**Deliverable: CRAN plan Phase 10 DONE except reading CRAN's check page.** `v3.0.0` is published at `fa1f2849e`; the package reads `3.0.0.9000`. Pushed `ddf248c44`; three commits local.
-Claim `b2f3b4217`, RED `76637a93e`, GREEN `795be8aab` `4d7cc56b2` `e40e68a64` `ddf248c44`, REFACTOR `8facdcf57`, plan and BACKLOG `b15247ba4`.
-**Mark's picks:** Phase 10 at the picker (his word to push), "Read 3.0.0 by name", kept after his question below, and all three TDD gates.
-**Mark asked why adding a NEWS entry was so complicated.** The entry is one heading line; 30 tests in 6 files read 3.0.0's notes as "the newest block". I had not offered retiring them, and overstated how long a repoint lasts. Retiring is now a BACKLOG item.
-**Verified:** 4,609 tests, 0 failed, 0 errors; lint 0; `devtools::check()` 0/0/0; gates 12/12; CI on `ddf248c44` all success (R-CMD-check 5 jobs, coverage, lint, pkgdown). Site: `articles/contributing.html` 200, NEWS page shows both blocks.
-**Runtime:** `R/` unchanged. The version shows through `test_appUI_version.R` and the rendered README; the app was not launched. The scheduled shinytest2 run is next to exercise it.
-**Handoff evaluation of S1113: 8/10.** Helped: the exact plan line, that the push comes first, and CRAN's page outranking `crandb`. Missing: nothing it had measured. Wrong: Effort S undersold it (30 tests), and "so CI runs it" (S1110's plan text, repeated) is false.
-**Self: 7/10.** + measured the version move on a scratch copy before RED; one push; found the site's `clean: true` trap before it hit. - did not offer retiring the tests until Mark asked; an overstated claim; one gate's header came out garbled ("REDâGREEN").
-**Gotchas:** the moved guard skips on CI (`the contributor guide is not in a built package`), so only a full local run reads the guide. Any future release's tag build removes what came after the tag: dispatch `pkgdown.yaml` from `master` after it. `README.md`'s date is UTC.
-Tests of 3.0.0's notes read `news300Lines()`; a new NEWS entry goes under the `3.0.0.9000` heading, and only the no-milestone-phrases rule reads it. `CITATION.cff` stays 3.0.0 on purpose. Local commits ride with the next real push; the REFACTOR one will start CI then.
-**Next:** read CRAN's check page from about 2026-11-04 (`BACKLOG.md`:8). Then the items now READY: the two follow-ups and retiring the notes tests. Mark: ask centers about use, review the outreach drafts, ask *The R Journal* about AI and fees.
-
-### Sessions 947-1113 (condensed S950 to S1114; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1114 (condensed S950 to S1115; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1114 (CRAN plan Phase 10 DONE except the check page; Learning 1079; hashes in `CHANGELOG.md`). **Gotchas kept:** the contributor guide's guard skips on CI, so only a full local run reads it;
+any release's tag build removes what came after the tag, so dispatch `pkgdown.yaml` from `master` after it; `README.md`'s date is UTC; `CITATION.cff` stays 3.0.0 on purpose.
 S1113 (journal papers scoped; Learning 1078; hashes in `CHANGELOG.md`). **Gotchas kept:** four Wiley journals, *BMC Bioinformatics* and 2026 *JAALAS* rules are unread: a person has to look; read CRAN's page, not `crandb.r-pkg.org`;
 `test_docsAuditSixRulings.R` pins "the documentation audit is finished" in the papers block; use evidence is unknown, so give no submission date.
 S1112 (NPRC outreach plan text moved to 3.0.0; Learning 1077; hashes in `CHANGELOG.md`). **Gotchas kept:** "fine for now" on the drafts is not the plan's Phase 2 sign-off; `articles/contributing` returns 404 until the local commits are pushed;
@@ -252,23 +253,14 @@ dated after the date; the trimmer's own entry sits under the pointer block, so t
 S1046-S1047: the 2026-10-23 `shinytest2` cancel was slow `apt` downloads, not a test (`docs/audits/SHINYTEST2_TIMEOUT_DIAGNOSIS_2026-10-23.md`);
 the limit is 75 minutes (`test_shinytest2_workflow_timeout.R:36`, `.github/workflows/shinytest2.yaml:46`); hashes in `CHANGELOG.md` (Learnings 1012-1013).
 **Gotchas kept:** the test proves the number in the file, not that 75 minutes is enough; `gh run view <id> --json jobs` gives each step's times.
-S1040-S1045 (strict TDD each; every gate put to the owner; evaluations 8-9/10, self 7-8/10; Learnings 1006-1011; condensed S1067,
-hashes in `CHANGELOG.md`): S1045, the trend chart keeps panel titles whole and never overprints year labels (`trendPlotLayout(width,
-nPanels)`, `R/trendPlotLayout.R:26`; `plotSnapshotTrends(ncol)`; the 18 default metric names, `R/trendDefaultMetrics.R:13`); S1044, its
-footnote is never cut off (two lines of at most 70 characters, `plot.caption.position = "plot"`); S1043, the `a2interactive.Rmd` inventory
-finished (`test_inventoryTutorialSections.R:55`, readers in `helper-pageText.R`); S1042, the tutorial's "Colony Snapshots Over Time"
-section; S1041, issue #36 closed (already solved); S1040, Slice 4 of #170, the words in nine places (#170 closed; "each note once, no
-count"). **Gotchas kept:** re-measure the layout constants (115, 150, 130, 80) for a longer title or another legend; `testServer()`'s
+S1040-S1045 (Learnings 1006-1011; hashes in `CHANGELOG.md`): #170 Slice 4 and closed, #36 closed, the tutorial's snapshot section and inventory, the trend chart's footnote and layout (`trendPlotLayout()`).
+**Gotchas kept:** re-measure the layout constants (115, 150, 130, 80) for a longer title or another legend; `testServer()`'s
 client data is a fixed 600-px box (real windows: `test-e2e-snapshot-trends-module.R:177`); run `devtools::document()` after any roxygen
 edit and read `git status`; build `ggplotGrob()` on `pdf(NULL)`; grid has no `"px"` unit; a `\b` name search misses `__name__` markup;
 put regexes in a script file; "Retrospective colony-snapshot backfill" must not return to `BACKLOG.md` (`test_docsAuditSixRulings.R`
 SR3); render the tutorial without byproducts in `vignettes/`; the owner declined an age-pyramid guard test; take an element picture of
 anything below the fold (`get_screenshot(selector = ...)`); NEWS.md writes `\#170`.
-S1036-S1039, the retrospective colony-snapshot backfill, #170, design and Slices 1-3 (strict TDD where code changed; every gate and design call put to the owner; evaluations 9/10, self
-7-8/10; Learnings 1002-1005; hashes in `CHANGELOG.md`): S1036 the design (`docs/planning/retrospective-snapshot-backfill-plan.md`, B1-B12, the rule `reconstructedLiving`; "approve design");
-S1037 the exported `backfillColonySnapshots()` (`R/backfillColonySnapshots.R:128`), equal to the app's snapshot on 25 of 25 fields at 2018-07-11; S1038 dates or a yearly series returning
-`list(history, support, skipped)`, the counting rules in `R/backfillColonyFacts.R` (no birth date counts from the first dated offspring; no exit date counts only when `isLivingAnimal()` says
-so); S1039 the app's "Build Earlier Snapshots" box and tab (`R/modSnapshotTrends.R:319-430`) and the exported `previewBackfillSupport()`. **Gotchas kept:** the backfill needs
+S1036-S1039, the colony-snapshot backfill, #170, design and Slices 1-3 (Learnings 1002-1005; hashes in `CHANGELOG.md`; design `docs/planning/retrospective-snapshot-backfill-plan.md`; `R/backfillColonySnapshots.R`). **Gotchas kept:** the backfill needs
 `processedPedigree`, never `analysisPedigree`; read the jmac file with `na.strings = c("", "NA")` and `qcStudbook(minSireAge = 0, minDamAge = 0)`; filter generated stand-ins with
 `isGeneratedUnknownId(id, ped = ped)` before any data-quality share; record notices with `local_mocked_bindings(showNotification = ..., .package = "nprcgenekeepr", .env = parent.frame())`
 (`testServer()` lets no observer error escape); `guIter`/`guThresh` follow `dates = NULL` with a `nolint` each (a test pins the signature); `AppDriver$get_screenshot()` refuses an existing
@@ -309,21 +301,14 @@ unsettled" paragraph; slice 3 never started; the `file:line` cites stay as dated
 BACKLOG block before removing it (LE1 needed two); live comments still cite removed BACKLOG lines (`R/reportGV.R:298`, `R/modBreedingGroups.R:552`, `data-raw/buildJmacExample.R:6`), dated records by
 ruling; a layout count depends on row order (raw 6, QC'd 8 jog legs); reproduce a stored count with its own rule; `quality_ratchet.py --run` overwrites the results file (compare the last receipt's hash
 first); in zsh write `${C}:path` and quote globs; wait on a job's pid with `kill -0`.
-S1020-S1025 (strict TDD each; evaluations 8-9/10, self 7-8/10; Learnings 986-991; hashes in `CHANGELOG.md`): S1025, the six wrong or missing help and example lines are fixed
-(`makeGroupNum()` and `makeGrpNum()` default `numGp = 1L`, four examples on `minSireAge`/`minDamAge`, a `getGeneticDiversityStats()` example, `savePlotToFile()` out of `\dontrun`, the
-Genetic Value help; `NEWS.Rmd:540-541`; `exampleLinesOf()`, `tests/testthat/helper-pageText.R:105`); S1024, `NEWS.Rmd` and `NEWS.md` General Fixes are seven "Fixed (area):" bullets, not
-45 (gate `test_newsGeneralFixesGrouped.R`); S1023, the 80 archive-pointer link lines of the two live ledgers read `methodology/archive/X` (`archivePointerRowsOf()`,
-`tests/testthat/helper-archivePointers.R:42`); S1022, a pedigree file with headings and no animals keeps its columns in the Cross-Center merge (`R/resolveCrossCenterIds.R:36,42-43`);
-S1021, a pedigree column named `NA` is read as a blank one (`R/fixColumnNames.R:37`); S1020, the Changed Columns tab opens only for a header QC really changed and lists all 13 renames
-(`R/fixColumnNames.R:36,78-87`). Claims `4622e16d7`, `4b03bee43`, `3aa1445f8`, `7970c5a46`, `987df6da1`, `ae48a3dc2`. **Gotchas kept:** scan the whole class before scoping (the backlog's
+S1020-S1025 (strict TDD; Learnings 986-991; hashes in `CHANGELOG.md`): help and example lines, NEWS grouping, archive-pointer links, Cross-Center merge columns, `NA` column names, Changed Columns tab. **Gotchas kept:** scan the whole class before scoping (the backlog's
 counts were short); a dry-run trim is refused (`P1_UNDOCUMENTED`) while a commit is newer than the `CHANGELOG.md` frontier (use a scratch worktree after one throwaway commit), `--cut`
 needs a date inside the file's records, and the `SESSION_NOTES.md` dry run says `SRF_UNDEFINED` although 23 shards exist (not investigated); a new `test-e2e-*.R` file needs a line in
 `.github/workflows/shinytest2.yaml` `groups`; `test_dir(filter=)` matches the name without `test-` or `test_`; a hidden Shiny tab's download link has `href=""`; `rbind()` drops zero-row
 pieces; `withCallingHandlers()` goes inside `tryCatch()`; re-knit NEWS with `Rscript -e 'rmarkdown::render("NEWS.Rmd", quiet = TRUE)'` and compare head and tail with HEAD; check `git
 status` after `devtools::document()`; `quality_ratchet.py --run` overwrites the results file, so compare the last receipt's hash first.
-S1015-S1019 (evaluations 8-9/10, self 7-8/10; claims `30d16de5f`, `f1a90cad3`, `7f6648751`, `5411ddf79`; hashes in `CHANGELOG.md`): S1019, Export Current Group is finished (`R/modBreedingGroups.R:913,1162,1191`);
-S1018, the red `windows-latest` leg is green; S1017, the guide names the "groups not in the pedigree" sentence twice (`test_guideGroupsOutsidePedigreeWording.R`); S1016, 13 small wrong statements fixed
-(`assertFileType()`, `R/assertFileType.R:18`); S1015, `tests/testthat/helper-inputTabUpload.R`. **Gotchas kept:** the Read tool cuts this file at 25,000 tokens (about 55,300 B: S1061 measured 56,560 B as 25,532), so condense before adding; a workflow
+S1015-S1019 (hashes in `CHANGELOG.md`): Export Current Group, the `windows-latest` leg, the guide's groups sentence, 13 small wrong statements, `helper-inputTabUpload.R`.
+**Gotchas kept:** the Read tool cuts this file at 25,000 tokens (about 55,300 B: S1061 measured 56,560 B as 25,532), so condense before adding; a workflow
 "success" does not name its legs (`gh run view <id> --json jobs`); only a picture and `innerText` say what a page shows; a mutant run edits `R/` in place, so confirm with `git diff`; never quote a
 misspelling in NEWS or help (`test_wordlist_coverage.R`); a backlog "same shape" claim is a guess until each copy's return and callers are read (Learning 981).
 S1012-S1014, the config-file reader (strict TDD; self 8/10): `readConfigLines()` (`R/readConfigLines.R:16`) is the one reader, `getParamDef()` reads a setting in another case, and the owner took option A

@@ -7,17 +7,10 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 - [ ] **Read CRAN's check page for 3.0.0** (READY from about 2026-11-04, a few days after CRAN
       published it on 2026-11-01; Effort S) -- https://cran.r-project.org/web/checks/check_results_nprcgenekeepr.html:
-      13 flavors plus additional issues. The linux-arm64 job is the real test of the plan's Phase 1
+      13 flavors plus additional issues (read early at S1115, 2026-11-01: only
+      `r-release-macos-x86_64` had tested 3.0.0, OK). The linux-arm64 job is the real test of the plan's Phase 1
       fix, and the noSuggests job of Phase 4b. A paper should not cite a release with
       an open check problem. Any problem found is Mark's call on a 3.0.1.
-
-- [ ] **Retire the tests that only guard the finished 3.0.0 notes** (Mark's question S1114; READY,
-      Effort S) -- about 30 tests in 6 files check the wording of 3.0.0's NEWS block, which is now
-      history. S1114 pointed them at that block by name (`news300Lines()`,
-      `tests/testthat/helper-newsBlocks.R`) so the version could move. Count them first. A test that
-      compares the notes with current code, such as the duplicate-node count in
-      `test_newsReleaseState.R`, could fail after a code change though the notes are right. Keep the
-      no-milestone-phrases rule, which reads the newest block with entries.
 
 - [ ] **Earlier-snapshots follow-up after #170: build cost on a larger colony** (BLOCKED --
       needs a studbook above 3,694 rows from the owner, Effort S; #170 is closed and its other
@@ -73,11 +66,7 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       matrices are current practice); API shape (data-frame-as-is vs kinship2-compat layer)
       DELIBERATELY OPEN — decide at plan time with a prototype in hand.
       When unblocked, the pickup is a planning session (package boundary/plan doc in
-      `docs/planning/`, evidence-based inventory). **One prep claim has drifted (found S896):**
-      D-2 took every test outside the layout core's own files off `.buildMatingUnitForest()`, but
-      `tests/testthat/test_newsReleaseState.R:198,212` calls it directly (NEWS release-state counts;
-      it is not one of the scoping doc's 9 core test files), so the planning session must re-run
-      the grep and decide where that test lives.
+      `docs/planning/`, evidence-based inventory).
 
 - [ ] **`BACKLOG.md`'s own ledger-size housekeeping -- editorial compression, not a
       `methodology_trim.py` config** (found S518, 2026-08-11, READY, Effort L; RECURRING --

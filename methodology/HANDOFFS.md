@@ -214,8 +214,18 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S1115
 date: 2026-11-01
-status: pending
-active_task: Retire the tests that only guard the finished 3.0.0 notes (BACKLOG.md:14; picked at the S1115 picker): count them, decide which still earn their place, keep the no-milestone-phrases rule.
+status: complete
+self_score: 8
+predecessor_score: 7
+active_task: The tests that only guarded the finished 3.0.0 notes are retired; the BACKLOG.md item is off. Nothing is in progress.
+what_was_done: Claim e5adf1279, RED afa2480cc, GREEN c2a9bd41a 727ef679a 0d3d58571 1b86ec2fb 5bcd4a80c 6f90a75aa, REFACTOR ff1bd81a6. 53 tests, not about 30: 31 read the 3.0.0 block by name, 22 search the whole file. 48 removed, 5 narrowed to their other pages, 17 self-tests of helpers only they used removed, test_newsGeneralFixesGrouped.R deleted, sectionOf() removed. Mark's picks: all 53; his rulings written in CLOSEOUT_CHECKLISTS.md; a check that refuses new tests of the notes; all three gates. A correct new note under every section failed 8 tests before and 0 after (scratch copy, 163 tests in 22 files). Two code checks moved: no straight residual on the 375-animal example, no orderBySex argument. Mark also asked why two audits and PROJECT_LEARNINGS.md sit at the root: answered, nothing moved. S1114's statement that only the no-milestone rule reads a new entry was false. Not pushed.
+next_steps: Read https://cran.r-project.org/web/checks/check_results_nprcgenekeepr.html from about 2026-11-04 (BACKLOG.md:8); on 2026-11-01 only r-release-macos-x86_64 had tested 3.0.0, OK. Until then the READY items: the Chrome/Quarto test skips, then the tutorial pin in test_docsAuditSixRulings.R. Mark asks centers about use and reviews the outreach drafts.
+key_files: tests/testthat/test_newsReleaseState.R (filesNamingNews, notesFilesAllowed, the no-milestone rule); tests/testthat/helper-newsBlocks.R (newsTopBlock, newsEntries); docs/conventions/CLOSEOUT_CHECKLISTS.md:15 (the rulings); tests/testthat/test_resolveEdgeNodeCollisions.R (straight-residual); tests/testthat/test_makePedigreeMatingLayout.R (orderBySex).
+gotchas: A test may name NEWS.Rmd or NEWS.md only in the three files of notesFilesAllowed, so a session adding a NEWS entry writes no test of its wording. No test checks the format rulings; the next release's notes get read by a person. BACKLOG.md's tutorial-pin item cites test_docsAuditSixRulings.R:92, the phrase is at :80. PROJECT_LEARNINGS.md is 3.58 MB and 143 tracked files name it: recorded here, not a BACKLOG item, because Mark asked a question and gave no direction. SESSION_NOTES.md was over the Read tool's cap at Phase 0 (25,546 tokens); it is 53,975 B now, about 55,100 B is the cap.
+runtime_smoke: R/ unchanged, tests and docs only, so the app was not launched. Full suite 4,548 test blocks, 0 failed, 0 errors, 225 skipped; lint_package() 0; devtools::check() 0/0/0, all at ff1bd81a6.
+changelog_ref: ff1bd81a6
+commit: ff1bd81a6
+quality_ratchet: 12/12 pass · 0 fail · 0 unmeasured · results 366123b65e72 · manifest d26a8cecc699 (run at ff1bd81a6 with the close-out edits in the tree, load about 4)
 ```
 
 ```handoff
