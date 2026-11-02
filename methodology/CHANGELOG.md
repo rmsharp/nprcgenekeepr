@@ -32,6 +32,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 Losslessness is proved by [`methodology/archive/CHANGELOG-through-2026-10-27.md.verify.sh`](archive/CHANGELOG-through-2026-10-27.md.verify.sh), which re-derives L1/L2/L3 from git; run it rather
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
+### 2026-11-02 · [ad hoc] S1121 claim (in progress): plan the kinship2-like standalone pedigree package (planning session, plan document in `docs/planning/`, no code; Mark's pick, picker option 1).
+
 ### 2026-11-02 · [ad hoc] S1120 DONE: CRAN's check page re-read for 3.0.0 (Mark's pick; claim `0adfe27e8`, report `15e899435`): read at 18:31 CET, the page was still the one of 2026-11-02 17:53:53 CET that S1119 read: 6 of 13 flavors on 3.0.0, all OK, 7 on 2.0.0, no additional issues; noSuggests lists nothing. New: the package page offers 3.0.0 binaries for macOS but 2.0.0 for all three Windows builds. `BACKLOG.md`: the CRAN item records both and stays open. `test_docsAuditLooseEnds.R` and `test_docsAuditSixRulings.R` 0 failed. Learning 1085. Not pushed.
 
 ### 2026-11-02 · [ad hoc] S1120 claim (in progress): re-read CRAN's check page for 3.0.0 (the 7 flavors still on 2.0.0 at S1119) and report each flavor and any additional issues (Mark's pick; before the item's READY date of about 2026-11-04).

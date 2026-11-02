@@ -98,6 +98,9 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1121 Did
+**Deliverable:** plan the kinship2-like standalone pedigree package, plan document in `docs/planning/`, no code (IN PROGRESS; Mark's pick). **Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1120 Did
 **Deliverable: CRAN's check page re-read for 3.0.0** (Mark's pick, picker option 1, two days before the item's READY date; read and report, no code, no TDD phase).
 Claim `0adfe27e8`, report `15e899435`. `BACKLOG.md` and the notes only. Not pushed (33 local commits after close-out).
