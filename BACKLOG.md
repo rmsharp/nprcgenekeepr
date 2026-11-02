@@ -60,8 +60,10 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 - [ ] **Build a kinship2-similar standalone pedigree package from this repository's code**
       (READY -- plan DONE S1121, 2026-11-02: `docs/planning/standalone-pedigree-package-plan.md`;
-      next: its Phase 1, the comparison of computation with kinship2, Pedixplorer and ggpedigree,
-      including timing, memory and capacity; Effort L overall, Phase 1 Effort M, about 17 phases)
+      Phase 1's first session DONE S1122: function table, input checks and agreement in
+      `docs/research/pedigree-package-comparison-2026-11.md`, scripts in `tools/pedigreeComparison/`;
+      next: Phase 1 steps 4-5, timing, memory and capacity, that doc's section 7; Effort L
+      overall, that session Effort M, about 17 phases)
       -- purpose (Mark, S742): a standalone near-equivalent of kinship2 carrying this package's
       drawing, annotation and interactivity; nprcgenekeepr may use it later, not the primary goal.
       Rulings R1-R9 (S742, S1121) are in the plan's section 2: copy the code, nprcgenekeepr
