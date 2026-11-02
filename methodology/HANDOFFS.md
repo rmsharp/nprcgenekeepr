@@ -214,8 +214,18 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S1114
 date: 2026-11-01
-status: pending
-active_task: CRAN plan Phase 10, after acceptance (picked at the S1114 picker; the pick is Mark's word to push the local commits): push, tag v3.0.0 at fa1f2849e, move to 3.0.0.9000 with a new NEWS block, README, roadmap, move the contributor guide's test.
+status: complete
+self_score: 7
+predecessor_score: 8
+active_task: CRAN plan Phase 10 DONE except reading CRAN's check page, a BACKLOG.md item READY from about 2026-11-04. v3.0.0 is published at fa1f2849e; the package reads 3.0.0.9000.
+what_was_done: Claim b2f3b4217, RED 76637a93e, GREEN 795be8aab 4d7cc56b2 e40e68a64 ddf248c44, REFACTOR 8facdcf57, plan and BACKLOG b15247ba4. Pushed 62 commits to ddf248c44; published release v3.0.0 with use_github_release(); dispatched pkgdown.yaml from master so the contributor article returned. 30 tests in 6 files now read 3.0.0's NEWS block by name (Mark's pick). test_contributingGuide.R moved to tests/testthat/. BACKLOG.md: CRAN item off; check page and retiring the notes tests added; two follow-ups READY.
+next_steps: Read https://cran.r-project.org/web/checks/check_results_nprcgenekeepr.html from about 2026-11-04 (BACKLOG.md:8): 13 flavors, linux-arm64 and noSuggests especially; any problem is Mark's call on a 3.0.1. Then the READY items: the Chrome/Quarto test skips, the tutorial pin in test_docsAuditSixRulings.R, retiring the 3.0.0 notes tests. Mark asks centers about use, reviews the outreach drafts and asks The R Journal about AI and fees (docs/planning/journal-papers-scoping.md:143).
+key_files: tests/testthat/helper-newsBlocks.R:13 (newsTopBlock, newsFromVersion, news300Lines); tests/testthat/test_contributingGuide.R:18 (root and skip); docs/planning/cran-3.0.0-submission-plan.md:958 (Phase 10 and its DONE paragraph); .github/workflows/pkgdown.yaml:32 (runs on a release); BACKLOG.md:8 (check page).
+gotchas: The moved guard skips on CI's R CMD check and coverage jobs, so only a full local run reads the guide. A release's site build runs from the tag with clean: true and removes anything newer: dispatch pkgdown.yaml from master after it. A new NEWS entry goes under the 3.0.0.9000 heading; only the no-milestone-phrases rule reads it. A 3.0.0 notes test that compares with current code, such as the duplicate-node count, could fail after a code change. CITATION.cff stays 3.0.0 on purpose, as at 2.0.0.9000. inst/WORDLIST was left alone. Three local commits ride with the next real push; 8facdcf57 and b15247ba4 will start CI then.
+runtime_smoke: R/ unchanged and the app not launched. test_appUI_version.R and getVersion tests pass at 3.0.0.9000; the README renders the version; the published site shows the 3.0.0.9000 and 3.0.0 NEWS blocks and articles/contributing.html returns 200. CI on ddf248c44 all success.
+changelog_ref: ddf248c44
+commit: ddf248c44
+quality_ratchet: 12/12 pass · 0 fail · 0 unmeasured · results c275781fe1f0 · manifest d26a8cecc699 (run at b15247ba4, load about 6.5)
 ```
 
 ```handoff

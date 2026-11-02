@@ -99,26 +99,21 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1114 Did
-**Deliverable:** CRAN plan Phase 10, after acceptance (IN PROGRESS). The S1114 picker pick is Mark's word to push the local commits.
-**Started:** 2026-11-01
-**Status:** Session claimed. Work beginning.
-**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+**Deliverable: CRAN plan Phase 10 DONE except reading CRAN's check page.** `v3.0.0` is published at `fa1f2849e`; the package reads `3.0.0.9000`. Pushed `ddf248c44`; three commits local.
+Claim `b2f3b4217`, RED `76637a93e`, GREEN `795be8aab` `4d7cc56b2` `e40e68a64` `ddf248c44`, REFACTOR `8facdcf57`, plan and BACKLOG `b15247ba4`.
+**Mark's picks:** Phase 10 at the picker (his word to push), "Read 3.0.0 by name", kept after his question below, and all three TDD gates.
+**Mark asked why adding a NEWS entry was so complicated.** The entry is one heading line; 30 tests in 6 files read 3.0.0's notes as "the newest block". I had not offered retiring them, and overstated how long a repoint lasts. Retiring is now a BACKLOG item.
+**Verified:** 4,609 tests, 0 failed, 0 errors; lint 0; `devtools::check()` 0/0/0; gates 12/12; CI on `ddf248c44` all success (R-CMD-check 5 jobs, coverage, lint, pkgdown). Site: `articles/contributing.html` 200, NEWS page shows both blocks.
+**Runtime:** `R/` unchanged. The version shows through `test_appUI_version.R` and the rendered README; the app was not launched. The scheduled shinytest2 run is next to exercise it.
+**Handoff evaluation of S1113: 8/10.** Helped: the exact plan line, that the push comes first, and CRAN's page outranking `crandb`. Missing: nothing it had measured. Wrong: Effort S undersold it (30 tests), and "so CI runs it" (S1110's plan text, repeated) is false.
+**Self: 7/10.** + measured the version move on a scratch copy before RED; one push; found the site's `clean: true` trap before it hit. - did not offer retiring the tests until Mark asked; an overstated claim; one gate's header came out garbled ("REDâGREEN").
+**Gotchas:** the moved guard skips on CI (`the contributor guide is not in a built package`), so only a full local run reads the guide. Any future release's tag build removes what came after the tag: dispatch `pkgdown.yaml` from `master` after it. `README.md`'s date is UTC.
+Tests of 3.0.0's notes read `news300Lines()`; a new NEWS entry goes under the `3.0.0.9000` heading, and only the no-milestone-phrases rule reads it. `CITATION.cff` stays 3.0.0 on purpose. Local commits ride with the next real push; the REFACTOR one will start CI then.
+**Next:** read CRAN's check page from about 2026-11-04 (`BACKLOG.md`:8). Then the items now READY: the two follow-ups and retiring the notes tests. Mark: ask centers about use, review the outreach drafts, ask *The R Journal* about AI and fees.
 
-### What Session 1113 Did
-**Deliverable (Mark's word at S1112, S1113 picker): the journal papers scoped, `docs/planning/journal-papers-scoping.md`. No paper text.** Not pushed.
-**Mark's rulings:** software paper first, in *The R Journal*; Mark drafts, Claude helps; use by centers "Not sure yet"; co-authors "None of the above" of Vinson, Raboin, Schultz, Therneau.
-**Mid-session, Mark pasted CRAN's acceptance** (Uwe Ligges, "on its way to CRAN"). CRAN's page shows 3.0.0, published 2026-11-01. Phase 10 was not started: one deliverable per session.
-Claim `84075a987`, document and `BACKLOG.md` `1f97bb6ee`. `test_docsAuditSixRulings.R` 22 and `test_docsAuditLooseEnds.R` 53 pass, after I restored a sentence SR3 pins.
-**Handoff evaluation of S1112: 9/10.** Helped: the named next task, "the journal list must come from Mark", and that CRAN's email outranks papers. Missing: nothing it could know. Wrong: nothing; the list was lost before the paste reached us, as `BACKLOG.md` said.
-**Self: 7/10.** + read journals' own pages, measured use and AI figures, labeled inferred names; all four questions answered first try. - tried a browser user-agent on Wiley and the permission system refused it; a merger claim came from a search
-summary and needed a check.
-**Gotchas:** four Wiley journals, *BMC Bioinformatics* and 2026 *JAALAS* rules are unread: a person has to look. `crandb.r-pkg.org` still showed 2.0.0 after CRAN's page showed 3.0.0, so read CRAN's page. `test_docsAuditSixRulings.R` pins "the
-documentation audit is finished" in the papers block. The paper's use evidence is unknown, so give no submission date.
-**Gates:** first run 11/12 at load about 24 to 32 (`perf_convertRelationships_300`, 0.14 s against 0.1 s; `R/` unchanged since `fa1f2849e`); rerun 12/12, load falling to about 7. Load is likely, not proven.
-**Next: CRAN plan Phase 10** (`docs/planning/cran-3.0.0-submission-plan.md:958`): needs Mark's word to push the 55 or so local commits, then `use_github_release()` tags `fa1f2849e`, `use_dev_version()`, NEWS, README, `methodology/ROADMAP.md`, move
-`tools/test_contributingGuide.R`. Read CRAN's check page a few days after 2026-11-01. Then: Mark asks centers about use and reviews outreach drafts; comparator scan, one Claude session.
-
-### Sessions 947-1112 (condensed S950 to S1113; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1113 (condensed S950 to S1114; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1113 (journal papers scoped; Learning 1078; hashes in `CHANGELOG.md`). **Gotchas kept:** four Wiley journals, *BMC Bioinformatics* and 2026 *JAALAS* rules are unread: a person has to look; read CRAN's page, not `crandb.r-pkg.org`;
+`test_docsAuditSixRulings.R` pins "the documentation audit is finished" in the papers block; use evidence is unknown, so give no submission date.
 S1112 (NPRC outreach plan text moved to 3.0.0; Learning 1077; hashes in `CHANGELOG.md`). **Gotchas kept:** "fine for now" on the drafts is not the plan's Phase 2 sign-off; `articles/contributing` returns 404 until the local commits are pushed;
 contact list as of 2026-07-28.
 S1111 (`renv::restore()` from an empty cache; Learning 1076; hashes in `CHANGELOG.md`). **Gotchas kept:** measured on this Mac only; `renv::upgrade()` writes an `activate.R` checksum a bootstrap rewrites, so run the real restore after any renv change;
