@@ -269,7 +269,6 @@ test_modSummaryStats.R
 test_monolith_removed.R
 test_name_first_class.R
 test_nameBreedingGroups.R
-test_newsGeneralFixesGrouped.R
 test_newsReleaseState.R
 test_normalizeGvReport.R
 test_notifyProgress.R
