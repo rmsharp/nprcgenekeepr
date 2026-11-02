@@ -20,7 +20,12 @@ no_pkgdown_yml_msg <- "_pkgdown.yml absent; guard not applicable"
 ## the same unchanged pkg_root, so compute it once, lazily, after each test's
 ## own skip guards -- not at file scope, which would run it unconditionally.
 .pkgdownConfigCache <- new.env(parent = emptyenv())
+skip_if_no_quarto <- function() {
+  skip_if_not_installed("quarto")
+  skip_if(is.null(quarto::quarto_path()), "The Quarto program is not installed")
+}
 getPkgdownConfig <- function() {
+  skip_if_no_quarto()
   if (is.null(.pkgdownConfigCache$value)) {
     .pkgdownConfigCache$value <- pkgdown::as_pkgdown(pkg_root)
   }

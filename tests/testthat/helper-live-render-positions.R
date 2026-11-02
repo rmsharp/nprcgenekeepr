@@ -38,9 +38,10 @@
 #' lives in \code{tests/testthat/} and is checked, so R CMD check's own
 #' "unstated dependencies in tests" gate requires them declared. Callers are
 #' responsible for their own \code{skip_if_not_installed()}/
-#' \code{skip_on_cran()} guards (this helper does not guard itself, matching
-#' \code{helper-shinytest2.R}'s own convention of leaving skip logic to the
-#' calling test).
+#' \code{skip_on_cran()} guards, matching \code{helper-shinytest2.R}'s
+#' convention of leaving skip logic to the calling test. The one exception is
+#' the browser: this helper calls \code{skip_if_no_chrome()} itself, so no
+#' caller can stop with "Invalid path to Chrome" on a machine without one.
 #'
 #' @param nodes data.frame with at least \code{id}, \code{x}, \code{y}
 #'   columns (any other visNetwork node column -- shape/size/color/label --
@@ -78,6 +79,7 @@
 getLiveRenderedPositions <- function(nodes, edges, width = 1200L,
                                       height = 900L, waitSeconds = 1.5,
                                       loadTimeout = 30) {
+  skip_if_no_chrome()
   widget <- visNetwork::visNetwork(nodes, edges, width = width,
       height = height) |>
     visNetwork::visPhysics(enabled = FALSE) |>
@@ -168,4 +170,18 @@ getLiveRenderedPositions <- function(nodes, edges, width = 1200L,
     y = vapply(raw, function(p) as.numeric(p$y), numeric(1L)),
     stringsAsFactors = FALSE
   )
+}
+
+#' Skip the calling test when no browser can be found
+#'
+#' chromote stops with "Invalid path to Chrome" when \code{find_chrome()} finds
+#' none. A path named in \code{CHROMOTE_CHROME} counts as found, so a wrong one
+#' still errors when the browser starts instead of hiding behind a skip.
+#'
+#' @return NULL, invisibly, when a browser was found; otherwise the calling test
+#'   is skipped.
+skip_if_no_chrome <- function() {
+  testthat::skip_if_not_installed("chromote")
+  testthat::skip_if(is.null(suppressMessages(chromote::find_chrome())),
+                    "No browser found for chromote")
 }
