@@ -5,7 +5,9 @@
 "rhesus375.csv",375,"d045f56bf35c6b7d3fe260a356ac1058","obfuscated_rhesus_mhc_ped.csv",TRUE
 "examplePedigree.csv",3694,"e7454c6c55d52076e1f8013262133800","nprcgenekeepr examplePedigree",TRUE
 "rhesus375_twinRelations.csv",3,"d07d76f2eacf8d9342ba8b399dd699a4","obfuscated_rhesus_mhc_twin_relations.csv",TRUE
+"synthetic_300.csv",300,"60816f400baaa21ab244b35e98783a7f","generateColonyPedigree(n, seed = 1)",FALSE
 "synthetic_1000.csv",1000,"cc654ad1ef6ad476c0a91567250bb779","generateColonyPedigree(n, seed = 1)",FALSE
+"synthetic_3000.csv",3000,"8c00af86e82d4b22327ff0c8b0048b28","generateColonyPedigree(n, seed = 1)",FALSE
 "synthetic_10000.csv",10000,"1799ecd0995eac3e2f0c403764d45a2a","generateColonyPedigree(n, seed = 1)",FALSE
 "synthetic_30000.csv",30000,"36944e72a100747344d9b96e5033ae20","generateColonyPedigree(n, seed = 1)",FALSE
 "synthetic_100000.csv",100000,"b1d45f936d17b99e20a681608a45d3e6","generateColonyPedigree(n, seed = 1)",FALSE
