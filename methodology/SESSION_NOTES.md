@@ -99,24 +99,28 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1117 Did
-**Deliverable:** two test files skip instead of erroring when Chrome or Quarto is missing (IN PROGRESS; Mark's pick). **Ledger:** `CHANGELOG: pending`.
+**Deliverable: the browser and Quarto tests skip instead of erroring when the tool is missing** (Mark's pick, picker option 1; strict TDD).
+Claim `7f815f765`, RED `4d32afba8`, GREEN `728f737de` `ccf14b215` `bb49e4864`, REFACTOR `11250f29f`. Tests only; `R/` and `DESCRIPTION` unchanged. Not pushed.
+**Built:** `skip_if_no_chrome()` (`tests/testthat/helper-live-render-positions.R:183`) runs first in `getLiveRenderedPositions()` (`:82`);
+`skip_if_no_quarto()` (`tests/testthat/test_pkgdown_reference_config.R:23`) runs first in `getPkgdownConfig()` (`:31`) and looks where quarto looks
+(`QUARTO_PATH`, then `PATH`): a `quarto::quarto_path()` call drew R CMD check's unstated-dependency WARNING. `skip_outcome()` (`helper-skipOutcome.R:12`).
+**Verified:** CRAN's arm64 container (`ngk-arm64-s1093`, stopped again): the two files 7 errors before, 0 after, those blocks skip. Mac: the forest file's
+browser blocks still run; full suite at `ccf14b215` 4,554 blocks, 0 failed, 0 errors, 225 skipped; after REFACTOR `devtools::check()` 0/0/0, lint 0;
+all 10 mutants of the final two checks fail a test; ratchet 12/12.
+**Also:** Mark lifted the delay on the kinship2-like package (`c7b178c4a`): its `BACKLOG.md` item reads READY, a planning session first; Claude read
+"engine churn calms" as lifted with it.
+**Handoff evaluation of S1116: 8/10.** Helped: the READY order and the item's exact line cites. Missing: nothing this task needed. Nothing wrong; its gate citation matched.
+**Self: 7/10.** + both failures and the container baseline measured before RED; mutants found a weak assertion. - GREEN's `quarto::` call drew a check
+WARNING the helper's own comment warns about; three GREEN commits; a same-process mutant run hid one mutant.
+**Gotchas:** `expect_no_condition(class = "skip")` let an always-skip mutant pass (cause not confirmed): use `skip_outcome()`. Run mutants each in a fresh
+process: the first quarto test skips once `quarto` is loaded. Container: `git archive HEAD` into `/root/<dir>`, `docker cp` changed files, then
+`RENV_CONFIG_AUTOLOADER_ENABLED=false Rscript --vanilla`; it has no quarto package and no Chrome.
+**Next:** read CRAN's check page from about 2026-11-04 (`BACKLOG.md:8`). Until then the tutorial pin (`BACKLOG.md:107`; the phrase is at
+`test_docsAuditSixRulings.R:80`, not `:92`) or the kinship2-like package's planning session. Mark: ask centers about use, review the outreach drafts.
 
-### What Session 1116 Did
-**Deliverable: `TECH_DEBT_AUDIT_2026-05-30.md` and `PED_GV_AUDIT_2026-05-30.md` moved from the repo root to `docs/audits/`**
-(Mark's word, given in place of a picker answer; the destination was Claude's call).
-Claim `360d06a23`, move `c318d23a3`. No code, so no TDD phases and no gates. Local, not pushed; 15 commits ahead of `origin` before the close-out commit.
-**Changed:** the two renames (`git log --follow` works); two `.Rbuildignore` lines that matched nothing after the move removed (`^docs$` covers both); the pointer at `methodology/ROADMAP.md:36`.
-**Left as written:** the other references: dated records (archives, `PROJECT_LEARNINGS.md`, older audits and plans) and bare names that still find the file. `PROJECT_LEARNINGS.md` stayed at the root: Mark named two files.
-**Verified:** names in 31 tracked files, no code reads them; tarball from the staged tree has 0 audit files;
-`test_rbuildignore`, `test_cranHygiene`, `test_perfHarness`, `test_workflowPathsIgnore`, `test_docsAuditLooseEnds` 0 failed, 0 errors.
-Full suite and `devtools::check()` not run: `R/` and `tests/` unchanged. App not launched, same reason.
-**Handoff evaluation of S1115: 8/10.** Helped: the note on why the audits sit at the root named both files; the `next_steps` order set the picker. Missing: the `.Rbuildignore` lines, which a root-file question could have listed. Nothing wrong found.
-**Self: 8/10.** + sorted the references before moving; proved the tarball. - the first inventory command ran before the claim and broke on the zsh `echo ==` gotcha these notes name; the picker text was set aside, so its wording is untested.
-**Gotchas:** `methodology/ROADMAP.md:38` still points to a "PED_GV item of `BACKLOG.md`", which no longer exists (not fixed: out of scope). `docs/audits/DOCS_STALENESS_AUDIT_SLICE8_2026-10-02.md:193` says the tech-debt audit is at the root; a dated record, left.
-**Next:** read CRAN's check page from about 2026-11-04 (`BACKLOG.md:8`); on 2026-11-02 five of 13 flavors had tested 3.0.0, all OK, linux-arm64 and noSuggests not yet.
-Until then the READY items: the Chrome/Quarto test skips, the tutorial pin. Mark: ask centers about use, review the outreach drafts.
-
-### Sessions 947-1115 (condensed S950 to S1116; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1116 (condensed S950 to S1117; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1116 (the two 2026-05-30 audits moved to `docs/audits/`; Learning 1081; hashes in `CHANGELOG.md`). **Gotchas kept:** `methodology/ROADMAP.md:38` points to a PED_GV
+`BACKLOG.md` item that no longer exists; dated records keep the old root names.
 S1115 (the 53 tests guarding only the finished 3.0.0 notes retired; Learning 1080; hashes in `CHANGELOG.md`). **Gotchas kept:** a test may name `NEWS.Rmd` or `NEWS.md` only in the three files of `notesFilesAllowed`;
 `BACKLOG.md`'s tutorial-pin item cites `test_docsAuditSixRulings.R:92`, the phrase is at `:80`; `PROJECT_LEARNINGS.md` is 3.58 MB and 143 tracked files name it.
 S1114 (CRAN plan Phase 10 DONE except the check page; Learning 1079; hashes in `CHANGELOG.md`). **Gotchas kept:** the contributor guide's guard skips on CI, so only a full local run reads it;

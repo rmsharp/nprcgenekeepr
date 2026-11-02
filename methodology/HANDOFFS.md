@@ -214,8 +214,18 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S1117
 date: 2026-11-02
-status: pending
-active_task: test_positionMatingUnitForest.R and test_pkgdown_reference_config.R skip instead of erroring when Chrome or Quarto is missing (Mark's pick).
+status: complete
+self_score: 7
+predecessor_score: 8
+active_task: The browser tests and the pkgdown config tests skip instead of erroring when Chrome, the quarto package or the Quarto program is missing; the BACKLOG.md item is off. Nothing is in progress.
+what_was_done: Claim 7f815f765, RED 4d32afba8, GREEN 728f737de ccf14b215 bb49e4864, REFACTOR 11250f29f; kinship2 decision c7b178c4a. Tests only, strict TDD, Mark's pick at each gate. skip_if_no_chrome() runs first in getLiveRenderedPositions(); skip_if_no_quarto() runs first in getPkgdownConfig() and looks where the quarto package looks (QUARTO_PATH, then PATH), since a quarto::quarto_path() call drew R CMD check's unstated-dependency WARNING and DESCRIPTION was not to change. 7 new tests in test_helper_live_render_positions_noChrome.R (listed in slowTestFiles.txt) and test_pkgdown_reference_config.R; skip_outcome() replaced 4 copies. Mid-session Mark said "remove delay on kinship2 like package": its BACKLOG.md item reads READY, a planning session first, and the picker memory gives it a numbered option. Not pushed.
+next_steps: Read https://cran.r-project.org/web/checks/check_results_nprcgenekeepr.html from about 2026-11-04 (BACKLOG.md:8). Until then the tutorial pin (BACKLOG.md:107; the phrase is at test_docsAuditSixRulings.R:80, not :92 as the item says) or the kinship2-like package's planning session (BACKLOG.md:47, scoping doc docs/research/kinship2-feature-gap-analysis-2026-09-20.md). Mark asks centers about use and reviews the outreach drafts.
+key_files: tests/testthat/helper-live-render-positions.R:82 (the call) and :183 (skip_if_no_chrome); tests/testthat/test_pkgdown_reference_config.R:23 (skip_if_no_quarto) and :31; tests/testthat/test_helper_live_render_positions_noChrome.R:9; tests/testthat/helper-skipOutcome.R:12; tests/testthat/slowTestFiles.txt:197.
+gotchas: expect_no_condition(class = "skip") let an always-skip mutant pass (cause not confirmed; a direct probe errored for another reason), so a "does not skip" test reads skip_outcome(). A pkg:: call in a test file needs pkg in Suggests, even inside a skip; only devtools::check() catches it. The quarto-package test hides quarto with withr::with_libpaths() and skips once quarto is loaded, so run its mutants in a fresh process. The container ngk-arm64-s1093 has neither quarto nor Chrome; git archive HEAD into /root/<dir>, docker cp the changed files, RENV_CONFIG_AUTOLOADER_ENABLED=false Rscript --vanilla. Claude read the kinship2 item's "engine churn calms" condition as lifted with the delay; Mark did not say so in words.
+runtime_smoke: Tests only, so the app was not launched. CRAN's arm64 container, the two files: 7 errors before, 0 after (pkgdown file 9 blocks, 7 skipped; forest file 58 blocks, 3 skipped). Mac: forest browser blocks still run (1.8-4.2 s each); full suite at ccf14b215 496 files, 4,554 blocks, 0 failed, 0 errors, 225 skipped; at 11250f29f devtools::check() 0 errors, 0 warnings, 0 notes, lint_package() 0; all 10 mutants of the final checks fail a test; BACKLOG.md readers 0 failed.
+changelog_ref: 11250f29f
+commit: 11250f29f
+quality_ratchet: 12/12 pass · 0 fail · 0 unmeasured · results f6ca62e0d559 · manifest d26a8cecc699 (run at 11250f29f with the BACKLOG.md removal in the tree, load about 6)
 ```
 
 ```handoff

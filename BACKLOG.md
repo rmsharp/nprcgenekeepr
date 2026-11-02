@@ -104,14 +104,6 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       action; the issue says a real need warrants a design session (for example a colony summary
       view), not a higher cap.
 
-- [ ] **Two test files error instead of skipping when Chrome or Quarto is missing** (found S1103;
-      READY; Effort S) -- with `NOT_CRAN=true` on a machine that has neither, such as CRAN's arm64 image:
-      `test_positionMatingUnitForest.R:2012,2589,2627` stop with "Invalid path to Chrome" (their
-      guards check for the `chromote` package, not a browser), and all four
-      `test_pkgdown_reference_config.R` blocks stop because `pkgdown::as_pkgdown()` needs the `quarto`
-      package for the `.qmd` articles. A CRAN check skips both files
-      (`tests/testthat/slowTestFiles.txt`). Add a skip for the missing tool in each.
-
 - [ ] **Take the finished tutorial's pin out of `test_docsAuditSixRulings.R`** (found S1110; READY;
       Effort S) -- SR3 (`tests/testthat/test_docsAuditSixRulings.R:92` area) requires each open
       item's phrase once in this file, and one of them is the item S1110 finished: Create a tutorial for prospective contributors. This item holds that phrase, so the test stays green
