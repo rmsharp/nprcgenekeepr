@@ -1,0 +1,8 @@
+id,sire,dam,sex
+A,,,M
+B,,,F
+C,A,B,U
+D,A,B,M
+E,,,F
+F,D,E,U
+G,D,E,U
