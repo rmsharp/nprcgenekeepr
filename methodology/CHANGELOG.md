@@ -32,6 +32,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 Losslessness is proved by [`methodology/archive/CHANGELOG-through-2026-10-27.md.verify.sh`](archive/CHANGELOG-through-2026-10-27.md.verify.sh), which re-derives L1/L2/L3 from git; run it rather
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
+### 2026-11-01 · [ad hoc] S1115 claim (in progress): Retire the tests that only guard the finished 3.0.0 notes (picked at the S1115 picker, recommended option; Mark's question at S1114).
+
 ### 2026-11-01 · [ad hoc] S1114 DONE: CRAN plan Phase 10 except reading CRAN's check page (now a `BACKLOG.md` item; the CRAN item came off). Version 3.0.0.9000, heading-only NEWS block, README, roadmap (`e40e68a64` `ddf248c44`); `test_contributingGuide.R` moved to `tests/testthat/` (RED `76637a93e`, GREEN `795be8aab`); 30 NEWS tests read 3.0.0 by name, Mark's pick (`4d7cc56b2`); REFACTOR `8facdcf57`; record `b15247ba4`. 4,609 tests 0 failed, lint 0, check 0/0/0, gates 12/12. BACKLOG adds retiring those tests, after Mark's question.
 
 ### 2026-11-01 · [ad hoc] S1114 actions: pushed 62 local commits to `ddf248c44` (Mark's word at the picker), CI all success; published GitHub release `v3.0.0` at `fa1f2849e` with `use_github_release()`, which deleted `CRAN-SUBMISSION`; dispatched `pkgdown.yaml` from `master` (run 41380914527), since the tag's build removed the contributor article; the page is back, 200. Nothing sent to anyone.

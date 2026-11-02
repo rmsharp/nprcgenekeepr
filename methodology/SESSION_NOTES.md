@@ -98,6 +98,9 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1115 Did
+**Deliverable:** Retire the tests that only guard the finished 3.0.0 notes (IN PROGRESS; S1115 picker, recommended option). **Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1114 Did
 **Deliverable: CRAN plan Phase 10 DONE except reading CRAN's check page.** `v3.0.0` is published at `fa1f2849e`; the package reads `3.0.0.9000`. Pushed `ddf248c44`; three commits local.
 Claim `b2f3b4217`, RED `76637a93e`, GREEN `795be8aab` `4d7cc56b2` `e40e68a64` `ddf248c44`, REFACTOR `8facdcf57`, plan and BACKLOG `b15247ba4`.

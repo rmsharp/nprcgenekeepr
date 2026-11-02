@@ -212,6 +212,13 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-10-30.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1115
+date: 2026-11-01
+status: pending
+active_task: Retire the tests that only guard the finished 3.0.0 notes (BACKLOG.md:14; picked at the S1115 picker): count them, decide which still earn their place, keep the no-milestone-phrases rule.
+```
+
+```handoff
 session: S1114
 date: 2026-11-01
 status: complete
