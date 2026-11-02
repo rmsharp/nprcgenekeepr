@@ -99,29 +99,31 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1120 Did
-**Deliverable:** re-read CRAN's check page for 3.0.0 and report each flavor and any additional issues (IN PROGRESS; Mark's pick). **Ledger:** `CHANGELOG: pending`.
+**Deliverable: CRAN's check page re-read for 3.0.0** (Mark's pick, picker option 1, two days before the item's READY date; read and report, no code, no TDD phase).
+Claim `0adfe27e8`, report `15e899435`. `BACKLOG.md` and the notes only. Not pushed (33 local commits after close-out).
+**Found:** read at 17:31 UTC (18:31 CET), the page still says "Last updated on 2026-11-02 17:53:53 CET", the page S1119 read: 6 of 13 flavors on 3.0.0,
+all OK (both fedora, the four macOS); 7 on 2.0.0 (both debian, the three windows, r-patched-linux, r-release-linux); no additional-issues section.
+noSuggests has no entry for the package. New: the package page (3.0.0, published 2026-11-01) offers 3.0.0 binaries for the four macOS builds but
+2.0.0 for all three Windows builds (r-devel, r-release, r-oldrel), so Windows users installing binaries still get 2.0.0. Learning 1085.
+**Recorded:** both facts in the CRAN item (`BACKLOG.md:8`), which stays open for the 7 flavors; the binaries are noted as a point for the outreach send date.
+**Verified:** grep of every test naming `BACKLOG.md` outside comments: only `test_docsAuditLooseEnds.R` (10 blocks, 53 checks) and
+`test_docsAuditSixRulings.R` (4, 15) read its text, 0 failed; the other hits only check the file exists or match its path. No `.R` file, so no lint.
+**Phase 0 checks:** ledgers reconciled with no gap; S1119's ratchet citation matches the results file; upstream `starter-kit/close_out_report.py` unchanged
+since 2026-10-07, so the held-back sync (`BACKLOG.md:102`) stays BLOCKED. CI: last 10 `master` runs all success.
+**Handoff evaluation of S1119: 8/10.** Helped: the exact page stamp (17:53:53 CET), so one comparison showed the page had not moved; the noSuggests URL;
+the flavor list. Missing: the package page's binary rows (Windows still 2.0.0), which matter to the outreach item. Nothing found wrong.
+**Self: 8/10.** + compared the page stamp with S1119's before reporting; read noSuggests and the package page too; grepped all `BACKLOG.md` readers before
+choosing which tests to run. - the read added one fact; the picker's option text said a same-day re-read would probably show the same, which held.
+**Gotchas:** the check page's "Last updated" stamp is the first thing to compare: the same stamp means nothing can have changed. The package page
+(https://cran.r-project.org/package=nprcgenekeepr) answers 303 to curl without `-L`. Its binary rows lag separately from the check flavors.
+**Next:** read CRAN's page again from about 2026-11-04 for the 7 flavors and the Windows binaries (`BACKLOG.md:8`). Until then the kinship2-like
+package's planning session (`BACKLOG.md:61`) or #138 scoping (`BACKLOG.md:113`). The slow-list item (`BACKLOG.md:21`) rides with the next release, Mark's call.
+Mark: centers, outreach drafts (Windows binaries still 2.0.0 as of 2026-11-02).
 
-### What Session 1119 Did
-**Deliverable: CRAN's check page read for 3.0.0** (Mark's pick, picker option 1, two days before the item's READY date; read and report, no code, no TDD phase).
-Claim `723fd4da3`, report `0bba877f1`. `BACKLOG.md` and the notes only. Not pushed (30 local commits after close-out).
-**Found:** the page (updated 2026-11-02 17:53:53 CET) matches S1118's read: 6 of 13 flavors on 3.0.0, all OK; 7 still on 2.0.0 (both debian,
-the three windows, r-patched-linux, r-release-linux); no additional-issues section. noSuggests lists no problem; whether it checked 3.0.0 is unknown.
-The linux-arm64 job (r-devel/linux-arm64-checks run 41396547710, R 4.6.2) gave 3.0.0 `Status: OK` at 06:12 UTC and deleted the 2.0.0 entry.
-But its `check.yml` sets no `NOT_CRAN`, so the slow list left out `test_readWithFinalNewline.R` (`tests/testthat/slowTestFiles.txt:317`) and
-`test_modInput_incomplete_final_line.R` (`:246`): CRAN's machine has not run the read fix's tests (arm64 tests 17 s, 2.0.0's 83 s). Learning 1084.
-**Decided:** Mark took "Add a backlog item" over "Note it in the CRAN item only": new item `BACKLOG.md:19`; the CRAN item now names the 7 flavors left (`:8`).
-**Verified:** the only two tests that read `BACKLOG.md`'s text, `test_docsAuditLooseEnds.R` (10 blocks, 53 checks) and `test_docsAuditSixRulings.R` (4, 15), 0 failed;
-ratchet 12/12 (run at `0bba877f1`). No `.R` file changed, so no lint; no app launch (docs only).
-**Handoff evaluation of S1118: 8/10.** Helped: the page state and the `BACKLOG.md:8` pointer, both right. Missing: where the arm64 result lives once
-CRAN's flag clears (the plan's section 2.2 names the repo). Nothing verified wrong; its "16:53 CET" may be UTC (the page says 17:53:53 CET, same results).
-**Self: 8/10.** + read the arm64 run log, its workflow and `cranTestFilter()` before calling the OK a confirmation; timed both files before the option text.
-- checked what `test_slowTestFiles.R` pins only after the question (no count, so the option held).
-**Gotchas:** linux-arm64-checks keeps only flagged packages, so no folder means OK, not "not run": find runs with
-`gh run list -R r-devel/linux-arm64-checks --created <dates>` ("Check package nprcgenekeepr"). A passing check log prints no test counts.
-**Next:** read CRAN's page again from about 2026-11-04 for the 7 flavors (`BACKLOG.md:8`). Until then the kinship2-like package's planning session
-(`BACKLOG.md:59`) or #138 scoping (`BACKLOG.md:111`). The slow-list item (`BACKLOG.md:19`) rides with the next release, Mark's call. Mark: centers, outreach drafts.
-
-### Sessions 947-1118 (condensed S950 to S1119; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1119 (condensed S950 to S1120; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1119 (CRAN's check page read for 3.0.0; the linux-arm64 OK left out the read fix's tests; Learning 1084; hashes in `CHANGELOG.md`). **Gotchas kept:**
+linux-arm64-checks keeps only flagged packages, so no folder means OK: find runs with `gh run list -R r-devel/linux-arm64-checks --created <dates>`;
+a passing check log prints no test counts.
 S1118 (the SR3 block pinning open `BACKLOG.md` titles retired, with the tutorial pin item; Learning 1083; hashes in `CHANGELOG.md`). **Gotchas kept:**
 SR3's other block (`test_docsAuditSixRulings.R:63`) still requires "the documentation audit is finished" in the papers item; offer retiring it when that item finishes.
 S1117 (the browser and Quarto tests skip when the tool is missing; Learning 1082; hashes in `CHANGELOG.md`). **Gotchas kept:** use `skip_outcome()`,

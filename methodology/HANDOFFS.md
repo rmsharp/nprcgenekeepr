@@ -214,8 +214,18 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S1120
 date: 2026-11-02
-status: pending
-active_task: Re-read CRAN's check page for 3.0.0 and report each flavor and any additional issues (Mark's pick).
+status: complete
+self_score: 8
+predecessor_score: 8
+active_task: CRAN's check page for 3.0.0 is re-read and reported; it had not changed since S1119. Its BACKLOG.md item stays open for the 7 flavors still on 2.0.0 and now also names the Windows binaries. Nothing is in progress.
+what_was_done: Claim 0adfe27e8, report 15e899435. Read and report, no code, no TDD phase (Mark's pick, picker option 1, two days before the item's READY date; the option text said a same-day re-read would probably show the same). Read at 17:31 UTC (18:31 CET), the check page still said "Last updated on 2026-11-02 17:53:53 CET", the stamp S1119 recorded: 6 of 13 flavors on 3.0.0, all OK (both fedora, the four macOS), 7 on 2.0.0 (both debian, three windows, r-patched-linux, r-release-linux), no additional-issues section. noSuggests (stats.ox.ac.uk/pub/bdr/noSuggests/) has no entry for the package. New: the package page (3.0.0, published 2026-11-01) offers nprcgenekeepr_3.0.0.tgz for r-release and r-oldrel on arm64 and x86_64 macOS, but nprcgenekeepr_2.0.0.zip for Windows r-devel, r-release and r-oldrel. BACKLOG.md:8 records both and names the binaries as a point for the outreach send date. Phase 0 also found: no ledger gap, S1119's ratchet citation matches the results file, upstream starter-kit/close_out_report.py unchanged since 2026-10-07 (the held-back sync stays BLOCKED), last 10 master CI runs success. Not pushed.
+next_steps: Read https://cran.r-project.org/web/checks/check_results_nprcgenekeepr.html and the package page again from about 2026-11-04 for the 7 flavors and the Windows binaries (BACKLOG.md:8); compare the page's "Last updated" stamp with 2026-11-02 17:53:53 CET first. Until then the kinship2-like package's planning session (BACKLOG.md:61) or the #138 scoping session (BACKLOG.md:113). The slow-list item (BACKLOG.md:21) changes tests/ only and reaches CRAN with the next release, Mark's call. Mark asks centers about use and reviews the outreach drafts; Windows users still installed 2.0.0 on 2026-11-02.
+key_files: BACKLOG.md:8-19 (CRAN item, re-read and binaries added); PROJECT_LEARNINGS.md (Learning 1085); methodology/SESSION_NOTES.md (S1120 record).
+gotchas: the check page's "Last updated" stamp tells at once whether a re-read can show anything new. https://cran.r-project.org/package=nprcgenekeepr answers 303 without curl -L. Binary rows on the package page lag separately from the check flavors. Of the test files naming BACKLOG.md outside comments, only test_docsAuditLooseEnds.R and test_docsAuditSixRulings.R read its text; the perfBudget, helper-perfCampaign, r_cmd_check_clean_baseline and workflowPathsIgnore hits check existence or paths.
+runtime_smoke: n/a, docs-only (BACKLOG.md and ledgers). Verified: test_docsAuditLooseEnds.R 10 blocks / 53 checks and test_docsAuditSixRulings.R 4 / 15, 0 failed; tools/changelog_entry_limit.py 0 over. No .R file changed, so no lint.
+changelog_ref: 15e899435
+commit: 15e899435
+quality_ratchet: 12/12 pass · 0 fail · 0 unmeasured · results 5c8f36c013ca · manifest d26a8cecc699 (run at 15e899435)
 ```
 
 ```handoff
