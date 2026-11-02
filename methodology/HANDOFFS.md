@@ -214,8 +214,18 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S1119
 date: 2026-11-02
-status: pending
-active_task: Read CRAN's check page for 3.0.0 and report each flavor and any additional issues (Mark's pick).
+status: complete
+self_score: 8
+predecessor_score: 8
+active_task: CRAN's check page for 3.0.0 is read and reported; its BACKLOG.md item stays open for the 7 flavors still on 2.0.0, and a new item records that CRAN's linux-arm64 job has not run the read fix's tests. Nothing is in progress.
+what_was_done: Claim 723fd4da3, report 0bba877f1. Read and report, no code, no TDD phase (Mark's pick, picker option 1, two days before the item's READY date). The page (updated 2026-11-02 17:53:53 CET) matched S1118's read: 6 of 13 flavors on 3.0.0, all OK (both fedora, the four macOS), 7 on 2.0.0 (both debian, three windows, r-patched-linux, r-release-linux), no additional-issues section. noSuggests (stats.ox.ac.uk/pub/bdr/noSuggests/) has no nprcgenekeepr.out. The linux-arm64 job, r-devel/linux-arm64-checks run 41396547710 (R 4.6.2, 06:06-06:26 UTC), gave 3.0.0 Status OK on arm64 and amd64, and commit 80903912d deleted the package's folder and index.csv line. Its check.yml sets only _R_CHECK_FORCE_SUGGESTS_, no NOT_CRAN, so cranTestFilter() left out the 384 slow-listed files of v3.0.0, among them test_readWithFinalNewline.R and test_modInput_incomplete_final_line.R (listed since S1095, 3478dfc81). Evidence: arm64 tests took about 17 s against the 2.0.0 run's 83 s (run 41270480638, which ran the file and failed it, FAIL 4). In CRAN mode locally both files run whole: 0.32 s and 0.57 s, load 3.6. Mark took "Add a backlog item" over "Note it in the CRAN item only". Not pushed.
+next_steps: Read https://cran.r-project.org/web/checks/check_results_nprcgenekeepr.html again from about 2026-11-04 for the 7 flavors still on 2.0.0 (BACKLOG.md:8). Until then the kinship2-like package's planning session (BACKLOG.md:59) or the #138 scoping session (BACKLOG.md:111). The slow-list item (BACKLOG.md:19) changes tests/ only and reaches CRAN with the next release, whose timing is Mark's call. Mark asks centers about use and reviews the outreach drafts.
+key_files: BACKLOG.md:8 (CRAN item, narrowed); BACKLOG.md:19 (new slow-list item); tests/testthat/slowTestFiles.txt:246 and :317 (the two files to unlist; header :1-13 states the 79-file count); tests/testthat/helper-slowTestFiles.R:19 (cranTestFilter()); tests/testthat.R:9 (test_check filter); docs/planning/cran-3.0.0-submission-plan.md:639 (Phase 1 surface: CRAN confirms the fix after release); cran-comments.md:28 (the same claim, sent to CRAN).
+gotchas: linux-arm64-checks keeps only packages flagged on arm64 and not on amd64, so a missing folder means OK, not "not yet run"; find the run with gh run list -R r-devel/linux-arm64-checks --created <dates> ("Check package nprcgenekeepr") and read its log with gh run view --log. A passing R CMD check prints no test counts, so test time is the only sign of what ran. test_slowTestFiles.R pins no count, only the list's format and the filter. S1118's "16:53 CET" may be UTC; the page said 17:53:53 CET with the same results.
+runtime_smoke: n/a, docs-only (BACKLOG.md and ledgers). Verified: test_docsAuditLooseEnds.R 10 blocks / 53 checks and test_docsAuditSixRulings.R 4 / 15, 0 failed, the only tests reading BACKLOG.md's text. No .R file changed, so no lint.
+changelog_ref: 0bba877f1
+commit: 0bba877f1
+quality_ratchet: 12/12 pass · 0 fail · 0 unmeasured · results 6f2114fd3538 · manifest d26a8cecc699 (run at 0bba877f1)
 ```
 
 ```handoff

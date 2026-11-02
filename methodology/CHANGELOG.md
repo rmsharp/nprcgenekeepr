@@ -32,6 +32,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 Losslessness is proved by [`methodology/archive/CHANGELOG-through-2026-10-27.md.verify.sh`](archive/CHANGELOG-through-2026-10-27.md.verify.sh), which re-derives L1/L2/L3 from git; run it rather
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
+### 2026-11-02 · [ad hoc] S1119 DONE: CRAN's check page read for 3.0.0 (Mark's pick; claim `723fd4da3`, report `0bba877f1`): page of 2026-11-02 17:53 CET, 6 of 13 flavors on 3.0.0, all OK, 7 still on 2.0.0, no additional issues; noSuggests lists no problem. The linux-arm64 job gave 3.0.0 `Status: OK` and dropped the 2.0.0 flag (r-devel/linux-arm64-checks run 41396547710), but it sets no `NOT_CRAN`, so the slow list left out the read fix's tests. `BACKLOG.md`: the CRAN item narrowed to the 7 flavors; new item (Mark's pick) to unlist `test_readWithFinalNewline.R` and `test_modInput_incomplete_final_line.R` in the next release. Learning 1084. Not pushed.
+
 ### 2026-11-02 · [ad hoc] S1119 claim (in progress): read CRAN's check page for 3.0.0 and report each flavor and any additional issues (Mark's pick; about two days before the item's READY date).
 
 ### 2026-11-02 · [ad hoc] S1118 DONE: the block "SR3 (green at HEAD): the other open items stay" is retired from `test_docsAuditSixRulings.R` (Mark's pick over "pin it as gone"): it required open `BACKLOG.md` titles, and the item "Take the finished tutorial's pin out..." existed only to keep it green; that item is removed. GREEN `2903825d1`; RED wrote no test (a deletion), REFACTOR made no change. The file went from 5 blocks and 22 checks to 4 and 15, 0 failed; `test_docsAuditLooseEnds.R` 0 failed; lint 0; ratchet 12/12. No full suite (Mark's gate pick). Not pushed.

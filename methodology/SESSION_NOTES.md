@@ -99,25 +99,28 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1119 Did
-**Deliverable:** read CRAN's check page for 3.0.0 and report each flavor and any additional issues (IN PROGRESS; Mark's pick). **Ledger:** `CHANGELOG: pending`.
+**Deliverable: CRAN's check page read for 3.0.0** (Mark's pick, picker option 1, two days before the item's READY date; read and report, no code, no TDD phase).
+Claim `723fd4da3`, report `0bba877f1`. `BACKLOG.md` and the notes only. Not pushed (30 local commits after close-out).
+**Found:** the page (updated 2026-11-02 17:53:53 CET) matches S1118's read: 6 of 13 flavors on 3.0.0, all OK; 7 still on 2.0.0 (both debian,
+the three windows, r-patched-linux, r-release-linux); no additional-issues section. noSuggests lists no problem; whether it checked 3.0.0 is unknown.
+The linux-arm64 job (r-devel/linux-arm64-checks run 41396547710, R 4.6.2) gave 3.0.0 `Status: OK` at 06:12 UTC and deleted the 2.0.0 entry.
+But its `check.yml` sets no `NOT_CRAN`, so the slow list left out `test_readWithFinalNewline.R` (`tests/testthat/slowTestFiles.txt:317`) and
+`test_modInput_incomplete_final_line.R` (`:246`): CRAN's machine has not run the read fix's tests (arm64 tests 17 s, 2.0.0's 83 s). Learning 1084.
+**Decided:** Mark took "Add a backlog item" over "Note it in the CRAN item only": new item `BACKLOG.md:19`; the CRAN item now names the 7 flavors left (`:8`).
+**Verified:** the only two tests that read `BACKLOG.md`'s text, `test_docsAuditLooseEnds.R` (10 blocks, 53 checks) and `test_docsAuditSixRulings.R` (4, 15), 0 failed;
+ratchet 12/12 (run at `0bba877f1`). No `.R` file changed, so no lint; no app launch (docs only).
+**Handoff evaluation of S1118: 8/10.** Helped: the page state and the `BACKLOG.md:8` pointer, both right. Missing: where the arm64 result lives once
+CRAN's flag clears (the plan's section 2.2 names the repo). Nothing verified wrong; its "16:53 CET" may be UTC (the page says 17:53:53 CET, same results).
+**Self: 8/10.** + read the arm64 run log, its workflow and `cranTestFilter()` before calling the OK a confirmation; timed both files before the option text.
+- checked what `test_slowTestFiles.R` pins only after the question (no count, so the option held).
+**Gotchas:** linux-arm64-checks keeps only flagged packages, so no folder means OK, not "not run": find runs with
+`gh run list -R r-devel/linux-arm64-checks --created <dates>` ("Check package nprcgenekeepr"). A passing check log prints no test counts.
+**Next:** read CRAN's page again from about 2026-11-04 for the 7 flavors (`BACKLOG.md:8`). Until then the kinship2-like package's planning session
+(`BACKLOG.md:59`) or #138 scoping (`BACKLOG.md:111`). The slow-list item (`BACKLOG.md:19`) rides with the next release, Mark's call. Mark: centers, outreach drafts.
 
-### What Session 1118 Did
-**Deliverable: the finished contributor tutorial's pin is out of the tests and `BACKLOG.md`** (Mark's pick, picker option 1; strict TDD).
-Claim `5d252ad58`, GREEN `2903825d1`. RED wrote no test (a deletion; Mark approved it at the gate); REFACTOR made no change. Not pushed (27 local commits).
-**Built:** Mark took "Retire the block" over "pin it as gone" and "just drop the phrase". The block "SR3 (green at HEAD): the other open items stay"
-(`tests/testthat/test_docsAuditSixRulings.R`, was `:76-94`) is gone: it required four open `BACKLOG.md` titles, and the item "Take the finished
-tutorial's pin out..." existed only to hold one of them. That item is removed too.
-**Verified:** the file 5 blocks and 22 checks before, 4 and 15 after, 0 failed (as predicted at RED); `test_docsAuditLooseEnds.R`, the only other test
-reading `BACKLOG.md`'s text, 10 blocks, 0 failed; `lint_package()` 0; ratchet 12/12. No full suite or `devtools::check()` (Mark's gate pick). No app launch.
-**Handoff evaluation of S1117: 9/10.** Helped: the exact pin lines (`BACKLOG.md:107`, the phrase at `:80`, not the item's `:92`) and the pickup order.
-Missing: that the same block pinned three more open titles. Nothing wrong.
-**Self: 8/10.** + every reader of the phrase and of `BACKLOG.md`'s text measured before the scope question; the GREEN count predicted and matched. - a one-file `lintr::lint()` at GREEN before the checklist's `lint_package()`.
-**Gotchas:** SR3's other block (`test_docsAuditSixRulings.R:63`) still requires "the documentation audit is finished" in the papers item; when that
-item finishes, offer retiring the pin. CRAN's page at 2026-11-02 16:53 CET: 6 of 13 flavors on 3.0.0, all OK, no additional-issues section yet.
-**Next:** read CRAN's check page from about 2026-11-04 (`BACKLOG.md:8`). Until then the kinship2-like package's planning session (`BACKLOG.md:47`,
-its own session) or the #138 scoping session (`BACKLOG.md:99`). Mark: ask centers about use, review the outreach drafts.
-
-### Sessions 947-1117 (condensed S950 to S1118; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1118 (condensed S950 to S1119; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1118 (the SR3 block pinning open `BACKLOG.md` titles retired, with the tutorial pin item; Learning 1083; hashes in `CHANGELOG.md`). **Gotchas kept:**
+SR3's other block (`test_docsAuditSixRulings.R:63`) still requires "the documentation audit is finished" in the papers item; offer retiring it when that item finishes.
 S1117 (the browser and Quarto tests skip when the tool is missing; Learning 1082; hashes in `CHANGELOG.md`). **Gotchas kept:** use `skip_outcome()`,
 not `expect_no_condition(class = "skip")`; run mutants each in a fresh process; a `pkg::fn()` call in a test file is an R CMD check dependency;
 container: `git archive HEAD` into `/root/<dir>`, `docker cp`, `RENV_CONFIG_AUTOLOADER_ENABLED=false Rscript --vanilla`; no quarto, no Chrome.
