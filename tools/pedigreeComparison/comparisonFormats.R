@@ -63,6 +63,15 @@ toBGmisc <- function(ped) {
   )
 }
 
+## BGmisc's computations (ped2add(), ped2gen(), ped2fam()) want numeric ids:
+## each animal's row number, and its parents' row numbers.
+toBGmiscNumeric <- function(ped) {
+  data.frame(
+    ID = seq_along(ped$id), momID = match(ped$dam, ped$id),
+    dadID = match(ped$sire, ped$id), sex = ped$sex
+  )
+}
+
 ## Give every animal with one known parent a placeholder for the other, an
 ## unrelated founder, for the constructors that require both parents or
 ## neither (kinship2::pedigree(), Pedixplorer::Pedigree()). Kinship among

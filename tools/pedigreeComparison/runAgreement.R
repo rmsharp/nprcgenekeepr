@@ -61,12 +61,6 @@ bySeed <- function(seeds, f) {
 
 ## ---- kinship -------------------------------------------------------------
 ## Each returns a matrix whose dimnames are the pedigree's ids.
-bgIds <- function(p) {
-  data.frame(
-    ID = seq_along(p$id), momID = match(p$dam, p$id),
-    dadID = match(p$sire, p$id), sex = p$sex
-  )
-}
 kinFns <- list(
   kinship2 = function(p, chr) {
     k <- toKinship2(p)
@@ -78,7 +72,8 @@ kinFns <- list(
   },
   BGmisc = function(p, chr) {
     if (chr != "autosome") stop("no X-chromosome kinship export")
-    a <- as.matrix(BGmisc::ped2add(bgIds(p), sparse = FALSE, verbose = FALSE))
+    a <- BGmisc::ped2add(toBGmiscNumeric(p), sparse = FALSE, verbose = FALSE)
+    a <- as.matrix(a)
     ids <- p$id[as.integer(rownames(a))]
     dimnames(a) <- list(ids, ids)
     a / 2.0
@@ -213,7 +208,7 @@ depthFns <- list(
   Pedixplorer = function(p) Pedixplorer::kindepth(p$id, p$sire, p$dam),
   ## BGmisc counts founders as generation 1; the others count them as 0.
   BGmisc = function(p) {
-    v <- BGmisc::ped2gen(bgIds(p), verbose = FALSE)
+    v <- BGmisc::ped2gen(toBGmiscNumeric(p), verbose = FALSE)
     if (!is.null(names(v))) v <- v[as.character(seq_along(p$id))]
     as.integer(v) - 1L
   },
@@ -223,7 +218,7 @@ familyFns <- list(
   kinship2 = function(p) kinship2::makefamid(p$id, p$sire, p$dam),
   Pedixplorer = function(p) Pedixplorer::make_famid(p$id, p$sire, p$dam),
   BGmisc = function(p) {
-    f <- BGmisc::ped2fam(bgIds(p),
+    f <- BGmisc::ped2fam(toBGmiscNumeric(p),
       personID = "ID", momID = "momID",
       dadID = "dadID", famID = "famID"
     )
@@ -434,7 +429,7 @@ twinFns <- list(
     Pedixplorer::kinship(Pedixplorer::Pedigree(q, rel_df = tw[keep, ]))
   },
   BGmisc = function() {
-    b <- bgIds(p)
+    b <- toBGmiscNumeric(p)
     b$twinID <- NA_integer_
     i1 <- match(mz$id1, p$id)
     i2 <- match(mz$id2, p$id)

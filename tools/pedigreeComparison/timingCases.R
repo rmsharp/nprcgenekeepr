@@ -31,14 +31,6 @@ timingInputs <- function(p) {
   list(p = p, avail = avail, affected = affected, probands = probands)
 }
 
-## BGmisc wants numeric ids (runAgreement.R's bgIds()).
-bgNumeric <- function(p) {
-  data.frame(
-    ID = seq_along(p$id), momID = match(p$dam, p$id),
-    dadID = match(p$sire, p$id), sex = p$sex
-  )
-}
-
 timingCase <- function(id, computation, package, prepare, call) {
   list(
     id = id, computation = computation, package = package,
@@ -46,8 +38,8 @@ timingCase <- function(id, computation, package, prepare, call) {
   )
 }
 
-## toKinship2() and toPedixplorer() come from comparisonFormats.R, sourced
-## first, which lintr cannot see.
+## toKinship2(), toPedixplorer() and toBGmiscNumeric() come from
+## comparisonFormats.R, sourced first, which lintr cannot see.
 # nolint start: object_usage_linter.
 timingCases <- function() {
   kin <- "Kinship, autosomal"
@@ -70,7 +62,7 @@ timingCases <- function() {
       function(x) Pedixplorer::kinship(x$id, x$dadid, x$momid, x$sex)
     ),
     timingCase(
-      "bg_add_dense", kin, "BGmisc", function(p) bgNumeric(p),
+      "bg_add_dense", kin, "BGmisc", function(p) toBGmiscNumeric(p),
       function(x) BGmisc::ped2add(x, sparse = FALSE, verbose = FALSE)
     ),
     timingCase(
@@ -81,7 +73,7 @@ timingCases <- function() {
       }
     ),
     timingCase(
-      "bg_add_sparse", kinSparse, "BGmisc", function(p) bgNumeric(p),
+      "bg_add_sparse", kinSparse, "BGmisc", function(p) toBGmiscNumeric(p),
       function(x) BGmisc::ped2add(x, sparse = TRUE, verbose = FALSE)
     ),
     timingCase(
@@ -129,7 +121,7 @@ timingCases <- function() {
       function(x) Pedixplorer::kindepth(x$id, x$sire, x$dam)
     ),
     timingCase(
-      "bg_gen", depth, "BGmisc", function(p) bgNumeric(p),
+      "bg_gen", depth, "BGmisc", function(p) toBGmiscNumeric(p),
       function(x) BGmisc::ped2gen(x, verbose = FALSE)
     ),
     timingCase(
@@ -145,7 +137,7 @@ timingCases <- function() {
       function(x) Pedixplorer::make_famid(x$id, x$sire, x$dam)
     ),
     timingCase(
-      "bg_fam", family, "BGmisc", function(p) bgNumeric(p),
+      "bg_fam", family, "BGmisc", function(p) toBGmiscNumeric(p),
       function(x) {
         BGmisc::ped2fam(x,
           personID = "ID", momID = "momID", dadID = "dadID",
