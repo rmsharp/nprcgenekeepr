@@ -98,6 +98,9 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1119 Did
+**Deliverable:** read CRAN's check page for 3.0.0 and report each flavor and any additional issues (IN PROGRESS; Mark's pick). **Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1118 Did
 **Deliverable: the finished contributor tutorial's pin is out of the tests and `BACKLOG.md`** (Mark's pick, picker option 1; strict TDD).
 Claim `5d252ad58`, GREEN `2903825d1`. RED wrote no test (a deletion; Mark approved it at the gate); REFACTOR made no change. Not pushed (27 local commits).

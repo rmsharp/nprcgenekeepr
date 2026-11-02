@@ -32,6 +32,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 Losslessness is proved by [`methodology/archive/CHANGELOG-through-2026-10-27.md.verify.sh`](archive/CHANGELOG-through-2026-10-27.md.verify.sh), which re-derives L1/L2/L3 from git; run it rather
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
+### 2026-11-02 · [ad hoc] S1119 claim (in progress): read CRAN's check page for 3.0.0 and report each flavor and any additional issues (Mark's pick; about two days before the item's READY date).
+
 ### 2026-11-02 · [ad hoc] S1118 DONE: the block "SR3 (green at HEAD): the other open items stay" is retired from `test_docsAuditSixRulings.R` (Mark's pick over "pin it as gone"): it required open `BACKLOG.md` titles, and the item "Take the finished tutorial's pin out..." existed only to keep it green; that item is removed. GREEN `2903825d1`; RED wrote no test (a deletion), REFACTOR made no change. The file went from 5 blocks and 22 checks to 4 and 15, 0 failed; `test_docsAuditLooseEnds.R` 0 failed; lint 0; ratchet 12/12. No full suite (Mark's gate pick). Not pushed.
 
 ### 2026-11-02 · [ad hoc] S1118 claim (in progress): the finished contributor tutorial's pin comes out of `test_docsAuditSixRulings.R`, with its `BACKLOG.md` item (Mark's pick).
