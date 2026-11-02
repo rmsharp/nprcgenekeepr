@@ -23,7 +23,11 @@ test_that("skip_if_no_chrome() does not skip a browser path that was named", {
   skip_if_not_installed("chromote")
   withr::local_envvar(CHROMOTE_CHROME = "/no/such/chrome")
 
-  expect_no_condition(skip_if_no_chrome(), class = "skip")
+  outcome <- tryCatch({
+    skip_if_no_chrome()
+    "ran"
+  }, skip = function(s) "skipped")
+  expect_identical(outcome, "ran")
 })
 
 test_that("skip_if_no_chrome() keeps chromote's not-found message quiet", {

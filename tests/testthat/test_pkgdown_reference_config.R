@@ -64,7 +64,11 @@ test_that("skip_if_no_quarto() does not skip when package and program exist", {
   local_mocked_bindings(quarto_path = function(...) "/path/to/quarto",
                         .package = "quarto")
 
-  expect_no_condition(skip_if_no_quarto(), class = "skip")
+  outcome <- tryCatch({
+    skip_if_no_quarto()
+    "ran"
+  }, skip = function(s) "skipped")
+  expect_identical(outcome, "ran")
 })
 
 test_that("root _pkgdown.yml has a populated reference: block", {
