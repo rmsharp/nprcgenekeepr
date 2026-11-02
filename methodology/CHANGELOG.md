@@ -32,6 +32,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 Losslessness is proved by [`methodology/archive/CHANGELOG-through-2026-10-27.md.verify.sh`](archive/CHANGELOG-through-2026-10-27.md.verify.sh), which re-derives L1/L2/L3 from git; run it rather
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
+### 2026-11-02 · [ad hoc] S1116 claim (in progress): Move the two 2026-05-30 audits from the repo root to `docs/audits/` (Mark's word, after declining the picker).
+
 ### 2026-11-01 · [ad hoc] S1115 DONE: the tests that only guarded the finished 3.0.0 notes are retired (`BACKLOG.md` item removed). 53, not S1114's "about 30": 48 removed, 5 narrowed to their other pages; 17 self-tests of helpers only they used went too, and `test_newsGeneralFixesGrouped.R` is gone. A correct new note failed 8 tests before and 0 now. Mark's picks: all 53; his rulings written in `CLOSEOUT_CHECKLISTS.md`; `test_newsReleaseState.R` refuses any other test file naming the notes. Two code checks moved to the code's tests. RED `afa2480cc`, GREEN `c2a9bd41a` to `6f90a75aa`, REFACTOR `ff1bd81a6`. 4,548 test blocks, 0 failed; lint 0; check 0/0/0. Not pushed.
 
 ### 2026-11-01 · [ad hoc] S1115 claim (in progress): Retire the tests that only guard the finished 3.0.0 notes (picked at the S1115 picker, recommended option; Mark's question at S1114).

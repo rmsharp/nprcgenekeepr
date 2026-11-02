@@ -212,6 +212,13 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-10-30.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1116
+date: 2026-11-02
+status: pending
+active_task: Move TECH_DEBT_AUDIT_2026-05-30.md and PED_GV_AUDIT_2026-05-30.md from the repo root to docs/audits/ (Mark's word, after declining the picker).
+```
+
+```handoff
 session: S1115
 date: 2026-11-01
 status: complete

@@ -98,6 +98,9 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1116 Did
+**Deliverable:** move the two 2026-05-30 audits from the repo root to `docs/audits/` (IN PROGRESS; Mark's word). **Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1115 Did
 **Deliverable: the tests that only guarded the finished 3.0.0 notes are retired.** 53, not "about 30": 31 read the block by name, 22 search the whole file. 48 removed, 5 narrowed to their other pages,
 17 self-tests of helpers only they used removed, `test_newsGeneralFixesGrouped.R` deleted. Local, not pushed.
