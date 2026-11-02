@@ -1,0 +1,301 @@
+## Tests for the Phase 1 timing harness (docs/planning/
+## standalone-pedigree-package-plan.md, Phase 1 steps 4-5): each measurement
+## is one fresh Rscript (timeOne.R) run under /usr/bin/time -l, stopped past
+## the time limit (counted from the call's start, not from loading) or the
+## memory limit; the case list (timingCases.R); and the figures read back.
+## They live beside the comparison scripts, not in the package suite (Mark's
+## ruling, S1122). Run from the project root:
+##   Rscript -e 'testthat::test_file(
+##     "tools/pedigreeComparison/tests/test_timingHarness.R")'
+## The last three tests need the scratch libraries: CMP_LIB (the comparators,
+## installComparators.R) and NPG_LIB (nprcgenekeepr installed from HEAD); they
+## skip without them.
+
+library(testthat) # nolint: undesirable_function_linter.
+
+sourceComparisonScript("comparisonFormats.R")
+sourceComparisonScript("timingHarness.R")
+sourceComparisonScript("timingCases.R")
+
+## ---- reading the reports --------------------------------------------------
+
+timeReport <- c(
+  "        0.20 real         0.11 user         0.04 sys",
+  "            67960832  maximum resident set size",
+  "                   0  average shared memory size",
+  "                8908  page reclaims"
+)
+
+test_that("time's report gives the real seconds and the peak memory in bytes", {
+  r <- parseTimeOutput(c("[1] 2", timeReport))
+  expect_identical(r$realSeconds, 0.20)
+  expect_identical(r$maxRssBytes, 67960832.0)
+})
+
+test_that("a report without the peak-memory line is an error naming it", {
+  expect_error(
+    parseTimeOutput(timeReport[-2L]),
+    "maximum resident set size"
+  )
+})
+
+test_that("the TIMING line gives seconds, heap peak, memory and packages", {
+  out <- c(
+    "a message", "CALL START",
+    "TIMING seconds=0.25 heapPeakMb=1.5 preRssMb=60.2 loaded=kinship2,BGmisc",
+    "after"
+  )
+  r <- parseTimingLine(out)
+  expect_identical(r$seconds, 0.25)
+  expect_identical(r$heapPeakMb, 1.5)
+  expect_identical(r$preRssMb, 60.2)
+  expect_identical(r$loaded, c("kinship2", "BGmisc"))
+  none <- parseTimingLine("TIMING seconds=1 heapPeakMb=0 preRssMb=50 loaded=")
+  expect_identical(none$loaded, character())
+})
+
+test_that("output without a TIMING line gives NULL", {
+  expect_null(parseTimingLine(c("CALL START", "Error: boom")))
+})
+
+test_that("the 1-minute load is read from GNU uptime's line", {
+  line <- paste(
+    "14:43:12  up 2 days 20:20,  7 users,",
+    "load average: 15.82, 13.22, 9.64"
+  )
+  expect_identical(parseLoadAverage(line), 15.82)
+})
+
+test_that("the 1-minute load is read from macOS uptime's line", {
+  line <- "14:43  up 2 days, 20:20, 7 users, load averages: 3.01 2.50 2.10"
+  expect_identical(parseLoadAverage(line), 3.01)
+})
+
+## ---- one cell: three runs, and the size ladder ----------------------------
+
+okRun <- function(seconds, heap, rss, pre = 60.0) {
+  list(
+    status = "ok", message = "", seconds = seconds, heapPeakMb = heap,
+    preRssMb = pre, maxRssBytes = rss
+  )
+}
+
+test_that("three good runs give the median of each figure", {
+  s <- summarizeRuns(list(
+    okRun(3.0, 10.0, 5.0e8, 61.0), okRun(1.0, 30.0, 7.0e8, 60.0),
+    okRun(2.0, 20.0, 6.0e8, 62.0)
+  ))
+  expect_identical(s$status, "ok")
+  expect_identical(s$seconds, 2.0)
+  expect_identical(s$heapPeakMb, 20.0)
+  expect_identical(s$maxRssBytes, 6.0e8)
+  expect_identical(s$preRssMb, 61.0)
+  expect_identical(s$runs, 3L)
+})
+
+test_that("a failed run makes the cell fail with that run's status", {
+  bad <- list(
+    status = "time", message = "over 120 s", seconds = NA_real_,
+    heapPeakMb = NA_real_, preRssMb = NA_real_, maxRssBytes = 9.0e8
+  )
+  s <- summarizeRuns(list(
+    okRun(1.0, 10.0, 5.0e8), bad, okRun(1.0, 10.0, 5.0e8)
+  ))
+  expect_identical(s$status, "time")
+  expect_identical(s$message, "over 120 s")
+  expect_true(is.na(s$seconds))
+})
+
+ladder <- function(size, status, message = "") {
+  data.frame(
+    size = size, status = status, message = message,
+    stringsAsFactors = FALSE
+  )
+}
+
+test_that("capacity is the largest size before the first failure", {
+  cap <- capacityOf(ladder(
+    c(300L, 1000L, 3000L), c("ok", "ok", "time"),
+    c("", "", "over 120 s")
+  ))
+  expect_identical(cap$capacity, 1000L)
+  expect_identical(cap$failedAt, 3000L)
+  expect_identical(cap$failure, "time")
+  expect_identical(cap$message, "over 120 s")
+})
+
+test_that("a failure at the smallest size gives no capacity", {
+  cap <- capacityOf(ladder(300L, "memory", "vector memory limit"))
+  expect_true(is.na(cap$capacity))
+  expect_identical(cap$failedAt, 300L)
+  expect_identical(cap$failure, "memory")
+})
+
+test_that("no failure gives the largest size and no failure", {
+  cap <- capacityOf(ladder(c(300L, 1000L, 100000L), "ok"))
+  expect_identical(cap$capacity, 100000L)
+  expect_true(is.na(cap$failedAt))
+  expect_true(is.na(cap$failure))
+})
+
+test_that("sizes are taken in size order, not row order", {
+  cap <- capacityOf(ladder(
+    c(3000L, 300L, 1000L), c("time", "ok", "ok"),
+    c("over 120 s", "", "")
+  ))
+  expect_identical(cap$capacity, 1000L)
+  expect_identical(cap$failedAt, 3000L)
+})
+
+## ---- the limited runner, on tiny real child processes ---------------------
+
+childScript <- function(lines) {
+  f <- tempfile(fileext = ".R")
+  writeLines(lines, f)
+  f
+}
+# nolint next: nonportable_path_linter.
+startLine <- "cat('CALL START\\n'); flush(stdout())"
+timedRun <- function(...) {
+  t0 <- proc.time()[["elapsed"]]
+  r <- runLimited(..., wd = tempdir()) # nolint: object_usage_linter.
+  r$wall <- proc.time()[["elapsed"]] - t0
+  r
+}
+
+test_that("a child that finishes is ok, with its figures and peak memory", {
+  f <- childScript(c(
+    startLine,
+    paste0(
+      "cat('TIMING seconds=0.25 heapPeakMb=1.5 preRssMb=60 ",
+      "loaded=kinship2\\n')" # nolint: nonportable_path_linter.
+    )
+  ))
+  r <- timedRun(f, timeLimit = 10.0, memLimit = 8e9)
+  expect_identical(r$status, "ok")
+  expect_identical(r$seconds, 0.25)
+  expect_identical(r$heapPeakMb, 1.5)
+  expect_identical(r$preRssMb, 60.0)
+  expect_identical(r$loaded, "kinship2")
+  expect_gt(r$maxRssBytes, 1.0e7)
+  expect_gt(r$realSeconds, 0.0)
+})
+
+test_that("a call running past the time limit is stopped as 'time'", {
+  r <- timedRun(childScript(c(startLine, "Sys.sleep(8)")),
+    timeLimit = 1.0, memLimit = 8e9
+  )
+  expect_identical(r$status, "time")
+  expect_lt(r$wall, 5.0)
+})
+
+test_that("time spent before the call starts does not count", {
+  f <- childScript(c(
+    "Sys.sleep(2)", startLine,
+    # nolint next: nonportable_path_linter.
+    "cat('TIMING seconds=0.01 heapPeakMb=0 preRssMb=50 loaded=\\n')"
+  ))
+  r <- timedRun(f, timeLimit = 1.0, memLimit = 8e9)
+  expect_identical(r$status, "ok")
+})
+
+test_that("a child over R's memory cap is 'memory'", {
+  r <- timedRun(childScript(c(startLine, "x <- numeric(3e8)")),
+    timeLimit = 30.0, memLimit = 1.0e9
+  )
+  expect_identical(r$status, "memory")
+  expect_match(r$message, "vector memory limit")
+})
+
+test_that("a child whose process memory passes the limit is stopped", {
+  f <- childScript(c(startLine, "x <- numeric(1e8); x[] <- 1", "Sys.sleep(8)"))
+  r <- timedRun(f, timeLimit = 30.0, memLimit = 3.0e8, heapCap = NULL)
+  expect_identical(r$status, "memory")
+  expect_lt(r$wall, 6.0)
+})
+
+test_that("an R error is 'error' with its message", {
+  r <- timedRun(childScript(c(startLine, "stop('boom')")),
+    timeLimit = 10.0, memLimit = 8e9
+  )
+  expect_identical(r$status, "error")
+  expect_match(r$message, "boom")
+})
+
+## ---- the cases ------------------------------------------------------------
+
+packages <- c("kinship2", "Pedixplorer", "BGmisc", "nprcgenekeepr")
+
+test_that("each case has a unique id, computation, package and two functions", {
+  cases <- timingCases()
+  ids <- vapply(cases, `[[`, "", "id")
+  expect_false(anyDuplicated(ids) > 0L)
+  for (k in cases) {
+    expect_true(nzchar(k$computation), info = k$id)
+    expect_true(k$package %in% packages, info = k$id)
+    expect_true(is.function(k$prepare), info = k$id)
+    expect_true(is.function(k$call), info = k$id)
+  }
+})
+
+test_that("each case's code names only its own package", {
+  named <- function(f) {
+    code <- deparse1(f, collapse = "\n")
+    m <- regmatches(code, gregexpr("[A-Za-z][A-Za-z0-9.]*(?=::)", code,
+      perl = TRUE
+    ))[[1L]]
+    unique(m)
+  }
+  for (k in timingCases()) {
+    used <- union(named(k$prepare), named(k$call))
+    expect_true(all(used %in% k$package),
+      info = paste(k$id, "names", toString(used))
+    )
+  }
+})
+
+libsReady <- function() {
+  libs <- Sys.getenv(c("CMP_LIB", "NPG_LIB"))
+  all(nzchar(libs)) && all(dir.exists(libs))
+}
+projectRoot <- normalizePath(file.path("..", "..", ".."))
+
+test_that("every case runs on lacy1989Ped and returns a value", {
+  skip_if_not(libsReady(), "CMP_LIB and NPG_LIB not set")
+  old <- .libPaths() # nolint: undesirable_function_linter.
+  on.exit(.libPaths(old)) # nolint: undesirable_function_linter.
+  # nolint next: undesirable_function_linter.
+  .libPaths(c(
+    Sys.getenv("NPG_LIB"), old, Sys.getenv("CMP_LIB"),
+    R.home("library")
+  ))
+  p <- readComparisonPedigree(file.path("..", "data", "lacy1989Ped.csv"))
+  for (k in timingCases()) {
+    value <- k$call(k$prepare(p))
+    expect_false(is.null(value), info = k$id)
+  }
+})
+
+timeOne <- function(case, ped) {
+  # nolint next: object_usage_linter.
+  runLimited(normalizePath(file.path("..", "timeOne.R")), c(case, ped),
+    timeLimit = 60.0, memLimit = 8e9, wd = projectRoot
+  )
+}
+
+test_that("timeOne.R runs an nprcgenekeepr case and reports its figures", {
+  skip_if_not(libsReady(), "CMP_LIB and NPG_LIB not set")
+  r <- timeOne("npg_gen", "lacy1989Ped")
+  expect_identical(r$status, "ok", info = r$message)
+  expect_gte(r$seconds, 0.0)
+  expect_gte(r$heapPeakMb, 0.0)
+  expect_gt(r$preRssMb, 0.0)
+  expect_true("nprcgenekeepr" %in% r$loaded)
+})
+
+test_that("a kinship2 case loads none of the other three packages", {
+  skip_if_not(libsReady(), "CMP_LIB and NPG_LIB not set")
+  r <- timeOne("k2_kin", "lacy1989Ped")
+  expect_identical(r$status, "ok", info = r$message)
+  expect_identical(r$loaded, "kinship2")
+})
