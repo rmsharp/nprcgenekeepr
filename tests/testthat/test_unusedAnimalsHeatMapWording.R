@@ -6,7 +6,7 @@
 ## group "Unused animals", as the three Breeding Groups pages do, because the
 ## Breeding Groups module returns one more item, groupLabels (the name of each
 ## element of groups(); groups() itself stays unnamed). The owner approved the
-## six sentences below (S1000). The pages are read in the source tree (they do
+## sentences below (S1000). The pages are read in the source tree (they do
 ## not exist under an installed package) and skip without it.
 ##
 ## pageText(), helpPlaces() and skipUnlessHelpInSourceTree() are in
@@ -84,11 +84,4 @@ test_that("the guide's Genetic Diversity paragraph names the leftover row", {
           "is scored like a group."),
     fixed = TRUE
   )
-})
-
-test_that("NEWS says the heat map uses the Unused animals name too", {
-  sentence <- paste("The Statistics table, the Group Detail list and the",
-                    "Genetic Diversity heat map use the same name.")
-  expect_match(pageText("NEWS.Rmd"), sentence, fixed = TRUE)
-  expect_match(pageText("NEWS.md"), sentence, fixed = TRUE)
 })

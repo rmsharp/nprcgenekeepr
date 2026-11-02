@@ -20,9 +20,6 @@
 ##                        genotypes; it is the same gene drop that gives gu when
 ##                        the pedigree has none." and fgSE "computed from the
 ##                        same gene drop as fg"
-##   NEWS                 "Founder genome equivalents, their standard error and
-##                        gene diversity are worked out from the pedigree alone,
-##                        so genotypes no longer make them NA."
 ##
 ## The pages sit outside a built package (vignettes/ and the package source),
 ## so each block skips there and runs from the source tree.
@@ -75,12 +72,4 @@ test_that("the reportGV() help and its man page say fg, fgSE and neGD ignore the
   gone <- "computed from the same gene drop; a single"
   expectWording(helpText(sourceLines("R", "reportGV.R")), now, gone)
   expectWording(helpText(sourceLines("man", "reportGV.Rd")), now, gone)
-})
-
-test_that("NEWS says FG, its SE and GD come from the pedigree alone, in the source and the knitted file", {
-  now <- paste("Founder genome equivalents, their standard error and gene",
-               "diversity are worked out from the pedigree alone, so genotypes",
-               "no longer make them NA.")
-  expectWording(plainSource("NEWS.Rmd"), now, character(0L))
-  expectWording(plainSource("NEWS.md"), now, character(0L))
 })

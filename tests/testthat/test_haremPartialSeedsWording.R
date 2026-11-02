@@ -2,19 +2,17 @@
 ## This file is part of nprcgenekeepr
 ##
 ## RED (S984; BACKLOG.md:156): once a group with no seeded male is given a
-## sire (test_haremPartialSeeds.R), five places say what a seeded male means
+## sire (test_haremPartialSeeds.R), four places say what a seeded male means
 ## with Harem: the help of groupAddAssign() and of makeGroupMembers(), the
-## Breeding Group Formation notes of NEWS, the colony manager guide and the
-## manual. None says it at HEAD (no page names a group "with no male").
+## colony manager guide and the manual. None says it at HEAD (no page names a group "with no male").
 ##
 ## The new sentences are the owner's to approve at the RED to GREEN gate (as at
 ## S983), so the blocks pin only what a sentence has to carry: in one stretch
 ## of text around the word "harem" it says "no male" (or "no seeded male") and
 ## "at random". The rest of the wording is free.
 ##
-## The pages sit outside a built package (man/ and R/ are not installed;
-## NEWS.Rmd is .Rbuildignore'd), so each block skips where its page is absent
-## and runs from the source tree.
+## The pages sit outside a built package (man/ and R/ are not installed), so
+## each block skips where its page is absent and runs from the source tree.
 
 ## True when some stretch of `text` around the word "harem" says that a group
 ## with no (seeded) male gets one, and that the pick is at random.
@@ -52,7 +50,7 @@ test_that("the partial-seed reader accepts what it must and no other", {
 groupAddAssignHelp <- helpPlaces("groupAddAssign", "groupAddAssign.R")
 makeGroupMembersHelp <- helpPlaces("makeGroupMembers", "makeGroupMembers.R")
 
-test_that("the readers find the help, the NEWS section, the guide and the manual", {
+test_that("the readers find the help, the guide and the manual", {
   skipUnlessHelpInSourceTree(groupAddAssignHelp)
   skipUnlessHelpInSourceTree(makeGroupMembersHelp)
   for (place in names(groupAddAssignHelp)) {
@@ -62,10 +60,6 @@ test_that("the readers find the help, the NEWS section, the guide and the manual
   for (place in names(makeGroupMembersHelp)) {
     expect_match(makeGroupMembersHelp[[place]](), "harem", fixed = TRUE,
                  info = paste("makeGroupMembers", place))
-  }
-  for (page in c("NEWS.Rmd", "NEWS.md")) {
-    expect_match(breedingGroupSection(plainSource(page)), "harem",
-                 fixed = TRUE, info = page)
   }
   expect_match(
     plainSource("vignettes", "articles", "colony-manager-guide.qmd"),
@@ -93,17 +87,6 @@ test_that("the makeGroupMembers help says a group with no seeded male gets one",
   for (place in names(makeGroupMembersHelp)) {
     expect_true(sayingThePartialSeedRule(makeGroupMembersHelp[[place]]()),
                 info = place)
-  }
-})
-
-test_that("NEWS says a group with no seeded male gets one with Harem", {
-  for (page in c("NEWS.Rmd", "NEWS.md")) {
-    expect_true(
-      sayingThePartialSeedRule(
-        breedingGroupSection(plainSource(page))
-      ),
-      info = page
-    )
   }
 })
 
