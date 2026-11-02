@@ -177,12 +177,6 @@ diagramCaps <- function() {
     rectilinear = readCap(lines, "pedigreeDiagramMaxNodesRectilinear"))
 }
 
-## The newest version block of NEWS.Rmd; skips when NEWS.Rmd is not present in
-## this build (sourceLines() in helper-pageText.R).
-newestNewsBlock <- function() {
-  newsTopBlock(sourceLines("NEWS.Rmd"))
-}
-
 ## The 3.0.0 block of NEWS.Rmd, for the checks on that release's own notes
 ## (news300Lines() in helper-newsBlocks.R).
 news300Block <- function() {
@@ -376,7 +370,7 @@ test_that("findMilestones() reports each entry's line and every phrase", {
 })
 
 test_that("the newest NEWS.Rmd block has no in-progress milestone phrases", {
-  block <- newestNewsBlock()
+  block <- newsTopBlock(sourceLines("NEWS.Rmd"))
   entries <- newsEntries(block)
   ## A guard that scanned nothing would pass for the wrong reason.
   expect_gt(nrow(entries), 0L)
