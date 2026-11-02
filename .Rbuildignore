@@ -89,8 +89,6 @@ README\.*\.png$
 ^dashboard\.html$
 ^nprcgenekeepr_notes\.txt$
 ^RECOMMENDED_SKILLS.*\.md$
-^PED_GV_AUDIT.*
-^TECH_DEBT_AUDIT.*
 
 # Build cruft (S102, CRAN submission Phase 1). Every line here is a perl regex --
 # an unbalanced paren even in a comment aborts R CMD build, so keep lines paren-free.

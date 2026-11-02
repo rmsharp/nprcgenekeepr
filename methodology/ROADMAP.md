@@ -33,7 +33,7 @@ testing (see Planned).
   **Slice 4** (the manual leaves the CRAN vignette set) is not done: `a3manual.Rmd` and
   `manual_components/` are still built by knitr (`VignetteBuilder: knitr`), and the analysis ties it
   to a CRAN resubmission.
-- **Audit follow-ups** (full findings in `PED_GV_AUDIT_2026-05-30.md`; the judged status of each
+- **Audit follow-ups** (full findings in `docs/audits/PED_GV_AUDIT_2026-05-30.md`; the judged status of each
   id is in `docs/audits/PED_GV_AUDIT_TRIAGE_2026-09-26.md`, and what is still open is in the
   PED_GV item of `BACKLOG.md`). The earlier list here (NEW-53, NEW-20 and the
   `create_test_app` debt) is done, and so are the other ids it named, checked S1026: NEW-45 (the
