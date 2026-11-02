@@ -66,11 +66,7 @@ test_that("skip_if_no_quarto() does not skip when package and program exist", {
   skip_if_not_installed("quarto")
   withr::local_envvar(QUARTO_PATH = "/path/to/quarto", PATH = "")
 
-  outcome <- tryCatch({
-    skip_if_no_quarto()
-    "ran"
-  }, skip = function(s) "skipped")
-  expect_identical(outcome, "ran")
+  expect_identical(skip_outcome(skip_if_no_quarto()), "ran")
 })
 
 test_that("skip_if_no_quarto() finds a Quarto program on the PATH alone", {
@@ -82,11 +78,7 @@ test_that("skip_if_no_quarto() finds a Quarto program on the PATH alone", {
   Sys.chmod(program, "755")
   withr::local_envvar(QUARTO_PATH = NA, PATH = programDir)
 
-  outcome <- tryCatch({
-    skip_if_no_quarto()
-    "ran"
-  }, skip = function(s) "skipped")
-  expect_identical(outcome, "ran")
+  expect_identical(skip_outcome(skip_if_no_quarto()), "ran")
 })
 
 test_that("root _pkgdown.yml has a populated reference: block", {
