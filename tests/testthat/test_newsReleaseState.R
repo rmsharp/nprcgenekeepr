@@ -381,6 +381,56 @@ test_that("the newest NEWS.Rmd block has no in-progress milestone phrases", {
                                 paste(found, collapse = "; ")))
 })
 
+## Published notes cannot change, so a test of their wording can only get in the
+## way (owner rulings, S1115). The rule above is the one test that reads them.
+
+## The test and helper files in `dir` whose code names NEWS.Rmd or NEWS.md in a
+## string. A comment does not count.
+filesNamingNews <- function(dir) {
+  files <- list.files(dir, pattern = "^(test|helper).*[.][Rr]$")
+  named <- vapply(files, function(file) {
+    code <- utils::getParseData(parse(file.path(dir, file), keep.source = TRUE))
+    any(code$token == "STR_CONST" & grepl("NEWS[.](Rmd|md)", code$text))
+  }, logical(1L))
+  files[named]
+}
+
+## The files that may name them. test_newsReleaseState.R holds the rule above;
+## test_contributingGuide.R reads the guide, which tells contributors to edit
+## NEWS.Rmd; test_workflowPathsIgnore.R lists the paths CI ignores.
+notesFilesAllowed <- c("test_newsReleaseState.R", "test_contributingGuide.R",
+                       "test_workflowPathsIgnore.R")
+
+test_that("filesNamingNews() finds a test or helper file that names the notes", {
+  dir <- tempfile("newsNames")
+  dir.create(dir)
+  on.exit(unlink(dir, recursive = TRUE))
+  writeLines('text <- pageText("NEWS.Rmd")', file.path(dir, "test_a.R"))
+  writeLines('text <- readLines("NEWS.md")', file.path(dir, "helper-b.R"))
+  expect_setequal(filesNamingNews(dir), c("test_a.R", "helper-b.R"))
+})
+
+test_that("filesNamingNews() ignores comments, other words and other files", {
+  dir <- tempfile("newsNames")
+  dir.create(dir)
+  on.exit(unlink(dir, recursive = TRUE))
+  writeLines(c("## see NEWS.Rmd", "x <- 1"), file.path(dir, "test_comment.R"))
+  writeLines('x <- "NEWSLETTER.md"', file.path(dir, "test_word.R"))
+  writeLines('x <- "NEWS.Rmd"', file.path(dir, "other.R"))
+  writeLines(character(0L), file.path(dir, "test_empty.R"))
+  expect_identical(filesNamingNews(dir), character(0L))
+})
+
+test_that("only the allowed test files name the release notes", {
+  found <- filesNamingNews(testthat::test_path())
+  extra <- setdiff(found, notesFilesAllowed)
+  expect_identical(extra, character(0L),
+                   info = paste("these name the notes:",
+                                paste(extra, collapse = ", ")))
+  ## A reader that found nothing would pass for the wrong reason.
+  expect_identical(setdiff(notesFilesAllowed, found), character(0L))
+})
+
 test_that("newsSectionEntries() returns only the named section's entries", {
   block <- list(start = 10L,
                 lines = c("# nprcgenekeepr 3.0.0.9000", "## Alpha",
