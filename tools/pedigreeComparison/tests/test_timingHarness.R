@@ -260,7 +260,10 @@ libsReady <- function() {
 }
 projectRoot <- normalizePath(file.path("..", "..", ".."))
 
-test_that("every case runs on lacy1989Ped and returns a value", {
+## samplePed, not lacy1989Ped: Pedixplorer's shrink() refuses a pedigree with
+## animals of unknown sex ("Invalid values for 'sex'"), and 3 of lacy1989Ped's
+## 7 have no sex (S1123).
+test_that("every case runs on samplePed and returns a value", {
   skip_if_not(libsReady(), "CMP_LIB and NPG_LIB not set")
   old <- .libPaths() # nolint: undesirable_function_linter.
   on.exit(.libPaths(old)) # nolint: undesirable_function_linter.
@@ -269,7 +272,7 @@ test_that("every case runs on lacy1989Ped and returns a value", {
     Sys.getenv("NPG_LIB"), old, Sys.getenv("CMP_LIB"),
     R.home("library")
   ))
-  p <- readComparisonPedigree(file.path("..", "data", "lacy1989Ped.csv"))
+  p <- readComparisonPedigree(file.path("..", "data", "samplePed.csv"))
   for (k in timingCases()) {
     value <- k$call(k$prepare(p))
     expect_false(is.null(value), info = k$id)
