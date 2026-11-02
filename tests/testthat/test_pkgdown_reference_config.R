@@ -27,6 +27,41 @@ getPkgdownConfig <- function() {
   .pkgdownConfigCache$value
 }
 
+## Found S1103: pkgdown::as_pkgdown() reads each .qmd article through the quarto
+## package and the Quarto program, so without either one these tests stopped
+## with an error instead of skipping (CRAN's arm64 image has neither). This
+## block stays first: the one below it loads quarto, which cannot then be hidden.
+test_that("getPkgdownConfig() skips when the quarto package is missing", {
+  skip_if_not(file.exists(pkgdown_yml), no_pkgdown_yml_msg)
+  skip_if_not_installed("pkgdown")
+  skip_if("quarto" %in% loadedNamespaces(),
+          "quarto is already loaded, so it cannot be hidden")
+  loadNamespace("pkgdown")
+  noQuarto <- withr::local_tempdir()
+
+  expect_condition(
+    withr::with_libpaths(noQuarto, action = "replace", getPkgdownConfig()),
+    class = "skip"
+  )
+})
+
+test_that("getPkgdownConfig() skips when the Quarto program is missing", {
+  skip_if_not(file.exists(pkgdown_yml), no_pkgdown_yml_msg)
+  skip_if_not_installed("pkgdown")
+  skip_if_not_installed("quarto")
+  local_mocked_bindings(quarto_path = function(...) NULL, .package = "quarto")
+
+  expect_condition(getPkgdownConfig(), class = "skip")
+})
+
+test_that("skip_if_no_quarto() does not skip when package and program exist", {
+  skip_if_not_installed("quarto")
+  local_mocked_bindings(quarto_path = function(...) "/path/to/quarto",
+                        .package = "quarto")
+
+  expect_no_condition(skip_if_no_quarto(), class = "skip")
+})
+
 test_that("root _pkgdown.yml has a populated reference: block", {
   skip_if_not(file.exists(pkgdown_yml), no_pkgdown_yml_msg)
   skip_if_not_installed("pkgdown")

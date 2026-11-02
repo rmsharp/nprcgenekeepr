@@ -194,6 +194,7 @@ test_haremSireWording.R
 test_hasGenotype.R
 test_hasInvalidIdChar.R
 test_hasNetrc.R
+test_helper_live_render_positions_noChrome.R
 test_helper_live_render_positions_teardown.R
 test_helper_live_render_positions_timeout.R
 test_helper_shinytest2.R
