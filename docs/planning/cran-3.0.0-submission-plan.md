@@ -2,7 +2,7 @@
 
 **Session:** S1091, 2026-10-29. A planning session: nothing under `R/`, `tests/`, `man/`, `vignettes/`,
 `inst/` or `data/` changed.
-**Status:** DRAFT. Phases 1 to 8 are DONE (S1093; S1092 to S1096; S1097; S1098; S1099 and S1101; S1102; S1103; S1104 and S1105); the owner submitted on 2026-10-31 (Phase 9, `fa1f2849e`), and CRAN's answer is next. The owner has ruled on all of D1 to D6 (section 6;
+**Status:** DRAFT. Phases 1 to 8 are DONE (S1093; S1092 to S1096; S1097; S1098; S1099 and S1101; S1102; S1103; S1104 and S1105); the owner submitted on 2026-10-31 (Phase 9, `fa1f2849e`); CRAN published 3.0.0 on 2026-11-01; Phase 10 is DONE (S1114) except reading CRAN's check page, now a `BACKLOG.md` item. The owner has ruled on all of D1 to D6 (section 6;
 D4 at S1092, the rest at S1097), each the recommended option. They shape Phase 2's measurement (D4), Phases 3 to 5, and
 Phase 8 (D5).
 **Owner's direction (S1091):** "This session make a plan to complete preparations to submit version
@@ -975,6 +975,22 @@ first:** a check that follows it NOTEs that file at the top level (found S1097; 
   its real restore needs a network.
 - **Session boundary:** one session, after the acceptance email.
 
+**DONE S1114 (2026-11-01), except the check page.** `v3.0.0` is published at `fa1f2849e`; the
+package reads `3.0.0.9000`, with a heading-only NEWS block; README and `methodology/ROADMAP.md`
+updated. Three things differed from the text above:
+- **One push, not push first.** `use_github_release()` reads the notes at the submitted SHA, so the
+  version move went out with the 62 local commits, and the tag followed. One CI round, not two.
+- **The tag's site build removes later articles.** `pkgdown.yaml` also runs on a release, from the
+  tag, with `clean: true`, so the contributor article (S1110, after `fa1f2849e`) returned 404 until
+  a `gh workflow run pkgdown.yaml --ref master` rebuilt the site.
+- **The moved guard does not run on CI.** The R CMD check and coverage jobs work on a build without
+  `.github/` or `_pkgdown.yml`, so `test_contributingGuide.R` skips there and runs in a full local
+  run. `inst/WORDLIST` was left alone: the article keeps marking those three words as code.
+
+Also, the version move broke 30 tests in 6 files that read 3.0.0's notes as "the newest block" (owner
+pick "Read 3.0.0 by name": `news300Lines()`, `tests/testthat/helper-newsBlocks.R`). Local: 4,609
+tests, 0 failed, lint 0, `devtools::check()` 0/0/0.
+
 ---
 
 ## 6. Decisions for the owner (recommendation first)
@@ -1039,7 +1055,7 @@ must).
 | 7 | full local gate | DONE (S1103; `Status: OK` on macOS and in CRAN's arm64 image) | nothing | |
 | 8 | cover note + cross-platform runs | DONE (S1104, S1105; macOS builder down, its line dropped by owner ruling) | nothing | |
 | 9 | submission | DONE (2026-10-31, the owner; recorded S1105) | nothing | |
-| 10 | after acceptance | after CRAN accepts | the acceptance email | S |
+| 10 | after acceptance | DONE (S1114), the check page still to read | nothing | S |
 
 Phases 1 to 5 change the tree and come first. Phase 6 is "just before release", as the owner set
 at S855. Phase 7 freezes the tree.

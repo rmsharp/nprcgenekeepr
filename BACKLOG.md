@@ -5,15 +5,19 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 ## Up Next
 
-- [ ] **Prepare the 3.0.0 CRAN submission** (plan `docs/planning/cran-3.0.0-submission-plan.md`,
-      S1091, DRAFT; Phases 1-8 DONE S1093-S1105, recorded in the plan's sections 3.4-3.6 and 5 and
-      in `CHANGELOG.md`; Phase 9 DONE, the owner submitted 2026-10-31 from `fa1f2849e`; **CRAN
-      accepted, its page shows 3.0.0 published 2026-11-01**; READY, Phase 10 is the one session
-      left, Effort S; all of D1-D6 ruled, the recommended option each) -- **The tree stays frozen
-      until Phase 10 starts.** `use_github_release()` tags the `CRAN-SUBMISSION` SHA, and 55 or more
-      local notes commits sit ahead of `origin/master`, so push first. CRAN's arm64 job confirms the
-      Phase 1 fix only on its check page, a few days after publication. The plan's section 7 orders
-      the phases; its Phase 10 lists the steps.
+- [ ] **Read CRAN's check page for 3.0.0** (READY from about 2026-11-04, a few days after CRAN
+      published it on 2026-11-01; Effort S) -- https://cran.r-project.org/web/checks/check_results_nprcgenekeepr.html:
+      13 flavors plus additional issues. The linux-arm64 job is the real test of the plan's Phase 1
+      fix, and the noSuggests job of Phase 4b. A paper should not cite a release with
+      an open check problem. Any problem found is Mark's call on a 3.0.1.
+
+- [ ] **Retire the tests that only guard the finished 3.0.0 notes** (Mark's question S1114; READY,
+      Effort S) -- about 30 tests in 6 files check the wording of 3.0.0's NEWS block, which is now
+      history. S1114 pointed them at that block by name (`news300Lines()`,
+      `tests/testthat/helper-newsBlocks.R`) so the version could move. Count them first. A test that
+      compares the notes with current code, such as the duplicate-node count in
+      `test_newsReleaseState.R`, could fail after a code change though the notes are right. Keep the
+      no-milestone-phrases rule, which reads the newest block with entries.
 
 - [ ] **Earlier-snapshots follow-up after #170: build cost on a larger colony** (BLOCKED --
       needs a studbook above 3,694 rows from the owner, Effort S; #170 is closed and its other
@@ -113,15 +117,15 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       view), not a higher cap.
 
 - [ ] **Two test files error instead of skipping when Chrome or Quarto is missing** (found S1103;
-      READY once CRAN plan Phase 10 has run, CRAN having accepted 3.0.0; Effort S) -- with `NOT_CRAN=true` on a machine that has neither, such as CRAN's arm64 image:
+      READY; Effort S) -- with `NOT_CRAN=true` on a machine that has neither, such as CRAN's arm64 image:
       `test_positionMatingUnitForest.R:2012,2589,2627` stop with "Invalid path to Chrome" (their
       guards check for the `chromote` package, not a browser), and all four
       `test_pkgdown_reference_config.R` blocks stop because `pkgdown::as_pkgdown()` needs the `quarto`
       package for the `.qmd` articles. A CRAN check skips both files
       (`tests/testthat/slowTestFiles.txt`). Add a skip for the missing tool in each.
 
-- [ ] **Take the finished tutorial's pin out of `test_docsAuditSixRulings.R`** (found S1110; READY
-      once CRAN plan Phase 10 has run, CRAN having accepted 3.0.0; Effort S) -- SR3 (`tests/testthat/test_docsAuditSixRulings.R:92` area) requires each open
+- [ ] **Take the finished tutorial's pin out of `test_docsAuditSixRulings.R`** (found S1110; READY;
+      Effort S) -- SR3 (`tests/testthat/test_docsAuditSixRulings.R:92` area) requires each open
       item's phrase once in this file, and one of them is the item S1110 finished: Create a tutorial for prospective contributors. This item holds that phrase, so the test stays green
       until then. Remove it from SR3's list and this item together.
 

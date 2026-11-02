@@ -142,7 +142,7 @@ only if one becomes a candidate.
 
 ## 8. Next, in order
 
-1. **Claude, next session:** CRAN plan Phase 10.
+1. **Claude:** read CRAN's check page, a few days after 2026-11-01 (CRAN plan Phase 10 is otherwise DONE, S1114).
 2. **Mark:** find out whether any center uses the package (section 5), and confirm the data
    descriptions (section 4).
 3. **Mark:** ask *The R Journal*'s editors about AI disclosure and fees. Claude can draft the message.
