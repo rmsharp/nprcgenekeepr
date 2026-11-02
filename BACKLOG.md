@@ -5,12 +5,24 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 ## Up Next
 
-- [ ] **Read CRAN's check page for 3.0.0** (READY from about 2026-11-04, a few days after CRAN
-      published it on 2026-11-01; Effort S) -- https://cran.r-project.org/web/checks/check_results_nprcgenekeepr.html:
-      13 flavors plus additional issues (read early at S1115, 2026-11-01: only
-      `r-release-macos-x86_64` had tested 3.0.0, OK). The linux-arm64 job is the real test of the plan's Phase 1
-      fix, and the noSuggests job of Phase 4b. A paper should not cite a release with
-      an open check problem. Any problem found is Mark's call on a 3.0.1.
+- [ ] **Read CRAN's check page for 3.0.0: the 7 flavors still on 2.0.0** (READY from about
+      2026-11-04, a few days after CRAN published it on 2026-11-01; Effort S) --
+      https://cran.r-project.org/web/checks/check_results_nprcgenekeepr.html. Read at S1119
+      (page of 2026-11-02 17:53 CET): 6 of 13 flavors on 3.0.0, all OK (both fedora, the four
+      macOS); still on 2.0.0: both debian, the three windows, r-patched-linux, r-release-linux.
+      No additional-issues section. The linux-arm64 job checked 3.0.0, `Status: OK`, and dropped
+      the 2.0.0 flag (r-devel/linux-arm64-checks run 41396547710), but without the read fix's
+      tests (next item). noSuggests (https://www.stats.ox.ac.uk/pub/bdr/noSuggests/) lists no
+      problem for the package; whether it has checked 3.0.0 is unknown. A paper should not cite a
+      release with an open check problem. Any problem found is Mark's call on a 3.0.1.
+
+- [ ] **Let CRAN's linux-arm64 job run the read fix's tests, in the next release** (found S1119,
+      Mark's pick; READY, Effort S; reaches CRAN only with a release, whose timing is Mark's call)
+      -- `test_readWithFinalNewline.R` and `test_modInput_incomplete_final_line.R` are on
+      `tests/testthat/slowTestFiles.txt` (since S1095), and that job sets no `NOT_CRAN`
+      (`check.yml`), so its 3.0.0 run left them out and could not confirm the plan's Phase 1 fix,
+      which `cran-comments.md` said CRAN's run would. Take both off the list (0.32 s and 0.57 s on
+      this Mac in CRAN mode, S1119) and fix the list header's count of files CRAN runs (79).
 
 - [ ] **Earlier-snapshots follow-up after #170: build cost on a larger colony** (BLOCKED --
       needs a studbook above 3,694 rows from the owner, Effort S; #170 is closed and its other
