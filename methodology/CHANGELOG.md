@@ -32,6 +32,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 Losslessness is proved by [`methodology/archive/CHANGELOG-through-2026-10-27.md.verify.sh`](archive/CHANGELOG-through-2026-10-27.md.verify.sh), which re-derives L1/L2/L3 from git; run it rather
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
+### 2026-11-02 · [ad hoc] S1120 claim (in progress): re-read CRAN's check page for 3.0.0 (the 7 flavors still on 2.0.0 at S1119) and report each flavor and any additional issues (Mark's pick; before the item's READY date of about 2026-11-04).
+
 ### 2026-11-02 · [ad hoc] S1119 DONE: CRAN's check page read for 3.0.0 (Mark's pick; claim `723fd4da3`, report `0bba877f1`): page of 2026-11-02 17:53 CET, 6 of 13 flavors on 3.0.0, all OK, 7 still on 2.0.0, no additional issues; noSuggests lists no problem. The linux-arm64 job gave 3.0.0 `Status: OK` and dropped the 2.0.0 flag (r-devel/linux-arm64-checks run 41396547710), but it sets no `NOT_CRAN`, so the slow list left out the read fix's tests. `BACKLOG.md`: the CRAN item narrowed to the 7 flavors; new item (Mark's pick) to unlist `test_readWithFinalNewline.R` and `test_modInput_incomplete_final_line.R` in the next release. Learning 1084. Not pushed.
 
 ### 2026-11-02 · [ad hoc] S1119 claim (in progress): read CRAN's check page for 3.0.0 and report each flavor and any additional issues (Mark's pick; about two days before the item's READY date).

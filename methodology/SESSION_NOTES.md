@@ -98,6 +98,9 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1120 Did
+**Deliverable:** re-read CRAN's check page for 3.0.0 and report each flavor and any additional issues (IN PROGRESS; Mark's pick). **Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1119 Did
 **Deliverable: CRAN's check page read for 3.0.0** (Mark's pick, picker option 1, two days before the item's READY date; read and report, no code, no TDD phase).
 Claim `723fd4da3`, report `0bba877f1`. `BACKLOG.md` and the notes only. Not pushed (30 local commits after close-out).

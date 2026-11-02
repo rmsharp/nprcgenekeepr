@@ -212,6 +212,13 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-10-30.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1120
+date: 2026-11-02
+status: pending
+active_task: Re-read CRAN's check page for 3.0.0 and report each flavor and any additional issues (Mark's pick).
+```
+
+```handoff
 session: S1119
 date: 2026-11-02
 status: complete
