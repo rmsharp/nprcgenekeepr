@@ -98,6 +98,9 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1117 Did
+**Deliverable:** two test files skip instead of erroring when Chrome or Quarto is missing (IN PROGRESS; Mark's pick). **Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1116 Did
 **Deliverable: `TECH_DEBT_AUDIT_2026-05-30.md` and `PED_GV_AUDIT_2026-05-30.md` moved from the repo root to `docs/audits/`**
 (Mark's word, given in place of a picker answer; the destination was Claude's call).

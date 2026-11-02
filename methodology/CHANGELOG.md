@@ -32,6 +32,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 Losslessness is proved by [`methodology/archive/CHANGELOG-through-2026-10-27.md.verify.sh`](archive/CHANGELOG-through-2026-10-27.md.verify.sh), which re-derives L1/L2/L3 from git; run it rather
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
+### 2026-11-02 · [ad hoc] S1117 claim (in progress): `test_positionMatingUnitForest.R` and `test_pkgdown_reference_config.R` skip instead of erroring when Chrome or Quarto is missing (Mark's pick).
+
 ### 2026-11-02 · [ad hoc] S1116 DONE: `TECH_DEBT_AUDIT_2026-05-30.md` and `PED_GV_AUDIT_2026-05-30.md` moved from the repo root to `docs/audits/` (Mark's word). Their two `.Rbuildignore` lines, which matched nothing after the move, removed; `ROADMAP.md`'s pointer updated; dated records left as written. Move `c318d23a3`. Tarball holds 0 audit files; the 5 test files reading the changed files 0 failed; ratchet 12/12. No code; full suite not run. Not pushed.
 
 ### 2026-11-02 · [ad hoc] S1116 claim (in progress): Move the two 2026-05-30 audits from the repo root to `docs/audits/` (Mark's word, after declining the picker).
