@@ -10,8 +10,7 @@
 
 library(testthat) # nolint: undesirable_function_linter.
 
-script <- file.path("..", "comparisonFormats.R")
-if (file.exists(script)) source(script) # nolint: undesirable_function_linter.
+sourceComparisonScript("comparisonFormats.R")
 
 ## D has a sire only and E a dam only; C is of unknown sex, D hermaphrodite.
 ped <- data.frame(

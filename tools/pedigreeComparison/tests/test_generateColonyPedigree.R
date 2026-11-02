@@ -8,8 +8,7 @@
 
 library(testthat) # nolint: undesirable_function_linter.
 
-script <- file.path("..", "generateColonyPedigree.R")
-if (file.exists(script)) source(script) # nolint: undesirable_function_linter.
+sourceComparisonScript("generateColonyPedigree.R")
 
 ## One colony per size and seed, built once and shared by the tests.
 colony <- local({

@@ -14,18 +14,20 @@
 ## season. Rows are in birth order of entry, so parents precede offspring.
 
 generateColonyPedigree <- function(n, seed, importRate = 0.02) {
-  if (!is.numeric(n) || length(n) != 1L || !is.finite(n) || n < 1.0 ||
-    n != floor(n)) {
+  if (!isSingleNumber(n) || n < 1.0 || n != floor(n)) {
     stop("n must be a single positive whole number", call. = FALSE)
   }
-  if (!is.numeric(seed) || length(seed) != 1L || !is.finite(seed)) {
+  if (!isSingleNumber(seed)) {
     stop("seed must be a single number", call. = FALSE)
   }
-  if (!is.numeric(importRate) || length(importRate) != 1L ||
-    !is.finite(importRate) || importRate < 0.0 || importRate >= 1.0) {
+  if (!isSingleNumber(importRate) || importRate < 0.0 || importRate >= 1.0) {
     stop("importRate must be a single number in [0, 1)", call. = FALSE)
   }
   withColonySeed(seed, function() simulateColony(as.integer(n), importRate))
+}
+
+isSingleNumber <- function(x) {
+  is.numeric(x) && length(x) == 1L && is.finite(x)
 }
 
 ## Run f() from a fixed seed and give the caller back their random state.

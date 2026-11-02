@@ -3,8 +3,10 @@
 ## sibs) and 12 variants, each fed to each entry point as that package
 ## documents its input. Output: results/probeInputs.csv beside this script.
 ##   CMP_LIB=<scratch>/rlib Rscript tools/pedigreeComparison/probeInputs.R
-# nolint next: undesirable_function_linter.
+# nolint start: undesirable_function_linter.
 source(file.path("tools", "pedigreeComparison", "setupComparison.R"))
+source(file.path("tools", "pedigreeComparison", "comparisonFormats.R"))
+# nolint end
 
 base <- data.frame(
   id = c("A", "B", "C", "D", "E", "F", "G"),
@@ -127,9 +129,6 @@ pdxSummary <- function(p) {
 flagsOf <- function(x) {
   names(x)[vapply(x, function(e) length(e) > 0L && !isFALSE(e), logical(1L))]
 }
-bgPed <- function(d) {
-  data.frame(ID = d$id, momID = d$dam, dadID = d$sire, sex = d$sex)
-}
 bgChecks <- function(ped) {
   list(
     BGmisc::checkIDs(ped, verbose = FALSE),
@@ -142,7 +141,7 @@ bgChecks <- function(ped) {
 }
 ## BGmisc's reports always carry descriptive fields; only flags beyond the
 ## base pedigree's are problems.
-bgBase <- unique(unlist(lapply(bgChecks(bgPed(base)), flagsOf)))
+bgBase <- unique(unlist(lapply(bgChecks(toBGmisc(base)), flagsOf)))
 bgSummary <- function(x) {
   extra <- setdiff(flagsOf(x), bgBase)
   if (length(extra) > 0L) paste("flags:", toString(extra)) else "ok: no flags"
@@ -191,20 +190,20 @@ entries <- list(
     ), dep)
   },
   `BGmisc::checkIDs` = function(d) {
-    outcome(BGmisc::checkIDs(bgPed(d), verbose = FALSE), bgSummary)
+    outcome(BGmisc::checkIDs(toBGmisc(d), verbose = FALSE), bgSummary)
   },
   `BGmisc::checkParentIDs` = function(d) {
-    outcome(BGmisc::checkParentIDs(bgPed(d), verbose = FALSE), bgSummary)
+    outcome(BGmisc::checkParentIDs(toBGmisc(d), verbose = FALSE), bgSummary)
   },
   `BGmisc::checkPedigreeNetwork` = function(d) {
-    outcome(BGmisc::checkPedigreeNetwork(bgPed(d),
+    outcome(BGmisc::checkPedigreeNetwork(toBGmisc(d),
       personID = "ID",
       momID = "momID", dadID = "dadID", verbose = FALSE
     ), bgSummary)
   },
   `BGmisc::ped2add` = function(d) {
     outcome(
-      BGmisc::ped2add(bgPed(d), sparse = FALSE, verbose = FALSE),
+      BGmisc::ped2add(toBGmisc(d), sparse = FALSE, verbose = FALSE),
       function(m) kinOf(d)(as.matrix(m) / 2.0)
     )
   },
