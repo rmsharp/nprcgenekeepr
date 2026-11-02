@@ -59,27 +59,15 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       Research base: `docs/research/labkey-integration-options-2026-06-19.md`.
 
 - [ ] **Build a kinship2-similar standalone pedigree package from this repository's code**
-      (disposition S742, 2026-09-20; READY -- the owner lifted the delay at S1117, 2026-11-02,
-      prep steps ALL DONE (S744-S746, `CHANGELOG.md`), so scoping doc §6's S738 revisit
-      conditions no longer hold it; Effort L, its own planning session first) -- gap analysis:
-      `docs/research/kinship2-feature-gap-analysis-2026-09-20.md`.
-      **The package WILL be built.
-      Purpose (owner-stated): a standalone near-equivalent of kinship2 carrying
-      nprcgenekeepr's enhanced features — particularly the pedigree drawing, annotation
-      ability, and interactivity; nprcgenekeepr may eventually consume it, but that is NOT
-      the primary goal** (i.e. plan a sibling product first, not an extraction nprcgenekeepr
-      must immediately depend on). **Ratified scope (S742, so the plan session doesn't
-      re-derive):** drawing surface IN — lift the module-bound decorations
-      (`R/modPedigree.R`, about `:689-890`: legend, image export, tooltips) into a script-callable
-      visNetwork renderer (the unique value per the gap doc's ecosystem observation; the one
-      substantive new-work item); parity closers IN — export the shrink helpers + `bitSize`
-      (tested internals in `R/shrinkPedigree.R`: `.bitSizeOf`, `.findUnavailable`, `.findAvailAffected`), port `familycheck` + `ibdMatrix`
-      (the two full absences), and user-suppliable layout hints (autohint's override half —
-      real engine-surface design); OUT — block-sparse `makekinship` (dense whole-colony
-      matrices are current practice); API shape (data-frame-as-is vs kinship2-compat layer)
-      DELIBERATELY OPEN — decide at plan time with a prototype in hand.
-      The pickup is a planning session (package boundary/plan doc in
-      `docs/planning/`, evidence-based inventory).
+      (READY -- plan DONE S1121, 2026-11-02: `docs/planning/standalone-pedigree-package-plan.md`;
+      next: its Phase 1, the comparison of computation with kinship2, Pedixplorer and ggpedigree,
+      including timing, memory and capacity; Effort L overall, Phase 1 Effort M, about 17 phases)
+      -- purpose (Mark, S742): a standalone near-equivalent of kinship2 carrying this package's
+      drawing, annotation and interactivity; nprcgenekeepr may use it later, not the primary goal.
+      Rulings R1-R9 (S742, S1121) are in the plan's section 2: copy the code, nprcgenekeepr
+      unchanged until Mark decides otherwise; `qcStudbook()` and `groupAddAssign()` stay here;
+      input style picked after the comparison. Phases 1-4 run in this repository, Phase 5 on in
+      the new one. Pedixplorer (Bioconductor, kinship2's authors listed) was unknown before S1121.
 
 - [ ] **`BACKLOG.md`'s own ledger-size housekeeping -- editorial compression, not a
       `methodology_trim.py` config** (found S518, 2026-08-11, READY, Effort L; RECURRING --
