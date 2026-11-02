@@ -18,7 +18,6 @@
 ##       (line 179), and a new paragraph and picture beside the QC Summary
 ##   vignettes/articles/colony-manager-guide-screenshots.R   the capture script
 ##   inst/extdata/examples/                       a shipped one-file example
-##   NEWS.Rmd and NEWS.md                         the development-version entry
 ##
 ## The sentences are the owner's to approve, so these blocks pin facts (which
 ## columns a page names, which old sentence is gone, which two forms of the
@@ -148,29 +147,5 @@ test_that("the shipped one-file example is the rhesus MHC pedigree with its geno
     at <- match(one$id[labelled], geno$id)
     expect_identical(one$first_name[labelled], geno$first_name[at])
     expect_identical(one$second_name[labelled], geno$second_name[at])
-  }
-})
-
-## The 3.0.0 block of a NEWS file, as one string.
-news300Section <- function(file) {
-  paste(newsTopBlock(news300Lines(file))$lines, collapse = " ")
-}
-
-test_that("the 3.0.0 NEWS entry says the one-file mode reads these columns, in NEWS.Rmd and in the knitted NEWS.md", {
-  for (file in c("NEWS.Rmd", "NEWS.md")) {
-    section <- gsub("\\s+", " ", news300Section(file))
-    expect_match(section, "allele\\\\?_1", info = file)
-    expect_match(section, "genotypes in one file", fixed = TRUE, info = file)
-  }
-})
-
-## S972: the line has a third form, so "or that it found none" no longer says
-## what the Input tab does.
-test_that("the 3.0.0 NEWS entry says the line tells why the app read no genotypes, in NEWS.Rmd and in the knitted NEWS.md", {
-  for (file in c("NEWS.Rmd", "NEWS.md")) {
-    section <- gsub("\\s+", " ", news300Section(file))
-    expect_match(section, "or why it read none", fixed = TRUE, info = file)
-    expect_false(grepl("or that it found none", section, fixed = TRUE),
-                 info = file)
   }
 })

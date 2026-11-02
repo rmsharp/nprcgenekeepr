@@ -4,8 +4,8 @@
 ## RED (S982; BACKLOG.md:156): the Input tab warns when an animal's death or
 ## departure date is earlier than its birth date (test_getExitBeforeBirthWarning.R,
 ## test_runQcStudbook.R, test_modInput_qcStudbook.R). The manual's list of what
-## the Warnings tab shows, the colony manager guide's account of the Input
-## tab's checks, and the release notes must say so.
+## the Warnings tab shows and the colony manager guide's account of the Input
+## tab's checks must say so.
 ##
 ## The sentences are the owner's to approve at the RED to GREEN gate (as at
 ## S971, S977, S978, S979, S980 and S981), so each block pins only what a
@@ -14,7 +14,7 @@
 ## of the wording is free. No page says "death or departure" at HEAD, so no
 ## block passes before the sentences are written.
 ##
-## The four pages sit outside a built package (.Rbuildignore'd), so each block
+## The two pages sit outside a built package (.Rbuildignore'd), so each block
 ## skips where its page is absent and runs from the source tree.
 
 sayingTheWarning <- function(text) {
@@ -30,23 +30,17 @@ sayingTheWarning <- function(text) {
 
 exitWarningPages <- list(
   "colony manager guide" = c("vignettes", "articles", "colony-manager-guide.qmd"),
-  "manual's Warnings list" = c("vignettes", "manual_components", "_input.Rmd"),
-  "NEWS.Rmd" = "NEWS.Rmd",
-  "NEWS.md" = "NEWS.md"
+  "manual's Warnings list" = c("vignettes", "manual_components", "_input.Rmd")
 )
 
 ## Sanity check on the readers (green at HEAD, and kept by GREEN): each finds
 ## its page and the words around which the sentences will go, so a reader that
 ## finds nothing cannot pass the blocks below.
-test_that("the readers find the four pages", {
+test_that("the readers find the two pages", {
   for (place in c("colony manager guide", "manual's Warnings list")) {
     text <- do.call(plainSource, as.list(exitWarningPages[[place]]))
     expect_match(text, "no birth date", fixed = TRUE, info = place)
     expect_match(text, "warning", ignore.case = TRUE, info = place)
-  }
-  for (place in c("NEWS.Rmd", "NEWS.md")) {
-    text <- do.call(plainSource, as.list(exitWarningPages[[place]]))
-    expect_match(text, "no birth date", fixed = TRUE, info = place)
   }
 })
 

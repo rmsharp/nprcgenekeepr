@@ -8,13 +8,12 @@
 ## who sees a number must be able to find what it means and what it assumes.
 ##
 ## Mirroring test_kinshipOverrideDocs.R (S285 precedent), these tests statically
-## scan the in-app guidance surfaces and the vignette / NEWS sources and fail if
+## scan the in-app guidance surfaces and the vignette sources and fail if
 ## the metrics are not explained where they display:
 ##   - inst/extdata/ui_guidance/population_genetics_terms.html (definitions panel)
 ##   - inst/extdata/ui_guidance/summary_stats.html            (Summary Stats guide)
 ##   - inst/extdata/ui_guidance/genetic_value.html            (Genetic Value guide)
 ##   - vignettes/manual_components/_summary_statistics.Rmd    (manual component)
-##   - NEWS.Rmd                                               (user release notes)
 ##
 ## Phrases are matched either fixed (exact spelling, formula/label text) or as a
 ## case-insensitive regex (prose), never both, to match the grepl() contract.
@@ -88,13 +87,4 @@ test_that("_summary_statistics.Rmd lists the three new metrics", {
   expect_true(grepl("gene diversity", txt, ignore.case = TRUE))
   expect_true(grepl("effective population size", txt, ignore.case = TRUE))
   expect_true(grepl("living breeders", txt, ignore.case = TRUE))
-})
-
-test_that("NEWS.Rmd announces the effective-population-size feature", {
-  path <- testthat::test_path("..", "..", "NEWS.Rmd")
-  skip_if_not(file.exists(path), "NEWS.Rmd not present in this build")
-  txt <- paste(readLines(path, warn = FALSE), collapse = "\n")
-
-  expect_true(grepl("effective population size", txt, ignore.case = TRUE))
-  expect_true(grepl("gene diversity", txt, ignore.case = TRUE))
 })

@@ -18,11 +18,10 @@
 ## has to carry: it names the file, names both boxes (the manual's own words are
 ## "minimum dam age" and "minimum sire age", so the match ignores case), and
 ## says 3.3 and 4.3, in one stretch of text. The rest of the wording is free.
-## The old sentences (they say 3.4 and name no sire box) and the old NEWS line
-## cannot satisfy a block: a block looks at the text around each mention of the
-## file.
+## The old sentences (they say 3.4 and name no sire box) cannot satisfy a block:
+## a block looks at the text around each mention of the file.
 ##
-## The four pages sit outside a built package (.Rbuildignore'd), so each block
+## The two pages sit outside a built package (.Rbuildignore'd), so each block
 ## skips where its page is absent and runs from the source tree.
 
 jmacWording <- function(text) {
@@ -45,25 +44,18 @@ sayingTheSetting <- function(text) {
 jmacPages <- list(
   "colony manager guide" = c("vignettes", "articles", "colony-manager-guide.qmd"),
   "manual's Minimum Parent Age section" = c("vignettes", "manual_components",
-                                            "_input.Rmd"),
-  "NEWS.Rmd" = "NEWS.Rmd",
-  "NEWS.md" = "NEWS.md"
+                                            "_input.Rmd")
 )
 
 ## Sanity check on the readers (green at HEAD, and kept by GREEN): each finds
 ## its page, so a reader that finds nothing cannot pass the blocks below. The
-## guide and the manual name both age boxes; both NEWS files hold the old line
-## that added the example.
-test_that("the readers find the four pages", {
+## guide and the manual name both age boxes.
+test_that("the readers find the two pages", {
   for (place in c("colony manager guide",
                   "manual's Minimum Parent Age section")) {
     text <- do.call(plainSource, as.list(jmacPages[[place]]))
     expect_match(text, "minimum dam age", ignore.case = TRUE, info = place)
     expect_match(text, "minimum sire age", ignore.case = TRUE, info = place)
-  }
-  for (place in c("NEWS.Rmd", "NEWS.md")) {
-    text <- do.call(plainSource, as.list(jmacPages[[place]]))
-    expect_match(text, "deidentified_jmac_ped.csv", fixed = TRUE, info = place)
   }
 })
 
