@@ -99,24 +99,23 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1116 Did
-**Deliverable:** move the two 2026-05-30 audits from the repo root to `docs/audits/` (IN PROGRESS; Mark's word). **Ledger:** `CHANGELOG: pending`.
+**Deliverable: `TECH_DEBT_AUDIT_2026-05-30.md` and `PED_GV_AUDIT_2026-05-30.md` moved from the repo root to `docs/audits/`**
+(Mark's word, given in place of a picker answer; the destination was Claude's call).
+Claim `360d06a23`, move `c318d23a3`. No code, so no TDD phases and no gates. Local, not pushed; 15 commits ahead of `origin` before the close-out commit.
+**Changed:** the two renames (`git log --follow` works); two `.Rbuildignore` lines that matched nothing after the move removed (`^docs$` covers both); the pointer at `methodology/ROADMAP.md:36`.
+**Left as written:** the other references: dated records (archives, `PROJECT_LEARNINGS.md`, older audits and plans) and bare names that still find the file. `PROJECT_LEARNINGS.md` stayed at the root: Mark named two files.
+**Verified:** names in 31 tracked files, no code reads them; tarball from the staged tree has 0 audit files;
+`test_rbuildignore`, `test_cranHygiene`, `test_perfHarness`, `test_workflowPathsIgnore`, `test_docsAuditLooseEnds` 0 failed, 0 errors.
+Full suite and `devtools::check()` not run: `R/` and `tests/` unchanged. App not launched, same reason.
+**Handoff evaluation of S1115: 8/10.** Helped: the note on why the audits sit at the root named both files; the `next_steps` order set the picker. Missing: the `.Rbuildignore` lines, which a root-file question could have listed. Nothing wrong found.
+**Self: 8/10.** + sorted the references before moving; proved the tarball. - the first inventory command ran before the claim and broke on the zsh `echo ==` gotcha these notes name; the picker text was set aside, so its wording is untested.
+**Gotchas:** `methodology/ROADMAP.md:38` still points to a "PED_GV item of `BACKLOG.md`", which no longer exists (not fixed: out of scope). `docs/audits/DOCS_STALENESS_AUDIT_SLICE8_2026-10-02.md:193` says the tech-debt audit is at the root; a dated record, left.
+**Next:** read CRAN's check page from about 2026-11-04 (`BACKLOG.md:8`); on 2026-11-02 five of 13 flavors had tested 3.0.0, all OK, linux-arm64 and noSuggests not yet.
+Until then the READY items: the Chrome/Quarto test skips, the tutorial pin. Mark: ask centers about use, review the outreach drafts.
 
-### What Session 1115 Did
-**Deliverable: the tests that only guarded the finished 3.0.0 notes are retired.** 53, not "about 30": 31 read the block by name, 22 search the whole file. 48 removed, 5 narrowed to their other pages,
-17 self-tests of helpers only they used removed, `test_newsGeneralFixesGrouped.R` deleted. Local, not pushed.
-Claim `e5adf1279`, RED `afa2480cc`, GREEN `c2a9bd41a` `727ef679a` `0d3d58571` `1b86ec2fb` `5bcd4a80c` `6f90a75aa`, REFACTOR `ff1bd81a6`.
-**Mark's picks:** all 53; his rulings written in `docs/conventions/CLOSEOUT_CHECKLISTS.md:15`; one check that refuses new ones (`filesNamingNews()`, `test_newsReleaseState.R`); all three gates.
-**Found:** a correct new note under Breeding Group Formation or Genetic Value Analysis failed 8 tests; after the change, a note under all 17 sections fails none (scratch copy). Two code checks moved:
-no straight residual (`test_resolveEdgeNodeCollisions.R`), no `orderBySex` (`test_makePedigreeMatingLayout.R`).
-**Verified:** 4,548 test blocks, 0 failed, 0 errors, 225 skipped; lint 0; `devtools::check()` 0/0/0. **Runtime:** `R/` unchanged, the app not launched.
-**Mark asked why `TECH_DEBT_AUDIT_2026-05-30.md`, `PED_GV_AUDIT_2026-05-30.md` and `PROJECT_LEARNINGS.md` sit at the root.** Answer: no record gives a reason; the audits predate `docs/audits/`
-(2026-06-12) and were never moved; the learnings file was split out of `CLAUDE.md` beside it. Nothing moved, no BACKLOG item. Found then: `PROJECT_LEARNINGS.md` is 3.58 MB; 143 tracked files name it.
-**Handoff evaluation of S1114: 7/10.** Helped: "Count them first", the duplicate-node risk, the helper's path. Wrong: "only the no-milestone-phrases rule reads" a new entry (8 more did); "about 30" missed 22.
-**Self: 8/10.** + measured the class before asking; moved the code facts; answered Mark's root question after checking. - nudged three times for silence in research and scripted edits; a scratch `saveRDS()` landed in the repo for one call.
-**Gotchas:** a test may no longer name `NEWS.Rmd` or `NEWS.md` outside the three files in `notesFilesAllowed`; `BACKLOG.md`'s tutorial-pin item cites `test_docsAuditSixRulings.R:92`, the phrase is at `:80`.
-**Next:** read CRAN's check page from about 2026-11-04 (`BACKLOG.md:8`). Until then the READY items: the Chrome/Quarto test skips, the tutorial pin. Mark: ask centers about use, review the outreach drafts.
-
-### Sessions 947-1114 (condensed S950 to S1115; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1115 (condensed S950 to S1116; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1115 (the 53 tests guarding only the finished 3.0.0 notes retired; Learning 1080; hashes in `CHANGELOG.md`). **Gotchas kept:** a test may name `NEWS.Rmd` or `NEWS.md` only in the three files of `notesFilesAllowed`;
+`BACKLOG.md`'s tutorial-pin item cites `test_docsAuditSixRulings.R:92`, the phrase is at `:80`; `PROJECT_LEARNINGS.md` is 3.58 MB and 143 tracked files name it.
 S1114 (CRAN plan Phase 10 DONE except the check page; Learning 1079; hashes in `CHANGELOG.md`). **Gotchas kept:** the contributor guide's guard skips on CI, so only a full local run reads it;
 any release's tag build removes what came after the tag, so dispatch `pkgdown.yaml` from `master` after it; `README.md`'s date is UTC; `CITATION.cff` stays 3.0.0 on purpose.
 S1113 (journal papers scoped; Learning 1078; hashes in `CHANGELOG.md`). **Gotchas kept:** four Wiley journals, *BMC Bioinformatics* and 2026 *JAALAS* rules are unread: a person has to look; read CRAN's page, not `crandb.r-pkg.org`;

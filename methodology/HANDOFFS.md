@@ -214,8 +214,18 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S1116
 date: 2026-11-02
-status: pending
-active_task: Move TECH_DEBT_AUDIT_2026-05-30.md and PED_GV_AUDIT_2026-05-30.md from the repo root to docs/audits/ (Mark's word, after declining the picker).
+status: complete
+self_score: 8
+predecessor_score: 8
+active_task: TECH_DEBT_AUDIT_2026-05-30.md and PED_GV_AUDIT_2026-05-30.md moved from the repo root to docs/audits/ (Mark's word, given in place of a picker answer; the destination was Claude's call). Nothing is in progress.
+what_was_done: Claim 360d06a23, move c318d23a3. Two renames (history follows with git log --follow); the two .Rbuildignore lines that matched nothing after the move removed, since ^docs$ covers both; methodology/ROADMAP.md:36 takes the new path. The names appear on 684 lines of 31 tracked files; no code reads them, and the rest are dated records or bare names that still find the file, left as written. No code, so no TDD phases or gates.
+next_steps: Read https://cran.r-project.org/web/checks/check_results_nprcgenekeepr.html from about 2026-11-04 (BACKLOG.md:8); on 2026-11-02 five of 13 flavors had tested 3.0.0, all OK, linux-arm64 and noSuggests not yet. Until then the READY items: the Chrome/Quarto test skips, then the tutorial pin. Mark asks centers about use and reviews the outreach drafts.
+key_files: docs/audits/TECH_DEBT_AUDIT_2026-05-30.md; docs/audits/PED_GV_AUDIT_2026-05-30.md; .Rbuildignore:15 (^docs$); methodology/ROADMAP.md:36-38.
+gotchas: methodology/ROADMAP.md:38 still points to a "PED_GV item of BACKLOG.md", which no longer exists; not fixed, out of scope. docs/audits/DOCS_STALENESS_AUDIT_SLICE8_2026-10-02.md:193 says the tech-debt audit is at the root; a dated record, left. PROJECT_LEARNINGS.md stays at the root: Mark named two files. Open issues may cite the old bare names; GitHub was not searched or edited.
+runtime_smoke: R/ and tests/ unchanged, so the app was not launched and the full suite and devtools::check() were not run. A tarball built from the staged tree holds 0 audit files. test_rbuildignore, test_cranHygiene, test_perfHarness, test_workflowPathsIgnore and test_docsAuditLooseEnds: 0 failed, 0 errors.
+changelog_ref: c318d23a3
+commit: c318d23a3
+quality_ratchet: 12/12 pass · 0 fail · 0 unmeasured · results 0c55088ad54b · manifest d26a8cecc699 (run at c318d23a3 with the close-out edits in the tree, load about 5)
 ```
 
 ```handoff
