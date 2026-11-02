@@ -99,29 +99,25 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1118 Did
-**Deliverable:** the finished contributor tutorial's pin comes out of `test_docsAuditSixRulings.R`, with its `BACKLOG.md` item (IN PROGRESS; Mark's pick). **Ledger:** `CHANGELOG: pending`.
+**Deliverable: the finished contributor tutorial's pin is out of the tests and `BACKLOG.md`** (Mark's pick, picker option 1; strict TDD).
+Claim `5d252ad58`, GREEN `2903825d1`. RED wrote no test (a deletion; Mark approved it at the gate); REFACTOR made no change. Not pushed (27 local commits).
+**Built:** Mark took "Retire the block" over "pin it as gone" and "just drop the phrase". The block "SR3 (green at HEAD): the other open items stay"
+(`tests/testthat/test_docsAuditSixRulings.R`, was `:76-94`) is gone: it required four open `BACKLOG.md` titles, and the item "Take the finished
+tutorial's pin out..." existed only to hold one of them. That item is removed too.
+**Verified:** the file 5 blocks and 22 checks before, 4 and 15 after, 0 failed (as predicted at RED); `test_docsAuditLooseEnds.R`, the only other test
+reading `BACKLOG.md`'s text, 10 blocks, 0 failed; `lint_package()` 0; ratchet 12/12. No full suite or `devtools::check()` (Mark's gate pick). No app launch.
+**Handoff evaluation of S1117: 9/10.** Helped: the exact pin lines (`BACKLOG.md:107`, the phrase at `:80`, not the item's `:92`) and the pickup order.
+Missing: that the same block pinned three more open titles. Nothing wrong.
+**Self: 8/10.** + every reader of the phrase and of `BACKLOG.md`'s text measured before the scope question; the GREEN count predicted and matched. - a one-file `lintr::lint()` at GREEN before the checklist's `lint_package()`.
+**Gotchas:** SR3's other block (`test_docsAuditSixRulings.R:63`) still requires "the documentation audit is finished" in the papers item; when that
+item finishes, offer retiring the pin. CRAN's page at 2026-11-02 16:53 CET: 6 of 13 flavors on 3.0.0, all OK, no additional-issues section yet.
+**Next:** read CRAN's check page from about 2026-11-04 (`BACKLOG.md:8`). Until then the kinship2-like package's planning session (`BACKLOG.md:47`,
+its own session) or the #138 scoping session (`BACKLOG.md:99`). Mark: ask centers about use, review the outreach drafts.
 
-### What Session 1117 Did
-**Deliverable: the browser and Quarto tests skip instead of erroring when the tool is missing** (Mark's pick, picker option 1; strict TDD).
-Claim `7f815f765`, RED `4d32afba8`, GREEN `728f737de` `ccf14b215` `bb49e4864`, REFACTOR `11250f29f`. Tests only; `R/` and `DESCRIPTION` unchanged. Not pushed.
-**Built:** `skip_if_no_chrome()` (`tests/testthat/helper-live-render-positions.R:183`) runs first in `getLiveRenderedPositions()` (`:82`);
-`skip_if_no_quarto()` (`tests/testthat/test_pkgdown_reference_config.R:23`) runs first in `getPkgdownConfig()` (`:31`) and looks where quarto looks
-(`QUARTO_PATH`, then `PATH`): a `quarto::quarto_path()` call drew R CMD check's unstated-dependency WARNING. `skip_outcome()` (`helper-skipOutcome.R:12`).
-**Verified:** CRAN's arm64 container (`ngk-arm64-s1093`, stopped again): the two files 7 errors before, 0 after, those blocks skip. Mac: the forest file's
-browser blocks still run; full suite at `ccf14b215` 4,554 blocks, 0 failed, 0 errors, 225 skipped; after REFACTOR `devtools::check()` 0/0/0, lint 0;
-all 10 mutants of the final two checks fail a test; ratchet 12/12.
-**Also:** Mark lifted the delay on the kinship2-like package (`c7b178c4a`): its `BACKLOG.md` item reads READY, a planning session first; Claude read
-"engine churn calms" as lifted with it.
-**Handoff evaluation of S1116: 8/10.** Helped: the READY order and the item's exact line cites. Missing: nothing this task needed. Nothing wrong; its gate citation matched.
-**Self: 7/10.** + both failures and the container baseline measured before RED; mutants found a weak assertion. - GREEN's `quarto::` call drew a check
-WARNING the helper's own comment warns about; three GREEN commits; a same-process mutant run hid one mutant.
-**Gotchas:** `expect_no_condition(class = "skip")` let an always-skip mutant pass (cause not confirmed): use `skip_outcome()`. Run mutants each in a fresh
-process: the first quarto test skips once `quarto` is loaded. Container: `git archive HEAD` into `/root/<dir>`, `docker cp` changed files, then
-`RENV_CONFIG_AUTOLOADER_ENABLED=false Rscript --vanilla`; it has no quarto package and no Chrome.
-**Next:** read CRAN's check page from about 2026-11-04 (`BACKLOG.md:8`). Until then the tutorial pin (`BACKLOG.md:107`; the phrase is at
-`test_docsAuditSixRulings.R:80`, not `:92`) or the kinship2-like package's planning session. Mark: ask centers about use, review the outreach drafts.
-
-### Sessions 947-1116 (condensed S950 to S1117; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1117 (condensed S950 to S1118; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1117 (the browser and Quarto tests skip when the tool is missing; Learning 1082; hashes in `CHANGELOG.md`). **Gotchas kept:** use `skip_outcome()`,
+not `expect_no_condition(class = "skip")`; run mutants each in a fresh process; a `pkg::fn()` call in a test file is an R CMD check dependency;
+container: `git archive HEAD` into `/root/<dir>`, `docker cp`, `RENV_CONFIG_AUTOLOADER_ENABLED=false Rscript --vanilla`; no quarto, no Chrome.
 S1116 (the two 2026-05-30 audits moved to `docs/audits/`; Learning 1081; hashes in `CHANGELOG.md`). **Gotchas kept:** `methodology/ROADMAP.md:38` points to a PED_GV
 `BACKLOG.md` item that no longer exists; dated records keep the old root names.
 S1115 (the 53 tests guarding only the finished 3.0.0 notes retired; Learning 1080; hashes in `CHANGELOG.md`). **Gotchas kept:** a test may name `NEWS.Rmd` or `NEWS.md` only in the three files of `notesFilesAllowed`;

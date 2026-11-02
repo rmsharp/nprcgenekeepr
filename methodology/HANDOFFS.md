@@ -214,8 +214,18 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S1118
 date: 2026-11-02
-status: pending
-active_task: The finished contributor tutorial's pin comes out of test_docsAuditSixRulings.R, with its BACKLOG.md item (Mark's pick).
+status: complete
+self_score: 8
+predecessor_score: 9
+active_task: The finished contributor tutorial's pin is out: the SR3 block that required open BACKLOG.md titles is retired from test_docsAuditSixRulings.R, and the pin item is off BACKLOG.md. Nothing is in progress.
+what_was_done: Claim 5d252ad58, GREEN 2903825d1. Strict TDD, Mark's pick at each gate. Scope question: Mark took "Retire the block" (recommended) over "Pin it as gone" (move the title to the block's gone list, a real failing test first) and "Just drop the phrase". The block "SR3 (green at HEAD): the other open items stay" (S1027; edited at S1029, S1042 and S1102 as pinned items finished) required 4 open BACKLOG.md titles and pinned 3 finished ones as gone; the item "Take the finished tutorial's pin out of test_docsAuditSixRulings.R" existed only to keep it green. RED wrote no test (a deletion; Mark approved RED as a baseline run). REFACTOR made no change: the block's helpers (plainSource, expectWording, sourceLines, plainText) each keep 8-18 other calling files. Not pushed.
+next_steps: Read https://cran.r-project.org/web/checks/check_results_nprcgenekeepr.html from about 2026-11-04 (BACKLOG.md:8); at 2026-11-02 16:53 CET 6 of 13 flavors had 3.0.0, all OK, and there was no additional-issues section. Until then the kinship2-like package's planning session (BACKLOG.md:47; docs/research/kinship2-feature-gap-analysis-2026-09-20.md) or the #138 scoping session (BACKLOG.md:99). Mark asks centers about use and reviews the outreach drafts.
+key_files: tests/testthat/test_docsAuditSixRulings.R:63 (the SR3 block that stays; the retired block was :76-94); tests/testthat/test_docsAuditLooseEnds.R:41 (LE1, the only other test reading BACKLOG.md's text); tests/testthat/helper-pageText.R:92 (expectWording); BACKLOG.md (pin item removed, was :107-111).
+gotchas: SR3's remaining block still requires "the documentation audit is finished" once in BACKLOG.md, inside the papers item; when that item finishes, offer retiring that pin instead of keeping a bookkeeping item. docs/planning/cran-3.0.0-submission-plan.md cites test_docsAuditSixRulings.R:80 four times; it is a finished, dated plan, left as written. The perf tests only check that BACKLOG.md exists.
+runtime_smoke: Tests and BACKLOG.md only, so the app was not launched. test_docsAuditSixRulings.R: baseline 5 blocks / 22 checks, after 4 / 15, 0 failed, 0 errors (predicted at RED); test_docsAuditLooseEnds.R 10 blocks / 53 checks, 0 failed, before and after. lint_package() 0. No full suite or devtools::check(): Mark's RED-to-GREEN gate pick.
+changelog_ref: 2903825d1
+commit: 2903825d1
+quality_ratchet: 12/12 pass · 0 fail · 0 unmeasured · results 95654f0eca28 · manifest d26a8cecc699 (run at 2903825d1)
 ```
 
 ```handoff

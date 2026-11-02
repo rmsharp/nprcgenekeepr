@@ -32,6 +32,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 Losslessness is proved by [`methodology/archive/CHANGELOG-through-2026-10-27.md.verify.sh`](archive/CHANGELOG-through-2026-10-27.md.verify.sh), which re-derives L1/L2/L3 from git; run it rather
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
+### 2026-11-02 · [ad hoc] S1118 DONE: the block "SR3 (green at HEAD): the other open items stay" is retired from `test_docsAuditSixRulings.R` (Mark's pick over "pin it as gone"): it required open `BACKLOG.md` titles, and the item "Take the finished tutorial's pin out..." existed only to keep it green; that item is removed. GREEN `2903825d1`; RED wrote no test (a deletion), REFACTOR made no change. The file went from 5 blocks and 22 checks to 4 and 15, 0 failed; `test_docsAuditLooseEnds.R` 0 failed; lint 0; ratchet 12/12. No full suite (Mark's gate pick). Not pushed.
+
 ### 2026-11-02 · [ad hoc] S1118 claim (in progress): the finished contributor tutorial's pin comes out of `test_docsAuditSixRulings.R`, with its `BACKLOG.md` item (Mark's pick).
 
 ### 2026-11-02 · [ad hoc] S1117 DONE: the browser tests and the pkgdown config tests skip instead of erroring when Chrome, the quarto package or the Quarto program is missing (`skip_if_no_chrome()` in `getLiveRenderedPositions()`, `skip_if_no_quarto()` in `getPkgdownConfig()`; 7 new tests; `skip_outcome()` helper). RED `4d32afba8`, GREEN `728f737de` `ccf14b215` `bb49e4864`, REFACTOR `11250f29f`. CRAN's arm64 container: 7 errors before, 0 after. Full suite 0 failed; `devtools::check()` 0/0/0; lint 0; ratchet 12/12. `BACKLOG.md` item removed. Not pushed.
