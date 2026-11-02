@@ -104,11 +104,6 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       action; the issue says a real need warrants a design session (for example a colony summary
       view), not a higher cap.
 
-- [ ] **Take the finished tutorial's pin out of `test_docsAuditSixRulings.R`** (found S1110; READY;
-      Effort S) -- SR3 (`tests/testthat/test_docsAuditSixRulings.R:92` area) requires each open
-      item's phrase once in this file, and one of them is the item S1110 finished: Create a tutorial for prospective contributors. This item holds that phrase, so the test stays green
-      until then. Remove it from SR3's list and this item together.
-
 ## Outreach
 - [ ] **NPRC outreach & announcement plan** (DECISION NEEDED -- CRAN listed 3.0.0 on 2026-11-01;
       owner review/edit of drafts + send timing; Effort N/A, not a coding task) -- plan
