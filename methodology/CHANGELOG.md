@@ -32,6 +32,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 Losslessness is proved by [`methodology/archive/CHANGELOG-through-2026-10-27.md.verify.sh`](archive/CHANGELOG-through-2026-10-27.md.verify.sh), which re-derives L1/L2/L3 from git; run it rather
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
+### 2026-11-02 · [ad hoc] S1118 claim (in progress): the finished contributor tutorial's pin comes out of `test_docsAuditSixRulings.R`, with its `BACKLOG.md` item (Mark's pick).
+
 ### 2026-11-02 · [ad hoc] S1117 DONE: the browser tests and the pkgdown config tests skip instead of erroring when Chrome, the quarto package or the Quarto program is missing (`skip_if_no_chrome()` in `getLiveRenderedPositions()`, `skip_if_no_quarto()` in `getPkgdownConfig()`; 7 new tests; `skip_outcome()` helper). RED `4d32afba8`, GREEN `728f737de` `ccf14b215` `bb49e4864`, REFACTOR `11250f29f`. CRAN's arm64 container: 7 errors before, 0 after. Full suite 0 failed; `devtools::check()` 0/0/0; lint 0; ratchet 12/12. `BACKLOG.md` item removed. Not pushed.
 
 ### 2026-11-02 · [ad hoc] S1117 decision: Mark lifted the delay on the kinship2-like package ("remove delay on kinship2 like package"). Its `BACKLOG.md` item now reads READY, a planning session first; not started this session. Claude read the "engine churn calms" condition as lifted with the delay.

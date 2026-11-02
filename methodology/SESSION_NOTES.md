@@ -98,6 +98,9 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1118 Did
+**Deliverable:** the finished contributor tutorial's pin comes out of `test_docsAuditSixRulings.R`, with its `BACKLOG.md` item (IN PROGRESS; Mark's pick). **Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1117 Did
 **Deliverable: the browser and Quarto tests skip instead of erroring when the tool is missing** (Mark's pick, picker option 1; strict TDD).
 Claim `7f815f765`, RED `4d32afba8`, GREEN `728f737de` `ccf14b215` `bb49e4864`, REFACTOR `11250f29f`. Tests only; `R/` and `DESCRIPTION` unchanged. Not pushed.

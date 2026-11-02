@@ -212,6 +212,13 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-10-30.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1118
+date: 2026-11-02
+status: pending
+active_task: The finished contributor tutorial's pin comes out of test_docsAuditSixRulings.R, with its BACKLOG.md item (Mark's pick).
+```
+
+```handoff
 session: S1117
 date: 2026-11-02
 status: complete
