@@ -6,6 +6,19 @@
 ## large matrix at once) and by a watchdog on the process's resident memory.
 ## The tests are in tests/test_timingHarness.R.
 
+## ---- the timing child's library path --------------------------------------
+
+## nprcgenekeepr installed from HEAD (npgLib) first, renv's library next, then
+## the comparators (cmpLib) and R's own library, where renv's sandbox hides
+## the comparators' other dependencies. Returns the old path, invisibly.
+useTimingLibraries <- function(npgLib = Sys.getenv("NPG_LIB"),
+                               cmpLib = Sys.getenv("CMP_LIB")) {
+  old <- .libPaths() # nolint: undesirable_function_linter.
+  # nolint next: undesirable_function_linter.
+  .libPaths(c(npgLib, old, cmpLib, R.home("library")))
+  invisible(old)
+}
+
 ## ---- reading the reports --------------------------------------------------
 
 ## /usr/bin/time -l's report: the real seconds and the peak resident memory

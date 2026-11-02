@@ -15,6 +15,9 @@ library(testthat) # nolint: undesirable_function_linter.
 
 sourceComparisonScript("comparisonFormats.R")
 sourceComparisonScript("timingHarness.R")
+## withSeed(), which timingCases.R uses.
+# nolint next: undesirable_function_linter.
+source(file.path("..", "..", "perf", "harness.R"))
 sourceComparisonScript("timingCases.R")
 
 ## ---- reading the reports --------------------------------------------------
@@ -265,13 +268,8 @@ projectRoot <- normalizePath(file.path("..", "..", ".."))
 ## 7 have no sex (S1123).
 test_that("every case runs on samplePed and returns a value", {
   skip_if_not(libsReady(), "CMP_LIB and NPG_LIB not set")
-  old <- .libPaths() # nolint: undesirable_function_linter.
+  old <- useTimingLibraries() # nolint: object_usage_linter.
   on.exit(.libPaths(old)) # nolint: undesirable_function_linter.
-  # nolint next: undesirable_function_linter.
-  .libPaths(c(
-    Sys.getenv("NPG_LIB"), old, Sys.getenv("CMP_LIB"),
-    R.home("library")
-  ))
   p <- readComparisonPedigree(file.path("..", "data", "samplePed.csv"))
   for (k in timingCases()) {
     value <- k$call(k$prepare(p))

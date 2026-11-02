@@ -14,16 +14,14 @@ args <- commandArgs(trailingOnly = TRUE)
 if (length(args) != 2L) stop("usage: timeOne.R <case id> <pedigree name>")
 here <- file.path("tools", "pedigreeComparison")
 # nolint start: undesirable_function_linter.
-.libPaths(c(
-  Sys.getenv("NPG_LIB"), .libPaths(), Sys.getenv("CMP_LIB"),
-  R.home("library")
-))
 source(file.path(here, "comparisonFormats.R"))
-source(file.path(here, "timingCases.R"))
+source(file.path(here, "timingHarness.R"))
 source(file.path("tools", "perf", "harness.R"))
+source(file.path(here, "timingCases.R"))
 # nolint end
 ## The helpers come from the files sourced above, which lintr cannot see.
 # nolint start: object_usage_linter.
+useTimingLibraries()
 case <- Find(function(k) identical(k$id, args[[1L]]), timingCases())
 if (is.null(case)) stop("no timing case '", args[[1L]], "'")
 p <- readComparisonPedigree(file.path(here, "data", paste0(args[[2L]], ".csv")))

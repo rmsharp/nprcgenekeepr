@@ -6,30 +6,28 @@
 ## makekinship()) is part of the timed call; a pedigree object that shrinking
 ## and unrelated sets take is built in prepare(), because building it is its
 ## own row. Each case names only its own package, so that a child process
-## loads only that one. Needs comparisonFormats.R sourced first; the tests are
-## in tests/test_timingHarness.R.
+## loads only that one. Needs comparisonFormats.R and tools/perf/harness.R
+## (withSeed()) sourced first; the tests are in tests/test_timingHarness.R.
 
 ## The inputs shared by every case: the pedigree, a seeded 30% available and
 ## 10% affected (as runAgreement.R's rhesus375 run), and 5 seeded probands
-## with a known sire. The caller's random state is put back.
+## with a known sire. withSeed() puts the caller's random state back.
+# nolint start: object_usage_linter.
 timingInputs <- function(p) {
-  env <- globalenv()
-  had <- exists(".Random.seed", envir = env, inherits = FALSE)
-  old <- if (had) get(".Random.seed", envir = env, inherits = FALSE)
-  on.exit(if (had) {
-    # nolint next: object_name_linter.
-    assign(".Random.seed", old, envir = env)
-  } else {
-    rm(".Random.seed", envir = env)
-  })
-  set.seed(42L)
-  avail <- as.integer(stats::runif(nrow(p)) < 0.3)
-  affected <- as.integer(stats::runif(nrow(p)) < 0.1)
-  set.seed(7L)
+  draws <- withSeed(42L, list(
+    avail = as.integer(stats::runif(nrow(p)) < 0.3),
+    affected = as.integer(stats::runif(nrow(p)) < 0.1)
+  ))
   withSire <- p$id[!is.na(p$sire)]
-  probands <- if (length(withSire) > 5L) sample(withSire, 5L) else withSire
-  list(p = p, avail = avail, affected = affected, probands = probands)
+  probands <- withSeed(7L, {
+    if (length(withSire) > 5L) sample(withSire, 5L) else withSire
+  })
+  list(
+    p = p, avail = draws$avail, affected = draws$affected,
+    probands = probands
+  )
 }
+# nolint end
 
 timingCase <- function(id, computation, package, prepare, call) {
   list(
