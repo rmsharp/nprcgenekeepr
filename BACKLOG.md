@@ -10,7 +10,9 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       https://cran.r-project.org/web/checks/check_results_nprcgenekeepr.html. Read at S1119
       (page of 2026-11-02 17:53 CET): 6 of 13 flavors on 3.0.0, all OK (both fedora, the four
       macOS); still on 2.0.0: both debian, the three windows, r-patched-linux, r-release-linux.
-      No additional-issues section. The linux-arm64 job checked 3.0.0, `Status: OK`, and dropped
+      No additional-issues section. S1120 re-read it at 18:31 CET: the same page, unchanged.
+      The package page then offered 3.0.0 binaries for macOS but 2.0.0 for all three Windows
+      builds, so Windows users still install 2.0.0 (a point for the outreach send date). The linux-arm64 job checked 3.0.0, `Status: OK`, and dropped
       the 2.0.0 flag (r-devel/linux-arm64-checks run 41396547710), but without the read fix's
       tests (next item). noSuggests (https://www.stats.ox.ac.uk/pub/bdr/noSuggests/) lists no
       problem for the package; whether it has checked 3.0.0 is unknown. A paper should not cite a
