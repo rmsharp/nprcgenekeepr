@@ -99,31 +99,23 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1121 Did
-**Deliverable:** plan the kinship2-like standalone pedigree package, plan document in `docs/planning/`, no code (IN PROGRESS; Mark's pick). **Ledger:** `CHANGELOG: pending`.
+**Deliverable: plan for the kinship2-like standalone pedigree package** (Mark's pick, picker option 1; planning session, no code, no TDD phase).
+Claim `03591fa1d`, plan `0c5de175c`: `docs/planning/standalone-pedigree-package-plan.md` (17 phases; 1-4 here, 5 on in a new repository); `BACKLOG.md:61` points to it.
+**Rulings (Mark, plan section 2):** R4 start with an in-depth comparison; R5 with kinship2, Pedixplorer and ggpedigree; R6 including timing, memory and capacity;
+R7 input style picked after it, with prototypes; R8 copy the code, nprcgenekeepr unchanged; R9 `qcStudbook()`/`groupAddAssign()` stay here, small new versions instead.
+**Measured (plan section 3):** 18 seeds reach 94 functions (25 exported, 4,162 body lines, 37 files); 43 test files (15,292 lines) move, 4 Diagram-tab app tests stay.
+**Found:** Pedixplorer 1.8.0 (Bioconductor, kinship2's authors, Shiny + plotly) was unknown to S667/S741; `drawPedigreeDiagram()` (S1030) already is S742's renderer. Learning 1086.
+**Handoff evaluation of S1120: 8/10.** Helped: "Next" named this item and its line; the ratchet citation was exact. Missing: the item's scope text still called the
+renderer new work (stale since S1030; kept by the S1108 cut). Nothing in S1120's own claims was wrong.
+**Self: 7/10.** + inventory measured by script; Pedixplorer and the shipped renderer found; three wrong counts caught before the commit; one scope box, four picks.
+- repeated the zsh `$p` split gotcha; counted over 123 files before defining the 43; a legacy `[BL]` tag in the claim entry (fixed pre-commit); `/effort max` never set.
+**Gotchas:** install comparators into a scratch library, never renv (plan Phase 1 step 1); Pedixplorer needs `BiocManager` and R >= 4.4; `BACKLOG.md:113`'s #138 cap cite
+is `R/modPedigree.R:454,466`, not `:453,465`; the closure script is the plan's Appendix A; kinship2 is GPL and nprcgenekeepr MIT (plan section 1.3, Mark at Phase 4).
+**Next:** plan Phase 1 (computation comparison with timing, memory, capacity; estimate 1-2 sessions), or CRAN's page from about 2026-11-04 (`BACKLOG.md:8`).
 
-### What Session 1120 Did
-**Deliverable: CRAN's check page re-read for 3.0.0** (Mark's pick, picker option 1, two days before the item's READY date; read and report, no code, no TDD phase).
-Claim `0adfe27e8`, report `15e899435`. `BACKLOG.md` and the notes only. Not pushed (33 local commits after close-out).
-**Found:** read at 17:31 UTC (18:31 CET), the page still says "Last updated on 2026-11-02 17:53:53 CET", the page S1119 read: 6 of 13 flavors on 3.0.0,
-all OK (both fedora, the four macOS); 7 on 2.0.0 (both debian, the three windows, r-patched-linux, r-release-linux); no additional-issues section.
-noSuggests has no entry for the package. New: the package page (3.0.0, published 2026-11-01) offers 3.0.0 binaries for the four macOS builds but
-2.0.0 for all three Windows builds (r-devel, r-release, r-oldrel), so Windows users installing binaries still get 2.0.0. Learning 1085.
-**Recorded:** both facts in the CRAN item (`BACKLOG.md:8`), which stays open for the 7 flavors; the binaries are noted as a point for the outreach send date.
-**Verified:** grep of every test naming `BACKLOG.md` outside comments: only `test_docsAuditLooseEnds.R` (10 blocks, 53 checks) and
-`test_docsAuditSixRulings.R` (4, 15) read its text, 0 failed; the other hits only check the file exists or match its path. No `.R` file, so no lint.
-**Phase 0 checks:** ledgers reconciled with no gap; S1119's ratchet citation matches the results file; upstream `starter-kit/close_out_report.py` unchanged
-since 2026-10-07, so the held-back sync (`BACKLOG.md:102`) stays BLOCKED. CI: last 10 `master` runs all success.
-**Handoff evaluation of S1119: 8/10.** Helped: the exact page stamp (17:53:53 CET), so one comparison showed the page had not moved; the noSuggests URL;
-the flavor list. Missing: the package page's binary rows (Windows still 2.0.0), which matter to the outreach item. Nothing found wrong.
-**Self: 8/10.** + compared the page stamp with S1119's before reporting; read noSuggests and the package page too; grepped all `BACKLOG.md` readers before
-choosing which tests to run. - the read added one fact; the picker's option text said a same-day re-read would probably show the same, which held.
-**Gotchas:** the check page's "Last updated" stamp is the first thing to compare: the same stamp means nothing can have changed. The package page
-(https://cran.r-project.org/package=nprcgenekeepr) answers 303 to curl without `-L`. Its binary rows lag separately from the check flavors.
-**Next:** read CRAN's page again from about 2026-11-04 for the 7 flavors and the Windows binaries (`BACKLOG.md:8`). Until then the kinship2-like
-package's planning session (`BACKLOG.md:61`) or #138 scoping (`BACKLOG.md:113`). The slow-list item (`BACKLOG.md:21`) rides with the next release, Mark's call.
-Mark: centers, outreach drafts (Windows binaries still 2.0.0 as of 2026-11-02).
-
-### Sessions 947-1119 (condensed S950 to S1120; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1120 (condensed S950 to S1121; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1120 (CRAN's check page re-read, unchanged; Windows binaries still 2.0.0; Learning 1085; hashes in `CHANGELOG.md`). **Gotchas kept:** compare the page's
+"Last updated" stamp first; the package page answers 303 to curl without `-L`; its binary rows lag separately from the check flavors.
 S1119 (CRAN's check page read for 3.0.0; the linux-arm64 OK left out the read fix's tests; Learning 1084; hashes in `CHANGELOG.md`). **Gotchas kept:**
 linux-arm64-checks keeps only flagged packages, so no folder means OK: find runs with `gh run list -R r-devel/linux-arm64-checks --created <dates>`;
 a passing check log prints no test counts.
@@ -238,35 +230,21 @@ scenarios x 3 at `c4fb07453` against Phase 0 (the example's analysis 3.28 to 0.2
 696.6 to 516.0 MB); NEWS "Speed and Memory"; gates `reportGV` 0.3 s, relationships 0.1 s, backfill 1.3 s; `helper-perfReference.R` kept, D2
 plain R; four leftovers filed (`BACKLOG.md:270`, `:280`, `:287`, `:294`). (Learning 1032) **Gotchas kept:** at load 8 to 22 the harness reads up to 10% slow; old code runs from `git worktree add --detach
 <scratch>/pre <sha>` with today's `tools/perf/` copied in.
-S1062-S1065 (the campaign's Phases 8-10; strict TDD where code changed; evaluations 8-9/10, self 8/10; Learnings 1028-1031; hashes in
-`CHANGELOG.md`): S1062 the app's memory design (`docs/planning/app-kinship-memory-design.md`, D5 ruled (c)); S1063 Breeding Groups,
-Genetic Diversity and Mate Pair ask `kinshipFor(ids)` (`R/appServer.R:382`, `R/kinshipForAnimals.R:40`; upload + QC 685.1 to 520.8 MB);
-S1064 Summary Statistics and Marker Genetics too (`kinshipFromSources()`, `R/kinshipFromSources.R`); S1065 Build Earlier Snapshots 9.42
-to 1.08 s, `gvaConvergence()` 4.73 to 0.84 s, the cost line `describeBackfillCost()` (`R/modSnapshotTrends.R:458,471`). **Gotchas
-kept:** a fresh-process time and a warm in-process time differ by about 0.4 s; `testServer()` draws every output on a flush; grep for
-`deparse(<fn>)` checks before moving code; take app-session runs only while nothing edits `R/`; a scratch `app.R` with `load_all()` and
-`trace(where = asNamespace("nprcgenekeepr"))` logs every `kinship()` call and its caller; Mate Pair's "All alive" is `is.na(exit)`
+S1062-S1065 (the performance campaign's Phases 8-10; Learnings 1028-1031; hashes in `CHANGELOG.md`): the app's memory design; the tabs ask `kinshipFor(ids)`
+(`R/kinshipForAnimals.R`) and `kinshipFromSources()`; Build Earlier Snapshots 9.42 to 1.08 s. **Gotchas kept:** a fresh-process time and a warm in-process time differ
+by about 0.4 s; `testServer()` draws every output on a flush; grep for `deparse(<fn>)` checks before moving code; take app-session runs only while nothing edits `R/`; a
+scratch `app.R` with `load_all()` and `trace(where = asNamespace("nprcgenekeepr"))` logs every `kinship()` call and its caller; Mate Pair's "All alive" is `is.na(exit)`
 (1,704 example animals), not `isLivingAnimal()` (332).
-S1056-S1061 (strict TDD each; evaluations 8-9/10, self 7-8/10; Learnings 1022-1027; hashes in `CHANGELOG.md`): S1061, the red
-`windows-latest` leg fixed (`normalizePath(winslash = "/")`, `tests/testthat/helper-archivePointers.R:54,64`; RED was the red run);
-S1060, the diagram's solver hands constraints to `quadprog::solve.QP.compact()` (`R/makePedigreeDiagramData.R`; 13.17 to 4.70 s, the
-same positions); S1059, kinship memory (`kinMatrix2LongForm()` 979.0 to 312.5 MB, `kinship()` 569.8 to 455.6 MB); S1058, founder
-statistics built once per `reportGV()` (`R/founderStatistics.R`; calcFEFG 1.19 to 0.09 s); S1057, ruling D7: Breeding Groups keeps 10
-trials; S1056, groups filled from a candidates x groups table (`R/fillGroupMembers.R`; 1,000 trials 23.0 to 5.6 s). **Gotchas kept:**
-`test_file(env = e)` finds a stand-in put in `e` before base's; `gh api --allow-escape-sequences
-repos/rmsharp/nprcgenekeepr/actions/jobs/<id>/logs` serves a finished job's log before the run ends; pin the RNG kinds in seeded test
-inputs; measure a budget with the test's own procedure (one unmeasured run, then the median of 3); run nothing else while
-`quality_ratchet.py --run` times gates; probe each argument with NULL, a list, a data frame, numbers, text, logical, a factor and a
-Date before RED.
-S1050-S1055 (the campaign's plan, rulings and Phases 0-3; strict TDD where code changed; evaluations 8-9/10, self 7-8/10; Learnings
-1016-1021; hashes in `CHANGELOG.md`): S1050 the plan (`docs/planning/performance-memory-campaign-plan.md`: baselines, H1-H10, 12 phases,
-D1-D8); S1051 D1-D4 ruled as recommended (exact numbers for the same seed, plain R, the 18 exports unchanged, opt-in budget tests plus
-ratchet gates); S1052 the harness (`Rscript tools/perf/run.R <scenario>` prints `SECONDS=` and `PEAK_MB=`) and
-`docs/audits/PERF_BASELINE_2026-10-24.md`; S1053 genome uniqueness (`R/rareAlleleCounts.R`, `reportGV()` 3.28 to 0.60 s); S1054 the gene
-drop (`geneDropPlan()`, peak 148.5 to 65.1 MB); S1055 the relationship table (`relationClasses()`, 300 animals 6.28 to 0.08 s). **Gotchas
-kept:** frozen copies live in `helper-perfReference.R` and shared inputs in `helper-perfCampaign.R`; budget tests need `NPRC_RUN_PERF=true`;
-`lint_package()` never reads `tools/`; R 4.6's `gc()` has a "limit (Mb)" column (find "max used" by name); `test_file()` changes the
-working directory; to find the tests an edit can reach, drop `#` lines from `git grep -n '<file>' -- tests/testthat` and open each hit.
+S1056-S1061 (Learnings 1022-1027; hashes in `CHANGELOG.md`): the red `windows-latest` leg (S1061); the diagram's solver on `quadprog::solve.QP.compact()` (S1060);
+kinship memory (S1059); founder statistics once per `reportGV()` (S1058); ruling D7 (S1057); groups filled from a candidates x groups table (S1056). **Gotchas kept:**
+`test_file(env = e)` finds a stand-in put in `e` before base's; `gh api --allow-escape-sequences repos/rmsharp/nprcgenekeepr/actions/jobs/<id>/logs` serves a finished
+job's log before the run ends; pin the RNG kinds in seeded test inputs; measure a budget with the test's own procedure (one unmeasured run, then the median of 3); run
+nothing else while `quality_ratchet.py --run` times gates; probe each argument with NULL, a list, a data frame, numbers, text, logical, a factor and a Date before RED.
+S1050-S1055 (the campaign's plan, rulings and Phases 0-3; Learnings 1016-1021; hashes in `CHANGELOG.md`): the plan
+(`docs/planning/performance-memory-campaign-plan.md`); the harness (`Rscript tools/perf/run.R <scenario>` prints `SECONDS=` and `PEAK_MB=`); genome uniqueness, the gene
+drop and the relationship table made fast. **Gotchas kept:** frozen copies live in `helper-perfReference.R` and shared inputs in `helper-perfCampaign.R`; budget tests
+need `NPRC_RUN_PERF=true`; `lint_package()` never reads `tools/`; R 4.6's `gc()` has a "limit (Mb)" column (find "max used" by name); `test_file()` changes the working
+directory; to find the tests an edit can reach, drop `#` lines from `git grep -n '<file>' -- tests/testthat` and open each hit.
 S1049: the trend chart drops a blank metric value without a console warning (`na.rm = TRUE`, `R/plotSnapshotTrends.R:125,131,134`) and three
 tests pin the panel notice's 200-character cut (`R/modSnapshotTrends.R:427`); strict TDD (Learning 1015). **Gotchas kept:** wrap the whole `testServer()` call to catch a warning raised while a plot renders; a "draws
 quietly" test must draw (`plotGrob()`).
