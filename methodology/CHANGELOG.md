@@ -32,6 +32,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 Losslessness is proved by [`methodology/archive/CHANGELOG-through-2026-10-27.md.verify.sh`](archive/CHANGELOG-through-2026-10-27.md.verify.sh), which re-derives L1/L2/L3 from git; run it rather
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
+### 2026-11-02 · [ad hoc] S1122 claim (in progress): standalone pedigree package plan Phase 1, the computation comparison with kinship2, Pedixplorer and ggpedigree, including timing, memory and capacity (Mark's pick, picker option 1).
+
 ### 2026-11-02 · [ad hoc] S1121 DONE: plan for the kinship2-like standalone pedigree package (Mark's pick; claim `03591fa1d`, plan `0c5de175c`): `docs/planning/standalone-pedigree-package-plan.md`, 17 phases, Phase 1 next. Mark's rulings this session: start with an in-depth comparison with kinship2, Pedixplorer and ggpedigree, including timing, memory and capacity; input style picked after it; copy the code, nprcgenekeepr unchanged; `qcStudbook()` and `groupAddAssign()` stay here. Measured: 94 functions (25 exported, 37 files) and 43 test files would move. Found: Pedixplorer (Bioconductor) and that `drawPedigreeDiagram()` already is the renderer S742 asked for. `BACKLOG.md`: the item points to the plan. Learning 1086. Not pushed.
 
 ### 2026-11-02 · [ad hoc] S1121 claim (in progress): plan the kinship2-like standalone pedigree package (planning session, plan document in `docs/planning/`, no code; Mark's pick, picker option 1).

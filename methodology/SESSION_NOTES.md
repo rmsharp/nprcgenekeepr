@@ -98,6 +98,9 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1122 Did
+**Deliverable:** standalone pedigree package plan Phase 1, the computation comparison with kinship2, Pedixplorer and ggpedigree (timing, memory, capacity), `docs/research/pedigree-package-comparison-2026-11.md` Part A, scripts in `tools/pedigreeComparison/` (IN PROGRESS; Mark's pick). **Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1121 Did
 **Deliverable: plan for the kinship2-like standalone pedigree package** (Mark's pick, picker option 1; planning session, no code, no TDD phase).
 Claim `03591fa1d`, plan `0c5de175c`: `docs/planning/standalone-pedigree-package-plan.md` (17 phases; 1-4 here, 5 on in a new repository); `BACKLOG.md:61` points to it.
