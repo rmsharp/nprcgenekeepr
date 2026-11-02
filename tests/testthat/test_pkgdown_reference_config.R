@@ -22,7 +22,10 @@ no_pkgdown_yml_msg <- "_pkgdown.yml absent; guard not applicable"
 .pkgdownConfigCache <- new.env(parent = emptyenv())
 skip_if_no_quarto <- function() {
   skip_if_not_installed("quarto")
-  skip_if(is.null(quarto::quarto_path()), "The Quarto program is not installed")
+  ## The two places the quarto package itself looks. Calling its quarto_path()
+  ## instead would have R CMD check ask for quarto in DESCRIPTION's Suggests.
+  skip_if(!nzchar(Sys.getenv("QUARTO_PATH")) && !nzchar(Sys.which("quarto")),
+          "The Quarto program is not installed")
 }
 getPkgdownConfig <- function() {
   skip_if_no_quarto()
@@ -54,15 +57,30 @@ test_that("getPkgdownConfig() skips when the Quarto program is missing", {
   skip_if_not(file.exists(pkgdown_yml), no_pkgdown_yml_msg)
   skip_if_not_installed("pkgdown")
   skip_if_not_installed("quarto")
-  local_mocked_bindings(quarto_path = function(...) NULL, .package = "quarto")
+  withr::local_envvar(QUARTO_PATH = NA, PATH = "")
 
   expect_condition(getPkgdownConfig(), class = "skip")
 })
 
 test_that("skip_if_no_quarto() does not skip when package and program exist", {
   skip_if_not_installed("quarto")
-  local_mocked_bindings(quarto_path = function(...) "/path/to/quarto",
-                        .package = "quarto")
+  withr::local_envvar(QUARTO_PATH = "/path/to/quarto", PATH = "")
+
+  outcome <- tryCatch({
+    skip_if_no_quarto()
+    "ran"
+  }, skip = function(s) "skipped")
+  expect_identical(outcome, "ran")
+})
+
+test_that("skip_if_no_quarto() finds a Quarto program on the PATH alone", {
+  skip_if_not_installed("quarto")
+  skip_on_os("windows") ## Sys.which() there wants an .exe, not a stand-in file
+  programDir <- withr::local_tempdir()
+  program <- file.path(programDir, "quarto")
+  file.create(program)
+  Sys.chmod(program, "755")
+  withr::local_envvar(QUARTO_PATH = NA, PATH = programDir)
 
   outcome <- tryCatch({
     skip_if_no_quarto()
