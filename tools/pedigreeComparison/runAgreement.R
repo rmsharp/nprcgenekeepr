@@ -211,6 +211,12 @@ compareVectors <- function(pedName, p, label, fns, transform = identity) {
 depthFns <- list(
   kinship2 = function(p) kinship2::kindepth(p$id, p$sire, p$dam),
   Pedixplorer = function(p) Pedixplorer::kindepth(p$id, p$sire, p$dam),
+  ## BGmisc counts founders as generation 1; the others count them as 0.
+  BGmisc = function(p) {
+    v <- BGmisc::ped2gen(bgIds(p), verbose = FALSE)
+    if (!is.null(names(v))) v <- v[as.character(seq_along(p$id))]
+    as.integer(v) - 1L
+  },
   nprcgenekeepr = function(p) nprcgenekeepr::findGeneration(p$id, p$sire, p$dam)
 )
 familyFns <- list(
