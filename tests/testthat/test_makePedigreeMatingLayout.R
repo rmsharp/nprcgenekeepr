@@ -845,6 +845,9 @@ test_that(
 ## inst/ ever passed orderBySex, so removing the now-dead parameter
 ## (rather than keeping it as a silently inert no-op) is the honest
 ## choice -- owner-directed via AskUserQuestion. See NEWS.Rmd.
+test_that("makePedigreeMatingLayout() has no orderBySex argument", {
+  expect_false("orderBySex" %in% names(formals(makePedigreeMatingLayout)))
+})
 
 ## ---- Issue #133 -- affected/phenotype/genotype status encoding (D1-D8,
 ## docs/planning/issue133-affected-status-pedigree-diagram-plan.md) --------

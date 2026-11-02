@@ -527,6 +527,9 @@ test_that(".resolveEdgeNodeCollisions selects arc-verified roundness for
   ## 587 -> 149 on the S715 probe; the census re-run at close-out is the
   ## standing record). Re-measured live, never hand-derived.
   expect_equal(nrow(curvedResiduals), 72L)
+  ## Issue #160: the same-row repair leaves no uncorrected straight edge on this
+  ## fixture, only the curved connectors disclosed above.
+  expect_equal(sum(result$residuals$kind == "straight-residual"), 0L)
 
   ## Every pre-existing node's x/y is byte-identical.
   before <- waypoints$nodes[, c("id", "x", "y")]
