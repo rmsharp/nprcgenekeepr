@@ -44,13 +44,12 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       as the agenda; then decide which package changes follow and file each as its own item.
       Research base: `docs/research/labkey-integration-options-2026-06-19.md`.
 
-- [ ] **Build a kinship2-similar standalone pedigree package from this repository's code —
-      committed, deferred** (disposition S742, 2026-09-20; BLOCKED -- prep steps ALL DONE
-      (S744-S746, `CHANGELOG.md`); the remaining blocker is the S738 revisit conditions
-      only, scoping doc §6: engine churn calms + an accepted CRAN release; Effort L, its own
-      planning session first when unblocked) -- gap analysis:
+- [ ] **Build a kinship2-similar standalone pedigree package from this repository's code**
+      (disposition S742, 2026-09-20; READY -- the owner lifted the delay at S1117, 2026-11-02,
+      prep steps ALL DONE (S744-S746, `CHANGELOG.md`), so scoping doc §6's S738 revisit
+      conditions no longer hold it; Effort L, its own planning session first) -- gap analysis:
       `docs/research/kinship2-feature-gap-analysis-2026-09-20.md`.
-      **The package WILL be built; only the timing is deferred ("gates stand").
+      **The package WILL be built.
       Purpose (owner-stated): a standalone near-equivalent of kinship2 carrying
       nprcgenekeepr's enhanced features — particularly the pedigree drawing, annotation
       ability, and interactivity; nprcgenekeepr may eventually consume it, but that is NOT
@@ -65,7 +64,7 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       real engine-surface design); OUT — block-sparse `makekinship` (dense whole-colony
       matrices are current practice); API shape (data-frame-as-is vs kinship2-compat layer)
       DELIBERATELY OPEN — decide at plan time with a prototype in hand.
-      When unblocked, the pickup is a planning session (package boundary/plan doc in
+      The pickup is a planning session (package boundary/plan doc in
       `docs/planning/`, evidence-based inventory).
 
 - [ ] **`BACKLOG.md`'s own ledger-size housekeeping -- editorial compression, not a
