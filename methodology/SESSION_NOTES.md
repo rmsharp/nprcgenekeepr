@@ -99,24 +99,29 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1128 Did
-**Deliverable:** standalone pedigree package plan Phase 4: API contract, name, license, repository (IN PROGRESS; Mark's pick, option 1).
-**Ledger:** `CHANGELOG: pending`.
+**Deliverable: pedigree package plan Phase 4 DONE** (Mark's pick, option 1): `docs/planning/pedkindraw-api-contract.md`.
+Claim `8c7805f63`; contract `32c85f6c9`; plan and BACKLOG `ddd8c929d`. Learning 1093. https://github.com/rmsharp/pedkindraw: public, empty.
+**Mark's rulings:** R10 name pedkindraw (his own; free on CRAN incl. archived names, Bioconductor, GitHub); R12 public repository, Claude created it;
+R13 no file readers (32 packages, not 47); R11 the kinship2/Therneau-derived parts are rewritten from the published methods; license open
+(fallback: copy under GPL (>= 2), or ask the authors first).
+**Found (contract section 3):** `kinship()`'s base is Therneau's 2003 `kinship.s` (CRAN package `kinship` 1.1.3, GPL (>= 2)), not kinship2;
+its X and MZ blocks are copied from kinship2; `shrinkPedigree()`, the layout solver's terms 1-2 and one mate-pair step re-express kinship2.
+Mark: kinship2 code under MIT "is not appropriate"; new top `BACKLOG.md` item (DECISION NEEDED) for nprcgenekeepr's own license.
+**Handoff evaluation of S1127: 9/10.** Helped: next_steps named the plan line and doc section 11.2; its gotchas named the two BACKLOG readers.
+Missing: nothing in its scope. The plan's §1.3 port list (S1121) missed the 2003 base and the layout solver. Its "(10, 4)" counted test blocks.
+**Self: 8/10.** + every attribution read against two CRAN tarballs; contract claims checked before commit (four corrected); name checked incl. archive.
+- the first license box leaned on the plan's port list and Mark asked for investigation; "call kinship2 instead" came from Mark, not Claude.
+- three calls lost to slips: an empty-default `formals()` bug, zsh not splitting a `$list`, a scratch path one folder too high.
+**Gotchas:** zsh does not split an unquoted `$list` (run the loop in `bash -c`). References: CRAN tarballs `kinship2_1.9.6.2` and
+`Archive/kinship/kinship_1.1.3`. `test_docsAuditLooseEnds.R` and `test_docsAuditSixRulings.R` read BACKLOG.md (0 failed; 53 and 15 expectations).
+Ratchet 10/12 at `ddd8c929d`: two timing gates failed with the Mac loaded by another project (30.6% idle after the run); re-run when quiet.
+`32c85f6c9`'s message says "11 new exports": the contract has 9 new plus 2 S3 methods, 31 exports in all.
+**Next:** plan Phase 5 runs from a clone of `rmsharp/pedkindraw` (its own ledgers) and starts with Mark's License line (R11 left it open). Here:
+the new top item, nprcgenekeepr's license (a scoping session). Before Phase 8 Mark confirms whether R11 covers the layout solver (contract §10).
 
-### What Session 1127 Did
-**Deliverable: CRAN's check page read for 3.0.0** (Mark's pick, option 1); the `BACKLOG.md` item updated and left open.
-Claim `9374a649c`; BACKLOG `b7fdfe40b`. Learning 1092. Read a day before the item's READY date of about 2026-11-04.
-**Found (page of 2026-11-03 22:58 CET):** 8 of 13 flavors on 3.0.0, all OK; both debian moved since S1120. Still on 2.0.0: the three windows,
-r-patched-linux, r-release-linux. No additional issues. Package page: 3.0.0, published 2026-11-01; Windows binaries still 2.0.0. noSuggests lists nothing.
-**Handoff evaluation of S1126: 9/10.** Helped: next_steps named `BACKLOG.md:8`; the condensed S1120 gotchas (read "Last updated" first, `curl -L`).
-Missing: the close-out commit's "tests reading BACKLOG.md (10, 4)" did not name the two files; a grep found them. Nothing in its claims was wrong.
-**Self: 9/10.** + every figure from the fetched page; the item's snapshot replaced, not added to; only the two tests that read the file run.
-- one call lost to zsh globbing an unquoted `--include=*.R`.
-**Gotchas:** the tests that read `BACKLOG.md`'s text are `test_docsAuditLooseEnds.R` (10) and `test_docsAuditSixRulings.R` (4);
-the perfBudget files only check that it exists. Three reads give CRAN's pickup order for 3.0.0 (Learning 1092): one release, not a rule.
-**Next:** the pedigree package's plan Phase 4 (`docs/planning/standalone-pedigree-package-plan.md:263`), S1126's next step, unchanged:
-API contract, name, license, repository; the converters' contract starts from doc section 11.2. Or re-read the check page (`BACKLOG.md:8`).
-
-### Sessions 947-1126 (condensed S950 to S1127; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1127 (condensed S950 to S1128; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1127 (CRAN check page for 3.0.0: 8 of 13 flavors on 3.0.0, all OK; Learning 1092; hashes in `CHANGELOG.md`). **Gotchas kept:** the package page
+answers 303 without `curl -L`; its Version and Published values sit in the next `<td>`; in zsh quote `--include='*.R'`.
 S1126 (plan Phase 3: input-style prototypes, Mark's ruling R7; Learning 1091; hashes in `CHANGELOG.md`). **Gotchas kept:** Pedixplorer renames
 `status`, `birth`, `affected` by default; its `fix_parents()` data-frame method errors (the vector form adds an all-NA `famid`; drop it);
 kinship2's `fixParents()` needs `pedigree(missid = "0")`.
