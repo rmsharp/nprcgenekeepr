@@ -231,6 +231,38 @@ test_that("a line drawn in pieces reads the same as one line", {
   expect_identical(parentsOf(links, "D"), "A,B")
 })
 
+## Pedixplorer's rhesus375 drawing (S1124): a branch line from the marriage
+## line to the sibship bar passes exactly through the corner of a box, and
+## was read as that animal's own line.
+test_that("a line that only grazes a box's corner is not cut there", {
+  d <- oneFamilyBoxes()
+  d$symbols <- rbind(d$symbols, sym("Z", 0.9, 1.32, boxW, boxH))
+  d$segments <- rbind(
+    d$segments[-2L, ],
+    seg(0.5, 1.1, 0.5, 1.2), # down from the marriage line's midpoint
+    seg(0.5, 1.2, 1.0, 1.75) # a branch through Z's lower left corner
+  )
+  links <- drawnParentLinks(d$symbols, d$segments)
+  expect_identical(parentsOf(links, "C"), "A,B")
+  expect_identical(parentsOf(links, "D"), "A,B")
+  expect_false("Z" %in% links$child)
+})
+
+## kinship2's smallPed drawing (S1124): A's marriage line to N runs through
+## J's box, so M reads as J and N's offspring.
+test_that("a line through the inside of a box is cut there", {
+  symbols <- rbind(
+    box("A", 0.0, 1.0), box("J", 1.0, 1.0), box("N", 2.0, 1.0),
+    box("M", 1.5, 2.0)
+  )
+  segments <- rbind(
+    seg(0.2, 1.1, 1.8, 1.1), # A's side to N's side, through J
+    seg(1.5, 1.1, 1.5, 2.0)
+  )
+  links <- drawnParentLinks(symbols, segments)
+  expect_identical(parentsOf(links, "M"), "J,N")
+})
+
 test_that("a drawing with no lines shows no parents", {
   d <- oneFamilyPoints()
   links <- drawnParentLinks(d$symbols, d$segments[0L, ])
@@ -313,6 +345,26 @@ test_that("an animal drawn twice is right only if no appearance is wrong", {
   expect_identical(statusOf(r, "C"), "wrong")
   expect_identical(r$drawn[r$id == "C"], "A,B | A,E")
   expect_identical(statusOf(r, "K"), "right")
+})
+
+## nprcgenekeepr's rhesus375 drawing (S1124): WCPXHD's lines to two mates
+## leave its symbol on top of each other, so its two families' lines join.
+test_that("true parents reached with other animals are 'plus others'", {
+  links <- data.frame(child = "C", parents = "A,B,E", stringsAsFactors = FALSE)
+  r <- compareDrawnLinks(links, ped, drawnIds = ped$id)
+  expect_identical(statusOf(r, "C"), "plus others")
+  expect_identical(r$drawn[r$id == "C"], "A,B,E")
+})
+
+test_that("'plus others' needs every appearance to reach the true parents", {
+  links <- data.frame(
+    child = c("C", "C", "K", "K"),
+    parents = c("A,B,E", "A,E", "A,B,E", "A,B"),
+    stringsAsFactors = FALSE
+  )
+  r <- compareDrawnLinks(links, ped, drawnIds = ped$id)
+  expect_identical(statusOf(r, "C"), "wrong")
+  expect_identical(statusOf(r, "K"), "plus others")
 })
 
 ## ---- featurePedigree() -----------------------------------------------------

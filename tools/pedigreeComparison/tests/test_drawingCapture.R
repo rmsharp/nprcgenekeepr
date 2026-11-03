@@ -109,6 +109,24 @@ for (package in names(captures)) {
   })
 }
 
+## samplePed's animal 113 has no parents, mates or offspring; ggpedigree
+## gave it an NA position (S1124), which emptied every line it drew.
+for (package in names(captures)) {
+  test_that(paste(package, "hands back only the animals it placed"), {
+    skipUnlessReady(package)
+    p <- completeParentage( # nolint: object_usage_linter.
+      readComparisonPedigree( # nolint: object_usage_linter.
+        file.path("..", "data", "samplePed.csv")
+      )
+    )
+    d <- capture(package, p)
+    expect_true(all(is.finite(d$symbols$x) & is.finite(d$symbols$y)))
+    links <- drawnParentLinks(d$symbols, d$segments, d$tol)
+    withParents <- intersect(d$symbols$id, p$id[!is.na(p$sire)])
+    expect_setequal(unique(links$child), withParents)
+  })
+}
+
 ## Pedixplorer::Pedigree() refuses an id with an underscore (S1124); the
 ## capture has to hand back the ids it was given.
 test_that("Pedixplorer hands back ids that contain an underscore", {
