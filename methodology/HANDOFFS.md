@@ -212,6 +212,13 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-10-30.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1125
+date: 2026-11-03
+status: pending
+active_task: Standalone pedigree package plan Phase 2, second session: layout time in R, Chrome render time and JS heap, the largest pedigree each package draws within 120 s, the largest still readable (Mark judges), and the closing paragraph (docs/research/pedigree-package-comparison-2026-11.md Part B; scripts in tools/pedigreeComparison/; Mark's pick).
+```
+
+```handoff
 session: S1124
 date: 2026-11-02
 status: complete

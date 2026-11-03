@@ -98,6 +98,9 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1125 Did
+**Deliverable:** pedigree package plan Phase 2, second session: drawing time, browser memory, capacity, closing answer (IN PROGRESS; Mark's pick, option 1). **Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1124 Did
 **Deliverable: pedigree package plan Phase 2, first session: pictures, feature table, line checks** (Mark's pick, option 1; his split). Doc section 8, findings 18-24.
 Claim `19d8f431c`; RED `365babe11`, GREEN `04fa14346`, REFACTOR `382f2a957`; fix cycles `5057baf23`/`9eebf9771`/`2120b8c36`, `8d9a3f067`/`96e3954b4`, `2ca4a4438`/`f87cd5055`;
