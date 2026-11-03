@@ -19,3 +19,10 @@
 "npg_widget","nprcgenekeepr","browser","synthetic_1000",1000,"ok","",15.459,0.837700000047684,16.2967000000477,298.1,153.1,973.03125,42.8576583862305,16.2665,3
 "npg_widget","nprcgenekeepr","browser","synthetic_2000",2000,"time","over 120 s after the call started",NA,NA,NA,NA,NA,NA,NA,NA,1
 "npg_widget","nprcgenekeepr","browser","rhesus375",375,"ok","",1.952,0.1495,2.10019999998808,120.2,152.2,438.328125,13.1307640075684,2.10869999998808,3
+"pdx_static_unaligned","Pedixplorer","static","synthetic_300",300,"ok","",1.199,NA,1.199,138.6,423.6,638.171875,NA,1.205,3
+"pdx_static_unaligned","Pedixplorer","static","synthetic_1000",1000,"ok","",16.034,NA,16.034,306.6,420.9,1078.5,NA,16.079,3
+"pdx_static_unaligned","Pedixplorer","static","synthetic_2000",2000,"time","over 120 s after the call started",NA,NA,NA,NA,NA,NA,NA,NA,1
+"pdx_static_unaligned","Pedixplorer","static","rhesus375",375,"ok","",3.458,NA,3.458,157,418,696.859375,NA,3.446,3
+"pdx_plotly_unaligned","Pedixplorer","browser","synthetic_300",300,"ok","",28.963,0.340199999988079,29.3113999999762,254.5,418,782.5,13.3579788208008,29.2773000000119,3
+"pdx_plotly_unaligned","Pedixplorer","browser","synthetic_1000",1000,"time","over 120 s after the call started",NA,NA,NA,NA,NA,NA,NA,NA,1
+"pdx_plotly_unaligned","Pedixplorer","browser","rhesus375",375,"ok","",34.546,0.372399999976158,34.9183999999762,258.8,419.1,856.609375,14.5351142883301,34.9091000000238,3
