@@ -32,6 +32,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 Losslessness is proved by [`methodology/archive/CHANGELOG-through-2026-10-27.md.verify.sh`](archive/CHANGELOG-through-2026-10-27.md.verify.sh), which re-derives L1/L2/L3 from git; run it rather
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
+### 2026-11-03 · [ad hoc] S1128 claim (in progress): standalone pedigree package plan Phase 4: the interface catalogue (every export of the new package with arguments, return and errors, in R7's style: data frames plus converters), the short checker and unrelated-set finder (R9), whether the file readers come along; Mark rules on the name, the license and who creates the repository (Mark's pick, picker option 1).
+
 ### 2026-11-03 · [ad hoc] S1127 DONE: CRAN's check page read for 3.0.0 (Mark's pick; claim `9374a649c`, BACKLOG `b7fdfe40b`): the page of 2026-11-03 22:58 CET, new since S1120: 8 of 13 flavors on 3.0.0, all OK (both debian moved); still on 2.0.0, all OK: the three windows, r-patched-linux, r-release-linux. No additional issues. Package page: 3.0.0, published 2026-11-01; Windows binaries still 2.0.0. noSuggests lists nothing. `BACKLOG.md`: the item now carries only this read and stays open. `test_docsAuditLooseEnds.R` and `test_docsAuditSixRulings.R` 0 failed; ratchet 12/12. Learning 1092. Not pushed.
 
 ### 2026-11-03 · [ad hoc] S1127 claim (in progress): read CRAN's check page for 3.0.0 (the 7 flavors still on 2.0.0 at S1119 and S1120) and record each flavor, any additional issues and the binary versions in the `BACKLOG.md` item (Mark's pick, picker option 1; a day before the item's READY date of about 2026-11-04).

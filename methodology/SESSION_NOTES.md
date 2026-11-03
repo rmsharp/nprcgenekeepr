@@ -98,6 +98,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1128 Did
+**Deliverable:** standalone pedigree package plan Phase 4: API contract, name, license, repository (IN PROGRESS; Mark's pick, option 1).
+**Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1127 Did
 **Deliverable: CRAN's check page read for 3.0.0** (Mark's pick, option 1); the `BACKLOG.md` item updated and left open.
 Claim `9374a649c`; BACKLOG `b7fdfe40b`. Learning 1092. Read a day before the item's READY date of about 2026-11-04.
