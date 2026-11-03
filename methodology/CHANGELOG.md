@@ -32,6 +32,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 Losslessness is proved by [`methodology/archive/CHANGELOG-through-2026-10-27.md.verify.sh`](archive/CHANGELOG-through-2026-10-27.md.verify.sh), which re-derives L1/L2/L3 from git; run it rather
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
+### 2026-11-03 · [ad hoc] S1125 DONE: standalone pedigree package plan Phase 2, second session; Phase 2 DONE (Mark's pick; claim `fd7c3d8ce`; RED `9ea836f93`, GREEN `17cf1f85f`, REFACTOR `5866d4ac4` `00fb27626` `c8704fefa`; runner `fcb8f0371`; cycle 2 `4530a544f` to `4d4ed82b4`; results `3d203c982`, `5970b1ce5`; doc `cf5a6bd7b`): `docs/research/pedigree-package-comparison-2026-11.md` sections 9-10, findings 25-29. Mark's rulings: sizes 300-3,000 plus rhesus375, R and browser within 120 s together, plotly in Chrome, Pedixplorer also with alignment off; readable: only nprcgenekeepr, to 1,000 zoomed. No package draws 2,000 within 120 s. Learning 1090. Not pushed.
+
 ### 2026-11-03 · [ad hoc] S1125 claim (in progress): standalone pedigree package plan Phase 2, second session: drawing time in R, Chrome render time and memory, drawing capacity and the closing answer (`docs/research/pedigree-package-comparison-2026-11.md` Part B; Mark's pick, picker option 1).
 
 ### 2026-11-02 · [ad hoc] S1124 addendum (Mark's request after close-out): a note in `docs/research/pedigree-package-comparison-2026-11.md` section 8.1 and the S1124 handoff that nprcgenekeepr's fitted rhesus375 picture shows no ids because vis.js skips labels under 5 pixels on screen (zoom 0.171, 2.4-pixel labels; smallPed 0.884, 12.4 pixels), so next session photographs it zoomed too before judging readability. Not pushed.

@@ -99,25 +99,25 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1125 Did
-**Deliverable:** pedigree package plan Phase 2, second session: drawing time, browser memory, capacity, closing answer (IN PROGRESS; Mark's pick, option 1). **Ledger:** `CHANGELOG: pending`.
+**Deliverable: pedigree package plan Phase 2, second session; Phase 2 DONE** (Mark's pick, option 1): drawing time, memory, capacity, readability, closing answer (doc sections 9-10).
+Claim `fd7c3d8ce`; RED `9ea836f93`, GREEN `17cf1f85f`, REFACTOR `5866d4ac4` `00fb27626` `c8704fefa`; runner `fcb8f0371`, results `3d203c982`;
+cycle 2 RED `4530a544f`, GREEN `472c3982c`, results `5970b1ce5`, REFACTOR `4d4ed82b4`; doc `cf5a6bd7b`. Learning 1090.
+**Mark's rulings:** sizes 300, 1,000, 2,000, 3,000 plus rhesus375; R and browser within 120 s together; plotly timed in Chrome; Pedixplorer also
+with `align_parents = FALSE`. Readability (his judgment): only nprcgenekeepr, to 1,000 zoomed in; kinship2, ggpedigree, Pedixplorer at no size.
+**Found:** no package draws 2,000 within 120 s (time is the layout in R; every browser part under 1 s); at 1,000 nprcgenekeepr 16.3 s, kinship2 12.9,
+ggpedigree 15.0; Pedixplorer refuses the synthetic colonies at its default alignment. Closing answer: what is left to offer is the drawing.
+**Handoff evaluation of S1124: 9/10.** Helped: the CMP_LIB reinstall, the 5-px label note (the zoom-1 pictures came from it), next_steps with the
+750/400 cite. Missing: its probe's Pedixplorer refusal did not note the warning's `align_parents = FALSE` advice. Nothing in its claims was wrong.
+**Self: 7/10.** + probes and a browser-hook check before RED; the zoom bug traced to a resize; a doc sentence checked before commit found the setting.
+- two wrong figures in option text (an extrapolation, one ungated probe); my grep hid the warning (a second cycle); a 146 vs 145 miscount; ratchet under load.
+**Gotchas:** new scratch libraries: `installComparators.R` into `CMP_LIB`, nprcgenekeepr from `git archive HEAD` into `NPG_LIB`; `runDrawingTiming.R --append
+<ids>` keeps other rows; chromote `screenshot(selector = "html")` re-fits visNetwork, use `Page$captureScreenshot()`; the JS heap is a moment reading.
+**Next:** Phase 3 (plan section 4): input-style prototypes (a)-(d) in the scratchpad, each drawing one pedigree and computing its kinship; Mark rules R7 from a
+per-option table of measured costs. Or CRAN's check page from 2026-11-04 (`BACKLOG.md:8`).
 
-### What Session 1124 Did
-**Deliverable: pedigree package plan Phase 2, first session: pictures, feature table, line checks** (Mark's pick, option 1; his split). Doc section 8, findings 18-24.
-Claim `19d8f431c`; RED `365babe11`, GREEN `04fa14346`, REFACTOR `382f2a957`; fix cycles `5057baf23`/`9eebf9771`/`2120b8c36`, `8d9a3f067`/`96e3954b4`, `2ca4a4438`/`f87cd5055`;
-runner `d5084eb5c`; doc `924bf9f6d`. **Mark's rulings:** this session = pictures, features, line checks (timing next); no pictures in git (folder git-ignored). Learning 1089.
-**Found:** nprcgenekeepr shows every child's true parents on all five pedigrees (rhesus375 248 right, 3 plus others, 0 wrong); kinship2, Pedixplorer, ggpedigree draw a
-sire's marriage line through a third animal (smallPed's M; rhesus375 19 and 30, each checked); ggpedigree draws 177 extra lines from founder NPYENA; Pedixplorer leaves out 18 animals.
-**Handoff evaluation of S1123: 9/10.** Helped: the reinstall gotcha (CMP_LIB), next_steps with plan lines and the 750/400 cap cite. Missing: nothing it could know (Pedixplorer's
-`Pedigree()` refuses "_" ids; Part A used its vector `kinship()`). Nothing in S1123's claims was wrong.
-**Self: 7/10.** + probes before the scope question; reader rules from measured geometry; every wrong row checked; fresh-shell recheck; five over-claims fixed before commit.
-- three misreads in the first reader (two extra fix cycles, six extra gates); a 5% threshold chosen from a toy case; the pictures question left out "none".
-**Gotchas:** reinstall `installComparators.R` into a new scratch `rlib`; run `runDrawing.R` to remake the git-ignored pictures; `drawPedixplorer()` maps "_" to "."; ggpedigree
-unknown sex is `NA` (no symbol); point symbols (ggpedigree, nprcgenekeepr) count only lines through the centre.
-nprcgenekeepr's fitted rhesus375 picture has no ids (vis.js hides labels under 5 px; zoom 0.171 gives 2.4 px), so photograph it zoomed too
-before judging readability (doc section 8.1; Mark's question after close-out).
-**Next:** Phase 2's second session (plan section 4): layout time in R, Chrome render time and JS heap, largest drawable within 120 s and largest readable (Mark judges), closing paragraph.
-
-### Sessions 947-1123 (condensed S950 to S1124; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1124 (condensed S950 to S1125; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1124 (plan Phase 2 first session: pictures, feature table, line checks; Learning 1089; hashes in `CHANGELOG.md`). **Gotchas kept:** `drawPedixplorer()`
+maps "_" to "."; ggpedigree unknown sex is `NA` (no symbol); nprcgenekeepr's fitted view hides labels under 5 px; `runDrawing.R` remakes its pictures.
 S1123 (plan Phase 1 timing, memory, capacity; Learning 1088; hashes in `CHANGELOG.md`). **Gotchas kept:** timing children need `NPG_LIB` (nprcgenekeepr from `git archive HEAD`)
 and `CMP_LIB`; gate runs on `top`'s idle share, not `uptime`; `results/timingMachine.txt` is git-ignored.
 S1122 (plan Phase 1 first session: function table, input checks, agreement; Learning 1087; hashes in `CHANGELOG.md`). **Gotchas kept:** under renv the comparators
@@ -293,24 +293,14 @@ HANDOFFS.md"; the plain run was refused with `SRF_RED`, 1.0638, 178,760 B regrow
 (Learning 997) **Gotchas kept:** the plain trim run is refused while the regrowth exceeds the last trim's drop; `--force` without `--write` is a
 free preview; trim only with the claim in git and commit the trim alone; the trimmer adds a `## 2026-10` heading and its own entry at the top of `CHANGELOG.md`, so the DONE entry goes
 above it; the ratchet gate builds from `git archive HEAD` and its results file is gitignored.
-S1030: a script draws the Diagram tab's picture: `drawPedigreeDiagram(layout, edgeStyle, onClick)` is exported (`R/drawPedigreeDiagram.R:46`) and the app's render is one
-call to it (`R/modPedigree.R:715-727`); owner ruling at the scope question, the recommended option ("One function draws it all"); both walkthrough chunks are one call
-(`vignettes/a2interactive.Rmd:485,549`) and the "exactly" claims name the function (`vignettes/articles/pedigree-diagram.qmd:29,232,319,328`). Strict TDD; claim
-`e1c01d48f`, RED `591948908`, GREEN `73f1db9fd` `86ca8236e`, docs `b27a7fb8a`, mutation pin `ceecff912` (17 of 17), REFACTOR `91e115310`, E2E qualification `db78025b3`;
-evaluation of S1029 8/10, self 7/10 (Learning 996). **Gotchas kept:** an E2E-tier file calls exports as `nprcgenekeepr::f()` (`test_e2e_package_qualification.R`: the nightly
-job does not attach the package); read a list element whose name starts a longer sibling's with `[[ ]]`; `visExport()` keeps ".png" in `x$export$name`; a page saved with
-`htmlwidgets::saveWidget()` is 960 px wide (take pictures at 1,400); never pipe a long `Rscript` into `head`.
+S1030 (`drawPedigreeDiagram()` exported, the app's render one call to it; Learning 996; condensed S1125, hashes in `CHANGELOG.md`). **Gotchas kept:** an
+E2E-tier file calls exports as `nprcgenekeepr::f()`; `visExport()` keeps ".png" in `x$export$name`; a saved widget page is 960 px wide; never pipe a long `Rscript` into `head`.
 S1028-S1029 (strict TDD; Learnings 994-995; condensed S1108, hashes in `CHANGELOG.md`): S1029, the Diagram tab draws up to four affected conditions per animal (`R/affectedConditions.R`); S1028, a slash through
 an animal whose `status` reads DECEASED and no other (`R/deceasedSlash.R:28`). **Gotchas kept:** QC rewrites a header first (`affected_2` is `affected2`) and turns sex `H`, `X` and `O` into `U`; a pixel test of a painted
 shape needs a probe outside the outline and one on each boundary; a harness must print `ANCHOR PROBLEM` and stop; the app's own script paints sections and slash, so `visNetwork()` alone draws neither; a legend row takes
 2 x size + 25 world units, and the legend is `HTMLWidgets.find(...).legend`; `getImageData` off the canvas is black; the browser tier needs a scratch install plus `R_LIBS`, `NOT_CRAN=true`, `NPRC_RUN_E2E=true`.
-S1026-S1027 (strict TDD each; evaluations 8/10, self 7-8/10; Learnings 992-993): S1027, the last six docs-audit rulings taken and the docs-audit item (143 lines) off `BACKLOG.md` (455 to 311 lines): CC5
-Export Demographics = leave the code and say in the manual what it saves (`vignettes/manual_components/_orip_reporting.Rmd:31-32`), CB3, CB4, CC2, CC3, CD3 = leave all five
-(`docs/audits/DOCS_AUDIT_PART2_SLICE_6D_RECHECK_2026-10-14.md:225`); claim `0d24cb8e1`, REFACTOR `01d259f5b` (`expectWording()`). S1026, the docs-audit loose ends settled (the stale CL9 line, the "(3) Left
-unsettled" paragraph; slice 3 never started; the `file:line` cites stay as dated records); claim `332474a2f`, REFACTOR `14e941480` (`rowsOf()`). **Gotchas kept:** grep the tests for phrases of a
-BACKLOG block before removing it (LE1 needed two); live comments still cite removed BACKLOG lines (`R/reportGV.R:298`, `R/modBreedingGroups.R:552`, `data-raw/buildJmacExample.R:6`), dated records by
-ruling; a layout count depends on row order (raw 6, QC'd 8 jog legs); reproduce a stored count with its own rule; `quality_ratchet.py --run` overwrites the results file (compare the last receipt's hash
-first); in zsh write `${C}:path` and quote globs; wait on a job's pid with `kill -0`.
+S1026-S1027 (the last docs-audit rulings and loose ends; Learnings 992-993; condensed S1125, hashes in `CHANGELOG.md`). **Gotchas kept:** grep the tests for
+a BACKLOG block's phrases before removing it; live comments still cite removed BACKLOG lines (`R/reportGV.R:298`), dated records by ruling; wait on a pid with `kill -0`.
 S1020-S1025 (strict TDD; Learnings 986-991; hashes in `CHANGELOG.md`): help and example lines, NEWS grouping, archive-pointer links, Cross-Center merge columns, `NA` column names, Changed Columns tab. **Gotchas kept:** scan the whole class before scoping (the backlog's
 counts were short); a dry-run trim is refused (`P1_UNDOCUMENTED`) while a commit is newer than the `CHANGELOG.md` frontier (use a scratch worktree after one throwaway commit), `--cut`
 needs a date inside the file's records, and the `SESSION_NOTES.md` dry run says `SRF_UNDEFINED` although 23 shards exist (not investigated); a new `test-e2e-*.R` file needs a line in
