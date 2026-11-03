@@ -12,12 +12,14 @@
 
 conditionColumns <- function(ped) grep("^affected", names(ped), value = TRUE)
 
+## An animal without a finite position was not drawn, and is left out.
 symbolTable <- function(id, x, y, w, h) {
-  data.frame(
+  s <- data.frame(
     id = as.character(id), x = as.numeric(x), y = as.numeric(y),
     w = rep_len(as.numeric(w), length(id)),
     h = rep_len(as.numeric(h), length(id)), stringsAsFactors = FALSE
   )
+  s[is.finite(s$x) & is.finite(s$y), , drop = FALSE]
 }
 
 segmentTable <- function(x0, y0, x1, y1, dashed) {

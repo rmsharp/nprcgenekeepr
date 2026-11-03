@@ -31,9 +31,11 @@ clipToBox <- function(x0, y0, x1, y1, xmin, xmax, ymin, ymax) {
 }
 
 ## Cut each segment where it enters or leaves a symbol (its box widened by
-## tol on every side). Returns the pieces outside the symbols, one row each,
-## with s0 and s1 the row of the symbol at the piece's start and end, or NA
-## where that end is free.
+## tol on every side). Partway along, a drawn box cuts a segment only if the
+## segment passes through its inside: a line that grazes a corner or runs
+## along an edge is not cut. Returns the pieces outside the symbols, one row
+## each, with s0 and s1 the row of the symbol at the piece's start and end,
+## or NA where that end is free.
 splitAtSymbols <- function(segments, symbols, tol) {
   hw <- symbols$w / 2.0 + tol
   hh <- symbols$h / 2.0 + tol
@@ -55,7 +57,21 @@ splitAtSymbols <- function(segments, symbols, tol) {
         s$x0, s$y0, s$x1, s$y1, symbols$x[j] - hw[j], symbols$x[j] + hw[j],
         symbols$y[j] - hh[j], symbols$y[j] + hh[j]
       )
-      if (is.null(tt)) NULL else c(tt, j)
+      if (is.null(tt)) {
+        return(NULL)
+      }
+      partway <- tt[1L] > 0.0 && tt[2L] < 1.0
+      if (partway && symbols$w[j] > 0.0 && symbols$h[j] > 0.0) {
+        inside <- clipToBox(
+          s$x0, s$y0, s$x1, s$y1, symbols$x[j] - symbols$w[j] / 2.0,
+          symbols$x[j] + symbols$w[j] / 2.0, symbols$y[j] - symbols$h[j] / 2.0,
+          symbols$y[j] + symbols$h[j] / 2.0
+        )
+        if (is.null(inside) || inside[2L] - inside[1L] <= 1.0e-9) {
+          return(NULL)
+        }
+      }
+      c(tt, j)
     }))
     if (is.null(cuts)) {
       return(piece(s, 0.0, 1.0, NA_integer_, NA_integer_))
@@ -124,7 +140,8 @@ joinPieces <- function(pieces, tol) {
 ## rises from; the parents are the animals that the same connected line
 ## leaves sideways or downward. Dashed lines (links between two drawings of
 ## one animal) and marks across a symbol (a segment whose midpoint lies
-## inside it, as the deceased slash) are not read as lines. Returns one row
+## inside it and whose ends lie within its box widened to twice its size, as
+## the deceased slash) are not read as lines. Returns one row
 ## per child and line: child, and parents as sorted ids joined by commas
 ## ("" when the line reaches no animal).
 drawnParentLinks <- function(symbols, segments, tol = 1.0e-6) {
@@ -138,7 +155,13 @@ drawnParentLinks <- function(symbols, segments, tol = 1.0e-6) {
     my <- (segments$y0 + segments$y1) / 2.0
     mark <- vapply(seq_along(mx), function(k) {
       any(abs(mx[k] - symbols$x) < symbols$w / 2.0 &
-        abs(my[k] - symbols$y) < symbols$h / 2.0)
+        abs(my[k] - symbols$y) < symbols$h / 2.0 &
+        pmax(
+          abs(segments$x0[k] - symbols$x), abs(segments$x1[k] - symbols$x)
+        ) <= symbols$w &
+        pmax(
+          abs(segments$y0[k] - symbols$y), abs(segments$y1[k] - symbols$y)
+        ) <= symbols$h)
     }, logical(1L))
     segments <- segments[!mark, , drop = FALSE]
   }
@@ -180,7 +203,9 @@ drawnParentLinks <- function(symbols, segments, tol = 1.0e-6) {
 ## One row per animal of `ped` (id, sire, dam): its known parents
 ## (expected), the parent sets drawn for it (drawn, "|" between appearances
 ## that differ), and a status: "right" (every drawn set is the pedigree's),
-## "wrong" (a drawn set differs), "missing" (drawn, with parents, but no
+## "plus others" (every drawn set holds the pedigree's parents, and some
+## also hold other animals, joined by shared lines), "wrong" (a drawn set
+## lacks a true parent), "missing" (drawn, with parents, but no
 ## line reaches them), "not drawn" (has parents but is absent from
 ## `drawnIds`), "extra" (no known parents, drawn with some) or "no parents".
 compareDrawnLinks <- function(links, ped, drawnIds) {
@@ -203,6 +228,10 @@ compareDrawnLinks <- function(links, ped, drawnIds) {
       "missing"
     } else if (all(sets == expected)) {
       "right"
+    } else if (all(vapply(strsplit(sets, ",", fixed = TRUE), function(d) {
+      all(strsplit(expected, ",", fixed = TRUE)[[1L]] %in% d)
+    }, logical(1L)))) {
+      "plus others"
     } else {
       "wrong"
     }
