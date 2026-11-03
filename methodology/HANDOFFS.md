@@ -212,6 +212,13 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-10-30.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1126
+date: 2026-11-03
+status: pending
+active_task: Standalone pedigree package plan Phase 3 (docs/planning/standalone-pedigree-package-plan.md:250): throwaway input-style prototypes in the scratchpad, (a) nprcgenekeepr data frames, (b) a kinship2 pedigree object, (c) a Pedixplorer Pedigree S4 object, (d) data frames plus a converter from (b) and (c); each draws the same pedigree and computes its kinship; measured costs and losses in a per-option table; Mark rules R7; the ruling recorded in docs/research/pedigree-package-comparison-2026-11.md and the plan's section 2 (Mark's pick, picker option 1).
+```
+
+```handoff
 session: S1125
 date: 2026-11-03
 status: complete
