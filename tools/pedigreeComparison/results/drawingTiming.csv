@@ -1,0 +1,21 @@
+"case","package","form","pedigree","size","status","message","rSeconds","browserSeconds","totalSeconds","heapPeakMb","preRssMb","maxRssMb","jsHeapMb","warmupTotalSeconds","runs"
+"k2_static","kinship2","static","synthetic_300",300,"ok","",0.464,NA,0.464,88.6,239.8,332.140625,NA,0.454,3
+"k2_static","kinship2","static","synthetic_1000",1000,"ok","",12.944,NA,12.944,212.6,238.7,544.453125,NA,12.985,3
+"k2_static","kinship2","static","synthetic_2000",2000,"time","over 120 s after the call started",NA,NA,NA,NA,NA,NA,NA,NA,1
+"k2_static","kinship2","static","rhesus375",375,"ok","",1.494,NA,1.494,90.3,238.8,367.828125,NA,1.495,3
+"pdx_static","Pedixplorer","static","synthetic_300",300,"error","Error in rval1$nid[lev + 1, ] : subscript out of bounds Calls: <Anonymous> -> withCanvas -> pedixplorerPlotData",NA,NA,NA,NA,NA,NA,NA,NA,1
+"pdx_static","Pedixplorer","static","rhesus375",375,"ok","",3.678,NA,3.678,150.6,697.2,754.625,NA,3.676,3
+"pdx_plotly","Pedixplorer","browser","synthetic_300",300,"error","Error in rval1$nid[lev + 1, ] : subscript out of bounds Calls: <Anonymous> -> withCanvas -> pedixplorerAppCex",NA,NA,NA,NA,NA,NA,NA,NA,1
+"pdx_plotly","Pedixplorer","browser","rhesus375",375,"ok","",34.045,0.358800000011921,34.4188000000119,218,846,887.609375,14.107364654541,34.4458000000119,3
+"ggp_static","ggpedigree","static","synthetic_300",300,"ok","",1.166,NA,1.166,134.8,323.7,404.796875,NA,1.166,3
+"ggp_static","ggpedigree","static","synthetic_1000",1000,"ok","",14.981,NA,14.981,255.1,322.8,660.34375,NA,14.952,3
+"ggp_static","ggpedigree","static","synthetic_2000",2000,"time","over 120 s after the call started",NA,NA,NA,NA,NA,NA,NA,NA,1
+"ggp_static","ggpedigree","static","rhesus375",375,"ok","",2.005,NA,2.005,134.8,322.6,430.234375,NA,2.041,3
+"ggp_plotly","ggpedigree","browser","synthetic_300",300,"ok","",0.845,0.294699999988079,1.13790000003576,132,326.8,401.8125,13.1531257629395,1.138,3
+"ggp_plotly","ggpedigree","browser","synthetic_1000",1000,"ok","",13.962,0.933100000023842,14.8985,266.7,329.6,682.125,71.4583969116211,14.8943000000119,3
+"ggp_plotly","ggpedigree","browser","synthetic_2000",2000,"time","over 120 s after the call started",NA,NA,NA,NA,NA,NA,NA,NA,1
+"ggp_plotly","ggpedigree","browser","rhesus375",375,"ok","",1.746,0.212400000035763,1.95839999997616,132,326.9,418.84375,14.7627182006836,2.14319999998808,3
+"npg_widget","nprcgenekeepr","browser","synthetic_300",300,"ok","",1.112,0.159699999988079,1.27020000004768,118.5,153.1,378.0625,9.18939590454102,1.24389999997616,3
+"npg_widget","nprcgenekeepr","browser","synthetic_1000",1000,"ok","",15.459,0.837700000047684,16.2967000000477,298.1,153.1,973.03125,42.8576583862305,16.2665,3
+"npg_widget","nprcgenekeepr","browser","synthetic_2000",2000,"time","over 120 s after the call started",NA,NA,NA,NA,NA,NA,NA,NA,1
+"npg_widget","nprcgenekeepr","browser","rhesus375",375,"ok","",1.952,0.1495,2.10019999998808,120.2,152.2,438.328125,13.1307640075684,2.10869999998808,3
