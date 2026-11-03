@@ -257,10 +257,6 @@ test_that("each case's code names only its own package", {
   }
 })
 
-libsReady <- function() {
-  libs <- Sys.getenv(c("CMP_LIB", "NPG_LIB"))
-  all(nzchar(libs)) && all(dir.exists(libs))
-}
 projectRoot <- normalizePath(file.path("..", "..", ".."))
 
 ## samplePed, not lacy1989Ped: Pedixplorer's shrink() refuses ("Invalid values

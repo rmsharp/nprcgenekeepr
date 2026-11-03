@@ -21,9 +21,6 @@ cmpReady <- function() {
   lib <- Sys.getenv("CMP_LIB")
   nzchar(lib) && dir.exists(lib)
 }
-chromeReady <- function() {
-  !is.null(tryCatch(chromote::find_chrome(), error = function(e) NULL))
-}
 if (cmpReady()) {
   ## The comparators after renv's library, then R's own, as in
   ## setupComparison.R; nprcgenekeepr from this repository.
@@ -40,10 +37,6 @@ small <- function() {
     )
   )
 }
-isPng <- function(file) {
-  signature <- as.raw(c(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a))
-  file.exists(file) && identical(readBin(file, "raw", 8L), signature)
-}
 ## One capture function per package, by name, so that a test that fails
 ## names the package.
 captures <- c(
@@ -53,7 +46,8 @@ captures <- c(
 skipUnlessReady <- function(package) {
   skip_if_not(cmpReady(), "CMP_LIB not set")
   if (identical(package, "nprcgenekeepr")) {
-    skip_if_not(chromeReady(), "no Chrome")
+    ## chromeReady() is in helper-checks.R, which lintr cannot see.
+    skip_if_not(chromeReady(), "no Chrome") # nolint: object_usage_linter.
   }
 }
 capture <- function(package, ped, twins = NULL) {
