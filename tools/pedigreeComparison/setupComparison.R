@@ -10,8 +10,10 @@ if (!nzchar(cmpLib) || !dir.exists(cmpLib)) {
 ## dependencies (tidyr, ggplot2, ...) were found there at install time, so it
 ## goes last.
 ## Each script is its own Rscript process, so these changes end with it.
+## useTimingLibraries() with no nprcgenekeepr library builds that path.
 # nolint next: undesirable_function_linter.
-.libPaths(c(.libPaths(), normalizePath(cmpLib), R.home("library")))
+source(file.path("tools", "pedigreeComparison", "timingHarness.R"))
+useTimingLibraries(npgLib = character(), cmpLib = cmpLib)
 Sys.setenv(NOT_CRAN = "true") # nolint: undesirable_function_linter.
 suppressMessages(pkgload::load_all(".", quiet = TRUE))
 for (p in c("kinship2", "Pedixplorer", "BGmisc", "ggpedigree")) {

@@ -100,6 +100,33 @@ drawKinship2 <- function(ped, file, twins = NULL, width = 1600L,
 
 ## ---- Pedixplorer ----------------------------------------------------------
 
+## Pedixplorer's plot data for `pp` on the open device, at its default
+## settings where it accepts them: force = TRUE only when its alignment
+## refuses (its message suggests it), smaller labels only when it says
+## "reduce cex". Returns list(d, cex, force); stops on any other refusal.
+pedixplorerPlotData <- function(pp) {
+  attempt <- function(cex, force) {
+    tryCatch(Pedixplorer::ped_to_plotdf(pp, cex = cex, force = force),
+      error = function(e) e
+    )
+  }
+  force <- FALSE
+  for (cex in c(1.0, 0.5, 0.25, 0.125)) {
+    d <- attempt(cex, force)
+    if (!force && inherits(d, "error") &&
+          grepl("kindepth", conditionMessage(d), fixed = TRUE)) {
+      force <- TRUE
+      d <- attempt(cex, force)
+    }
+    if (!inherits(d, "error") ||
+          !grepl("reduce cex", conditionMessage(d), fixed = TRUE)) {
+      break
+    }
+  }
+  if (inherits(d, "error")) stop(d)
+  list(d = d, cex = cex, force = force)
+}
+
 ## Pedixplorer::Pedigree() refuses an id with an underscore, so ids are
 ## drawn with "." in its place and handed back as given.
 drawPedixplorer <- function(ped, file, twins = NULL, width = 1600L,
@@ -137,30 +164,14 @@ drawPedixplorer <- function(ped, file, twins = NULL, width = 1600L,
   }
   grDevices::png(file, width, height)
   on.exit(grDevices::dev.off())
-  attempt <- function(cex, force) {
-    tryCatch(Pedixplorer::ped_to_plotdf(pp, cex = cex, force = force),
-      error = function(e) e
-    )
-  }
-  force <- FALSE
-  for (cex in c(1.0, 0.5, 0.25, 0.125)) {
-    d <- attempt(cex, force)
-    ## Its own message suggests force = TRUE.
-    if (!force && inherits(d, "error") &&
-          grepl("kindepth", conditionMessage(d), fixed = TRUE)) {
-      force <- TRUE
-      d <- attempt(cex, force)
-    }
-    if (!inherits(d, "error") ||
-          !grepl("reduce cex", conditionMessage(d), fixed = TRUE)) {
-      break
-    }
-  }
-  if (inherits(d, "error")) stop(d)
-  if (force) {
+  plotData <- pedixplorerPlotData(pp)
+  d <- plotData$d
+  if (plotData$force) {
     settings <- c(settings, "force = TRUE (refused by default: kindepth)")
   }
-  if (cex < 1.0) settings <- c(settings, sprintf("label size cex = %g", cex))
+  if (plotData$cex < 1.0) {
+    settings <- c(settings, sprintf("label size cex = %g", plotData$cex))
+  }
   Pedixplorer::plot_fromdf(
     d$df,
     usr = d$par_usr$usr, boxw = d$par_usr$boxw, boxh = d$par_usr$boxh

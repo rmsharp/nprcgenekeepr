@@ -14,6 +14,7 @@ library(testthat) # nolint: undesirable_function_linter.
 sourceComparisonScript("comparisonFormats.R")
 sourceComparisonScript("drawingTrace.R")
 sourceComparisonScript("drawingCapture.R")
+sourceComparisonScript("timingHarness.R")
 
 projectRoot <- normalizePath(file.path("..", "..", ".."))
 cmpReady <- function() {
@@ -26,8 +27,7 @@ chromeReady <- function() {
 if (cmpReady()) {
   ## The comparators after renv's library, then R's own, as in
   ## setupComparison.R; nprcgenekeepr from this repository.
-  # nolint next: undesirable_function_linter.
-  .libPaths(c(.libPaths(), Sys.getenv("CMP_LIB"), R.home("library")))
+  useTimingLibraries(npgLib = character()) # nolint: object_usage_linter.
   suppressMessages(pkgload::load_all(projectRoot, quiet = TRUE))
 }
 
