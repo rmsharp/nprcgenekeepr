@@ -64,13 +64,14 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       capacity in `docs/research/pedigree-package-comparison-2026-11.md`, scripts in
       `tools/pedigreeComparison/`; Phase 2 DONE S1124-S1125: drawing, timing, readability and the
       closing answer (doc sections 8-10; pictures git-ignored, remade by `runDrawing.R` and
-      `runDrawingTiming.R`); next: Phase 3, the input-style prototypes and Mark's pick (a decision
-      session, plan section 4); Effort L overall, about 17 phases)
+      `runDrawingTiming.R`); Phase 3 DONE S1126: Mark's R7, data frames plus converters from
+      kinship2 and Pedixplorer objects (doc section 11); next: Phase 4, the API contract, name,
+      license and repository (a design session, plan section 4); Effort L overall, about 17 phases)
       -- purpose (Mark, S742): a standalone near-equivalent of kinship2 carrying this package's
       drawing, annotation and interactivity; nprcgenekeepr may use it later, not the primary goal.
-      Rulings R1-R9 (S742, S1121) are in the plan's section 2: copy the code, nprcgenekeepr
+      Rulings R1-R9 (S742, S1121, S1126) are in the plan's section 2: copy the code, nprcgenekeepr
       unchanged until Mark decides otherwise; `qcStudbook()` and `groupAddAssign()` stay here;
-      input style picked after the comparison. Phases 1-4 run in this repository, Phase 5 on in
+      input: data frames plus converters (R7). Phases 1-4 run in this repository, Phase 5 on in
       the new one. Pedixplorer (Bioconductor, kinship2's authors listed) was unknown before S1121.
 
 - [ ] **`BACKLOG.md`'s own ledger-size housekeeping -- editorial compression, not a

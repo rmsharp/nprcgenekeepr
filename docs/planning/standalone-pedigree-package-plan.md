@@ -4,7 +4,8 @@
 §Planning Sessions; `methodology/workstreams/ARCHITECTURE_WORKSTREAM.md`). No package code was written or
 changed. **Status:** plan approved in scope by Mark's rulings below; Phase 1 DONE (S1122-S1123,
 `docs/research/pedigree-package-comparison-2026-11.md`); Phase 2 DONE (S1124-S1125, the same doc's sections 8-10);
-Phase 3 (input-style prototypes and Mark's pick) is the next pickup.
+Phase 3 DONE (S1126, the same doc's section 11: R7 ruled); Phase 4 (API contract, name, license, repository) is the
+next pickup.
 **Measured at:** `03591fa1d` (the S1121 claim; `R/` and `tests/` identical to `8c2926388`).
 
 ---
@@ -66,11 +67,11 @@ Since then:
 | R4 | The work starts with an in-depth comparison, building on the existing ones | S1121 | Mark |
 | R5 | Comparators: kinship2, Pedixplorer, ggpedigree | S1121 | Mark |
 | R6 | The comparison includes timing, memory footprint and capacity | S1121 | Mark |
-| R7 | Input style (nprcgenekeepr-style data frames vs kinship2/Pedixplorer-style pedigree objects vs a converter) is chosen at the end of the comparison, with a prototype of each in hand (S742 left it open "until a prototype exists") | S1121 | Mark |
+| R7 | Input style: **data frames** as nprcgenekeepr takes them (pedigree and twins table), **plus converters** from kinship2 `pedigree` and Pedixplorer `Pedigree` objects; kinship2 and Pedixplorer optional (Suggests), never required. Chosen from four prototypes' measured costs (comparison doc section 11); S742 and S1121 had left it open until a prototype of each existed | S1121, S1126 | Mark |
 | R8 | Code home: **copy**. The new package starts from a copy; nprcgenekeepr is unchanged until Mark later decides to have it use the new package. Two copies meanwhile, under the drift rule (§5) | S1121 | Mark |
 | R9 | Heavy colony tools stay in nprcgenekeepr: `qcStudbook()` and `groupAddAssign()` are not copied; the new package gets a short pedigree checker and a short unrelated-set finder, sized by the comparison | S1121 | Mark |
 
-Open, to be ruled in a later phase: input style (R7, Phase 3); package name, license, repository (Phase 4);
+Open, to be ruled in a later phase: package name, license, repository (Phase 4);
 whether the file readers (`readTwinRelations()` and its `readxl`/`stringi` chain) come along (Phase 4).
 
 ---
@@ -257,6 +258,7 @@ costs (lines of adapter code; extra dependencies, e.g. `S4Vectors` for (c)) and 
 Mark picks via `AskUserQuestion`, with a per-option table of measured costs.
 **DONE:** the ruling recorded in the comparison doc and in this plan's §2 (R7 closed). **Surface:** local.
 **Session boundary:** one session.
+**Done S1126:** R7 ruled (data frames plus converters); comparison doc section 11 and findings 30-35.
 
 ### Phase 4 -- API contract, name, license, repository (this repository; design session)
 
@@ -306,7 +308,7 @@ elsewhere (this project's S1117 pattern); say so in each slice's handoff.
 | 11 | Export the shrink helpers and `bitSize` | R3; `R/shrinkPedigree.R:203-339` |
 | 12 | Port `familycheck` and `ibdMatrix` (estimate: 2 sessions) | R3; gap analysis rows 7, 12 |
 | 13 | Short pedigree checker and short unrelated-set finder | R9; sized at Phase 1, specified at Phase 4 |
-| 14 | Input converter, only if Phase 3 picks it | R7 |
+| 14 | Input converters from kinship2 `pedigree` and Pedixplorer `Pedigree` objects (picked S1126; what each reads and two test cases: comparison doc section 11.2) | R7 |
 | 15 | User-suppliable layout hints: a design session first (engine-surface design), then the build | R3 |
 
 ### Phase 16 -- Documentation (new repository)

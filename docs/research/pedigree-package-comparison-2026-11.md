@@ -1,11 +1,12 @@
 # Pedigree package comparison (2026-11): Part A, computation; Part B, drawing
 
 **Date:** 2026-11-02 to 2026-11-03 · **Sessions:** S1122 (sections 1-6), S1123 (section 7, findings 11-17), S1124
-(section 8, findings 18-24), S1125 (sections 9-10, findings 25-29) · **Plan:**
-`docs/planning/standalone-pedigree-package-plan.md`, Phases 1-2 (rulings R4-R6).
+(section 8, findings 18-24), S1125 (sections 9-10, findings 25-29), S1126 (section 11, findings 30-35) · **Plan:**
+`docs/planning/standalone-pedigree-package-plan.md`, Phases 1-3 (rulings R4-R7).
 **Status:** done. Part A: the function table, input checks and agreement checks (S1122) and timing, memory and
 capacity (S1123). Part B (drawing, Phase 2): the pictures, the feature table and the line checks (S1124, section
-8); drawing time, memory, capacity and readability (S1125, section 9); the closing answer (section 10).
+8); drawing time, memory, capacity and readability (S1125, section 9); the closing answer (section 10). Phase 3:
+the four input-style prototypes and Mark's ruling R7 (S1126, section 11).
 
 **Surface:** this Mac only: Apple M2 Max, 12 cores, 96 GiB, R 4.6.2. Sections 3-6 are about results, not speed,
 so they do not depend on the machine; their few seconds are single runs, for orientation only. Section 7's
@@ -143,6 +144,27 @@ Part B, drawing time, memory, capacity and readability (section 9; Mark's ruling
     its R process peaks at 0.95 GiB against 0.53 (kinship2), 0.64-0.67 (ggpedigree) and 1.05 (Pedixplorer's picture,
     alignment off); in Chrome its page held 26.5-43.1 MiB of JavaScript heap against 70.8-72.4 for ggpedigree's
     plotly page.
+
+Phase 3, input style (section 11; Mark's ruling S1126):
+
+30. **Only data frames take every case of the test pedigree as it is.** kinship2's `pedigree()` and Pedixplorer's
+    `Pedigree()` refuse P1, which has a sire and no dam, until the user adds a made-up dam (both packages' own
+    fix-parents functions name it `addin-1`); it is then drawn as an extra animal, A's second mate. Both turn the
+    hermaphrodite H1 into an animal of unknown sex, drawn as a triangle, not a star.
+31. **kinship2's object keeps no column beyond id, parents, sex, conditions, deceased and twins**, so the names
+    (Ace, Tia, Hal) are lost; Pedixplorer's keeps them.
+32. **Pedixplorer refuses two more cases**: an id with "_" (the user renames it; Q_1 is drawn as Q.1) and a twin pair
+    whose parents are unknown (rhesus375's UZ pair: a raw "missing value where TRUE/FALSE needed" from its own
+    check; its MZ and DZ pairs build). kinship2 and data frames take both.
+33. **Converted back, the same pedigree draws the same.** rhesus375 with its twins file, through a kinship2 object, a
+    Pedixplorer object (less the refused pair) or the converters, gives the same nodes (position, symbol, hover
+    text) and edges as data frames; kinship is equal everywhere (largest difference 0), on the test pedigree too.
+34. **Cost** (these prototypes; data frames / kinship2 / Pedixplorer / data frames plus converters): converter code
+    0 / 35 / 28 / 69 lines; the user's script from the two CSV files 5 / 12 / 14 / 5 lines; packages every user
+    installs 0 / 1 / 49 (3 only on Bioconductor) / 0. Each of the two converters had a defect that only the
+    comparison with data frames found.
+35. **Mark's ruling R7: data frames, plus converters from kinship2 and Pedixplorer objects**, those two packages
+    optional (Suggests).
 
 ---
 
@@ -755,4 +777,77 @@ default, a hermaphrodite symbol, up to four conditions, labelled twin lines, hov
 1,000, because the layout in R takes the time (finding 25), so drawing a whole colony (issue #138) needs a different
 design, not this package. Also missing beside the others: SVG and PDF export, and a fitted view of a large pedigree
 that shows ids without zooming. This answers the plan's question; it does not decide anything: whether to go on to
-Phase 3 is Mark's call (plan section 6).
+Phase 3 is Mark's call (plan section 6). Mark went on: he picked Phase 3 at S1126.
+
+---
+
+## 11. Input style: four prototypes and Mark's ruling (Phase 3, S1126)
+
+Which input the new package's functions take (ruling R7). Four throwaway prototypes, written in the session's
+scratchpad and not kept (plan Phase 3), each draw one pedigree and compute its kinship. All four end in the same
+nprcgenekeepr calls (commit `aee51f260`, `pkgload::load_all()`): `findGeneration()`, `makePedigreeMatingLayout()`,
+`drawPedigreeDiagram()` and `kinship()`. Only the way in differs:
+
+- (a) the data frames themselves: the pedigree (`id`, `sire`, `dam`, `sex`, condition columns `affected*`, `status`
+  and any other column, such as `name`) and the twins table (`id1`, `id2`, `code`);
+- (b) a kinship2 `pedigree` object, turned back into those data frames by a converter;
+- (c) a Pedixplorer `Pedigree` object, turned back the same way;
+- (d) the data frames, plus one generic converter whose two methods are those of (b) and (c).
+
+For each style a user's script reads the pedigree CSV and the twins CSV and makes the drawing and the kinship
+matrix, with whatever steps that style needs. **Pedigrees:** the test pedigree is section 8's feature pedigree (16
+animals) plus the two cases it left out on purpose, P1 (sire A, no dam) and Q_1 (an id with "_"), with names for
+A, T1 and H1 (18 animals); and rhesus375 with its twins file (one MZ, one DZ and one UZ pair). Each style's result
+is compared with (a)'s: each animal's symbol, hover text, deceased mark, condition sections and position; the twin
+lines; kinship among the real animals. **Lines** leave out blank and comment lines: a converter's whole definition,
+and a user's script without its function line, closing brace and the line handing results to the measuring
+script. **Packages** are the hard dependencies (Depends, Imports, LinkingTo, all the way down, base packages left
+out) of the copy set's outside packages (plan section 3.1), alone and with kinship2 or Pedixplorer added, read from
+the installed packages. Pictures of the test pedigree through (a), (b) and (c) were shown to Mark and not kept.
+
+### 11.1 Results
+
+| | (a) Data frames | (b) kinship2 `pedigree` | (c) Pedixplorer `Pedigree` | (d) Data frames plus converters |
+|---|---|---|---|---|
+| Converter code in the package | 0 lines | 35 | 28 | 69 (both, plus 6 for the generic) |
+| User's script, two CSV files to drawing and kinship | 5 lines | 12 | 14 | 5 |
+| Packages every user installs, beyond the copy set's 47 | none | 1 (kinship2, CRAN) | 49, 3 only on Bioconductor (Pedixplorer, S4Vectors, BiocGenerics) | none; kinship2 and Pedixplorer optional |
+| P1, one known parent | drawn from its sire | refused; drawn with a made-up dam once the user adds one | as (b) | drawn from its sire |
+| H1, hermaphrodite | star | unknown (triangle) | unknown (triangle) | star |
+| Names and other columns | kept | dropped | kept | kept |
+| Q_1, id with "_" | kept | kept | refused; drawn as Q.1 once the user renames it | kept |
+| rhesus375's twin pair with unknown parents | drawn | drawn | refused (raw error) | drawn |
+| Hover texts that differ from (a), test pedigree | 0 | 4 (A, T1, H1: name; P1: dam; H1: sex) | 3 (P1: dam; H1: sex; Q_1: id) | 0 |
+| rhesus375: nodes, edges and kinship against (a) | | identical | identical, less the refused pair | identical |
+
+(d) from a kinship2 or Pedixplorer object gives exactly (b)'s or (c)'s result: what an object loses is lost when
+it is built. Conditions, deceased marks and twin lines were kept by every style. The extra steps in (b)'s and (c)'s
+scripts: each package's fix-parents function, merging its result back with the other columns, and for Pedixplorer
+renaming ids with "_" and dropping the all-`NA` family column its `fix_parents()` adds, which otherwise makes
+`Pedigree()` put a family number before every id. Pedixplorer also renames columns by default (`status` to
+`deceased`, `birth` to `dateofbirth`, `affected` to `affection`). Building the object took Pedixplorer 8.1 s at
+100,000 animals against 0.019 s for kinship2 (finding 15).
+
+### 11.2 What the converters read (input to Phases 4 and 14)
+
+| Data frame column | From a kinship2 `pedigree` | From a Pedixplorer `Pedigree` |
+|---|---|---|
+| `id` | `id` | `id` of `ped(x)`, with a family number in front when the object has families |
+| `sire`, `dam` | `id[findex]`, `id[mindex]`; index 0 is unknown | `dadid`, `momid` |
+| `sex` (M, F, U) | `sex`: male, female, unknown, terminated (H is already unknown) | `sex`: male, female, unknown (H is already unknown) |
+| `affected_<name>` | each column of `affected` (0, 1, NA) | each condition of `fill(x)` with a known value, from its `<name>_mods` column (0, 1) |
+| `status` (`DECEASED`) | `status == 1` | `deceased` |
+| other columns | none: `pedigree()` keeps none | the object's extra columns |
+| twins (`id1`, `id2`, `code`) | `relation` codes 1-3 (MZ, DZ, UZ); 4, spouse, left out; the code is a whole number when `pedigree()` got text codes, a factor when it got numbers | `rel(x)`, without `Spouse` |
+
+The prototypes' first converters had one defect each, found only by comparing with (a); both are test cases for
+the real ones. An unknown parent (index 0) dropped out of `id[index]` and moved every later parent onto the wrong
+animal. A Pedixplorer object built with no condition still has an all-`NA` `affection` column, which became a
+condition with every animal "Unknown".
+
+### 11.3 Ruling
+
+**R7 (Mark, S1126): data frames, plus converters from kinship2 and Pedixplorer objects** (style (d), Claude's
+recommendation), with kinship2 and Pedixplorer optional (Suggests), never required. From a CSV file a user loses
+nothing and installs nothing more; a user who holds a kinship2 or Pedixplorer object can hand it in, with what that
+object has already lost. Phase 4 sets the converters' names and contract; Phase 14 builds them.
