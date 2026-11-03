@@ -48,33 +48,7 @@ if (length(wanted) > 0L) {
 script <- normalizePath(file.path(here, "timeOne.R"))
 dir.create(outDir, showWarnings = FALSE)
 
-currentLoad <- function() parseLoadAverage(system("uptime", intern = TRUE))
-## The idle share of CPU time (%), from the second of two top samples one
-## second apart (the first covers the time since boot).
-currentIdle <- function() {
-  out <- system("top -l 2 -n 0 -s 1", intern = TRUE)
-  line <- utils::tail(grep("^CPU usage", out, value = TRUE), 1L)
-  as.numeric(sub("^.* ([0-9.]+)% idle.*$", "\\1", line))
-}
-waitForQuiet <- function(maxWait = 600.0) {
-  t0 <- proc.time()[["elapsed"]]
-  repeat {
-    idle <- currentIdle()
-    if (idle >= idleFloor || proc.time()[["elapsed"]] - t0 > maxWait) {
-      return(list(idle = idle, load = currentLoad()))
-    }
-    Sys.sleep(15.0)
-  }
-}
-machineNote <- function(label) {
-  top <- system("ps -Ao pcpu,etime,comm -r", intern = TRUE)[1L:11L]
-  cat(c(
-    paste("##", label, format(Sys.time(), "%Y-%m-%d %H:%M:%S")),
-    system("uptime", intern = TRUE), paste("idle", currentIdle(), "%"),
-    top, ""
-  ), file = file.path(outDir, "timingMachine.txt"), sep = "\n",
-  append = !identical(label, "start"))
-}
+machineFile <- file.path(outDir, "timingMachine.txt")
 
 rows <- new.env()
 rows$runs <- list()
@@ -94,7 +68,7 @@ save <- function() {
   }
 }
 runOnce <- function(k, n, kind) {
-  quiet <- waitForQuiet()
+  quiet <- waitForQuiet(idleFloor)
   r <- runLimited(script, c(k$id, sprintf("synthetic_%d", n)),
     timeLimit = timeLimit, memLimit = memLimit
   )
@@ -122,7 +96,7 @@ cell <- function(k, n, s, warm) {
   save()
 }
 
-machineNote("start")
+machineNote("start", machineFile)
 cat("start", format(Sys.time()), "idle", currentIdle(), "\n")
 for (k in cases) {
   for (n in sizes) {
@@ -141,6 +115,6 @@ for (k in cases) {
     if (!identical(s$status, "ok")) break
   }
 }
-machineNote("end")
+machineNote("end", machineFile)
 cat("end", format(Sys.time()), "idle", currentIdle(), "\n")
 # nolint end

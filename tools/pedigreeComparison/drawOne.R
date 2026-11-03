@@ -33,16 +33,7 @@ p <- readComparisonPedigree(file.path(here, "data", paste0(args[[2L]], ".csv")))
 for (package in c(case$package, case$loads)) loadNamespace(package)
 x <- case$prepare(p, width, height)
 stem <- file.path(args[[3L]], paste0(case$id, "_", args[[2L]]))
-pid <- Sys.getpid()
-preRssMb <- as.numeric(system(paste("ps -o rss= -p", pid), intern = TRUE)) /
-  1024.0
-cat("CALL START\n")
-flush(stdout())
-m <- measure(case$call(x, stem, width, height))
-four <- c("kinship2", "Pedixplorer", "ggpedigree", "nprcgenekeepr")
-cat(sprintf(
-  "TIMING seconds=%.4f heapPeakMb=%.1f preRssMb=%.1f loaded=%s\n",
-  m$seconds, m$peakMb, preRssMb,
-  paste(intersect(four, loadedNamespaces()), collapse = ",")
-))
+reportTimedCall(case$call(x, stem, width, height),
+  c("kinship2", "Pedixplorer", "ggpedigree", "nprcgenekeepr")
+)
 # nolint end

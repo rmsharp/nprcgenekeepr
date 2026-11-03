@@ -73,6 +73,61 @@ parseLoadAverage <- function(text) {
   as.numeric(sub("^.*: *", "", m))
 }
 
+## ---- the machine ----------------------------------------------------------
+
+currentLoad <- function() parseLoadAverage(system("uptime", intern = TRUE))
+
+## The idle share of CPU time (%), from the second of two top samples one
+## second apart (the first covers the time since boot).
+currentIdle <- function() {
+  out <- system("top -l 2 -n 0 -s 1", intern = TRUE)
+  line <- utils::tail(grep("^CPU usage", out, value = TRUE), 1L)
+  as.numeric(sub("^.* ([0-9.]+)% idle.*$", "\\1", line))
+}
+
+## Wait until at least idleFloor % of the CPU is idle (Mark's ruling, S1123),
+## at most maxWait seconds; the idle share and load it started at.
+waitForQuiet <- function(idleFloor = 50.0, maxWait = 600.0) {
+  t0 <- proc.time()[["elapsed"]]
+  repeat {
+    idle <- currentIdle()
+    if (idle >= idleFloor || proc.time()[["elapsed"]] - t0 > maxWait) {
+      return(list(idle = idle, load = currentLoad()))
+    }
+    Sys.sleep(15.0)
+  }
+}
+
+## The busiest processes now, appended to `file` (started anew at "start").
+machineNote <- function(label, file) {
+  top <- system("ps -Ao pcpu,etime,comm -r", intern = TRUE)[1L:11L]
+  cat(c(
+    paste("##", label, format(Sys.time(), "%Y-%m-%d %H:%M:%S")),
+    system("uptime", intern = TRUE), paste("idle", currentIdle(), "%"),
+    top, ""
+  ), file = file, sep = "\n", append = !identical(label, "start"))
+}
+
+## ---- in the timing child ----------------------------------------------------
+
+## The process's resident memory (MiB) before the call, then "CALL START",
+## the timed `expr` (measure(), tools/perf/harness.R, sourced by the child)
+## and the TIMING line parseTimingLine() reads, naming which of `watched`
+## are loaded.
+reportTimedCall <- function(expr, watched) {
+  rss <- system(paste("ps -o rss= -p", Sys.getpid()), intern = TRUE)
+  preRssMb <- as.numeric(rss) / 1024.0
+  cat("CALL START\n")
+  flush(stdout())
+  m <- measure(expr) # nolint: object_usage_linter.
+  cat(sprintf(
+    "TIMING seconds=%.4f heapPeakMb=%.1f preRssMb=%.1f loaded=%s\n",
+    m$seconds, m$peakMb, preRssMb,
+    paste(intersect(watched, loadedNamespaces()), collapse = ",")
+  ))
+  invisible(m)
+}
+
 ## ---- one cell: three runs, and the size ladder ----------------------------
 
 ## The median of each figure over the measured runs; a failed run makes the

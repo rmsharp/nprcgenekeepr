@@ -32,16 +32,7 @@ loadNamespace("Matrix")
 loadNamespace(case$package)
 x <- case$prepare(p)
 set.seed(1L)
-pid <- Sys.getpid()
-preRssMb <- as.numeric(system(paste("ps -o rss= -p", pid), intern = TRUE)) /
-  1024.0
-cat("CALL START\n")
-flush(stdout())
-m <- measure(case$call(x))
-four <- c("kinship2", "Pedixplorer", "BGmisc", "nprcgenekeepr")
-cat(sprintf(
-  "TIMING seconds=%.4f heapPeakMb=%.1f preRssMb=%.1f loaded=%s\n",
-  m$seconds, m$peakMb, preRssMb,
-  paste(intersect(four, loadedNamespaces()), collapse = ",")
-))
+reportTimedCall(case$call(x),
+  c("kinship2", "Pedixplorer", "BGmisc", "nprcgenekeepr")
+)
 # nolint end
