@@ -115,3 +115,6 @@ __pycache__/
 # Phase 1 comparison: synthetic colonies are rebuilt from the seed by
 # tools/pedigreeComparison/savePedigrees.R, not committed (S1122).
 tools/pedigreeComparison/data/synthetic_*.csv
+# runTiming.R's process snapshot names the desktop apps running; the doc
+# describes the background load instead (S1123).
+tools/pedigreeComparison/results/timingMachine.txt

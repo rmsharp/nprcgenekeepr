@@ -1,0 +1,159 @@
+"case","computation","package","size","status","message","seconds","heapPeakMb","preRssMb","maxRssMb","warmupSeconds","runs"
+"k2_kin","Kinship, autosomal","kinship2",300,"ok","",0.002,5.1,249.8,251.4375,0.002,3
+"k2_kin","Kinship, autosomal","kinship2",1000,"ok","",0.018,39.5,242.1,284.46875,0.019,3
+"k2_kin","Kinship, autosomal","kinship2",3000,"ok","",0.267,138.2,247.3,419.796875,0.285,3
+"k2_kin","Kinship, autosomal","kinship2",10000,"ok","",3.124,1528.3,243.4,2417.375,3.101,3
+"k2_kin","Kinship, autosomal","kinship2",30000,"ok","",30.519,13739.4,244.5,19953.953125,31.3,3
+"k2_kin","Kinship, autosomal","kinship2",100000,"memory","Error: vector memory limit of 29.8 Gb reached, see mem.maxVSize()",NA,NA,NA,NA,NA,1
+"pdx_kin","Kinship, autosomal","Pedixplorer",300,"ok","",0.003,10.2,405.8,407.921875,0.004,3
+"pdx_kin","Kinship, autosomal","Pedixplorer",1000,"ok","",0.143,58.6,404.8,480.03125,0.136,3
+"pdx_kin","Kinship, autosomal","Pedixplorer",3000,"ok","",0.8,462.9,407.8,908.0625,0.816,3
+"pdx_kin","Kinship, autosomal","Pedixplorer",10000,"ok","",5.093,4604.4,411.3,5604.8125,5.08,3
+"pdx_kin","Kinship, autosomal","Pedixplorer",30000,"memory","Error: vector memory limit of 29.8 Gb reached, see mem.maxVSize()",NA,NA,NA,NA,NA,1
+"bg_add_dense","Kinship, autosomal","BGmisc",300,"ok","",0.015,13.9,238.9,239.5625,0.016,3
+"bg_add_dense","Kinship, autosomal","BGmisc",1000,"ok","",0.037,30.8,238.6,265.203125,0.039,3
+"bg_add_dense","Kinship, autosomal","BGmisc",3000,"ok","",0.4,129.5,237.5,496.984375,0.411,3
+"bg_add_dense","Kinship, autosomal","BGmisc",10000,"ok","",2.452,1193.5,242.4,2653.140625,2.439,3
+"bg_add_dense","Kinship, autosomal","BGmisc",30000,"ok","",18.967,9568.9,239.8,17773.21875,18.891,3
+"bg_add_dense","Kinship, autosomal","BGmisc",100000,"error","*** caught bus error *** address 0x7bec03c000, cause 'invalid alignment'  Traceback:  1: .Call(R_sparse_matmult, x, y, FALSE, TRUE, FALSE, boolArith)  2: .local(x, y = y, ...)  3: Matrix::tcrossprod(r2)  4: Matrix::tcrossprod(r2)  5: .computeTranspose(r2 = r2, transpose_method = transpose_method,   ",NA,NA,NA,NA,NA,1
+"npg_kin","Kinship, autosomal","nprcgenekeepr",300,"ok","",0.002,5.2,255.9,258.375,0.002,3
+"npg_kin","Kinship, autosomal","nprcgenekeepr",1000,"ok","",0.016,36.7,262.5,296.71875,0.017,3
+"npg_kin","Kinship, autosomal","nprcgenekeepr",3000,"ok","",0.234,104.9,259.6,364.65625,0.264,3
+"npg_kin","Kinship, autosomal","nprcgenekeepr",10000,"ok","",2.898,1133.5,259.8,1746.25,2.914,3
+"npg_kin","Kinship, autosomal","nprcgenekeepr",30000,"ok","",29.171,9926.5,259.8,13269.5625,28.916,3
+"npg_kin","Kinship, autosomal","nprcgenekeepr",100000,"memory","Error: vector memory limit of 29.8 Gb reached, see mem.maxVSize()",NA,NA,NA,NA,NA,1
+"bg_add_sparse","Kinship, autosomal, sparse or by family","BGmisc",300,"ok","",0.014,13,245.7,246.4375,0.016,3
+"bg_add_sparse","Kinship, autosomal, sparse or by family","BGmisc",1000,"ok","",0.036,22.9,239.8,259.40625,0.034,3
+"bg_add_sparse","Kinship, autosomal, sparse or by family","BGmisc",3000,"ok","",0.346,61.3,238,428.15625,0.332,3
+"bg_add_sparse","Kinship, autosomal, sparse or by family","BGmisc",10000,"ok","",2.174,431.8,243.7,1888.078125,2.194,3
+"bg_add_sparse","Kinship, autosomal, sparse or by family","BGmisc",30000,"ok","",17.032,2706.4,240.9,10904.8125,17.204,3
+"bg_add_sparse","Kinship, autosomal, sparse or by family","BGmisc",100000,"error","*** caught segfault *** address 0x709803c000, cause 'invalid permissions'  Traceback:  1: .Call(R_sparse_matmult, x, y, FALSE, TRUE, FALSE, boolArith)  2: .local(x, y = y, ...)  3: Matrix::tcrossprod(r2)  4: Matrix::tcrossprod(r2)  5: .computeTranspose(r2 = r2, transpose_method = transpose_method,  ",NA,NA,NA,NA,NA,1
+"npg_kin_sparse","Kinship, autosomal, sparse or by family","nprcgenekeepr",300,"ok","",0.007,12.3,260.6,263.265625,0.007,3
+"npg_kin_sparse","Kinship, autosomal, sparse or by family","nprcgenekeepr",1000,"ok","",0.117,43.5,258.6,337.875,0.117,3
+"npg_kin_sparse","Kinship, autosomal, sparse or by family","nprcgenekeepr",3000,"ok","",0.818,365.8,256.3,789.140625,0.813,3
+"npg_kin_sparse","Kinship, autosomal, sparse or by family","nprcgenekeepr",10000,"ok","",6.507,3451.3,257.3,5909.296875,6.353,3
+"npg_kin_sparse","Kinship, autosomal, sparse or by family","nprcgenekeepr",30000,"memory","resident memory over 32 GB",NA,NA,NA,NA,NA,1
+"k2_makekinship","Kinship, autosomal, sparse or by family","kinship2",300,"ok","",0.011,18.6,240.8,245.5625,0.011,3
+"k2_makekinship","Kinship, autosomal, sparse or by family","kinship2",1000,"ok","",0.17,71,240.1,335.5625,0.15,3
+"k2_makekinship","Kinship, autosomal, sparse or by family","kinship2",3000,"ok","",0.793,453.6,243.7,918.25,0.796,3
+"k2_makekinship","Kinship, autosomal, sparse or by family","kinship2",10000,"ok","",5.936,4406.6,246,7507.796875,5.914,3
+"k2_makekinship","Kinship, autosomal, sparse or by family","kinship2",30000,"memory","resident memory over 32 GB",NA,NA,NA,NA,NA,1
+"k2_kinX","Kinship, X chromosome","kinship2",300,"ok","",0.002,4.4,243,244.171875,0.001,3
+"k2_kinX","Kinship, X chromosome","kinship2",1000,"ok","",0.013,41.5,243.7,283.0625,0.011,3
+"k2_kinX","Kinship, X chromosome","kinship2",3000,"ok","",0.24,138.1,243.2,415.53125,0.247,3
+"k2_kinX","Kinship, X chromosome","kinship2",10000,"ok","",2.486,1528.1,245,2205.390625,2.711,3
+"k2_kinX","Kinship, X chromosome","kinship2",30000,"ok","",23.483,13739.1,241.2,20014.0625,23.459,3
+"k2_kinX","Kinship, X chromosome","kinship2",100000,"memory","Error: vector memory limit of 29.8 Gb reached, see mem.maxVSize()",NA,NA,NA,NA,NA,1
+"pdx_kinX","Kinship, X chromosome","Pedixplorer",300,"ok","",0.003,9.6,399.8,402.796875,0.004,3
+"pdx_kinX","Kinship, X chromosome","Pedixplorer",1000,"ok","",0.128,57.6,405.7,474.359375,0.13,3
+"pdx_kinX","Kinship, X chromosome","Pedixplorer",3000,"ok","",0.749,458.9,409,905.203125,0.744,3
+"pdx_kinX","Kinship, X chromosome","Pedixplorer",10000,"ok","",4.274,4583.6,412.6,5751.765625,4.281,3
+"pdx_kinX","Kinship, X chromosome","Pedixplorer",30000,"memory","resident memory over 32 GB",NA,NA,NA,NA,NA,1
+"npg_kinX","Kinship, X chromosome","nprcgenekeepr",300,"ok","",0.002,4.4,257,258.671875,0.002,3
+"npg_kinX","Kinship, X chromosome","nprcgenekeepr",1000,"ok","",0.015,37.1,260.1,294.328125,0.015,3
+"npg_kinX","Kinship, X chromosome","nprcgenekeepr",3000,"ok","",0.213,105.1,255.8,361.28125,0.201,3
+"npg_kinX","Kinship, X chromosome","nprcgenekeepr",10000,"ok","",2.394,1134,258.8,1710.203125,2.395,3
+"npg_kinX","Kinship, X chromosome","nprcgenekeepr",30000,"ok","",23.583,9928.3,255,13118.15625,23.55,3
+"npg_kinX","Kinship, X chromosome","nprcgenekeepr",100000,"memory","Error: vector memory limit of 29.8 Gb reached, see mem.maxVSize()",NA,NA,NA,NA,NA,1
+"k2_depth","Generation depth","kinship2",300,"ok","",0,0.3,242.1,242.1875,0.001,3
+"k2_depth","Generation depth","kinship2",1000,"ok","",0.001,0.7,246.1,246.15625,0.001,3
+"k2_depth","Generation depth","kinship2",3000,"ok","",0.001,1.6,239.7,239.90625,0.001,3
+"k2_depth","Generation depth","kinship2",10000,"ok","",0.003,4.3,242.7,242.765625,0.003,3
+"k2_depth","Generation depth","kinship2",30000,"ok","",0.014,12.1,240.9,241.984375,0.014,3
+"k2_depth","Generation depth","kinship2",100000,"ok","",0.082,35.8,270.1,296.34375,0.084,3
+"pdx_depth","Generation depth","Pedixplorer",300,"ok","",0,0.2,406.3,406.515625,0.001,3
+"pdx_depth","Generation depth","Pedixplorer",1000,"ok","",0.001,0.6,403.8,403.96875,0.001,3
+"pdx_depth","Generation depth","Pedixplorer",3000,"ok","",0.001,1.4,404.2,404.78125,0.001,3
+"pdx_depth","Generation depth","Pedixplorer",10000,"ok","",0.003,4.6,406.5,406.703125,0.003,3
+"pdx_depth","Generation depth","Pedixplorer",30000,"ok","",0.014,13.1,391.7,400.078125,0.014,3
+"pdx_depth","Generation depth","Pedixplorer",100000,"ok","",0.082,43.6,453,488.984375,0.083,3
+"bg_gen","Generation depth","BGmisc",300,"ok","",0.012,12,239.2,239.65625,0.013,3
+"bg_gen","Generation depth","BGmisc",1000,"ok","",0.015,17.3,238.2,239.453125,0.014,3
+"bg_gen","Generation depth","BGmisc",3000,"ok","",0.023,36.7,239.6,252.53125,0.025,3
+"bg_gen","Generation depth","BGmisc",10000,"ok","",0.045,64.8,243.4,275.984375,0.045,3
+"bg_gen","Generation depth","BGmisc",30000,"ok","",0.13,90.9,239,334.78125,0.137,3
+"bg_gen","Generation depth","BGmisc",100000,"ok","",0.71,231.8,270.5,615.8125,0.685,3
+"npg_gen","Generation depth","nprcgenekeepr",300,"ok","",0,0.6,261.5,261.640625,0,3
+"npg_gen","Generation depth","nprcgenekeepr",1000,"ok","",0.001,1.5,256.8,257,0.001,3
+"npg_gen","Generation depth","nprcgenekeepr",3000,"ok","",0.003,4.6,256.8,258.125,0.003,3
+"npg_gen","Generation depth","nprcgenekeepr",10000,"ok","",0.009,15.9,259.4,267.03125,0.009,3
+"npg_gen","Generation depth","nprcgenekeepr",30000,"ok","",0.03,34.1,260.4,281.8125,0.029,3
+"npg_gen","Generation depth","nprcgenekeepr",100000,"ok","",0.101,44.2,284.6,317.59375,0.095,3
+"k2_fam","Family (connected component)","kinship2",300,"ok","",0.003,1.6,241.4,241.453125,0.002,3
+"k2_fam","Family (connected component)","kinship2",1000,"ok","",0.005,3.2,242.5,242.828125,0.006,3
+"k2_fam","Family (connected component)","kinship2",3000,"ok","",0.015,8,240,241.5,0.016,3
+"k2_fam","Family (connected component)","kinship2",10000,"ok","",0.048,24,242.2,251.859375,0.048,3
+"k2_fam","Family (connected component)","kinship2",30000,"ok","",0.203,49.9,241.9,267.46875,0.198,3
+"k2_fam","Family (connected component)","kinship2",100000,"ok","",0.663,74.5,268.5,302.546875,0.672,3
+"pdx_fam","Family (connected component)","Pedixplorer",300,"ok","",0.001,1,408.4,408.640625,0.002,3
+"pdx_fam","Family (connected component)","Pedixplorer",1000,"ok","",0.005,2.3,403.6,403.796875,0.004,3
+"pdx_fam","Family (connected component)","Pedixplorer",3000,"ok","",0.015,6.2,407.7,408.515625,0.014,3
+"pdx_fam","Family (connected component)","Pedixplorer",10000,"ok","",0.047,19.3,403,410.25,0.048,3
+"pdx_fam","Family (connected component)","Pedixplorer",30000,"ok","",0.142,50.9,379.8,410.796875,0.145,3
+"pdx_fam","Family (connected component)","Pedixplorer",100000,"ok","",0.564,73.2,450.1,483.53125,0.567,3
+"bg_fam","Family (connected component)","BGmisc",300,"ok","",0.069,64.2,243.1,248.1875,0.08,3
+"bg_fam","Family (connected component)","BGmisc",1000,"ok","",0.079,64.9,239,244.453125,0.079,3
+"bg_fam","Family (connected component)","BGmisc",3000,"ok","",0.074,67.3,237.6,245.25,0.073,3
+"bg_fam","Family (connected component)","BGmisc",10000,"ok","",0.086,75.8,244.1,256.34375,0.095,3
+"bg_fam","Family (connected component)","BGmisc",30000,"ok","",0.133,80.4,242.3,268.828125,0.127,3
+"bg_fam","Family (connected component)","BGmisc",100000,"ok","",0.301,93.5,270.2,330.765625,0.3,3
+"npg_fam","Family (connected component)","nprcgenekeepr",300,"ok","",0.002,2.6,258.3,258.53125,0.001,3
+"npg_fam","Family (connected component)","nprcgenekeepr",1000,"ok","",0.004,6.9,263.2,265.734375,0.004,3
+"npg_fam","Family (connected component)","nprcgenekeepr",3000,"ok","",0.016,26.7,263.6,280.5,0.016,3
+"npg_fam","Family (connected component)","nprcgenekeepr",10000,"ok","",0.147,38,262.1,305.078125,0.144,3
+"npg_fam","Family (connected component)","nprcgenekeepr",30000,"ok","",1.353,34.9,256.2,296.046875,1.362,3
+"npg_fam","Family (connected component)","nprcgenekeepr",100000,"ok","",12.851,44.7,284.2,363.0625,12.848,3
+"k2_shrink","Shrink to 16 bits","kinship2",300,"ok","",2.557,62.5,245.3,265.359375,2.583,3
+"k2_shrink","Shrink to 16 bits","kinship2",1000,"ok","",100.509,73.6,242.8,333.46875,100.668,3
+"k2_shrink","Shrink to 16 bits","kinship2",3000,"time","over 120 s after the call started",NA,NA,NA,NA,NA,1
+"pdx_shrink","Shrink to 16 bits","Pedixplorer",300,"ok","",89.442,94.5,411.3,429.078125,89.984,3
+"pdx_shrink","Shrink to 16 bits","Pedixplorer",1000,"time","over 120 s after the call started",NA,NA,NA,NA,NA,1
+"npg_shrink","Shrink to 16 bits","nprcgenekeepr",300,"ok","",0.701,159.2,256.2,408.890625,0.752,3
+"npg_shrink","Shrink to 16 bits","nprcgenekeepr",1000,"ok","",20.979,154.9,264,554.578125,20.96,3
+"npg_shrink","Shrink to 16 bits","nprcgenekeepr",3000,"time","over 120 s after the call started",NA,NA,NA,NA,NA,1
+"k2_unrel","Unrelated set","kinship2",300,"ok","",0.003,9.5,243,243.375,0.003,3
+"k2_unrel","Unrelated set","kinship2",1000,"ok","",0.028,41.4,246.6,305.09375,0.027,3
+"k2_unrel","Unrelated set","kinship2",3000,"ok","",0.512,284.4,240.4,613.609375,0.504,3
+"k2_unrel","Unrelated set","kinship2",10000,"ok","",6.532,2923.8,245.2,4734.078125,6.524,3
+"k2_unrel","Unrelated set","kinship2",30000,"memory","resident memory over 32 GB",NA,NA,NA,NA,NA,1
+"pdx_unrel","Unrelated set","Pedixplorer",300,"ok","",0.022,31.4,411.8,417.171875,0.022,3
+"pdx_unrel","Unrelated set","Pedixplorer",1000,"ok","",0.29,81.5,417.5,533.15625,0.29,3
+"pdx_unrel","Unrelated set","Pedixplorer",3000,"ok","",1.38,489,433.4,1192.546875,1.387,3
+"pdx_unrel","Unrelated set","Pedixplorer",10000,"ok","",15.416,4631.3,489,8205.359375,15.412,3
+"pdx_unrel","Unrelated set","Pedixplorer",30000,"memory","resident memory over 32 GB",NA,NA,NA,NA,NA,1
+"npg_anc","Probands and their ancestors","nprcgenekeepr",300,"ok","",0,0.4,258.7,258.859375,0,3
+"npg_anc","Probands and their ancestors","nprcgenekeepr",1000,"ok","",0,0.7,258.1,258.25,0.001,3
+"npg_anc","Probands and their ancestors","nprcgenekeepr",3000,"ok","",0.001,2.2,258.6,259.4375,0.002,3
+"npg_anc","Probands and their ancestors","nprcgenekeepr",10000,"ok","",0.002,3.9,260.9,261.140625,0.002,3
+"npg_anc","Probands and their ancestors","nprcgenekeepr",30000,"ok","",0.008,16.5,256.4,267.3125,0.009,3
+"npg_anc","Probands and their ancestors","nprcgenekeepr",100000,"ok","",0.028,43.3,285.5,309.078125,0.027,3
+"pdx_anc","Probands and their ancestors","Pedixplorer",300,"ok","",0.001,0.4,409.2,409.375,0.001,3
+"pdx_anc","Probands and their ancestors","Pedixplorer",1000,"ok","",0.001,0.7,404.4,404.609375,0,3
+"pdx_anc","Probands and their ancestors","Pedixplorer",3000,"ok","",0.001,0.8,407.9,408.109375,0.001,3
+"pdx_anc","Probands and their ancestors","Pedixplorer",10000,"ok","",0.001,0.6,404.9,405.109375,0,3
+"pdx_anc","Probands and their ancestors","Pedixplorer",30000,"ok","",0.001,0.7,387.9,388.09375,0,3
+"pdx_anc","Probands and their ancestors","Pedixplorer",100000,"ok","",0,0.8,456.2,456.3125,0.001,3
+"npg_desc","Probands and their descendants","nprcgenekeepr",300,"ok","",0,0.3,256.8,257,0,3
+"npg_desc","Probands and their descendants","nprcgenekeepr",1000,"ok","",0.001,0.4,258.7,258.859375,0,3
+"npg_desc","Probands and their descendants","nprcgenekeepr",3000,"ok","",0,0.8,257.2,257.359375,0,3
+"npg_desc","Probands and their descendants","nprcgenekeepr",10000,"ok","",0.001,1.2,257.7,258.015625,0.001,3
+"npg_desc","Probands and their descendants","nprcgenekeepr",30000,"ok","",0.003,5,257.4,258.34375,0.002,3
+"npg_desc","Probands and their descendants","nprcgenekeepr",100000,"ok","",0.005,10.2,286.7,286.953125,0.005,3
+"pdx_desc","Probands and their descendants","Pedixplorer",300,"ok","",0.001,0.1,405.7,405.859375,0.001,3
+"pdx_desc","Probands and their descendants","Pedixplorer",1000,"ok","",0.001,0.3,408.7,408.8125,0.001,3
+"pdx_desc","Probands and their descendants","Pedixplorer",3000,"ok","",0.001,0.5,407.8,407.921875,0,3
+"pdx_desc","Probands and their descendants","Pedixplorer",10000,"ok","",0,0.8,410.8,410.96875,0.001,3
+"pdx_desc","Probands and their descendants","Pedixplorer",30000,"ok","",0.002,3.2,385.5,385.640625,0.002,3
+"pdx_desc","Probands and their descendants","Pedixplorer",100000,"ok","",0.005,6.1,449.3,453.984375,0.004,3
+"k2_ped","Build a pedigree object","kinship2",300,"ok","",0.001,0.5,242.8,242.875,0.001,3
+"k2_ped","Build a pedigree object","kinship2",1000,"ok","",0.001,0.7,244,244.046875,0.001,3
+"k2_ped","Build a pedigree object","kinship2",3000,"ok","",0.001,1.2,242.5,242.515625,0.001,3
+"k2_ped","Build a pedigree object","kinship2",10000,"ok","",0.002,2.8,243,243.03125,0.003,3
+"k2_ped","Build a pedigree object","kinship2",30000,"ok","",0.006,7.3,242.2,243.15625,0.007,3
+"k2_ped","Build a pedigree object","kinship2",100000,"ok","",0.019,23.5,269.2,278.9375,0.018,3
+"pdx_ped","Build a pedigree object","Pedixplorer",300,"ok","",0.096,103.6,404.8,413.703125,0.103,3
+"pdx_ped","Build a pedigree object","Pedixplorer",1000,"ok","",0.126,118.8,408.2,425.40625,0.124,3
+"pdx_ped","Build a pedigree object","Pedixplorer",3000,"ok","",0.204,128.1,403,434.953125,0.204,3
+"pdx_ped","Build a pedigree object","Pedixplorer",10000,"ok","",0.638,144.1,403.8,491.453125,0.641,3
+"pdx_ped","Build a pedigree object","Pedixplorer",30000,"ok","",3.185,686.1,383.4,1365.703125,3.204,3
+"pdx_ped","Build a pedigree object","Pedixplorer",100000,"ok","",8.142,1133.2,447.5,2091.234375,7.984,3

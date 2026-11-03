@@ -263,9 +263,9 @@ libsReady <- function() {
 }
 projectRoot <- normalizePath(file.path("..", "..", ".."))
 
-## samplePed, not lacy1989Ped: Pedixplorer's shrink() refuses a pedigree with
-## animals of unknown sex ("Invalid values for 'sex'"), and 3 of lacy1989Ped's
-## 7 have no sex (S1123).
+## samplePed, not lacy1989Ped: Pedixplorer's shrink() refuses ("Invalid values
+## for 'sex'") when an animal marked available has unknown sex, and in
+## lacy1989Ped the one available animal, C, has none (S1123).
 test_that("every case runs on samplePed and returns a value", {
   skip_if_not(libsReady(), "CMP_LIB and NPG_LIB not set")
   old <- useTimingLibraries() # nolint: object_usage_linter.
