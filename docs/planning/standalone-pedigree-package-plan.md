@@ -2,7 +2,8 @@
 
 **Date:** 2026-11-02 · **Session:** S1121 · **Type:** planning session (`methodology/SESSION_RUNNER.md`
 §Planning Sessions; `methodology/workstreams/ARCHITECTURE_WORKSTREAM.md`). No package code was written or
-changed. **Status:** plan approved in scope by Mark's rulings below; Phase 1 is the next pickup.
+changed. **Status:** plan approved in scope by Mark's rulings below; Phase 1 DONE (S1122-S1123,
+`docs/research/pedigree-package-comparison-2026-11.md`); Phase 2 is the next pickup.
 **Measured at:** `03591fa1d` (the S1121 claim; `R/` and `tests/` identical to `8c2926388`).
 
 ---
@@ -206,6 +207,9 @@ each table from a fresh shell before close-out.
 limit; capacity figures are this Mac's and the doc says so.
 **Session boundary:** estimate 1-2 sessions. If the table and the timing runs do not both fit, close out
 after the table and agreement checks and leave timing and capacity to a second session.
+**Done (S1122-S1123):** two sessions, split as above. Mark's rulings in the second: synthetic sizes 300 and
+3,000 added (shrinking already failed 120 s at 1,000 in two packages), and each run gated on at least half the
+CPU idle instead of `uptime`'s load (macOS's own background work kept the load at 3-35 with most cores free).
 
 ### Phase 2 -- Comparison B: drawing, interactivity, drawing capacity (this repository)
 

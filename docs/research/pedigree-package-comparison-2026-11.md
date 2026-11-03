@@ -1,18 +1,20 @@
 # Pedigree package comparison, Part A: computation (2026-11)
 
-**Date:** 2026-11-02 · **Session:** S1122 · **Plan:** `docs/planning/standalone-pedigree-package-plan.md`,
-Phase 1 (rulings R4-R6). **Status:** Part A's function table, input checks and agreement checks are done.
-Timing, memory and capacity (Phase 1 steps 4-5) were not run this session and are the next session's work
-(section 7). Part B (drawing) is Phase 2.
+**Date:** 2026-11-02 · **Sessions:** S1122 (sections 1-6), S1123 (section 7, findings 11-17) · **Plan:**
+`docs/planning/standalone-pedigree-package-plan.md`, Phase 1 (rulings R4-R6). **Status:** Part A is done: the
+function table, input checks and agreement checks (S1122) and timing, memory and capacity (S1123). Part B
+(drawing) is Phase 2.
 
-**Surface:** this Mac only: Apple M2 Max, 12 cores, 96 GiB, R 4.6.2. Every check here is about results, not
-speed, so it does not depend on the machine; the few seconds quoted are single runs, for orientation only.
+**Surface:** this Mac only: Apple M2 Max, 12 cores, 96 GiB, R 4.6.2. Sections 3-6 are about results, not speed,
+so they do not depend on the machine; their few seconds are single runs, for orientation only. Section 7's
+seconds and memory are this Mac's, taken while macOS's own background work kept the load average at 3-35 with
+at least half the CPU idle (section 7); they cannot show another machine's speed or a smaller machine's limits.
 
 **Versions** (`comparisonVersions()` in `tools/pedigreeComparison/setupComparison.R`):
 
 | Package | Version | Source |
 |---|---|---|
-| nprcgenekeepr | 3.0.0.9000, commit `8ea447dfd` | this repository, `pkgload::load_all()` |
+| nprcgenekeepr | 3.0.0.9000, commit `8ea447dfd` (sections 3-6); `70e0492eb` (section 7, `R/` identical) | this repository: `pkgload::load_all()`; for section 7 installed into a scratch library |
 | kinship2 | 1.9.6.2 | CRAN |
 | Pedixplorer | 1.8.0 | Bioconductor 3.23 |
 | ggpedigree | 1.2.0 | CRAN |
@@ -63,13 +65,40 @@ packages and nothing in R's own library was newer than the install).
 10. **Loading ggpedigree replaces four of kinship2's S3 methods** (`[.pedigree`, `[.pedigreeList`,
     `print.pedigree`, `print.pedigreeList`; R's own load message). Its `pedigree()` is its own copy of
     kinship2's, with one more argument (`max_message_n`).
+11. **Dense kinship: nprcgenekeepr is as fast as kinship2 and needs the least memory** (section 7). At 30,000
+    animals nprcgenekeepr takes 29.2 s with a process peak of 12.96 GiB, kinship2 30.5 s and 19.49 GiB, BGmisc
+    19.0 s and 17.36 GiB; Pedixplorer stops at 10,000 (5.09 s and 5.47 GiB, against 2.90 s and 1.71 GiB for
+    nprcgenekeepr there). X-chromosome kinship gives the same picture. None reaches 100,000 animals, where one
+    dense matrix alone is 74.5 GiB.
+12. **The sparse options do not raise capacity.** nprcgenekeepr's `kinship(sparse = TRUE)` fills a dense matrix
+    and then converts it (`sparseKinship()`, `R/kinship.R:287`), so at 10,000 animals it peaks at 5.77 GiB
+    against 1.71 GiB for the dense call, and stops there. kinship2's `makekinship()` (blocks by family) stops at
+    10,000 too; the colony is one large family plus families of one (section 5.2), so blocks save little.
+    BGmisc's sparse `ped2add()` reaches 30,000 (10.65 GiB).
+13. **BGmisc's `ped2add()` crashes R at 100,000 animals**, dense and sparse alike: a segfault (sparse) or a bus
+    error (dense) inside Matrix 1.7.6's sparse product (`R_sparse_matmult`). That ends the R process, so a
+    script cannot catch it. The cause was not diagnosed.
+14. **Shrinking is the limit in all three packages, and nprcgenekeepr's is the fastest**: at 300 animals 0.70 s
+    against kinship2's 2.56 s and Pedixplorer's 89.4 s; at 1,000 animals 21.0 s against 101 s (Pedixplorer over
+    the 120 s limit); at 3,000 all three run past 120 s.
+15. **Depth, families, ancestors, descendants and building a pedigree object reach 100,000 animals in every
+    package that has them**, all but two in under a second. nprcgenekeepr's `findPedigreeNumber()` takes about 9
+    times as long for 3 times the animals, close to the square (0.15 s at 10,000, 1.35 s at 30,000, 12.9 s at
+    100,000, against 0.30-0.66 s for the other three at 100,000); Pedixplorer's `Pedigree()` takes 8.1 s at
+    100,000 against 0.019 s for kinship2's `pedigree()`.
+16. **Unrelated sets** reach 10,000 animals in both packages (kinship2 6.5 s, Pedixplorer 15.4 s) and run out of
+    memory at 30,000.
+17. **Pedixplorer's `shrink()` refuses when an animal marked available has unknown sex** ("Invalid values for
+    'sex'"); an unavailable animal of unknown sex is fine (section 4).
 
 ---
 
 ## 2. Method and files
 
 All under `tools/pedigreeComparison/` (build-ignored, `.Rbuildignore:57`). Run from the project root with
-`CMP_LIB` naming the scratch library: `CMP_LIB=<scratch>/rlib Rscript tools/pedigreeComparison/<script>.R`.
+`CMP_LIB` naming the scratch library: `CMP_LIB=<scratch>/rlib Rscript tools/pedigreeComparison/<script>.R`. The
+timing scripts also need `NPG_LIB`, a scratch library holding nprcgenekeepr installed from a `git archive HEAD`
+copy with `R CMD INSTALL --no-docs --library=<scratch>/nlib`, so that it is byte-compiled like the comparators.
 
 | File | What it does | Tested |
 |---|---|---|
@@ -80,16 +109,23 @@ All under `tools/pedigreeComparison/` (build-ignored, `.Rbuildignore:57`). Run f
 | `probeInputs.R` | section 4 | -- |
 | `savePedigrees.R` | writes the test pedigrees, `results/pedigreeFiles.csv` | -- |
 | `runAgreement.R` | section 5, `results/agreement.csv` | -- |
+| `timingHarness.R` | reads `/usr/bin/time -l`'s report, the child's TIMING line and `uptime`; the median of 3 runs; capacity; `runLimited()`, one child run stopped past 120 s from the call's start or past 32 GB | `tests/test_timingHarness.R`, 23 tests |
+| `timingCases.R` | the 29 timed calls, one per computation and package, each naming only its own package | the same file |
+| `timeOne.R` | one measurement in a fresh process | the same file (2 end-to-end tests) |
+| `runTiming.R` | section 7's runs: `results/timingRuns.csv` (every run), `results/timing.csv` (one row per case and size) | -- |
+| `summarizeTiming.R` | prints section 7's two tables from those files | -- |
 
 The tests live beside the scripts, not in the package suite (Mark's ruling, S1122):
 `Rscript -e 'testthat::test_file("tools/pedigreeComparison/tests/test_generateColonyPedigree.R")'` and the same
-for `test_comparisonFormats.R`.
+for `test_comparisonFormats.R` and `test_timingHarness.R` (3 of its 23 tests need `CMP_LIB` and `NPG_LIB` and skip
+without them).
 
 ### 2.1 Test pedigrees
 
 One CSV each under `data/`: id, sire, dam, sex (M, F, U or H), optional birth; empty cell = unknown parent.
 The five real pedigrees are committed; the synthetic ones are rebuilt by `savePedigrees.R` and ignored by git
-(Mark's ruling, S1122). md5 from `results/pedigreeFiles.csv`.
+(Mark's ruling, S1122); 300 and 3,000 were added for timing (Mark's ruling, S1123). md5 from
+`results/pedigreeFiles.csv`.
 
 | File | Animals | md5 | Source |
 |---|---:|---|---|
@@ -99,10 +135,12 @@ The five real pedigrees are committed; the synthetic ones are rebuilt by `savePe
 | `rhesus375.csv` | 375 | `d045f56b` | `inst/extdata/examples/obfuscated_rhesus_mhc_ped.csv` |
 | `rhesus375_twinRelations.csv` | 3 pairs | `d07d76f2` | the same pedigree's twin file: 1 MZ, 1 DZ, 1 UZ pair |
 | `examplePedigree.csv` | 3,694 | `e7454c6c` | nprcgenekeepr `examplePedigree` (125 of unknown sex) |
+| `synthetic_300.csv` | 300 | `60816f40` | `generateColonyPedigree(300, seed = 1)` |
 | `synthetic_1000.csv` | 1,000 | `cc654ad1` | `generateColonyPedigree(1000, seed = 1)` |
+| `synthetic_3000.csv` | 3,000 | `8c00af86` | seed 1 |
 | `synthetic_10000.csv` | 10,000 | `1799ecd0` | seed 1 |
 | `synthetic_30000.csv` | 30,000 | `36944e72` | seed 1 |
-| `synthetic_100000.csv` | 100,000 | `b1d45f93` | seed 1 (the four synthetic files total 5.1 MB) |
+| `synthetic_100000.csv` | 100,000 | `b1d45f93` | seed 1 (the six synthetic files total 5.3 MB) |
 
 ### 2.2 The synthetic colony
 
@@ -119,6 +157,9 @@ with seed 1:
 | 10,000 | 0.07 s | 50% | 3.8% | 42 | 6.7 | 8 | 7 |
 | 30,000 | 0.20 s | 50% | 4.0% | 43 | 6.7 | 8 | 8 |
 | 100,000 | 0.68 s | 50% | 3.8% | 42 | 6.6 | 8 | 8 |
+
+The 300- and 3,000-animal colonies (S1123) come from the same generator and seed; their rows of this table
+were not measured.
 
 BGmisc has a pedigree simulator too (`simulatePedigree()`), but it models human families (couples, discrete
 generations), not a colony with a few sires and overlapping generations.
@@ -188,6 +229,15 @@ Pedixplorer's read "Impossible Pedigree: no progress made at iteration3". nprcge
 `kinship()` after `findGeneration()` leaves NA generations, with the warning "findGeneration: 2 id(s) could not
 be assigned a generation; the pedigree may contain a cycle or a parent ID absent as an ego ID".
 
+Found while timing (S1123): Pedixplorer's `shrink()` refuses with "Invalid values for 'sex'" when an animal
+marked available has unknown sex, and accepts the same pedigree when that animal is unavailable or has a sex.
+On `samplePed` with one or two available animals: one of unknown sex, refused; one of known sex, kept 3; two
+with one or both unknown, refused; one unknown-sex animal not available (with 30% of the others available),
+shrinks. On `lacy1989Ped`, whose one available animal under section 7's seeded availability is C, of unknown
+sex: refused; with C coded male, or with only D (male) available, it shrinks. Its `Pedigree()` builds all of
+these, so the refusal comes only at the shrink. kinship2 and nprcgenekeepr shrink the three that Pedixplorer
+refuses (one available of unknown sex, two available with one unknown, and `lacy1989Ped` with C).
+
 ---
 
 ## 5. Agreement
@@ -211,8 +261,8 @@ export.
 
 MZ twins (`rhesus375` with its twin file): kinship2 =, BGmisc 0.0312 (its plain difference on this pedigree;
 the MZ pair is 0.5 in all), Pedixplorer refuses the file ("missing value where TRUE/FALSE needed", caused by
-the UZ pair of founders) and = without that pair. Dense kinship was not run above 10,000 animals: that is the
-capacity question of section 7.
+the UZ pair of founders) and = without that pair. Dense kinship was not compared above 10,000 animals;
+section 7 times it up to the size each package can hold.
 
 ### 5.2 Generation depth and families
 
@@ -267,15 +317,121 @@ ancestors) and `getDescendantPedigree()` give exactly the animals Pedixplorer's 
   and Pedixplorer differs from kinship2 too, so "matches kinship2" and "matches Pedixplorer" are different
   claims.
 - BGmisc's kinship should not be used as a reference.
+- Timing adds nothing against copying the dense kinship code as it is: it matches kinship2's speed and needs
+  the least memory of the dense methods (section 7).
+- `findPedigreeNumber()` is the one copy-set function whose time grows close to the square of the pedigree
+  (12.9 s at 100,000 animals against 0.3-0.7 s elsewhere); worth a look before or during the copy (Phase 4's
+  contract), not decided here.
+- `kinship(sparse = TRUE)` returns a sparse matrix but needs more memory to compute it than the dense call.
+  Past about 30,000 animals (a dense matrix within 32 GB) only a kinship computed sparse from the start could
+  help, and none of the four packages offered one that worked here (BGmisc's crashed at 100,000). That is an
+  inference from these runs, not a design.
+- Shrinking to 16 bits finishes within 120 s only up to about 1,000 animals in any of the three packages.
 
 ---
 
-## 7. Not done this session: timing, memory, capacity (Phase 1 steps 4-5)
+## 7. Timing, memory and capacity (Phase 1 steps 4-5, S1123)
 
-The next session runs them as the plan says: a fresh `Rscript` per measurement, one warm-up, median of 3;
-elapsed seconds, R heap peak (`tools/perf/harness.R:45-49`) and process peak memory (`/usr/bin/time -l`);
-`uptime` first. The load average was 3.9-8.9 during this session's runs, so none of the seconds above is a
-timing measurement. Capacity: the largest size finishing in 120 s and 32 GB. Two single-run figures worth
-checking: `findPedigreeNumber()` took 12.8 s on 100,000 animals against 0.26-0.65 s for the other three, and
-Pedixplorer's `shrink()` 62.6 s on 375 animals. The synthetic CSVs are rebuilt with `savePedigrees.R`; their
-md5 values are in section 2.1.
+`runTiming.R`; tables printed by `summarizeTiming.R` from `results/timing.csv` (one row per case and size) and
+`results/timingRuns.csv` (every run). Each run is a fresh `Rscript` (`timeOne.R`) under `/usr/bin/time -l`: it
+loads only the measured package, plus Matrix (the other three load it with their own namespace, nprcgenekeepr
+on first use, so no timed call includes loading a package), builds the inputs, and times one call with
+`measure()` from `tools/perf/harness.R`. For each case and size, smallest first: one warm-up run, which is
+also the capacity test, then 3 measured runs, whose median is the figure. The limits are 120 s counted from the
+call's start (loading does not count) and 32 GB (29.8 GiB), held by R's own heap cap (`R_MAX_VSIZE`, which
+refuses a matrix too large at once) and by a watchdog on the process's resident memory. A case stops at its
+first failing size.
+
+A step a user must run first is inside the timed call (nprcgenekeepr's `findGeneration()` before `kinship()`,
+kinship2's `makefamid()` before `makekinship()`); the pedigree object that shrinking and unrelated sets take is
+built before the clock, because building it is its own row. Shrinking and unrelated sets use a seeded 30%
+available and 10% affected, ancestors and descendants 5 seeded probands (`timingInputs()` in `timingCases.R`).
+
+**Load.** Mark's ruling (S1123): each run started only when at least half the CPU was idle, because macOS's own
+background work (Spotlight indexing, Photos analysis, iCloud file sync) and Docker's virtual machine kept the
+load average high with most cores free. Every run met it: 587 runs (429 measured), 16:44 to 18:01 on
+2026-11-02, started with 54.6-88.8% of the CPU idle (median 64.7%); the 1-minute load average was 3.3-35.0
+(median 7.7). Of the 37 cells of 0.5 s or more, none varied by more than 7.9% across its 3 runs (largest minus
+smallest, over the median). Before this run, an hour of a CPU stress test another session had left running
+(36 busy loops, a load average above 300) was stopped; none of these runs overlaps it.
+
+### 7.1 Seconds
+
+Median of the 3 measured runs; a size that failed shows how ("memory": R's heap cap or the watchdog; "time":
+past 120 s; "crash": the R process died); the sizes after a failure were not run.
+
+| Computation | Package |     300 |   1,000 |   3,000 |  10,000 |  30,000 | 100,000 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Kinship, autosomal | kinship2 | 0.002 | 0.018 | 0.267 | 3.12 | 30.5 | memory |
+| Kinship, autosomal | Pedixplorer | 0.003 | 0.143 | 0.8 | 5.09 | memory |  |
+| Kinship, autosomal | BGmisc | 0.015 | 0.037 | 0.4 | 2.45 | 19 | crash |
+| Kinship, autosomal | nprcgenekeepr | 0.002 | 0.016 | 0.234 | 2.9 | 29.2 | memory |
+| Kinship, autosomal, sparse or by family | BGmisc | 0.014 | 0.036 | 0.346 | 2.17 | 17 | crash |
+| Kinship, autosomal, sparse or by family | nprcgenekeepr | 0.007 | 0.117 | 0.818 | 6.51 | memory |  |
+| Kinship, autosomal, sparse or by family | kinship2 | 0.011 | 0.17 | 0.793 | 5.94 | memory |  |
+| Kinship, X chromosome | kinship2 | 0.002 | 0.013 | 0.24 | 2.49 | 23.5 | memory |
+| Kinship, X chromosome | Pedixplorer | 0.003 | 0.128 | 0.749 | 4.27 | memory |  |
+| Kinship, X chromosome | nprcgenekeepr | 0.002 | 0.015 | 0.213 | 2.39 | 23.6 | memory |
+| Generation depth | kinship2 | <0.001 | 0.001 | 0.001 | 0.003 | 0.014 | 0.082 |
+| Generation depth | Pedixplorer | <0.001 | 0.001 | 0.001 | 0.003 | 0.014 | 0.082 |
+| Generation depth | BGmisc | 0.012 | 0.015 | 0.023 | 0.045 | 0.13 | 0.71 |
+| Generation depth | nprcgenekeepr | <0.001 | 0.001 | 0.003 | 0.009 | 0.03 | 0.101 |
+| Family (connected component) | kinship2 | 0.003 | 0.005 | 0.015 | 0.048 | 0.203 | 0.663 |
+| Family (connected component) | Pedixplorer | 0.001 | 0.005 | 0.015 | 0.047 | 0.142 | 0.564 |
+| Family (connected component) | BGmisc | 0.069 | 0.079 | 0.074 | 0.086 | 0.133 | 0.301 |
+| Family (connected component) | nprcgenekeepr | 0.002 | 0.004 | 0.016 | 0.147 | 1.35 | 12.9 |
+| Shrink to 16 bits | kinship2 | 2.56 | 101 | time |  |  |  |
+| Shrink to 16 bits | Pedixplorer | 89.4 | time |  |  |  |  |
+| Shrink to 16 bits | nprcgenekeepr | 0.701 | 21 | time |  |  |  |
+| Unrelated set | kinship2 | 0.003 | 0.028 | 0.512 | 6.53 | memory |  |
+| Unrelated set | Pedixplorer | 0.022 | 0.29 | 1.38 | 15.4 | memory |  |
+| Probands and their ancestors | nprcgenekeepr | <0.001 | <0.001 | 0.001 | 0.002 | 0.008 | 0.028 |
+| Probands and their ancestors | Pedixplorer | 0.001 | 0.001 | 0.001 | 0.001 | 0.001 | <0.001 |
+| Probands and their descendants | nprcgenekeepr | <0.001 | 0.001 | <0.001 | 0.001 | 0.003 | 0.005 |
+| Probands and their descendants | Pedixplorer | 0.001 | 0.001 | 0.001 | <0.001 | 0.002 | 0.005 |
+| Build a pedigree object | kinship2 | 0.001 | 0.001 | 0.001 | 0.002 | 0.006 | 0.019 |
+| Build a pedigree object | Pedixplorer | 0.096 | 0.126 | 0.204 | 0.638 | 3.18 | 8.14 |
+
+### 7.2 Capacity and memory
+
+Capacity is the largest size that finished within both limits. "Process peak" is `/usr/bin/time`'s maximum
+resident set size; "R heap peak" the high-water mark of R's heap above the starting point (`gc()`'s "max used",
+a lower bound); "Before the call" the process's resident memory after loading and building the inputs.
+
+| Computation | Package | Capacity | Next size failed on | Process peak (GiB) | R heap peak (GiB) | Before the call (GiB) |
+|---|---|---:|---|---:|---:|---:|
+| Kinship, autosomal | kinship2 | 30,000 | memory at 100,000 | 19.49 | 13.42 | 0.24 |
+| Kinship, autosomal | Pedixplorer | 10,000 | memory at 30,000 | 5.47 | 4.50 | 0.40 |
+| Kinship, autosomal | BGmisc | 30,000 | crash at 100,000 | 17.36 | 9.34 | 0.23 |
+| Kinship, autosomal | nprcgenekeepr | 30,000 | memory at 100,000 | 12.96 | 9.69 | 0.25 |
+| Kinship, autosomal, sparse or by family | BGmisc | 30,000 | crash at 100,000 | 10.65 | 2.64 | 0.24 |
+| Kinship, autosomal, sparse or by family | nprcgenekeepr | 10,000 | memory at 30,000 | 5.77 | 3.37 | 0.25 |
+| Kinship, autosomal, sparse or by family | kinship2 | 10,000 | memory at 30,000 | 7.33 | 4.30 | 0.24 |
+| Kinship, X chromosome | kinship2 | 30,000 | memory at 100,000 | 19.54 | 13.42 | 0.24 |
+| Kinship, X chromosome | Pedixplorer | 10,000 | memory at 30,000 | 5.62 | 4.48 | 0.40 |
+| Kinship, X chromosome | nprcgenekeepr | 30,000 | memory at 100,000 | 12.81 | 9.70 | 0.25 |
+| Generation depth | kinship2 | 100,000 | none up to 100,000 | 0.29 | 0.03 | 0.26 |
+| Generation depth | Pedixplorer | 100,000 | none up to 100,000 | 0.48 | 0.04 | 0.44 |
+| Generation depth | BGmisc | 100,000 | none up to 100,000 | 0.60 | 0.23 | 0.26 |
+| Generation depth | nprcgenekeepr | 100,000 | none up to 100,000 | 0.31 | 0.04 | 0.28 |
+| Family (connected component) | kinship2 | 100,000 | none up to 100,000 | 0.30 | 0.07 | 0.26 |
+| Family (connected component) | Pedixplorer | 100,000 | none up to 100,000 | 0.47 | 0.07 | 0.44 |
+| Family (connected component) | BGmisc | 100,000 | none up to 100,000 | 0.32 | 0.09 | 0.26 |
+| Family (connected component) | nprcgenekeepr | 100,000 | none up to 100,000 | 0.35 | 0.04 | 0.28 |
+| Shrink to 16 bits | kinship2 | 1,000 | time at 3,000 | 0.33 | 0.07 | 0.24 |
+| Shrink to 16 bits | Pedixplorer | 300 | time at 1,000 | 0.42 | 0.09 | 0.40 |
+| Shrink to 16 bits | nprcgenekeepr | 1,000 | time at 3,000 | 0.54 | 0.15 | 0.26 |
+| Unrelated set | kinship2 | 10,000 | memory at 30,000 | 4.62 | 2.86 | 0.24 |
+| Unrelated set | Pedixplorer | 10,000 | memory at 30,000 | 8.01 | 4.52 | 0.48 |
+| Probands and their ancestors | nprcgenekeepr | 100,000 | none up to 100,000 | 0.30 | 0.04 | 0.28 |
+| Probands and their ancestors | Pedixplorer | 100,000 | none up to 100,000 | 0.45 | 0.00 | 0.45 |
+| Probands and their descendants | nprcgenekeepr | 100,000 | none up to 100,000 | 0.28 | 0.01 | 0.28 |
+| Probands and their descendants | Pedixplorer | 100,000 | none up to 100,000 | 0.44 | 0.01 | 0.44 |
+| Build a pedigree object | kinship2 | 100,000 | none up to 100,000 | 0.27 | 0.02 | 0.26 |
+| Build a pedigree object | Pedixplorer | 100,000 | none up to 100,000 | 2.04 | 1.11 | 0.44 |
+
+R's heap cap stopped the dense kinship of kinship2 and nprcgenekeepr (autosomal and X, at 100,000) and
+Pedixplorer's autosomal kinship (at 30,000); the watchdog stopped Pedixplorer's X kinship, the two sparse
+options and both unrelated sets (at 30,000); the two crashes are BGmisc's `ped2add()` at 100,000 (finding 13). At 10,000 animals
+the dense methods' process peaks are 1.71 GiB (nprcgenekeepr), 2.36 (kinship2), 2.59 (BGmisc) and 5.47
+(Pedixplorer).
