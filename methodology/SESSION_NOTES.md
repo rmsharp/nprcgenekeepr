@@ -99,26 +99,23 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1127 Did
-**Deliverable:** read CRAN's check page for 3.0.0 (the 7 flavors still on 2.0.0 at S1119/S1120) and record it in `BACKLOG.md` (IN PROGRESS; Mark's pick, option 1). **Ledger:** `CHANGELOG: pending`.
+**Deliverable: CRAN's check page read for 3.0.0** (Mark's pick, option 1); the `BACKLOG.md` item updated and left open.
+Claim `9374a649c`; BACKLOG `b7fdfe40b`. Learning 1092. Read a day before the item's READY date of about 2026-11-04.
+**Found (page of 2026-11-03 22:58 CET):** 8 of 13 flavors on 3.0.0, all OK; both debian moved since S1120. Still on 2.0.0: the three windows,
+r-patched-linux, r-release-linux. No additional issues. Package page: 3.0.0, published 2026-11-01; Windows binaries still 2.0.0. noSuggests lists nothing.
+**Handoff evaluation of S1126: 9/10.** Helped: next_steps named `BACKLOG.md:8`; the condensed S1120 gotchas (read "Last updated" first, `curl -L`).
+Missing: the close-out commit's "tests reading BACKLOG.md (10, 4)" did not name the two files; a grep found them. Nothing in its claims was wrong.
+**Self: 9/10.** + every figure from the fetched page; the item's snapshot replaced, not added to; only the two tests that read the file run.
+- one call lost to zsh globbing an unquoted `--include=*.R`.
+**Gotchas:** the tests that read `BACKLOG.md`'s text are `test_docsAuditLooseEnds.R` (10) and `test_docsAuditSixRulings.R` (4);
+the perfBudget files only check that it exists. Three reads give CRAN's pickup order for 3.0.0 (Learning 1092): one release, not a rule.
+**Next:** the pedigree package's plan Phase 4 (`docs/planning/standalone-pedigree-package-plan.md:263`), S1126's next step, unchanged:
+API contract, name, license, repository; the converters' contract starts from doc section 11.2. Or re-read the check page (`BACKLOG.md:8`).
 
-### What Session 1126 Did
-**Deliverable: pedigree package plan Phase 3; Phase 3 DONE** (Mark's pick, option 1): four input-style prototypes and Mark's ruling R7.
-Claim `aee51f260`; doc section 11 and findings 30-35, plan, BACKLOG `bf00e62b5`. Prototypes in the scratchpad only (the plan's rule). Learning 1091.
-**Mark's ruling R7:** data frames plus converters from kinship2 `pedigree` and Pedixplorer `Pedigree` objects, both optional (Suggests).
-Claude's recommendation, picked first try from a table of script-measured costs; pictures of the test pedigree through three styles opened for him.
-**Found:** only data frames take the test pedigree as is. kinship2 and Pedixplorer refuse a one-parent animal and draw H as unknown;
-kinship2 drops names; Pedixplorer refuses ids with "_" and a twin pair with unknown parents. rhesus375 draws identically through every style.
-Cost (a/b/c/d): converter 0/35/28/69 lines; user script 5/12/14/5; extra packages 0/1/49 (3 Bioconductor-only)/0.
-**Handoff evaluation of S1125: 9/10.** Helped: next_steps' plan line and (a)-(d) list, the `installComparators.R` command (2 min), `Page$captureScreenshot()`.
-Missing: that section 8's `featurePedigree()` (`drawingTrace.R:250`) was the test pedigree to reuse. Nothing in its claims was wrong.
-**Self: 8/10.** + every option figure from a script run; comparing with style (a) found two converter defects; two doc sentences fixed before commit.
-- built a test pedigree before finding `featurePedigree()`; two user-script failures from not probing Pedixplorer's default column renames first.
-**Gotchas:** Pedixplorer renames `status`, `birth`, `affected` by default; its `fix_parents()` data-frame method errors (use the vector form),
-which adds an all-NA `famid` that prefixes every id; kinship2's `fixParents()` needs `pedigree(missid = "0")`. More in the S1126 receipt.
-**Next:** Phase 4 (`docs/planning/standalone-pedigree-package-plan.md:263`): API contract, name, license, repository, a design session;
-the converters' contract starts from doc section 11.2. Or CRAN's check page from 2026-11-04 (`BACKLOG.md:8`).
-
-### Sessions 947-1125 (condensed S950 to S1126; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1126 (condensed S950 to S1127; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1126 (plan Phase 3: input-style prototypes, Mark's ruling R7; Learning 1091; hashes in `CHANGELOG.md`). **Gotchas kept:** Pedixplorer renames
+`status`, `birth`, `affected` by default; its `fix_parents()` data-frame method errors (the vector form adds an all-NA `famid`; drop it);
+kinship2's `fixParents()` needs `pedigree(missid = "0")`.
 S1125 (plan Phase 2 second session: drawing time, memory, capacity, readability, closing answer; Learning 1090; hashes in `CHANGELOG.md`).
 **Gotchas kept:** `runDrawingTiming.R --append <ids>` keeps other rows; chromote `screenshot(selector = "html")` re-fits visNetwork, use `Page$captureScreenshot()`.
 S1124 (plan Phase 2 first session: pictures, feature table, line checks; Learning 1089; hashes in `CHANGELOG.md`). **Gotchas kept:** `drawPedixplorer()`
