@@ -20,6 +20,9 @@ drawings <- c(
   k2_static = "kinship2 | picture, `plot.pedigree()`",
   pdx_static = "Pedixplorer | picture, `plot()`",
   pdx_plotly = "Pedixplorer | plotly page, its app's call",
+  pdx_static_unaligned = "Pedixplorer | picture, `plot()`, alignment off",
+  pdx_plotly_unaligned =
+    "Pedixplorer | plotly page, its app's call, alignment off",
   ggp_static = "ggpedigree | picture, `ggPedigree()`",
   ggp_plotly = "ggpedigree | plotly page, `ggPedigreeInteractive()`",
   npg_widget = "nprcgenekeepr | vis.js page, `drawPedigreeDiagram()`"

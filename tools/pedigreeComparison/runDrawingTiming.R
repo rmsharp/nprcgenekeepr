@@ -12,7 +12,9 @@
 ## idle (waitForQuiet(), Mark's ruling S1123). Run from the project root:
 ##   NPG_LIB=<scratch>/nlib CMP_LIB=<scratch>/rlib \
 ##   Rscript tools/pedigreeComparison/runDrawingTiming.R \
-##     [--sizes=300,1000] [--out=<dir>] [--pictures=<dir>] [case id ...]
+##     [--sizes=300,1000] [--out=<dir>] [--pictures=<dir>] [--append] \
+##     [case id ...]
+## --append keeps the other cases' rows in the two tables and adds these.
 ## Writes, after every run, <out>/drawingTimingRuns.csv (every run) and
 ## <out>/drawingTiming.csv (one row per case and pedigree: the median of the
 ## measured runs, or how it failed), and <out>/drawingTimingMachine.txt (the
@@ -64,6 +66,18 @@ machineFile <- file.path(outDir, "drawingTimingMachine.txt")
 rows <- new.env()
 rows$runs <- list()
 rows$cells <- list()
+if ("--append" %in% args) {
+  others <- function(name) {
+    path <- file.path(outDir, name)
+    if (!file.exists(path)) {
+      return(list())
+    }
+    d <- utils::read.csv(path, stringsAsFactors = FALSE)
+    list(d[!d$case %in% vapply(cases, `[[`, "", "id"), , drop = FALSE])
+  }
+  rows$runs <- others("drawingTimingRuns.csv")
+  rows$cells <- others("drawingTiming.csv")
+}
 save <- function() {
   if (length(rows$runs) > 0L) {
     utils::write.csv(do.call(rbind, rows$runs),
@@ -146,7 +160,8 @@ cellFor <- function(k, ped) {
   identical(s$status, "ok")
 }
 
-machineNote("start", machineFile)
+machineNote(if ("--append" %in% args) "start, appending" else "start",
+  machineFile)
 cat("start", format(Sys.time()), "idle", currentIdle(), "\n")
 for (k in cases) {
   for (n in sizes) {

@@ -33,9 +33,10 @@ withCanvas <- function(width, height, code) {
 }
 
 ## Pedixplorer's app call at the first label size it accepts.
-pedixplorerAppCall <- function(pp, cex) {
+## `...` goes to that call (align_parents).
+pedixplorerAppCall <- function(pp, cex, ...) {
   appPlot <- get("app_plot_fct", asNamespace("Pedixplorer"))
-  suppressWarnings(appPlot(pp, cex = cex, interactive = TRUE))
+  suppressWarnings(appPlot(pp, cex = cex, interactive = TRUE, ...))
 }
 pedixplorerAppCex <- function(pp) {
   for (cex in c(1.0, 0.5, 0.25, 0.125)) {
@@ -135,6 +136,41 @@ drawingCases <- function() {
         x$gen <- nprcgenekeepr::findGeneration(x$id, x$sire, x$dam)
         layout <- suppressWarnings(nprcgenekeepr::makePedigreeMatingLayout(x))
         widget <- nprcgenekeepr::drawPedigreeDiagram(layout)
+        savePage(widget, stem, width, height)
+      }
+    ),
+    ## Mark's ruling (S1125): Pedixplorer's parent alignment refuses the
+    ## synthetic colonies and its warning suggests align_parents = FALSE, so
+    ## these two draw with it off, at the default label size (a label-size
+    ## trial before the clock would outlast drawOne.R's start limit at 2,000).
+    drawingCase("pdx_static_unaligned", "Pedixplorer", "static", character(),
+      prepare = function(p, width, height) {
+        pedixplorerFrame(completeParentage(p))
+      },
+      call = function(x, stem, width, height) {
+        pp <- suppressWarnings(Pedixplorer::Pedigree(x))
+        file <- paste0(stem, ".png")
+        grDevices::png(file, width, height)
+        on.exit(grDevices::dev.off())
+        d <- suppressWarnings(
+          Pedixplorer::ped_to_plotdf(pp, align_parents = FALSE)
+        )
+        Pedixplorer::plot_fromdf(d$df,
+          usr = d$par_usr$usr, boxw = d$par_usr$boxw, boxh = d$par_usr$boxh
+        )
+        file
+      }
+    ),
+    drawingCase("pdx_plotly_unaligned", "Pedixplorer", "browser",
+      c("plotly", "htmlwidgets"),
+      prepare = function(p, width, height) {
+        pedixplorerFrame(completeParentage(p))
+      },
+      call = function(x, stem, width, height) {
+        widget <- withCanvas(width, height, {
+          pp <- suppressWarnings(Pedixplorer::Pedigree(x))
+          pedixplorerAppCall(pp, 1.0, align_parents = FALSE)
+        })
         savePage(widget, stem, width, height)
       }
     )
