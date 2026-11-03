@@ -1,7 +1,8 @@
 ## Phase 1 step 3: save each test pedigree once as a comparison CSV, so every
 ## package reads the same file. The five real pedigrees are committed; the
-## six synthetic colonies are rebuilt here from seed 1 and ignored by git
-## (Mark's ruling, S1122; 300 and 3,000 added for timing, S1123). Writes
+## seven synthetic colonies are rebuilt here from seed 1 and ignored by git
+## (Mark's ruling, S1122; 300 and 3,000 added for timing, S1123; 2,000 for
+## drawing timing, S1125). Writes
 ## data/*.csv beside this script and results/pedigreeFiles.csv (rows and md5
 ## of each file).
 ##   CMP_LIB=<scratch>/rlib Rscript tools/pedigreeComparison/savePedigrees.R
@@ -71,7 +72,7 @@ files$twins <- data.frame(
   md5 = unname(tools::md5sum(twinCopy)),
   source = "obfuscated_rhesus_mhc_twin_relations.csv", committed = TRUE
 )
-for (n in c(300L, 1000L, 3000L, 10000L, 30000L, 100000L)) {
+for (n in c(300L, 1000L, 2000L, 3000L, 10000L, 30000L, 100000L)) {
   f <- file.path(dataDir, sprintf("synthetic_%d.csv", n))
   files[[f]] <- data.frame(
     file = basename(f), rows = n,
