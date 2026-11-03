@@ -139,12 +139,15 @@ test_that("a failed run makes the cell fail with that run's status", {
 
 ## ---- the drawing cases ---------------------------------------------------
 
+## The last two: Pedixplorer with its parent alignment off (align_parents =
+## FALSE, which its own warning suggests), as it refuses the synthetic
+## colonies with it on (Mark's ruling, S1125).
 caseIds <- c(
   "k2_static", "pdx_static", "pdx_plotly", "ggp_static", "ggp_plotly",
-  "npg_widget"
+  "npg_widget", "pdx_static_unaligned", "pdx_plotly_unaligned"
 )
 
-test_that("there are six cases, each with its fields", {
+test_that("there are eight cases, each with its fields", {
   cases <- drawingCases()
   ids <- vapply(cases, `[[`, "", "id")
   expect_identical(ids, caseIds)
@@ -160,7 +163,10 @@ test_that("there are six cases, each with its fields", {
   kinds <- vapply(cases, `[[`, "", "kind")
   expect_identical(
     kinds,
-    c("static", "static", "browser", "static", "browser", "browser")
+    c(
+      "static", "static", "browser", "static", "browser", "browser",
+      "static", "browser"
+    )
   )
 })
 
@@ -211,7 +217,7 @@ test_that("every case draws smallPed into a picture or a timed page", {
   }
 })
 
-test_that("Pedixplorer's two cases draw rhesus375 on its canvas", {
+test_that("Pedixplorer's cases draw rhesus375 on its canvas", {
   skip_if_not(libsReady(), "CMP_LIB and NPG_LIB not set")
   old <- useTimingLibraries()
   on.exit(.libPaths(old)) # nolint: undesirable_function_linter.
@@ -225,6 +231,26 @@ test_that("Pedixplorer's two cases draw rhesus375 on its canvas", {
                    3600L, 1500L)
     expect_true(file.exists(file), info = k$id)
   }
+})
+
+test_that("Pedixplorer draws synthetic_300 only with its alignment off", {
+  skip_if_not(libsReady(), "CMP_LIB and NPG_LIB not set")
+  old <- useTimingLibraries()
+  on.exit(.libPaths(old)) # nolint: undesirable_function_linter.
+  p <- readPed("synthetic_300")
+  dir <- tempfile("unaligned")
+  dir.create(dir)
+  byId <- function(id) Find(function(k) identical(k$id, id), drawingCases())
+  aligned <- byId("pdx_static")
+  expect_error(
+    aligned$call(aligned$prepare(p, 3600L, 1500L), file.path(dir, "a"),
+                 3600L, 1500L),
+    "subscript out of bounds"
+  )
+  unaligned <- byId("pdx_static_unaligned")
+  file <- unaligned$call(unaligned$prepare(p, 3600L, 1500L),
+                         file.path(dir, "u"), 3600L, 1500L)
+  expect_true(isPng(file))
 })
 
 ## ---- drawOne.R: one case in a fresh process ---------------------------------
