@@ -212,6 +212,13 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-10-30.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1127
+date: 2026-11-03
+status: pending
+active_task: Read CRAN's check page for nprcgenekeepr 3.0.0 (BACKLOG.md:8): each flavor's version and status, the additional-issues section, the page's Last updated stamp, the package page's binary versions and noSuggests; record the result in the BACKLOG item (Mark's pick, picker option 1; a day before the item's READY date of about 2026-11-04).
+```
+
+```handoff
 session: S1126
 date: 2026-11-03
 status: complete

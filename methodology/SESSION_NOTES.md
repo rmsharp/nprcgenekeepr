@@ -98,6 +98,9 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1127 Did
+**Deliverable:** read CRAN's check page for 3.0.0 (the 7 flavors still on 2.0.0 at S1119/S1120) and record it in `BACKLOG.md` (IN PROGRESS; Mark's pick, option 1). **Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1126 Did
 **Deliverable: pedigree package plan Phase 3; Phase 3 DONE** (Mark's pick, option 1): four input-style prototypes and Mark's ruling R7.
 Claim `aee51f260`; doc section 11 and findings 30-35, plan, BACKLOG `bf00e62b5`. Prototypes in the scratchpad only (the plan's rule). Learning 1091.
