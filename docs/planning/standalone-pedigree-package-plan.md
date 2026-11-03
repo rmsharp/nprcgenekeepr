@@ -3,8 +3,8 @@
 **Date:** 2026-11-02 · **Session:** S1121 · **Type:** planning session (`methodology/SESSION_RUNNER.md`
 §Planning Sessions; `methodology/workstreams/ARCHITECTURE_WORKSTREAM.md`). No package code was written or
 changed. **Status:** plan approved in scope by Mark's rulings below; Phase 1 DONE (S1122-S1123,
-`docs/research/pedigree-package-comparison-2026-11.md`); Phase 2 half done (S1124: pictures, feature table, line
-checks); its second session (drawing timing, memory, capacity, closing answer) is the next pickup.
+`docs/research/pedigree-package-comparison-2026-11.md`); Phase 2 DONE (S1124-S1125, the same doc's sections 8-10);
+Phase 3 (input-style prototypes and Mark's pick) is the next pickup.
 **Measured at:** `03591fa1d` (the S1121 claim; `R/` and `tests/` identical to `8c2926388`).
 
 ---
@@ -240,6 +240,12 @@ paragraph.
 and a one-paragraph answer to "what would the new package offer that none of the three does", based on the
 evidence. **Surface:** this Mac's Chrome via chromote; cannot show other browsers, Windows, or screen
 readers. **Session boundary:** estimate 1-2 sessions.
+**Done (S1124-S1125):** two sessions, split as above. Mark's rulings in the second: synthetic sizes 300, 1,000,
+2,000 and 3,000 plus rhesus375; a drawing counts only when R and the browser together finish within 120 s; the
+plotly versions timed in Chrome; Pedixplorer also timed with its parent alignment off, as it refuses the synthetic
+colonies with it on. Found (doc section 9): no package draws 2,000 animals within 120 s, the best reach 1,000;
+Mark judged only nprcgenekeepr's drawing readable, up to 1,000 animals zoomed in. The closing answer (doc section
+10): what is left to offer is the drawing, not the computation, and the size limit stays near 1,000 animals.
 
 ### Phase 3 -- Input-style prototype and Mark's pick (this repository; decision session)
 

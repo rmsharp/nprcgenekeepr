@@ -62,10 +62,10 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       (READY -- plan DONE S1121, 2026-11-02: `docs/planning/standalone-pedigree-package-plan.md`;
       Phase 1 DONE S1122-S1123: function table, input checks, agreement, and timing, memory and
       capacity in `docs/research/pedigree-package-comparison-2026-11.md`, scripts in
-      `tools/pedigreeComparison/`; Phase 2 half done S1124: pictures, feature table and line checks
-      (doc section 8; pictures git-ignored, remade by `runDrawing.R`); next: Phase 2's second session,
-      drawing time, browser memory, drawing capacity and the closing answer; Effort L overall, about
-      17 phases)
+      `tools/pedigreeComparison/`; Phase 2 DONE S1124-S1125: drawing, timing, readability and the
+      closing answer (doc sections 8-10; pictures git-ignored, remade by `runDrawing.R` and
+      `runDrawingTiming.R`); next: Phase 3, the input-style prototypes and Mark's pick (a decision
+      session, plan section 4); Effort L overall, about 17 phases)
       -- purpose (Mark, S742): a standalone near-equivalent of kinship2 carrying this package's
       drawing, annotation and interactivity; nprcgenekeepr may use it later, not the primary goal.
       Rulings R1-R9 (S742, S1121) are in the plan's section 2: copy the code, nprcgenekeepr

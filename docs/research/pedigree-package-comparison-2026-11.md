@@ -1,10 +1,11 @@
 # Pedigree package comparison (2026-11): Part A, computation; Part B, drawing
 
-**Date:** 2026-11-02 · **Sessions:** S1122 (sections 1-6), S1123 (section 7, findings 11-17), S1124 (section 8,
-findings 18-24) · **Plan:** `docs/planning/standalone-pedigree-package-plan.md`, Phases 1-2 (rulings R4-R6).
-**Status:** Part A is done: the function table, input checks and agreement checks (S1122) and timing, memory and
-capacity (S1123). Part B (drawing, Phase 2) is half done: the pictures, the feature table and the line checks
-(S1124, section 8); drawing time, browser memory, drawing capacity and the closing answer are the next session.
+**Date:** 2026-11-02 to 2026-11-03 · **Sessions:** S1122 (sections 1-6), S1123 (section 7, findings 11-17), S1124
+(section 8, findings 18-24), S1125 (sections 9-10, findings 25-29) · **Plan:**
+`docs/planning/standalone-pedigree-package-plan.md`, Phases 1-2 (rulings R4-R6).
+**Status:** done. Part A: the function table, input checks and agreement checks (S1122) and timing, memory and
+capacity (S1123). Part B (drawing, Phase 2): the pictures, the feature table and the line checks (S1124, section
+8); drawing time, memory, capacity and readability (S1125, section 9); the closing answer (section 10).
 
 **Surface:** this Mac only: Apple M2 Max, 12 cores, 96 GiB, R 4.6.2. Sections 3-6 are about results, not speed,
 so they do not depend on the machine; their few seconds are single runs, for orientation only. Section 7's
@@ -118,6 +119,30 @@ Part B (drawing, section 8; every drawn line read back and compared with the ped
 24. **Pedixplorer's default prints each condition's value as text ("TRUE", "FALSE") over every symbol** (`aff_mark
     = TRUE`); its Shiny app has size limits in its arguments (`ped_shiny(ind_max_warning = 300, ind_max_error =
     500)`; read, not run), as nprcgenekeepr's Diagram tab stops at 750.
+
+Part B, drawing time, memory, capacity and readability (section 9; Mark's rulings S1125):
+
+25. **No package draws 2,000 animals within 120 s; the best reach 1,000.** kinship2's picture, ggpedigree's
+    picture and plotly page, nprcgenekeepr's page and Pedixplorer's picture with its parent alignment off all draw
+    1,000 and all go past 120 s at 2,000, in the R part alone. At its defaults Pedixplorer draws none of the
+    synthetic colonies: its parent alignment refuses every one from 300 animals on ("subscript out of bounds"),
+    picture and plotly page alike, with `force = TRUE` too. With `align_parents = FALSE`, which its own warning
+    suggests, its picture draws 1,000 in 16.0 s and its plotly page 300 in 29.3 s (past 120 s at 1,000).
+26. **The time is the layout in R; the browser takes under a second.** At 1,000 animals nprcgenekeepr's page takes
+    16.3 s (15.5 in R, 0.84 in Chrome) against 12.9 s for kinship2's picture and 15.0 and 14.9 s for ggpedigree's
+    picture and plotly page (14.0 in R, 0.93 in Chrome). nprcgenekeepr was drawn without the Diagram tab's cap.
+27. **Pedixplorer's plotly page is the slowest drawing**: 34.4 s for rhesus375 (34.0 in R; 34.9 with alignment off),
+    against 1.49 to 3.68 s for every other drawing of it, and 29.3 s at 300 animals against 1.14 to 1.27 s for the
+    other two pages.
+28. **Mark judged only nprcgenekeepr's drawing readable** (an animal can be found by its id and its lines followed
+    to its parents): up to 1,000 animals once zoomed in, the largest size any package drew. kinship2 and ggpedigree
+    were readable at none of the sizes, 300 animals included, and Pedixplorer at none, with its alignment on
+    (rhesus375, its only drawing then) or off (300, rhesus375, 1,000). nprcgenekeepr's fitted view of those
+    pedigrees shows no ids (section 8.1).
+29. **Memory: nprcgenekeepr needs more in R than kinship2 and ggpedigree, and less in the browser.** At 1,000 animals
+    its R process peaks at 0.95 GiB against 0.53 (kinship2), 0.64-0.67 (ggpedigree) and 1.05 (Pedixplorer's picture,
+    alignment off); in Chrome its page held 26.5-43.1 MiB of JavaScript heap against 70.8-72.4 for ggpedigree's
+    plotly page.
 
 ---
 
@@ -580,7 +605,154 @@ What the readings are:
   to two mates leave his symbol along the same short downward stretch before turning, so his families' lines
   join; each child still reaches both true parents.
 
-**Next (second Phase 2 session):** drawing time in R and in Chrome, browser memory, the largest pedigree each
-draws within 120 s and the largest still readable (Mark judges from the pictures; photograph nprcgenekeepr so its
-hidden labels do not decide that, for example zoomed crops beside the fitted view), then the one-paragraph answer
-to "what would the new package offer that none of the three does" (plan section 4, Phase 2).
+Drawing time, memory, capacity and readability are section 9; the closing answer is section 10.
+
+---
+
+## 9. Drawing time, memory, capacity and readability (Phase 2, second session, S1125)
+
+Same versions and machine as Part A (comparators reinstalled from the same sources into a new scratch library:
+kinship2 1.9.6.2, Pedixplorer 1.8.0, ggpedigree 1.2.0, BGmisc 1.6.0.1). nprcgenekeepr installed from `fd7c3d8ce`
+into a scratch library; `R/` is identical to `f87cd5055`, where section 8 was measured. Runner at `fcb8f0371`.
+
+### 9.1 Method
+
+**Mark's rulings (S1125):** synthetic colonies of 300, 1,000, 2,000 and 3,000 animals (2,000 added to Part A's
+sizes in `savePedigrees.R`, same generator and seed) plus rhesus375; a drawing counts as drawn only when R and the
+browser together finish within 120 s; the plotly versions of Pedixplorer and ggpedigree are timed in Chrome beside
+nprcgenekeepr's page; and, as Pedixplorer refuses the synthetic colonies, its two drawings are also timed with its
+parent alignment off (`align_parents = FALSE`, which its own warning suggests: "You may want to try with
+`align_parents = FALSE`").
+
+Eight drawings (`tools/pedigreeComparison/drawingTimingCases.R`), each from the comparison pedigree to a file a user
+can open, on a canvas of 3,600 x 1,500 pixels:
+
+| Drawing | Timed in R | Then in Chrome |
+|---|---|---|
+| kinship2 picture | `pedigree()` and `plot.pedigree()` to a PNG file | no |
+| Pedixplorer picture | `Pedigree()`, `ped_to_plotdf()` and `plot_fromdf()` (what its `plot()` does) to a PNG file | no |
+| Pedixplorer plotly page | `Pedigree()` and its Shiny app's own plotting function (`app_plot_fct(interactive = TRUE)`, which calls `ggplotly()`), saved as a web page | yes |
+| ggpedigree picture | `ggPedigree()` and `ggsave()` | no |
+| ggpedigree plotly page | `ggPedigreeInteractive()`, saved as a web page | yes |
+| nprcgenekeepr page | `findGeneration()`, `makePedigreeMatingLayout()` and `drawPedigreeDiagram()`, saved as a web page | yes |
+| Pedixplorer picture, alignment off | as its picture, with `align_parents = FALSE` | no |
+| Pedixplorer plotly page, alignment off | as its plotly page, with `align_parents = FALSE` | yes |
+
+nprcgenekeepr is called directly, without the Diagram tab's cap (750 animals, 400 with rectilinear lines,
+`R/modPedigree.R:454,466`). kinship2, Pedixplorer and ggpedigree get placeholder parents as in section 8. Converting
+the pedigree to each package's coding is not timed, and neither is finding Pedixplorer's label size: it checks
+the labels' room against the open device, so both its drawings use a device of the canvas size (on it,
+rhesus375 takes full-size labels; on R's default 7-inch device its app's call refuses them, "reduce cex"). The two
+alignment-off drawings use the default label size without that search: it would take as long as the drawing, and at
+2,000 animals would outlast `drawOne.R`'s 300 s limit for reaching the clock.
+Writing a page counts as R time (plotly builds its figure while the page is written).
+
+**R part:** one fresh `Rscript` per run (`drawOne.R`), as in Part A: only the drawing's packages are loaded before
+the clock; R heap peak from `measure()`, process peak from `/usr/bin/time -l`; limit 32 GB. **Browser part:** the
+saved page in a new Chrome tab (chromote), from navigation to the first painted frame after the widget's own draw
+event (vis.js `afterDrawing`; plotly `plotly_afterplot`, the last one), recorded in the page by a hook the harness
+adds (`drawingTiming.R`), allowed what is left of the 120 s; the JavaScript heap in use then
+(`Performance.getMetrics`, `JSHeapUsedSize`). For each drawing and size, smallest first: one warm-up run, which is
+also the capacity test and gives the pictures, then 3 measured runs, whose median is the figure. A drawing stops at
+its first failing size; rhesus375 is drawn by every one.
+
+**Load.** Each run started only when at least half the CPU was idle (Mark's ruling, S1123). 84 runs (57 measured)
+on 2026-11-03: the six drawings 10:21 to 10:43, the two alignment-off ones 13:08 to 13:19 (`--append`, which keeps
+the other rows); started with 57.7-85.8% of the CPU idle (median 73.5%); the 1-minute load average was 3.0-10.7
+(median 5.8). Of the 18 cells of 0.5 s or more, none varied by more than 8.8% across its 3 runs. A single probe run
+before the ruling, with no idle gate, had taken 61 s for the alignment-off picture at 1,000 animals; its four gated
+runs took 16.03-16.08 s (why the probe was slower was not checked).
+Re-run from a fresh shell: nprcgenekeepr at 1,000 animals 16.77 s (median 16.30), kinship2 on rhesus375 1.438 s
+(median 1.494).
+
+**Files.** `results/drawingTiming.csv` (one row per drawing and pedigree) and `results/drawingTimingRuns.csv` (every
+run); the tables below are printed by `summarizeDrawingTiming.R`. Pictures under
+`docs/research/pedigree-package-comparison-2026-11/timing/` (git-ignored, as section 8's): each warm-up's PNG or web
+page, a Chrome picture of each page, and nprcgenekeepr's page at zoom 1 (`*_zoom1.png`). Remake them all with
+`NPG_LIB=<scratch>/nlib CMP_LIB=<scratch>/rlib Rscript tools/pedigreeComparison/runDrawingTiming.R` (all eight
+drawings; here 22 minutes for the first six and 11 for the other two).
+
+### 9.2 Seconds
+
+Median of the 3 measured runs, R and browser together; "time": past 120 s (each time in the R part); "refused":
+the package stopped with an error; the sizes after a failure were not run.
+
+| Package | Drawing | 300 | 1,000 | 2,000 | 3,000 | rhesus375 (375) |
+|---|---|---:|---:|---:|---:|---:|
+| kinship2 | picture, `plot.pedigree()` | 0.464 | 12.9 | time |  | 1.49 |
+| Pedixplorer | picture, `plot()` | refused |  |  |  | 3.68 |
+| Pedixplorer | plotly page, its app's call | refused |  |  |  | 34.4 |
+| Pedixplorer | picture, `plot()`, alignment off | 1.2 | 16 | time |  | 3.46 |
+| Pedixplorer | plotly page, its app's call, alignment off | 29.3 | time |  |  | 34.9 |
+| ggpedigree | picture, `ggPedigree()` | 1.17 | 15 | time |  | 2 |
+| ggpedigree | plotly page, `ggPedigreeInteractive()` | 1.14 | 14.9 | time |  | 1.96 |
+| nprcgenekeepr | vis.js page, `drawPedigreeDiagram()` | 1.27 | 16.3 | time |  | 2.1 |
+
+The pages' two parts, R seconds + browser seconds:
+
+| Package | Drawing | 300 | 1,000 | 2,000 | 3,000 | rhesus375 (375) |
+|---|---|---:|---:|---:|---:|---:|
+| Pedixplorer | plotly page, its app's call | refused |  |  |  | 34 + 0.359 |
+| Pedixplorer | plotly page, its app's call, alignment off | 29 + 0.34 | time |  |  | 34.5 + 0.372 |
+| ggpedigree | plotly page, `ggPedigreeInteractive()` | 0.845 + 0.295 | 14 + 0.933 | time |  | 1.75 + 0.212 |
+| nprcgenekeepr | vis.js page, `drawPedigreeDiagram()` | 1.11 + 0.16 | 15.5 + 0.838 | time |  | 1.95 + 0.15 |
+
+### 9.3 Capacity and memory
+
+Capacity is the largest synthetic size drawn within 120 s. "Process peak" is `/usr/bin/time`'s maximum resident set
+size of the R part; "R heap peak" the high-water mark of R's heap above the start (a lower bound); "JavaScript heap"
+the page's heap in use when it had drawn.
+
+| Package | Drawing | Capacity | Next size failed on | Process peak (GiB) | R heap peak (MiB) | JavaScript heap (MiB) |
+|---|---|---:|---|---:|---:|---:|
+| kinship2 | picture, `plot.pedigree()` | 1,000 | time at 2,000 | 0.53 | 213 |  |
+| Pedixplorer | picture, `plot()` | below 300 | refused at 300 |  |  |  |
+| Pedixplorer | plotly page, its app's call | below 300 | refused at 300 |  |  |  |
+| Pedixplorer | picture, `plot()`, alignment off | 1,000 | time at 2,000 | 1.05 | 307 |  |
+| Pedixplorer | plotly page, its app's call, alignment off | 300 | time at 1,000 | 0.76 | 254 | 13.4 |
+| ggpedigree | picture, `ggPedigree()` | 1,000 | time at 2,000 | 0.64 | 255 |  |
+| ggpedigree | plotly page, `ggPedigreeInteractive()` | 1,000 | time at 2,000 | 0.67 | 267 | 71.5 |
+| nprcgenekeepr | vis.js page, `drawPedigreeDiagram()` | 1,000 | time at 2,000 | 0.95 | 298 | 42.9 |
+
+The JavaScript heap is a reading at one moment, not a peak: for nprcgenekeepr at 1,000 animals the 3 measured runs
+read 26.5, 42.9 and 43.1 MiB and the fresh-shell re-run 27.1 (probably whether a garbage collection had run; not
+checked); every other page's readings agree within 1.6 MiB.
+
+### 9.4 Readability (Mark's judgment)
+
+Mark judged from one sheet per size drawn (300, rhesus375, 1,000), and a second set for Pedixplorer's alignment-off
+drawings: each drawing whole, scaled down, and a crop of its centre at actual pixels; nprcgenekeepr's crop is its
+page at zoom 1, since its fitted view hides labels (section 8.1). The plotly crops are not zoomed; the saved pages
+were open for zooming. The question: at which largest size can an animal still be found by its id and its lines
+followed to its parents?
+
+| Package | Largest readable size |
+|---|---|
+| kinship2 | none (not at 300) |
+| Pedixplorer | none: alignment on, not at rhesus375 (its only drawing then); alignment off, not at 300, rhesus375 or 1,000 |
+| ggpedigree | none (not at 300), picture and plotly page |
+| nprcgenekeepr | 1,000 once zoomed in, the largest any package drew; its fitted view shows no ids |
+
+The sheets were made in the session's scratch folder from the warm-up pictures (whole drawing fitted to 900 x 375
+pixels, centre crop 900 x 600) and not kept; the pictures they came from are remade by the runner.
+
+---
+
+## 10. What the new package would offer that none of the three does
+
+On this evidence what is left to offer is the drawing, not the computation. kinship2 and Pedixplorer already compute
+what nprcgenekeepr's copy set computes and agree with it exactly (findings 1 and 4-6), so the new package's
+computations would be a third implementation of the same numbers: as fast as kinship2 at dense kinship with the
+least memory, and the fastest at shrinking (findings 11 and 14), but not new. Its drawing is new on three counts. It
+is right: of the four packages only nprcgenekeepr drew every child to its true parents on all five pedigrees, while
+the other three run a sire's marriage line through a third animal; ggpedigree adds 177 stray lines, and Pedixplorer
+leaves animals out and, at its defaults, refuses every synthetic colony (findings 18-21 and 25). It is readable:
+Mark judged only nprcgenekeepr's drawing readable at any size tested, up to 1,000 animals once zoomed in (finding
+28). And it is annotated and interactive from a script, at about the speed of the static pictures: a legend by
+default, a hermaphrodite symbol, up to four conditions, labelled twin lines, hover text and an id search box
+(section 8.2), drawn at 1,000 animals in 16.3 s against 12.9 s for kinship2's picture and 15.0 s for ggpedigree's
+(finding 26). It does not change the size limit: no package draws 2,000 animals within 120 s and the best stop at
+1,000, because the layout in R takes the time (finding 25), so drawing a whole colony (issue #138) needs a different
+design, not this package. Also missing beside the others: SVG and PDF export, and a fitted view of a large pedigree
+that shows ids without zooming. This answers the plan's question; it does not decide anything: whether to go on to
+Phase 3 is Mark's call (plan section 6).
