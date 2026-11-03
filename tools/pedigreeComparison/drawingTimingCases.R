@@ -24,19 +24,6 @@ drawingCase <- function(id, package, kind, loads, prepare, call) {
 ## The helpers come from the files sourced first, which lintr cannot see.
 # nolint start: object_usage_linter.
 
-## Pedixplorer::Pedigree() refuses an id with "_", so ids become "." (as in
-## drawPedixplorer()).
-pedixplorerInput <- function(p) {
-  ped <- completeParentage(p)
-  key <- gsub("_", ".", ped$id, fixed = TRUE)
-  if (anyDuplicated(key) > 0L) stop("ids clash once '_' becomes '.'")
-  x <- toPedixplorer(ped)
-  x$id <- key
-  x$dadid <- key[match(ped$sire, ped$id)]
-  x$momid <- key[match(ped$dam, ped$id)]
-  x
-}
-
 ## Pedixplorer checks its labels' room against the open device, so both its
 ## cases draw on a device of the canvas size.
 withCanvas <- function(width, height, code) {
@@ -61,13 +48,6 @@ pedixplorerAppCex <- function(pp) {
   stop(w)
 }
 
-ggpedigreeInput <- function(p) {
-  b <- toBGmisc(completeParentage(p))
-  b$sex <- unname(c(M = 1L, F = 0L)[b$sex]) # U and H: unknown (NA)
-  b$famID <- 1L
-  b
-}
-
 drawingCases <- function() {
   list(
     drawingCase("k2_static", "kinship2", "static", character(),
@@ -83,7 +63,7 @@ drawingCases <- function() {
     ),
     drawingCase("pdx_static", "Pedixplorer", "static", character(),
       prepare = function(p, width, height) {
-        x <- pedixplorerInput(p)
+        x <- pedixplorerFrame(completeParentage(p))
         settings <- withCanvas(width, height, {
           pp <- suppressWarnings(Pedixplorer::Pedigree(x))
           pedixplorerPlotData(pp)
@@ -107,7 +87,7 @@ drawingCases <- function() {
     drawingCase("pdx_plotly", "Pedixplorer", "browser",
       c("plotly", "htmlwidgets"),
       prepare = function(p, width, height) {
-        x <- pedixplorerInput(p)
+        x <- pedixplorerFrame(completeParentage(p))
         cex <- withCanvas(width, height, {
           pedixplorerAppCex(suppressWarnings(Pedixplorer::Pedigree(x)))
         })
@@ -122,7 +102,9 @@ drawingCases <- function() {
       }
     ),
     drawingCase("ggp_static", "ggpedigree", "static", "ggplot2",
-      prepare = function(p, width, height) ggpedigreeInput(p),
+      prepare = function(p, width, height) {
+        ggpedigreeFrame(completeParentage(p))
+      },
       call = function(x, stem, width, height) {
         g <- suppressMessages(
           ggpedigree::ggPedigree(x, personID = "ID", code_male = 1L)
@@ -136,7 +118,9 @@ drawingCases <- function() {
     ),
     drawingCase("ggp_plotly", "ggpedigree", "browser",
       c("ggplot2", "plotly", "htmlwidgets"),
-      prepare = function(p, width, height) ggpedigreeInput(p),
+      prepare = function(p, width, height) {
+        ggpedigreeFrame(completeParentage(p))
+      },
       call = function(x, stem, width, height) {
         widget <- suppressMessages(
           ggpedigree::ggPedigreeInteractive(x, personID = "ID", code_male = 1L)

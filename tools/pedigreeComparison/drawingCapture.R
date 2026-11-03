@@ -130,15 +130,27 @@ pedixplorerPlotData <- function(pp) {
 }
 
 ## Pedixplorer::Pedigree() refuses an id with an underscore, so ids are
-## drawn with "." in its place and handed back as given.
-drawPedixplorer <- function(ped, file, twins = NULL, width = 1600L,
-                            height = 1000L) {
+## drawn with "." in its place: each animal's key, in `ped`'s order.
+pedixplorerKey <- function(ped) {
   key <- gsub("_", ".", ped$id, fixed = TRUE)
   if (anyDuplicated(key) > 0L) stop("ids clash once '_' becomes '.'")
+  key
+}
+
+## Pedixplorer's input for `ped`, on those keys.
+pedixplorerFrame <- function(ped, key = pedixplorerKey(ped)) {
   x <- toPedixplorer(ped) # nolint: object_usage_linter.
   x$id <- key
   x$dadid <- key[match(ped$sire, ped$id)]
   x$momid <- key[match(ped$dam, ped$id)]
+  x
+}
+
+## The ids are handed back as given.
+drawPedixplorer <- function(ped, file, twins = NULL, width = 1600L,
+                            height = 1000L) {
+  key <- pedixplorerKey(ped)
+  x <- pedixplorerFrame(ped, key)
   cond <- conditionColumns(ped)
   for (cc in cond) x[[cc]] <- ped[[cc]]
   if ("deceased" %in% names(ped)) x$deceased <- ped$deceased
@@ -199,11 +211,18 @@ drawPedixplorer <- function(ped, file, twins = NULL, width = 1600L,
 
 ## ---- ggpedigree -----------------------------------------------------------
 
+## ggpedigree's input for `ped`: BGmisc's columns, sex 1 for male and 0 for
+## female (U and H: unknown, NA), all in one family.
+ggpedigreeFrame <- function(ped) {
+  b <- toBGmisc(ped) # nolint: object_usage_linter.
+  b$sex <- unname(c(M = 1L, F = 0L)[b$sex])
+  b$famID <- 1L
+  b
+}
+
 drawGgpedigree <- function(ped, file, twins = NULL, width = 1600L,
                            height = 1000L) {
-  b <- toBGmisc(ped) # nolint: object_usage_linter.
-  b$sex <- unname(c(M = 1L, F = 0L)[b$sex]) # U and H: unknown (NA)
-  b$famID <- 1L
+  b <- ggpedigreeFrame(ped)
   args <- list(personID = "ID", code_male = 1L)
   cond <- conditionColumns(ped)
   if (length(cond) >= 1L) {
