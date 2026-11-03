@@ -118,6 +118,8 @@ tools/pedigreeComparison/data/synthetic_*.csv
 # runTiming.R's process snapshot names the desktop apps running; the doc
 # describes the background load instead (S1123).
 tools/pedigreeComparison/results/timingMachine.txt
+# runDrawingTiming.R's snapshot names them too (S1125).
+tools/pedigreeComparison/results/drawingTimingMachine.txt
 # runDrawing.R remakes the Phase 2 pictures in about a minute; Mark ruled
 # none go into git (S1124).
 docs/research/pedigree-package-comparison-2026-11/
