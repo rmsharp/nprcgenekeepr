@@ -32,8 +32,9 @@ clipToBox <- function(x0, y0, x1, y1, xmin, xmax, ymin, ymax) {
 
 ## Cut each segment where it enters or leaves a symbol (its box widened by
 ## tol on every side). Partway along, a drawn box cuts a segment only if the
-## segment passes through its inside: a line that grazes a corner or runs
-## along an edge is not cut. Returns the pieces outside the symbols, one row
+## segment runs inside it for at least 5% of its smaller side: a line that
+## grazes or clips a sliver of a corner (Pedixplorer's 3-decimal rounding)
+## is not cut. Returns the pieces outside the symbols, one row
 ## each, with s0 and s1 the row of the symbol at the piece's start and end,
 ## or NA where that end is free.
 splitAtSymbols <- function(segments, symbols, tol) {
@@ -67,7 +68,9 @@ splitAtSymbols <- function(segments, symbols, tol) {
           symbols$x[j] + symbols$w[j] / 2.0, symbols$y[j] - symbols$h[j] / 2.0,
           symbols$y[j] + symbols$h[j] / 2.0
         )
-        if (is.null(inside) || inside[2L] - inside[1L] <= 1.0e-9) {
+        chord <- if (is.null(inside)) 0.0 else (inside[2L] - inside[1L]) *
+          sqrt((s$x1 - s$x0)^2L + (s$y1 - s$y0)^2L)
+        if (chord < 0.05 * min(symbols$w[j], symbols$h[j])) {
           return(NULL)
         }
       }
