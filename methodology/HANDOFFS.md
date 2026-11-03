@@ -214,9 +214,20 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S1124
 date: 2026-11-02
-status: pending
-active_task: Standalone pedigree package plan Phase 2: the drawing comparison of kinship2, Pedixplorer, ggpedigree and nprcgenekeepr (docs/research/pedigree-package-comparison-2026-11.md Part B; scripts in tools/pedigreeComparison/; Mark's pick).
+status: complete
+self_score: 7
+predecessor_score: 9
+active_task: The kinship2-like standalone pedigree package: plan Phase 2 is half done (S1124: pictures, feature table, line checks; docs/research/pedigree-package-comparison-2026-11.md section 8, findings 18-24). Phase 2's second session (drawing time, browser memory, drawing capacity, closing answer) is next; BACKLOG.md and the plan point to it.
+what_was_done: Claim 19d8f431c. Mark's pick, picker option 1; probes (APIs, single draws at 375 to 10,000) sized the split and Mark took "pictures and checks first". TDD: RED 365babe11 (52 tests), GREEN 04fa14346 (drawnParentLinks reads lines as a reader does; compareDrawnLinks; featurePedigree; four captures from what each package drew), REFACTOR 382f2a957. Checking the first results against the pictures found three misreads; fix cycle 1 (5057baf23, 9eebf9771, 2120b8c36: unplaced NA animal, long line taken for a slash, 'plus others'); fix cycle 2 (8d9a3f067, 96e3954b4, 2ca4a4438, f87cd5055: a box cuts a line only near its centre). runDrawing.R and results d5084eb5c (pictures git-ignored, Mark's ruling); doc, plan, BACKLOG 924bf9f6d. Every kinship2 (19) and Pedixplorer (30) rhesus375 wrong row checked for the line-through-a-third-animal pattern; one row re-run from a fresh shell (232/19).
+next_steps: Plan Phase 2 second session (docs/planning/standalone-pedigree-package-plan.md Phase 2): layout time in R (reuse timingHarness.R runLimited and the 50% idle gate), Chrome render time and JS heap via chromote, the largest pedigree each draws within 120 s (probe: three packages drew 1,000 and passed 120 s at 3,000; Pedixplorer errored at synthetic 1,000, "subscript out of bounds"), the largest still readable (Mark judges from pictures), drawPedigreeDiagram without the app's 750/400 cap (R/modPedigree.R:454,466), then the closing paragraph. Or CRAN's check page from about 2026-11-04 (BACKLOG.md:8).
+key_files: docs/research/pedigree-package-comparison-2026-11.md (section 1 findings 18-24; section 8: method 8.1, feature table 8.2, line checks 8.3); tools/pedigreeComparison/drawingTrace.R (splitAtSymbols, joinPieces, drawnParentLinks, compareDrawnLinks, featurePedigree), drawingCapture.R (drawKinship2, pedixplorerPlotData, drawPedixplorer, drawGgpedigree, drawNprcgenekeepr), runDrawing.R, results/drawingSummary.csv and drawingLinks.csv; tests/test_drawingTrace.R (37), test_drawingCapture.R (25).
+gotchas: The scratch libraries are gone with this scratchpad: rerun installComparators.R into a new CMP_LIB (about 5 minutes); the pictures are git-ignored, remake them with runDrawing.R (about a minute). drawPedixplorer maps "_" to "." (Pedigree() refuses "_"), retries force = TRUE only on its kindepth refusal and smaller labels only on "reduce cex"; famid is NA for CSV pedigrees, so it draws whole pedigrees. ggpedigree codes unknown sex as NA and draws no symbol for it. Point symbols (ggpedigree, nprcgenekeepr) count a line as through an animal only at its centre. ggpedigree's 177-line fan from NPYENA is undiagnosed. nprcgenekeepr's legend is clipped at the right edge of a 1,200-pixel screenshot.
+runtime_smoke: n/a for the package: no R/ or tests/testthat change; tools/ and docs/ are build-ignored. The tools ran for real: runDrawing.R over five pedigrees x four packages (exit 0, four runs), the capture tests drew with all four packages in Chrome and R, and one row re-run from a fresh shell. lint_package 0; 21 tools .R files 0; tests that read the changed files (test_cranHygiene, test_docsAuditLooseEnds, test_docsAuditSixRulings) 20 of 20.
+changelog_ref: 924bf9f6d
+commit: 924bf9f6d
+quality_ratchet: 12/12 pass · 0 fail · 0 unmeasured · results ceacbf20cc9d · manifest d26a8cecc699 (run at 924bf9f6d)
 ```
+Mark picked the drawing comparison and, after probes, split it: pictures, features and line checks now, timing next. The first line counts looked plausible, but opening the pictures showed three misreads in the reader; two short fix cycles corrected them, and every remaining wrong reading was checked against one named pattern. Mark ruled no pictures in git.
 
 ```handoff
 session: S1123
