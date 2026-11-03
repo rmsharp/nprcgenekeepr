@@ -267,6 +267,24 @@ test_that("a line that clips only a sliver of a box's corner is not cut", {
   expect_false("Z" %in% links$child)
 })
 
+## Pedixplorer's KS2ZNP on rhesus375 (S1124): a branch line runs about 8% of
+## the box's width inside its corner, under a pixel at that canvas size, far
+## from its centre. A line goes through an animal only near its centre.
+test_that("a line across a box's corner, far from its centre, is not cut", {
+  d <- oneFamilyBoxes()
+  ## Z 0.02 further left than the sliver case: the branch runs 0.03 inside
+  ## its corner and passes 0.2 from its centre.
+  d$symbols <- rbind(d$symbols, sym("Z", 0.88, 1.32, boxW, boxH))
+  d$segments <- rbind(
+    d$segments[-2L, ],
+    seg(0.5, 1.1, 0.5, 1.2),
+    seg(0.5, 1.2, 1.0, 1.75)
+  )
+  links <- drawnParentLinks(d$symbols, d$segments)
+  expect_identical(parentsOf(links, "C"), "A,B")
+  expect_false("Z" %in% links$child)
+})
+
 ## kinship2's smallPed drawing (S1124): A's marriage line to N runs through
 ## J's box, so M reads as J and N's offspring.
 test_that("a line through the inside of a box is cut there", {
