@@ -98,6 +98,9 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1124 Did
+**Deliverable:** pedigree package plan Phase 2, the drawing comparison (comparison doc Part B; IN PROGRESS; Mark's pick, option 1). **Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1123 Did
 **Deliverable: pedigree package plan Phase 1 steps 4-5, timing, memory, capacity; Phase 1 DONE** (Mark's pick, option 1). Doc section 7, findings 11-17.
 Claim `70e0492eb`; RED `0ec14148f`, fix `f0e311b7a`; GREEN `b608d614a`; REFACTOR `7c3163834`, `54a380094`; runner `f8ac834f2`; results `2a1431f30`; doc `ad5128dee`.

@@ -32,6 +32,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 Losslessness is proved by [`methodology/archive/CHANGELOG-through-2026-10-27.md.verify.sh`](archive/CHANGELOG-through-2026-10-27.md.verify.sh), which re-derives L1/L2/L3 from git; run it rather
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
+### 2026-11-02 · [ad hoc] S1124 claim (in progress): standalone pedigree package plan Phase 2, the drawing comparison of kinship2, Pedixplorer, ggpedigree and nprcgenekeepr (`docs/research/pedigree-package-comparison-2026-11.md` Part B; Mark's pick, picker option 1).
+
 ### 2026-11-02 · [ad hoc] S1123 DONE: standalone pedigree package plan Phase 1 steps 4-5, timing, memory and capacity; Phase 1 DONE (Mark's pick; claim `70e0492eb`; RED `0ec14148f`, `f0e311b7a`; GREEN `b608d614a`; REFACTOR `7c3163834`, `54a380094`; runner `f8ac834f2`; results `2a1431f30`; doc `ad5128dee`). `docs/research/pedigree-package-comparison-2026-11.md` section 7: 29 calls, sizes 300 to 100,000, 587 fresh-process runs. Mark's rulings: sizes 300 and 3,000 added; runs gated on half the CPU idle. Found: nprcgenekeepr's dense kinship as fast as kinship2 with the least memory; none reaches 100,000; BGmisc `ped2add()` crashes R at 100,000; shrinking stops by 1,000 everywhere; `findPedigreeNumber()` near-quadratic. `BACKLOG.md` and the plan point to Phase 2. Learning 1088. Not pushed.
 
 ### 2026-11-02 · [ad hoc] S1123 claim (in progress): standalone pedigree package plan Phase 1 steps 4-5, timing, memory and capacity for kinship2, Pedixplorer, BGmisc and nprcgenekeepr (`docs/research/pedigree-package-comparison-2026-11.md` section 7; Mark's pick, picker option 1).
