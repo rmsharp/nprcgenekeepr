@@ -520,6 +520,10 @@ figures (fix cycles in `CHANGELOG.md`).
 **Surface:** this Mac, these canvas sizes, Chrome via chromote for nprcgenekeepr. ggpedigree and nprcgenekeepr
 symbols are read as points: a line crossing their drawn dot away from its centre is not counted as touching it.
 The interactive parts (plotly, Pedixplorer's app) were checked from arguments and code, not used.
+nprcgenekeepr's rhesus375 picture shows no ids: vis.js does not draw a label that would be under 5 pixels on screen
+(`scaling.label.drawThreshold`), and fitted into 3,600 pixels the diagram is drawn at zoom 0.171, so its 14-pixel
+labels would be 2.4 pixels (smallPed: zoom 0.884, 12.4 pixels, ids shown; measured in Chrome). Zooming in the app or
+the saved page shows them. The other three draw text at a fixed size however small, so their ids show but overlap.
 
 ### 8.2 Feature table
 
@@ -577,5 +581,6 @@ What the readings are:
   join; each child still reaches both true parents.
 
 **Next (second Phase 2 session):** drawing time in R and in Chrome, browser memory, the largest pedigree each
-draws within 120 s and the largest still readable (Mark judges from the pictures), then the one-paragraph answer
+draws within 120 s and the largest still readable (Mark judges from the pictures; photograph nprcgenekeepr so its
+hidden labels do not decide that, for example zoomed crops beside the fitted view), then the one-paragraph answer
 to "what would the new package offer that none of the three does" (plan section 4, Phase 2).

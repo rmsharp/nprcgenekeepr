@@ -110,6 +110,8 @@ sire's marriage line through a third animal (smallPed's M; rhesus375 19 and 30, 
 - three misreads in the first reader (two extra fix cycles, six extra gates); a 5% threshold chosen from a toy case; the pictures question left out "none".
 **Gotchas:** reinstall `installComparators.R` into a new scratch `rlib`; run `runDrawing.R` to remake the git-ignored pictures; `drawPedixplorer()` maps "_" to "."; ggpedigree
 unknown sex is `NA` (no symbol); point symbols (ggpedigree, nprcgenekeepr) count only lines through the centre.
+nprcgenekeepr's fitted rhesus375 picture has no ids (vis.js hides labels under 5 px; zoom 0.171 gives 2.4 px), so photograph it zoomed too
+before judging readability (doc section 8.1; Mark's question after close-out).
 **Next:** Phase 2's second session (plan section 4): layout time in R, Chrome render time and JS heap, largest drawable within 120 s and largest readable (Mark judges), closing paragraph.
 
 ### Sessions 947-1123 (condensed S950 to S1124; full record in `CHANGELOG.md` and `HANDOFFS.md`)
