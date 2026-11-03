@@ -248,6 +248,25 @@ test_that("a line that only grazes a box's corner is not cut there", {
   expect_false("Z" %in% links$child)
 })
 
+## Pedixplorer rounds its coordinates to 3 decimals, so its branch lines
+## also clip a sliver, about a pixel, off a parent's box corner (S1124: 45 of
+## its 70 rhesus375 'wrong' rows). Under 5% of the box inside is no cut.
+test_that("a line that clips only a sliver of a box's corner is not cut", {
+  d <- oneFamilyBoxes()
+  ## Z's lower left corner 1% of its width left of the graze case's, so the
+  ## branch runs 0.006 inside it.
+  d$symbols <- rbind(d$symbols, sym("Z", 0.896, 1.32, boxW, boxH))
+  d$segments <- rbind(
+    d$segments[-2L, ],
+    seg(0.5, 1.1, 0.5, 1.2),
+    seg(0.5, 1.2, 1.0, 1.75)
+  )
+  links <- drawnParentLinks(d$symbols, d$segments)
+  expect_identical(parentsOf(links, "C"), "A,B")
+  expect_identical(parentsOf(links, "D"), "A,B")
+  expect_false("Z" %in% links$child)
+})
+
 ## kinship2's smallPed drawing (S1124): A's marriage line to N runs through
 ## J's box, so M reads as J and N's offspring.
 test_that("a line through the inside of a box is cut there", {
