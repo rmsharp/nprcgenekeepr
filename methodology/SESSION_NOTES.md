@@ -99,26 +99,25 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1126 Did
-**Deliverable:** pedigree package plan Phase 3: input-style prototypes (a)-(d) and Mark's R7 pick (IN PROGRESS; Mark's pick, option 1). **Ledger:** `CHANGELOG: pending`.
+**Deliverable: pedigree package plan Phase 3; Phase 3 DONE** (Mark's pick, option 1): four input-style prototypes and Mark's ruling R7.
+Claim `aee51f260`; doc section 11 and findings 30-35, plan, BACKLOG `bf00e62b5`. Prototypes in the scratchpad only (the plan's rule). Learning 1091.
+**Mark's ruling R7:** data frames plus converters from kinship2 `pedigree` and Pedixplorer `Pedigree` objects, both optional (Suggests).
+Claude's recommendation, picked first try from a table of script-measured costs; pictures of the test pedigree through three styles opened for him.
+**Found:** only data frames take the test pedigree as is. kinship2 and Pedixplorer refuse a one-parent animal and draw H as unknown;
+kinship2 drops names; Pedixplorer refuses ids with "_" and a twin pair with unknown parents. rhesus375 draws identically through every style.
+Cost (a/b/c/d): converter 0/35/28/69 lines; user script 5/12/14/5; extra packages 0/1/49 (3 Bioconductor-only)/0.
+**Handoff evaluation of S1125: 9/10.** Helped: next_steps' plan line and (a)-(d) list, the `installComparators.R` command (2 min), `Page$captureScreenshot()`.
+Missing: that section 8's `featurePedigree()` (`drawingTrace.R:250`) was the test pedigree to reuse. Nothing in its claims was wrong.
+**Self: 8/10.** + every option figure from a script run; comparing with style (a) found two converter defects; two doc sentences fixed before commit.
+- built a test pedigree before finding `featurePedigree()`; two user-script failures from not probing Pedixplorer's default column renames first.
+**Gotchas:** Pedixplorer renames `status`, `birth`, `affected` by default; its `fix_parents()` data-frame method errors (use the vector form),
+which adds an all-NA `famid` that prefixes every id; kinship2's `fixParents()` needs `pedigree(missid = "0")`. More in the S1126 receipt.
+**Next:** Phase 4 (`docs/planning/standalone-pedigree-package-plan.md:263`): API contract, name, license, repository, a design session;
+the converters' contract starts from doc section 11.2. Or CRAN's check page from 2026-11-04 (`BACKLOG.md:8`).
 
-### What Session 1125 Did
-**Deliverable: pedigree package plan Phase 2, second session; Phase 2 DONE** (Mark's pick, option 1): drawing time, memory, capacity, readability, closing answer (doc sections 9-10).
-Claim `fd7c3d8ce`; RED `9ea836f93`, GREEN `17cf1f85f`, REFACTOR `5866d4ac4` `00fb27626` `c8704fefa`; runner `fcb8f0371`, results `3d203c982`;
-cycle 2 RED `4530a544f`, GREEN `472c3982c`, results `5970b1ce5`, REFACTOR `4d4ed82b4`; doc `cf5a6bd7b`. Learning 1090.
-**Mark's rulings:** sizes 300, 1,000, 2,000, 3,000 plus rhesus375; R and browser within 120 s together; plotly timed in Chrome; Pedixplorer also
-with `align_parents = FALSE`. Readability (his judgment): only nprcgenekeepr, to 1,000 zoomed in; kinship2, ggpedigree, Pedixplorer at no size.
-**Found:** no package draws 2,000 within 120 s (time is the layout in R; every browser part under 1 s); at 1,000 nprcgenekeepr 16.3 s, kinship2 12.9,
-ggpedigree 15.0; Pedixplorer refuses the synthetic colonies at its default alignment. Closing answer: what is left to offer is the drawing.
-**Handoff evaluation of S1124: 9/10.** Helped: the CMP_LIB reinstall, the 5-px label note (the zoom-1 pictures came from it), next_steps with the
-750/400 cite. Missing: its probe's Pedixplorer refusal did not note the warning's `align_parents = FALSE` advice. Nothing in its claims was wrong.
-**Self: 7/10.** + probes and a browser-hook check before RED; the zoom bug traced to a resize; a doc sentence checked before commit found the setting.
-- two wrong figures in option text (an extrapolation, one ungated probe); my grep hid the warning (a second cycle); a 146 vs 145 miscount; ratchet under load.
-**Gotchas:** new scratch libraries: `installComparators.R` into `CMP_LIB`, nprcgenekeepr from `git archive HEAD` into `NPG_LIB`; `runDrawingTiming.R --append
-<ids>` keeps other rows; chromote `screenshot(selector = "html")` re-fits visNetwork, use `Page$captureScreenshot()`; the JS heap is a moment reading.
-**Next:** Phase 3 (plan section 4): input-style prototypes (a)-(d) in the scratchpad, each drawing one pedigree and computing its kinship; Mark rules R7 from a
-per-option table of measured costs. Or CRAN's check page from 2026-11-04 (`BACKLOG.md:8`).
-
-### Sessions 947-1124 (condensed S950 to S1125; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1125 (condensed S950 to S1126; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1125 (plan Phase 2 second session: drawing time, memory, capacity, readability, closing answer; Learning 1090; hashes in `CHANGELOG.md`).
+**Gotchas kept:** `runDrawingTiming.R --append <ids>` keeps other rows; chromote `screenshot(selector = "html")` re-fits visNetwork, use `Page$captureScreenshot()`.
 S1124 (plan Phase 2 first session: pictures, feature table, line checks; Learning 1089; hashes in `CHANGELOG.md`). **Gotchas kept:** `drawPedixplorer()`
 maps "_" to "."; ggpedigree unknown sex is `NA` (no symbol); nprcgenekeepr's fitted view hides labels under 5 px; `runDrawing.R` remakes its pictures.
 S1123 (plan Phase 1 timing, memory, capacity; Learning 1088; hashes in `CHANGELOG.md`). **Gotchas kept:** timing children need `NPG_LIB` (nprcgenekeepr from `git archive HEAD`)
