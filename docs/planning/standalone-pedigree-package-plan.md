@@ -4,8 +4,8 @@
 §Planning Sessions; `methodology/workstreams/ARCHITECTURE_WORKSTREAM.md`). No package code was written or
 changed. **Status:** plan approved in scope by Mark's rulings below; Phase 1 DONE (S1122-S1123,
 `docs/research/pedigree-package-comparison-2026-11.md`); Phase 2 DONE (S1124-S1125, the same doc's sections 8-10);
-Phase 3 DONE (S1126, the same doc's section 11: R7 ruled); Phase 4 (API contract, name, license, repository) is the
-next pickup.
+Phase 3 DONE (S1126, the same doc's section 11: R7 ruled); Phase 4 DONE (S1128: `docs/planning/pedkindraw-api-contract.md`,
+rulings R10-R13, repository `rmsharp/pedkindraw`; the license is open under R11); Phase 5 (skeleton) is the next pickup.
 **Measured at:** `03591fa1d` (the S1121 claim; `R/` and `tests/` identical to `8c2926388`).
 
 ---
@@ -54,6 +54,9 @@ Since then:
   Therneau's original code (`R/kinship.R:17,74`; Therneau is an `aut` in `DESCRIPTION`). Which license
   the new package can carry is Mark's decision at Phase 4; this plan records the facts and gives no legal
   opinion.
+  **S1128:** the contract's section 3 found more: `kinship()`'s base is copied from Therneau's 2003 `kinship.s` (CRAN
+  package `kinship`, GPL (>= 2)), and the layout solver's terms 1-2 and `comparePedigreeStructure()`'s mate-pair step
+  are re-expressed from kinship2. Mark ruled R11 (§2): those parts are rewritten from the published methods.
 
 ---
 
@@ -70,9 +73,13 @@ Since then:
 | R7 | Input style: **data frames** as nprcgenekeepr takes them (pedigree and twins table), **plus converters** from kinship2 `pedigree` and Pedixplorer `Pedigree` objects; kinship2 and Pedixplorer optional (Suggests), never required. Chosen from four prototypes' measured costs (comparison doc section 11); S742 and S1121 had left it open until a prototype of each existed | S1121, S1126 | Mark |
 | R8 | Code home: **copy**. The new package starts from a copy; nprcgenekeepr is unchanged until Mark later decides to have it use the new package. Two copies meanwhile, under the drift rule (§5) | S1121 | Mark |
 | R9 | Heavy colony tools stay in nprcgenekeepr: `qcStudbook()` and `groupAddAssign()` are not copied; the new package gets a short pedigree checker and a short unrelated-set finder, sized by the comparison | S1121 | Mark |
+| R10 | Name: **pedkindraw** (checked free on CRAN incl. archived names, Bioconductor, GitHub) | S1128 | Mark |
+| R11 | The parts derived from kinship2 or Therneau's `kinship` package (contract section 3) are rewritten from the published methods, results still matching nprcgenekeepr's; fallback: copy under GPL (>= 2), or ask the authors first. The license is ruled once the rewrite exists | S1128 | Mark |
+| R12 | Repository `rmsharp/pedkindraw`, public, created empty by Claude | S1128 | Mark |
+| R13 | The file readers stay out (32 outside packages instead of 47) | S1128 | Mark |
 
-Open, to be ruled in a later phase: package name, license, repository (Phase 4);
-whether the file readers (`readTwinRelations()` and its `readxl`/`stringi` chain) come along (Phase 4).
+Open: the license (R11; Phase 5 needs a License line first), and whether R11 covers the layout solver's terms 1-2
+and the mate-pair step (Mark, before Phase 8). Both in `docs/planning/pedkindraw-api-contract.md` section 10.
 
 ---
 
@@ -270,9 +277,12 @@ already: kinship2, Pedixplorer, ggpedigree, pedtools, visPedigree), the **licens
 front of him), and who creates the **GitHub repository** (Mark, or Claude with `gh repo create` once Mark
 approves; creating it is outward-facing).
 **DONE:** `docs/planning/<name>-api-contract.md`; the repository exists, empty. **Session boundary:** one session.
+**Done S1128:** `docs/planning/pedkindraw-api-contract.md`; R10-R13; https://github.com/rmsharp/pedkindraw created
+empty. The license is open (R11).
 
 ### Phase 5 -- Skeleton (new repository; first session there)
 
+**First:** Mark rules on the License line (R11 left it open; the empty package needs one).
 Bootstrap the methodology from the methodology repository; `CLAUDE.md` carrying this project's strict TDD
 contract and Build/Test/Verify table; `DESCRIPTION`, `LICENSE`, `NAMESPACE`; `testthat` 3rd edition; `renv`
 on a dated repository (this project's `CLAUDE.md` S1111 ruling); `lintr` settings copied; GitHub Actions
@@ -293,10 +303,10 @@ pedigrees (`identical()` for data frames, max absolute difference 0 for kinship)
 | Phase | Slice | Files (from §3.2) | Outside packages |
 |---|---|---|---|
 | 6 | Pedigree basics: generations, family ids, parents/offspring/founders, walking, trimming, parent repair | `findGeneration`, `findPedigreeNumber`, `getParents`, `getOffspring`, `getFounders`, `isFounder`, `hasBothParents`, `walkPedigree`, `trimPedigree`, `getProbandPedigree`, `getDescendantPedigree`, `removeUnknownAnimals`, `removeUninformativeFounders`, `addParents`, `correctParentSex`, `addBackSecondParents`, `getIdsWithOneParent`, `addIdRecords`, `isAddedRecord`, `rbindFill`, `isEmpty`, `toCharacter` | data.table (keep or replace: decide at Phase 4) |
-| 7 | Kinship and twins | `kinship.R`, `mzTwinGroups.R`, `checkTwinRelations.R` (+ `readTwinRelations.R`, `readWithFinalNewline.R`, `muffleIncompleteFinalLine.R`, `readExcelPOSIXToCharacter.R` if Phase 4 keeps the readers) | Matrix (+ readxl, stringi) |
+| 7 | Kinship and twins (estimate: 2 sessions) | copy `checkTwinRelations.R`; **write** `kinship()` and its MZ grouping from the published methods (R11, contract section 3); no readers (R13) | Matrix |
 | 8 | Layout engine (estimate: 2 sessions, engine then collisions/waypoints tests) | `makePedigreeDiagramData.R`, `positionTreeApportion.R`, `orderRootSubtrees.R`, `penaltyCrossprod.R`, `affectedConditions.R`, `deceasedSlash.R`, `comparePedigreeStructure.R`; tests from §3.3 and the rhesus fixtures | quadprog, Matrix; kinship2 in Suggests for the fidelity tests |
 | 9 | Renderer | `drawPedigreeDiagram.R` and its drawing script; `test_drawPedigreeDiagram.R`, the live-render helper | visNetwork; chromote in Suggests |
-| 10 | Shrink | `shrinkPedigree.R` | -- |
+| 10 | Shrink | **write** `shrinkPedigree()` and its helpers from the published method (R11) | -- |
 
 **Surface:** this Mac and the new repository's CI. Browser tests run where Chrome is present and skip
 elsewhere (this project's S1117 pattern); say so in each slice's handoff.
@@ -305,8 +315,8 @@ elsewhere (this project's S1117 pattern); say so in each slice's handoff.
 
 | Phase | Work | Source |
 |---|---|---|
-| 11 | Export the shrink helpers and `bitSize` | R3; `R/shrinkPedigree.R:203-339` |
-| 12 | Port `familycheck` and `ibdMatrix` (estimate: 2 sessions) | R3; gap analysis rows 7, 12 |
+| 11 | Export the rewrite's shrink helpers and `bitSize` (contract section 4.3) | R3, R11 |
+| 12 | Write `familyCheck()` and `ibdMatrix()` from kinship2's documented behaviour, not its source (estimate: 2 sessions) | R3, R11; gap analysis rows 7, 12 |
 | 13 | Short pedigree checker and short unrelated-set finder | R9; sized at Phase 1, specified at Phase 4 |
 | 14 | Input converters from kinship2 `pedigree` and Pedixplorer `Pedigree` objects (picked S1126; what each reads and two test cases: comparison doc section 11.2) | R7 |
 | 15 | User-suppliable layout hints: a design session first (engine-surface design), then the build | R3 |
@@ -318,8 +328,8 @@ capacity tables summarized with their dates and machine.
 
 ### Phase 17 -- CRAN submission (new repository; its own plan first)
 
-Modeled on `docs/planning/cran-3.0.0-submission-plan.md`; include the linux-arm64 read problem this project
-met (`readWithFinalNewline()`, S1093) if the readers came along.
+Modeled on `docs/planning/cran-3.0.0-submission-plan.md`. The readers stay out (R13), so the linux-arm64 read problem
+this project met (`readWithFinalNewline()`, S1093) does not apply.
 
 ### Later, optional -- nprcgenekeepr uses the new package
 

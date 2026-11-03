@@ -5,6 +5,18 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 ## Up Next
 
+- [ ] **nprcgenekeepr is MIT but ships code derived from GPL (>= 2) packages** (DECISION NEEDED -- which remedy,
+      Mark's call; the pickup is a scoping session, Effort M; found S1128, Mark's ruling to record it) -- Mark (S1128):
+      "I am perplexed by the use of kinship2 code with the MIT license. I do not think that is appropriate."
+      `DESCRIPTION` says `MIT + file LICENSE`. `docs/planning/pedkindraw-api-contract.md` section 3 lists the code, with
+      line numbers: `kinship()` copied from Terry Therneau's 2003 `kinship.s` (CRAN package `kinship`, GPL (>= 2)) and,
+      in August 2026, kinship2's X-chromosome and MZ-twin blocks (`R/kinship.R`, `R/mzTwinGroups.R`); `shrinkPedigree()`
+      and the layout solver's terms 1-2 re-expressed from kinship2; `comparePedigreeStructure()`'s mate-pair step.
+      Remedies named so far: relicense under GPL (>= 2); rewrite the derived parts from the published methods (what
+      pedkindraw does, R11); ask the authors (Therneau, an `aut` here; Jason Sinnwell, kinship2's maintainer); call
+      kinship2 instead (S1128 costs: memory, shrink speed, determinism, one-parent animals). Claude gives no legal
+      opinion. Any change reaches CRAN users only with a release.
+
 - [ ] **Read CRAN's check page for 3.0.0: the 5 flavors still on 2.0.0** (READY; Effort S;
       CRAN published 3.0.0 on 2026-11-01) --
       https://cran.r-project.org/web/checks/check_results_nprcgenekeepr.html. S1127 read the
@@ -60,20 +72,24 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       Research base: `docs/research/labkey-integration-options-2026-06-19.md`.
 
 - [ ] **Build a kinship2-similar standalone pedigree package from this repository's code**
-      (READY -- plan DONE S1121, 2026-11-02: `docs/planning/standalone-pedigree-package-plan.md`;
+      (DECISION NEEDED -- Phase 5 first needs Mark's License line, see below; Effort M for Phase 5;
+      plan DONE S1121, 2026-11-02: `docs/planning/standalone-pedigree-package-plan.md`;
       Phase 1 DONE S1122-S1123: function table, input checks, agreement, and timing, memory and
       capacity in `docs/research/pedigree-package-comparison-2026-11.md`, scripts in
       `tools/pedigreeComparison/`; Phase 2 DONE S1124-S1125: drawing, timing, readability and the
       closing answer (doc sections 8-10; pictures git-ignored, remade by `runDrawing.R` and
       `runDrawingTiming.R`); Phase 3 DONE S1126: Mark's R7, data frames plus converters from
-      kinship2 and Pedixplorer objects (doc section 11); next: Phase 4, the API contract, name,
-      license and repository (a design session, plan section 4); Effort L overall, about 17 phases)
+      kinship2 and Pedixplorer objects (doc section 11); Phase 4 DONE S1128: name **pedkindraw**, the
+      contract `docs/planning/pedkindraw-api-contract.md`, R10-R13, https://github.com/rmsharp/pedkindraw
+      created empty; next: Phase 5, the skeleton, the first session run from a clone of that repository,
+      which starts with Mark's License line (DECISION NEEDED: R11 left the license open until the
+      kinship2-derived parts are rewritten); Effort L overall, about 17 phases)
       -- purpose (Mark, S742): a standalone near-equivalent of kinship2 carrying this package's
       drawing, annotation and interactivity; nprcgenekeepr may use it later, not the primary goal.
-      Rulings R1-R9 (S742, S1121, S1126) are in the plan's section 2: copy the code, nprcgenekeepr
-      unchanged until Mark decides otherwise; `qcStudbook()` and `groupAddAssign()` stay here;
-      input: data frames plus converters (R7). Phases 1-4 run in this repository, Phase 5 on in
-      the new one. Pedixplorer (Bioconductor, kinship2's authors listed) was unknown before S1121.
+      Rulings R1-R13 (S742, S1121, S1126, S1128) are in the plan's section 2: copy the code, except
+      the kinship2-derived parts, which are rewritten (R11); nprcgenekeepr unchanged until Mark decides
+      otherwise; `qcStudbook()` and `groupAddAssign()` stay here; input: data frames plus converters
+      (R7); no file readers (R13). Phases 1-4 ran in this repository, Phase 5 on run in the new one. Pedixplorer (Bioconductor, kinship2's authors listed) was unknown before S1121.
 
 - [ ] **`BACKLOG.md`'s own ledger-size housekeeping -- editorial compression, not a
       `methodology_trim.py` config** (found S518, 2026-08-11, READY, Effort L; RECURRING --
