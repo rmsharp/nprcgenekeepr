@@ -99,25 +99,22 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1123 Did
-**Deliverable:** pedigree package plan Phase 1 steps 4-5, timing, memory, capacity (comparison doc section 7; IN PROGRESS; Mark's pick). **Ledger:** `CHANGELOG: pending`.
+**Deliverable: pedigree package plan Phase 1 steps 4-5, timing, memory, capacity; Phase 1 DONE** (Mark's pick, option 1). Doc section 7, findings 11-17.
+Claim `70e0492eb`; RED `0ec14148f`, fix `f0e311b7a`; GREEN `b608d614a`; REFACTOR `7c3163834`, `54a380094`; runner `f8ac834f2`; results `2a1431f30`; doc `ad5128dee`.
+**Rulings (Mark):** sizes 300 and 3,000 added; each run gated on half the CPU idle (macOS held the load at 3-35 with most cores free). Learning 1088.
+**Found:** nprcgenekeepr's dense kinship as fast as kinship2 with least memory (12.96 vs 19.49 GiB at 30,000); none reaches 100,000; `sparse = TRUE` stops at 10,000;
+BGmisc `ped2add()` crashes R at 100,000; shrink capacity 1,000, 1,000, 300; `findPedigreeNumber()` near-quadratic (12.9 s at 100,000, others under 0.7 s).
+**Handoff evaluation of S1122: 9/10.** Helped: the reinstall command, the md5 check, the load warning, two figures to recheck (both held). Missing: install
+nprcgenekeepr for timing (byte-compiled like the others); the plan's sizes give shrinking no passing size. Nothing in S1122's claims was wrong.
+**Self: 7/10.** + a probe before each option; proofs for both refactors; three of my own over-claims caught before the doc; a fresh-shell recheck. - a RED fixture
+broke one case (RED reopened); the RED-fix message over-states Pedixplorer's rule; a "load under 4" gate that could not work here; "about 10 min" took 37.
+**Gotchas:** first rerun `installComparators.R` into a new scratch `rlib`, and install nprcgenekeepr into `nlib` (`git archive HEAD`, `R CMD INSTALL --no-docs`);
+timing children need `NPG_LIB` and `CMP_LIB`; before timing read `ps` for runaway loops and `top`'s idle share; `results/timingMachine.txt` is git-ignored.
+**Next:** plan Phase 2, the drawing comparison (plan section 4; images and Chrome render timing via chromote), 1-2 sessions (the plan's estimate); or CRAN's page from about 2026-11-04.
 
-### What Session 1122 Did
-**Deliverable: standalone pedigree package plan Phase 1, first session: function table, input checks, agreement** (Mark's pick, picker option 1).
-Claim `8ea447dfd`; probe `4aa84e16c`; RED `913d1b74c`, GREEN `dda7dd89b`, REFACTOR `62212c5f5`; CSVs `27db08d5d`, `10243a94d`; runner `e4041e95b`; doc `00f91ffaa`.
-**Doc:** `docs/research/pedigree-package-comparison-2026-11.md` Part A, sections 1-6; section 7 is what is left. Scripts, data, results: `tools/pedigreeComparison/` (build-ignored).
-**Rulings (Mark):** tests beside the scripts (`tools/pedigreeComparison/tests/`, 36 tests, not the package suite); only the real-pedigree CSVs in git, synthetic ones rebuilt from seed 1.
-**Found:** kinship2, Pedixplorer and nprcgenekeepr agree exactly (autosomal and X kinship, depth, families, a hand case); BGmisc `ped2add()` gives K(X,X) 0.53125 for 0.5.
-Pedixplorer keeps 2 available animals kinship2 drops when shrinking and silently re-sexes a mis-sexed parent; nprcgenekeepr gives raw errors on bad input. Learning 1087.
-**Handoff evaluation of S1121: 8/10.** Helped: exact comparator versions; the scratch-library gotcha; Phase 1's steps and its split rule. Missing: renv's sandbox hides R's own
-library from scratch-library packages (one failed run); `lacy1989Ped` has no sex column. Nothing in S1121's claims was wrong.
-**Self: 7/10.** + isolation verified; four would-be findings of my own caught before the doc (lookups by position, a mis-sexed cycle case, `qcStudbook()` without birth,
-BGmisc's `ped2gen()`); a hand-checked case; all three TDD gates. - a commit said "Lint 0" while lintr had errored (amended before push); timing not reached (plan's split).
-**Gotchas:** this session's `CMP_LIB` (scratchpad `rlib`) is gone with it: rerun `installComparators.R` into a new scratch library first (about 1 min), then `savePedigrees.R`
-and check the synthetic md5 against doc section 2.1. Run from the project root. Load average was 4-9 during S1122: read `uptime` before any timing run.
-Single runs to recheck: Pedixplorer `shrink()` 62.6 s on 375 animals; `findPedigreeNumber()` 12.8 s on 100,000. Dense kinship of 30,000 animals is 7.2 GB per matrix.
-**Next:** Phase 1 steps 4-5, timing, memory, capacity (doc section 7; plan section 4), one session; or CRAN's page from about 2026-11-04 (`BACKLOG.md:8`).
-
-### Sessions 947-1121 (condensed S950 to S1122; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1122 (condensed S950 to S1123; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1122 (plan Phase 1 first session: function table, input checks, agreement; Learning 1087; hashes in `CHANGELOG.md`). **Gotchas kept:** under renv the comparators
+need `R.home("library")` after the scratch library; `test_file()` sources `setup*.R` in a test's folder; BGmisc `ped2add()` is sparse by default and gives twice kinship.
 S1121 (plan for the kinship2-like package, `docs/planning/standalone-pedigree-package-plan.md`; Learning 1086; hashes in `CHANGELOG.md`). **Gotchas kept:**
 `BACKLOG.md`'s #138 cap cite is `R/modPedigree.R:454,466`, not `:453,465`; kinship2 is GPL and nprcgenekeepr MIT (plan section 1.3, Mark at Phase 4).
 S1120 (CRAN's check page re-read, unchanged; Windows binaries still 2.0.0; Learning 1085; hashes in `CHANGELOG.md`). **Gotchas kept:** compare the page's

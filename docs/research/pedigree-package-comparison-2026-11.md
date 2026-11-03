@@ -71,7 +71,7 @@ packages and nothing in R's own library was newer than the install).
     nprcgenekeepr there). X-chromosome kinship gives the same picture. None reaches 100,000 animals, where one
     dense matrix alone is 74.5 GiB.
 12. **The sparse options do not raise capacity.** nprcgenekeepr's `kinship(sparse = TRUE)` fills a dense matrix
-    and then converts it (`sparseKinship()`, `R/kinship.R:287`), so at 10,000 animals it peaks at 5.77 GiB
+    and then converts it (`sparseKinship()`, `R/kinship.R:286`), so at 10,000 animals it peaks at 5.77 GiB
     against 1.71 GiB for the dense call, and stops there. kinship2's `makekinship()` (blocks by family) stops at
     10,000 too; the colony is one large family plus families of one (section 5.2), so blocks save little.
     BGmisc's sparse `ped2add()` reaches 30,000 (10.65 GiB).
