@@ -3,7 +3,8 @@
 **Date:** 2026-11-02 · **Session:** S1121 · **Type:** planning session (`methodology/SESSION_RUNNER.md`
 §Planning Sessions; `methodology/workstreams/ARCHITECTURE_WORKSTREAM.md`). No package code was written or
 changed. **Status:** plan approved in scope by Mark's rulings below; Phase 1 DONE (S1122-S1123,
-`docs/research/pedigree-package-comparison-2026-11.md`); Phase 2 is the next pickup.
+`docs/research/pedigree-package-comparison-2026-11.md`); Phase 2 half done (S1124: pictures, feature table, line
+checks); its second session (drawing timing, memory, capacity, closing answer) is the next pickup.
 **Measured at:** `03591fa1d` (the S1121 claim; `R/` and `tests/` identical to `8c2926388`).
 
 ---
@@ -228,6 +229,12 @@ plot's equivalent); browser memory (`Performance.getMetrics`, `JSHeapUsedSize`);
 draws within 120 s, and the largest that is still readable (Mark judges from the pictures). nprcgenekeepr's
 app caps the Diagram at 750 animals, 400 with rectilinear edges (`R/modPedigree.R:454,466`); measure `drawPedigreeDiagram()` without
 the cap.
+
+**First session (S1124):** the pictures, the feature table and the line checks (comparison doc section 8;
+`tools/pedigreeComparison/runDrawing.R`), split at Mark's pick. Mark ruled the pictures stay out of git: the
+folder below is git-ignored and `runDrawing.R` remakes it in about a minute. Left for the second session: layout
+time in R, render time and memory in Chrome, the largest drawable and the largest readable, and the closing
+paragraph.
 
 **DONE:** Part B of the comparison doc, images under `docs/research/pedigree-package-comparison-2026-11/`,
 and a one-paragraph answer to "what would the new package offer that none of the three does", based on the
