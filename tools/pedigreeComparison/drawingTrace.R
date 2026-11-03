@@ -209,17 +209,14 @@ drawnParentLinks <- function(symbols, segments, tol = 1.0e-6) {
 ## line reaches them), "not drawn" (has parents but is absent from
 ## `drawnIds`), "extra" (no known parents, drawn with some) or "no parents".
 compareDrawnLinks <- function(links, ped, drawnIds) {
-  normal <- function(x) {
-    vapply(strsplit(x, ",", fixed = TRUE), function(p) {
-      paste(sort(p), collapse = ",")
-    }, character(1L))
-  }
+  splitIds <- function(x) strsplit(x, ",", fixed = TRUE)
   rows <- lapply(seq_len(nrow(ped)), function(k) {
     id <- ped$id[k]
-    known <- stats::na.omit(c(ped$sire[k], ped$dam[k]))
-    expected <- paste(sort(unique(known)), collapse = ",")
+    expectedIds <- sort(unique(stats::na.omit(c(ped$sire[k], ped$dam[k]))))
+    expected <- paste(expectedIds, collapse = ",")
     sets <- links$parents[links$child == id & nzchar(links$parents)]
-    sets <- unique(normal(sets))
+    drawnSets <- unique(lapply(splitIds(sets), sort))
+    sets <- vapply(drawnSets, paste, character(1L), collapse = ",")
     status <- if (!nzchar(expected)) {
       if (length(sets) == 0L) "no parents" else "extra"
     } else if (!(id %in% drawnIds)) {
@@ -228,8 +225,8 @@ compareDrawnLinks <- function(links, ped, drawnIds) {
       "missing"
     } else if (all(sets == expected)) {
       "right"
-    } else if (all(vapply(strsplit(sets, ",", fixed = TRUE), function(d) {
-      all(strsplit(expected, ",", fixed = TRUE)[[1L]] %in% d)
+    } else if (all(vapply(drawnSets, function(d) {
+      all(expectedIds %in% d)
     }, logical(1L)))) {
       "plus others"
     } else {
