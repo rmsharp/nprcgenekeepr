@@ -49,6 +49,27 @@ pedixplorerAppCex <- function(pp) {
   stop(w)
 }
 
+## Pedixplorer's picture of `input` as <stem>.png; `...` goes to
+## ped_to_plotdf() (cex and force, or align_parents).
+pedixplorerPicture <- function(input, stem, width, height, ...) {
+  pp <- suppressWarnings(Pedixplorer::Pedigree(input))
+  file <- paste0(stem, ".png")
+  grDevices::png(file, width, height)
+  on.exit(grDevices::dev.off())
+  plotPedixplorerData(suppressWarnings(Pedixplorer::ped_to_plotdf(pp, ...)))
+  file
+}
+
+## Pedixplorer's plotly page of `input` as <stem>.html, drawn on a device of
+## the canvas size; `...` goes to its app's call (align_parents).
+pedixplorerPage <- function(input, stem, width, height, cex, ...) {
+  widget <- withCanvas(width, height, {
+    pp <- suppressWarnings(Pedixplorer::Pedigree(input))
+    pedixplorerAppCall(pp, cex, ...)
+  })
+  savePage(widget, stem, width, height)
+}
+
 drawingCases <- function() {
   list(
     drawingCase("k2_static", "kinship2", "static", character(),
@@ -72,17 +93,9 @@ drawingCases <- function() {
         list(input = x, cex = settings$cex, force = settings$force)
       },
       call = function(x, stem, width, height) {
-        pp <- suppressWarnings(Pedixplorer::Pedigree(x$input))
-        file <- paste0(stem, ".png")
-        grDevices::png(file, width, height)
-        on.exit(grDevices::dev.off())
-        d <- suppressWarnings(
-          Pedixplorer::ped_to_plotdf(pp, cex = x$cex, force = x$force)
+        pedixplorerPicture(x$input, stem, width, height,
+          cex = x$cex, force = x$force
         )
-        Pedixplorer::plot_fromdf(d$df,
-          usr = d$par_usr$usr, boxw = d$par_usr$boxw, boxh = d$par_usr$boxh
-        )
-        file
       }
     ),
     drawingCase("pdx_plotly", "Pedixplorer", "browser",
@@ -95,11 +108,7 @@ drawingCases <- function() {
         list(input = x, cex = cex)
       },
       call = function(x, stem, width, height) {
-        widget <- withCanvas(width, height, {
-          pp <- suppressWarnings(Pedixplorer::Pedigree(x$input))
-          pedixplorerAppCall(pp, x$cex)
-        })
-        savePage(widget, stem, width, height)
+        pedixplorerPage(x$input, stem, width, height, x$cex)
       }
     ),
     drawingCase("ggp_static", "ggpedigree", "static", "ggplot2",
@@ -148,17 +157,7 @@ drawingCases <- function() {
         pedixplorerFrame(completeParentage(p))
       },
       call = function(x, stem, width, height) {
-        pp <- suppressWarnings(Pedixplorer::Pedigree(x))
-        file <- paste0(stem, ".png")
-        grDevices::png(file, width, height)
-        on.exit(grDevices::dev.off())
-        d <- suppressWarnings(
-          Pedixplorer::ped_to_plotdf(pp, align_parents = FALSE)
-        )
-        Pedixplorer::plot_fromdf(d$df,
-          usr = d$par_usr$usr, boxw = d$par_usr$boxw, boxh = d$par_usr$boxh
-        )
-        file
+        pedixplorerPicture(x, stem, width, height, align_parents = FALSE)
       }
     ),
     drawingCase("pdx_plotly_unaligned", "Pedixplorer", "browser",
@@ -167,11 +166,7 @@ drawingCases <- function() {
         pedixplorerFrame(completeParentage(p))
       },
       call = function(x, stem, width, height) {
-        widget <- withCanvas(width, height, {
-          pp <- suppressWarnings(Pedixplorer::Pedigree(x))
-          pedixplorerAppCall(pp, 1.0, align_parents = FALSE)
-        })
-        savePage(widget, stem, width, height)
+        pedixplorerPage(x, stem, width, height, 1.0, align_parents = FALSE)
       }
     )
   )

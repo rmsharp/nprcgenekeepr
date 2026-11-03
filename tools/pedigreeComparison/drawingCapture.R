@@ -146,6 +146,13 @@ pedixplorerFrame <- function(ped, key = pedixplorerKey(ped)) {
   x
 }
 
+## Draw Pedixplorer's plot data `d` (from ped_to_plotdf()) on the open device.
+plotPedixplorerData <- function(d) {
+  Pedixplorer::plot_fromdf(d$df,
+    usr = d$par_usr$usr, boxw = d$par_usr$boxw, boxh = d$par_usr$boxh
+  )
+}
+
 ## The ids are handed back as given.
 drawPedixplorer <- function(ped, file, twins = NULL, width = 1600L,
                             height = 1000L) {
@@ -186,10 +193,7 @@ drawPedixplorer <- function(ped, file, twins = NULL, width = 1600L,
   if (plotData$cex < 1.0) {
     settings <- c(settings, sprintf("label size cex = %g", plotData$cex))
   }
-  Pedixplorer::plot_fromdf(
-    d$df,
-    usr = d$par_usr$usr, boxw = d$par_usr$boxw, boxh = d$par_usr$boxh
-  )
+  plotPedixplorerData(d)
   df <- d$df
   first <- grepl("^(square|circle|diamond|triangle)_[0-9]+_1$", df$type)
   tipId <- sub(".*?<b>(.*?)</b>.*", "\\1", df$tips[first], perl = TRUE)
