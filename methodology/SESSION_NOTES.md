@@ -98,6 +98,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1129 Did
+**Deliverable:** scoping for nprcgenekeepr's MIT label on GPL (>= 2)-derived code: remedies, costs, Mark's ruling (IN PROGRESS; Mark's pick, option 1).
+**Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1128 Did
 **Deliverable: pedigree package plan Phase 4 DONE** (Mark's pick, option 1): `docs/planning/pedkindraw-api-contract.md`.
 Claim `8c7805f63`; contract `32c85f6c9`; plan and BACKLOG `ddd8c929d`. Learning 1093. https://github.com/rmsharp/pedkindraw: public, empty.

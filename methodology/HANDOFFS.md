@@ -212,6 +212,13 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-10-30.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1129
+date: 2026-11-03
+status: pending
+active_task: Scoping session for BACKLOG.md:8, nprcgenekeepr is MIT but ships code derived from GPL (>= 2) packages (Therneau's kinship, kinship2): confirm the derived-code inventory (docs/planning/pedkindraw-api-contract.md section 3) for nprcgenekeepr itself, set out the remedies (relicense under GPL (>= 2), rewrite the derived parts from the published methods, ask the authors, call kinship2 instead) with their costs, and record Mark's ruling. No legal opinion; no package code changes (Mark's pick, picker option 1).
+```
+
+```handoff
 session: S1128
 date: 2026-11-03
 status: complete
