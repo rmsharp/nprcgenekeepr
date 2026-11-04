@@ -10,3 +10,10 @@ source(file.path("..", "helper-repoRoot.R"))
 sourceCleanroomScript <- function(name) {
   if (file.exists(name)) source(name) # nolint: undesirable_function_linter.
 }
+
+## The same for a script elsewhere in the repository, given as path pieces
+## from its top folder (for example the container's cleanroom/container/).
+sourceRepoScript <- function(...) {
+  path <- file.path(findRepoRoot(), ...) # nolint: object_usage_linter.
+  if (file.exists(path)) source(path) # nolint: undesirable_function_linter.
+}
