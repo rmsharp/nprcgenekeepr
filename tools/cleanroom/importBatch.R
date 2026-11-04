@@ -106,22 +106,17 @@ importBatch <- function(batch, cleanroomDir = "cleanroom",
   refuseLinks(from, c("out", "evidence"))
   files <- deliveredFiles(from)
   dest <- file.path(cleanroomDir, "delivered", batch)
-  if (length(list.files(dest, recursive = TRUE, all.files = TRUE))) {
+  if (holdsFiles(dest)) {
     stop(sprintf("delivered/%s already holds files", batch), call. = FALSE)
   }
   targets <- file.path(dest, files$target)
-  for (dir in unique(dirname(targets))) {
-    dir.create(dir, recursive = TRUE, showWarnings = FALSE)
-  }
-  copied <- file.copy(file.path(from, files$source), targets)
-  if (!all(copied)) {
-    stop(sprintf("could not copy %s", files$source[!copied][[1L]]),
-         call. = FALSE)
-  }
-  files$sha256 <- unname(tools::sha256sum(targets))
-  record <- files[order(files$target, method = "radix"), ]
+  copyFiles(file.path(from, files$source), targets)
+  order <- order(files$target, method = "radix")
+  record <- manifestLines(targets[order], files$target[order])
+  files$sha256 <- NA_character_
+  files$sha256[order] <- substr(record, 1L, 64L)
   writeLines(
-    paste0(record$sha256, "  ", record$target),
+    record,
     file.path(cleanroomDir, "ledger", sprintf("%s-import.sha256", batch))
   )
   everything <- list.files(from, recursive = TRUE, all.files = TRUE)

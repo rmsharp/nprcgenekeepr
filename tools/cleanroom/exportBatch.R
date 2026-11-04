@@ -47,6 +47,21 @@ allFiles <- function(dir) {
   sort(list.files(dir, recursive = TRUE, all.files = TRUE), method = "radix")
 }
 
+## TRUE when dir, or any folder inside it, holds a file.
+holdsFiles <- function(dir) length(allFiles(dir)) > 0L
+
+## Copies each source to its target, making the folders it needs.
+copyFiles <- function(sources, targets) {
+  for (dir in unique(dirname(targets))) {
+    dir.create(dir, recursive = TRUE, showWarnings = FALSE)
+  }
+  copied <- file.copy(sources, targets)
+  if (!all(copied)) {
+    stop(sprintf("could not copy %s", sources[!copied][[1L]]), call. = FALSE)
+  }
+  invisible(targets)
+}
+
 ## The bundle's files: source (under cleanroomDir) and target (in the bundle).
 bundleFiles <- function(batch, cleanroomDir) {
   validBatchName(batch)
@@ -288,19 +303,12 @@ exportBatch <- function(batch, cleanroomDir = "cleanroom",
     )
   }
   requireApproval(batch, cleanroomDir, result$digest)
-  if (length(list.files(dest, all.files = TRUE, no.. = TRUE))) {
+  if (holdsFiles(dest)) {
     stop(sprintf("destination is not empty: %s", dest), call. = FALSE)
   }
   files <- result$files
   targets <- file.path(dest, files$target)
-  for (dir in unique(dirname(targets))) {
-    dir.create(dir, recursive = TRUE, showWarnings = FALSE)
-  }
-  copied <- file.copy(file.path(cleanroomDir, files$source), targets)
-  if (!all(copied)) {
-    stop(sprintf("could not copy %s", files$source[!copied][[1L]]),
-         call. = FALSE)
-  }
+  copyFiles(file.path(cleanroomDir, files$source), targets)
   manifest <- manifestLines(targets, files$target)
   writeLines(manifest, file.path(dest, "MANIFEST.sha256"))
   ledger <- file.path(cleanroomDir, "ledger")
