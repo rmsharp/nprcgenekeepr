@@ -32,6 +32,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 Losslessness is proved by [`methodology/archive/CHANGELOG-through-2026-10-27.md.verify.sh`](archive/CHANGELOG-through-2026-10-27.md.verify.sh), which re-derives L1/L2/L3 from git; run it rather
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
+### 2026-11-04 · [ad hoc] S1130 claim (in progress): planning session for the clean-room rewrite of nprcgenekeepr's GPL (>= 2)-derived code, license kept MIT (`BACKLOG.md` top item, Mark's ruling L1): the plan in `docs/planning/`, per the scoping doc's section 10; no package code change, no legal opinion (Mark's pick, picker option 1).
+
 ### 2026-11-03 · [ad hoc] S1129 DONE: nprcgenekeepr license scoping (Mark's pick; claim `88456e9aa`; doc `24c09c66c`; ruling, BACKLOG `a1823f647`): `docs/planning/nprcgenekeepr-license-scoping.md`. The package began GPL-2 (2017-03-02) with Therneau's 2003 kinship code inside and went MIT in 0.2.8 (`953144d1d`); a whole-package search found 8 derived parts, about 1,100 lines, two new since S1128 (`helper-perfReference.R` copies, `dataframe2string()` from base R). Mark's ruling L1: a clean-room rewrite, license stays MIT; `BACKLOG.md` top item is now that rewrite (a planning session first). Tests reading BACKLOG.md 0 failed; ratchet 12/12. Learning 1094. Not pushed.
 
 ### 2026-11-03 · [ad hoc] S1129 claim (in progress): scoping session for nprcgenekeepr's MIT label on GPL (>= 2)-derived code (`BACKLOG.md` top item): the derived-code inventory checked for this package, the remedies (relicense, rewrite, ask the authors, call kinship2) with their costs, Mark's ruling recorded; no legal opinion, no package code change (Mark's pick, picker option 1).

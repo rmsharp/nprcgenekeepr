@@ -212,6 +212,13 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-10-30.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1130
+date: 2026-11-04
+status: pending
+active_task: Planning session for BACKLOG.md:8, the clean-room rewrite of nprcgenekeepr's GPL (>= 2)-derived code with the license kept MIT (Mark's ruling L1, S1129): write the plan to docs/planning/ covering docs/planning/nprcgenekeepr-license-scoping.md section 10 (order of the parts, specification format, the sealed implementer folder and its proof, acceptance data, similarity check, the test helper's frozen copies, release sequencing), with per-phase completion criteria, verification commands and surfaces. No package code changes; no legal opinion (Mark's pick, picker option 1).
+```
+
+```handoff
 session: S1129
 date: 2026-11-03
 status: complete

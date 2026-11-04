@@ -98,6 +98,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1130 Did
+**Deliverable:** the clean-room rewrite plan for nprcgenekeepr's GPL (>= 2)-derived code, `docs/planning/` (IN PROGRESS; Mark's pick, option 1).
+**Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1129 Did
 **Deliverable: nprcgenekeepr license scoping DONE** (Mark's pick, option 1): `docs/planning/nprcgenekeepr-license-scoping.md`.
 Claim `88456e9aa`; scoping doc `24c09c66c`; ruling and BACKLOG `a1823f647`. Learning 1094. No package code changed; no legal opinion.
