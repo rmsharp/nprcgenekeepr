@@ -127,3 +127,6 @@ docs/research/pedigree-package-comparison-2026-11/
 # this repository's history by tools/cleanroom/fetchOriginals.R for the
 # similarity check, never committed (S1131). The rest of cleanroom/ is.
 cleanroom/originals/
+# runCalibration.R's full comparison table (about 0.5 MB), remade from the
+# originals cache in under 3 minutes; the doc carries its summary (S1131).
+tools/cleanroom/results/calibration.tsv
