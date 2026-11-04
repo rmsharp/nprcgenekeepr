@@ -212,6 +212,13 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-10-30.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1132
+date: 2026-11-04
+status: pending
+active_task: Clean-room rewrite plan Phase 2 (docs/planning/cleanroom-rewrite-plan.md sections 4.3 and 5), strict TDD: tools/cleanroom/test_bundle.R first (export copies only spec/common and spec/<batch>; refuses without an approval record, on a fingerprint-list match, or when a bundle file fails C4 against cleanroom/originals/ via compareCode(); import takes only out/R/*.R, out/tests/**/*.R and evidence/), then exportBatch.R and importBatch.R; the cleanroom/container/ files; cleanroom/spec/common/; then Mark's dry run on toy batch Z with Docker Desktop on. No package code change (Mark's pick, picker option 1).
+```
+
+```handoff
 session: S1131
 date: 2026-11-04
 status: complete

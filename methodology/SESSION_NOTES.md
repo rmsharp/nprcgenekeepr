@@ -98,6 +98,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1132 Did
+**Deliverable:** clean-room plan Phase 2, the container, export and import scripts, spec/common and Mark's toy dry run (IN PROGRESS; Mark's pick, option 1).
+**Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1131 Did
 **Deliverable: clean-room plan Phase 1 DONE** (Mark's pick, option 1): similarity check, originals fetch, calibration, Mark's C4.
 Claim `0d43c316b`; RED `fc0471d9c` (40 tests); GREEN `6652419a7`; REFACTOR `c21388997`; calibration, C4 `efad469b9`; plan, BACKLOG
