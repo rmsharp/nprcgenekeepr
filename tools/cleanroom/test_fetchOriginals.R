@@ -19,6 +19,9 @@ sourceCleanroomScript("fetchOriginals.R")
 
 repoRoot <- findRepoRoot()
 gitReady <- nzchar(Sys.which("git"))
+gitLines <- function(...) {
+  system2("git", c("-C", repoRoot, ...), stdout = TRUE)
+}
 
 ## A tarball laid out like a CRAN source package, in a temporary folder.
 makeTarball <- function() {
@@ -145,10 +148,7 @@ test_that("the derived files are written as git holds them at a commit", {
   files <- writeDerivedFiles(
     tempfile("derived"), repoRoot, "HEAD", "R/dataframe2string.R"
   )
-  expected <- system2(
-    "git", c("-C", repoRoot, "show", "HEAD:R/dataframe2string.R"),
-    stdout = TRUE
-  )
+  expected <- gitLines("show", "HEAD:R/dataframe2string.R")
   expect_identical(basename(files), "dataframe2string.R")
   expect_identical(readLines(files), expected)
 })
@@ -184,10 +184,7 @@ test_that("fetchOriginals() lays out every source and a manifest", {
     ),
     urlsFor = function(package, version) fileUrl(tarball)
   )
-  short <- system2(
-    "git", c("-C", repoRoot, "rev-parse", "--short=9", "HEAD"),
-    stdout = TRUE
-  )
+  short <- gitLines("rev-parse", "--short=9", "HEAD")
   expect_setequal(list.files(dest), c(
     "MANIFEST.tsv", "tarballs", "toyPkg-0.1", "therneau2003",
     paste0("baseR-", getRversion()), paste0("nprcgenekeepr-", short)

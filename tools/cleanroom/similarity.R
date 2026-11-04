@@ -26,6 +26,14 @@ reservedWords <- c(
 
 asCodeText <- function(code) paste(code, collapse = "\n")
 
+## The parsed expressions of code, or NULL when R cannot parse it.
+parseOrNull <- function(code, keepSource) {
+  tryCatch(
+    parse(text = asCodeText(code), keep.source = keepSource),
+    error = function(e) NULL
+  )
+}
+
 ## The value of a quoted literal as written in code ("a\"b" gives a"b).
 literalValues <- function(literals) {
   vapply(literals, function(literal) {
@@ -48,10 +56,7 @@ tokenStreams <- function(raw, isName, isString, parsed) {
 
 ## Tokens of R code (a vector of lines or one string), from R's parser.
 tokenizeCode <- function(code) {
-  exprs <- tryCatch(
-    parse(text = asCodeText(code), keep.source = TRUE),
-    error = function(e) NULL
-  )
+  exprs <- parseOrNull(code, keepSource = TRUE)
   if (is.null(exprs)) {
     return(tokenizeRegex(code))
   }
@@ -218,10 +223,7 @@ extractFunctionCode <- function(code, name) {
 ## cannot parse is searched line by line for `name <- function`, with S's `_`
 ## arrow allowed, on lines that start in the first column.
 definedFunctionNames <- function(code) {
-  exprs <- tryCatch(
-    parse(text = asCodeText(code), keep.source = FALSE),
-    error = function(e) NULL
-  )
+  exprs <- parseOrNull(code, keepSource = FALSE)
   if (is.null(exprs)) {
     lines <- unlist(strsplit(asCodeText(code), "\n", fixed = TRUE))
     pattern <- "^([[:alpha:].][[:alnum:]._]*)\\s*(<-|=|_)\\s*function\\b"

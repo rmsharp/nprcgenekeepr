@@ -38,8 +38,10 @@ tarballUrls <- function(package, version) {
 
 ## TRUE when file's SHA-256 is expected; otherwise the file is deleted and
 ## the run stops.
+fileSha256 <- function(files) unname(tools::sha256sum(files))
+
 verifySha256 <- function(file, expected) {
-  actual <- unname(tools::sha256sum(file))
+  actual <- fileSha256(file)
   if (!identical(actual, expected)) {
     unlink(file)
     stop(sprintf(
@@ -91,14 +93,20 @@ extractRFiles <- function(tarball, package, destDir) {
 
 gitArgs <- function(repoRoot, ...) c("-C", shQuote(repoRoot), ...)
 
+## git show commit:file in repoRoot; stdout is passed to system2(), so TRUE
+## returns the lines and a file name writes the bytes there.
+gitShow <- function(repoRoot, commit, file, stdout) {
+  system2(
+    "git", gitArgs(repoRoot, "show", shQuote(paste0(commit, ":", file))),
+    stdout = stdout
+  )
+}
+
 ## Writes Therneau's 2003 kinship function, alone, from the file it was
 ## first committed in.
 writeTherneau2003 <- function(destDir, repoRoot, commit = "6a05eeffd",
                               file = file.path("R", "GeneticValueAnalysis.R")) {
-  lines <- system2(
-    "git", gitArgs(repoRoot, "show", shQuote(paste0(commit, ":", file))),
-    stdout = TRUE
-  )
+  lines <- gitShow(repoRoot, commit, file, stdout = TRUE)
   dir.create(destDir, recursive = TRUE, showWarnings = FALSE)
   out <- file.path(destDir, "kinship.R")
   ## similarity.R, sourced first, defines extractFunctionCode().
@@ -136,10 +144,7 @@ writeDerivedFiles <- function(destDir, repoRoot, commit, files = derivedFiles) {
   dir.create(destDir, recursive = TRUE, showWarnings = FALSE)
   vapply(files, function(file) {
     out <- file.path(destDir, basename(file))
-    status <- system2(
-      "git", gitArgs(repoRoot, "show", shQuote(paste0(commit, ":", file))),
-      stdout = out
-    )
+    status <- gitShow(repoRoot, commit, file, stdout = out)
     if (!identical(status, 0L)) {
       stop(sprintf("git show %s:%s failed", commit, file), call. = FALSE)
     }
@@ -153,7 +158,7 @@ writeManifest <- function(dir) {
   paths <- sort(paths, method = "radix")
   manifest <- data.frame(
     path = paths,
-    sha256 = unname(tools::sha256sum(file.path(dir, paths)))
+    sha256 = fileSha256(file.path(dir, paths))
   )
   utils::write.table(
     manifest, file.path(dir, "MANIFEST.tsv"),
