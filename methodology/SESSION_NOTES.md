@@ -99,30 +99,30 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1131 Did
-**Deliverable:** clean-room rewrite plan Phase 1, the similarity checker, originals cache and calibration (IN PROGRESS; Mark's pick, option 1).
-**Ledger:** `CHANGELOG: pending`.
+**Deliverable: clean-room plan Phase 1 DONE** (Mark's pick, option 1): similarity check, originals fetch, calibration, Mark's C4.
+Claim `0d43c316b`; RED `fc0471d9c` (40 tests); GREEN `6652419a7`; REFACTOR `c21388997`; calibration, C4 `efad469b9`; plan, BACKLOG
+`7a149505c`. Learning 1096. No package code. `tools/cleanroom/`, `docs/research/cleanroom-similarity-calibration.md`, ignore lines.
+**Mark's rulings (all first try):** the four TDD gates (full scope); C4: a delivered file fails on any raw 15-token match (window 10)
+or a masked run over 40, against any file in the originals cache; a fail goes to Mark, who may clear listed trivia.
+**Found:** only 3 of 7 derived parts score above unrelated code (kinship pair: raw 0.066/0.085, runs 83/84; shrinkPedigree raw 0.003);
+the other 4 look unrelated at k 10, 15, 25, so a pass means "not copied as text" (plan 4.4 corrected). 14 negatives: raw 0 at every k,
+runs at most 30; against today's derived functions 98 pairs, 0 fail. Fingerprints: 75 + 10 names, `pedigree` dropped as a plain word.
+**Handoff evaluation of S1130: 8/10.** Helped: next_steps named every file, the five test cases, the 2003 `git show` path, the CRAN
+paths; key_files' ranges built the positive controls. Missing: the 2003 file holds other functions. Wrong: the plan's untested
+"positives should score high" (4 of 7 do not), so C4 rests on raw containment and the run.
+**Self: 8/10.** + gates and C4 first try; rule measured against the derived functions before recording; the 3-of-7 limit told before
+the options. - first calibration run let `dataframe2string()` be its own negative (caught, fixed before Mark saw it); a zsh glob broke a
+build chain (printed a meaningless 0); `runCalibration.R` is untested wiring (precedent: `tools/pedigreeComparison/run*.R`).
+**Gotchas:** `test_file()` loads helpers only from the test's folder; `getParseText()` needs the whole parse table; never edit a running
+Rscript; zsh `rm -f x_*` with no match stops an `&&` chain (use `bash -c`). kinship2 1.9.6.2 is in `src/contrib` (Archive 404).
+`fetchOriginals.R` (5 s) and `runCalibration.R` (162 s) rebuild the git-ignored cache and `calibration.tsv`.
+Ratchet 8/12 at `7a149505c`: 4 timing gates failed at 0.0% idle (another project's pytest); R/, tests/, tools/perf/ unchanged since 12/12.
+**Next:** plan Phase 2: `cleanroom/container/`, `exportBatch.R`/`importBatch.R` test-first (C4 via `compareCode()`, the fingerprint
+list), `cleanroom/spec/common/`, Mark's dry run on toy batch Z (Docker Desktop on; confirm `rocker/r-ver:4.6.2`). Or pedkindraw Phase 5.
 
-### What Session 1130 Did
-**Deliverable: clean-room rewrite plan DONE** (Mark's pick, option 1): `docs/planning/cleanroom-rewrite-plan.md` (15 phases).
-Claim `8d4b116b9`; plan `ba88caf46`; rulings recorded in BACKLOG, scoping doc, pedkindraw plan `d9a56d68a`. Learning 1095. No package code.
-**Mark's rulings (one box, all three first try):** C1 the implementer works in a Docker container holding only the specification bundle;
-C2 one rewrite here, pedkindraw copies it (its Phases 7, 8, 10 wait on batches B, A+D, C); C3 frozen-copy tests compare with saved results.
-**Found:** 8 copies of the originals on this Mac (renv cache and binary of kinship2, 3 nprcgenekeepr libraries, 2 tarballs in ~/Development,
-this repo), and web-capable user-level tools (Chrome, Vercel fetch, claude.ai connectors). kinship values are exact binary fractions on
-examplePedigree (x 2^20 whole), so identical() fits kinship; layout x is used unrounded (`R/makePedigreeDiagramData.R:2035`), hence 1e-7.
-**Handoff evaluation of S1129: 9/10.** Helped: next_steps listed every item the plan had to cover (all 7 used); the `print(kinship2::kinship)`
-gotcha shaped the sealed library; "count non-comment calls" (8 R/ files: matched). Missing: no word that this Mac and account hold readable
-copies and web tools, which decided C1. Nothing wrong found.
-**Self: 8/10.** + exactness measured before choosing identical(); gates traced to the measured step; copies on disk counted; rulings first try.
-- the draft had two wrong line ranges and two wrong gates (fixed before commit); the zsh `=` slip S1129 warned of; `git grep -E` has no `\b`.
-- planning sessions want the deepest reasoning mode; Claude told Mark (`/effort max`) but the session ran as it was started.
-**Gotchas:** a function's range ends at its own `}`, not before the next definition (roxygen sits between). `git grep -E` ignores `\b`: use
-`-P`; macOS `grep` has no `-P`. Docker 29.8.2 installed, daemon off. `rocker/r-ver:4.6.2` may not exist yet (R 4.6.2 dated 2026-10-29).
-Ratchet 12/12 at `d9a56d68a` (54.2% idle before, 70.9% after); the rewrite's three gates: 0.18 s of 0.3, 3.58 s of 4.6, 456.1 MB of 502.
-**Next:** plan Phase 1 (section 5): `tools/cleanroom/similarity.R` and `fetchOriginals.R`, test-first, the calibration table, Mark's C4.
-Phase 2 needs Docker Desktop running. Or pedkindraw plan Phase 5 from its clone (License line first); its Phases 5-6 no longer wait on anything.
-
-### Sessions 947-1129 (condensed S950 to S1130; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1130 (condensed S950 to S1131; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1130 (clean-room rewrite plan, Mark's rulings C1-C3; Learning 1095; hashes in `CHANGELOG.md`). **Gotchas kept:** a function's range ends
+at its own `}` (roxygen sits between); `git grep -E` ignores `\b` (use `-P`); macOS `grep` has no `-P`.
 S1129 (license scoping, Mark's ruling L1 clean-room rewrite, keep MIT; Learning 1094; hashes in `CHANGELOG.md`). **Gotchas kept:** zsh expands
 a word starting with `=`; quote it. CRAN tarballs: `src/contrib/kinship2_1.9.6.2.tar.gz` and `Archive/kinship/kinship_1.1.3.tar.gz`.
 S1128 (plan Phase 4: pedkindraw API contract, rulings R10-R13; Learning 1093; hashes in `CHANGELOG.md`). **Gotchas kept:** zsh does not split
