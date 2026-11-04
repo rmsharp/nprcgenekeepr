@@ -123,3 +123,7 @@ tools/pedigreeComparison/results/drawingTimingMachine.txt
 # runDrawing.R remakes the Phase 2 pictures in about a minute; Mark ruled
 # none go into git (S1124).
 docs/research/pedigree-package-comparison-2026-11/
+# The clean-room rewrite's originals cache: GPL code fetched from CRAN and from
+# this repository's history by tools/cleanroom/fetchOriginals.R for the
+# similarity check, never committed (S1131). The rest of cleanroom/ is.
+cleanroom/originals/

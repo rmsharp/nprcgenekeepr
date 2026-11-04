@@ -55,6 +55,9 @@ README\.*\.png$
 # The performance campaign's measuring harness, tools/perf/, S1052: run from the
 # source tree only, never shipped.
 ^tools$
+# The clean-room rewrite's working folder, docs/planning/cleanroom-rewrite-plan.md, S1131:
+# specifications, the originals cache and the ledger, never shipped.
+^cleanroom$
 ^doc$
 ^Meta$
 ^revdep$
