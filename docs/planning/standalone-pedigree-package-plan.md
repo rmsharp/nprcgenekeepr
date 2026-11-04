@@ -77,9 +77,10 @@ Since then:
 | R11 | The parts derived from kinship2 or Therneau's `kinship` package (contract section 3) are rewritten from the published methods, results still matching nprcgenekeepr's; fallback: copy under GPL (>= 2), or ask the authors first. The license is ruled once the rewrite exists | S1128 | Mark |
 | R12 | Repository `rmsharp/pedkindraw`, public, created empty by Claude | S1128 | Mark |
 | R13 | The file readers stay out (32 outside packages instead of 47) | S1128 | Mark |
+| C2 | R11's rewrite is done once, in nprcgenekeepr, by the clean-room process of `docs/planning/cleanroom-rewrite-plan.md`; pedkindraw copies the results like any other nprcgenekeepr code: Phase 7 after that plan's Phase 8, Phase 8 after its Phases 5 and 14, Phase 10 after its Phase 11 (its section 4.8) | S1130 | Mark |
 
-Open: the license (R11; Phase 5 needs a License line first), and whether R11 covers the layout solver's terms 1-2
-and the mate-pair step (Mark, before Phase 8). Both in `docs/planning/pedkindraw-api-contract.md` section 10.
+Open: the license (R11; Phase 5 needs a License line first), in `docs/planning/pedkindraw-api-contract.md` section 10.
+Settled by C2 (S1130): the layout solver's terms 1-2 and the mate-pair step are rewritten too (that plan's batches D and A).
 
 ---
 

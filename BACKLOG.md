@@ -6,15 +6,15 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 ## Up Next
 
 - [ ] **Clean-room rewrite of nprcgenekeepr's GPL (>= 2)-derived code, keep MIT** (Mark's ruling L1, S1129; READY --
-      the pickup is a planning session, Effort M for it; about 7-10 sessions overall, an estimate) -- scoping DONE
-      S1129: `docs/planning/nprcgenekeepr-license-scoping.md` (section 4: 8 derived parts, about 1,100 lines; section 9:
-      the ruling, the clean-room method and what L1 leaves open). Mark (S1128): kinship2 code under MIT "is not
-      appropriate". **Next:** the plan (doc section 10): the order of the parts, the specification's format, the sealed
-      folder for the implementer (no copy of this repository; neither kinship2, nprcgenekeepr nor Pedixplorer installed;
-      web tools off) and how its first step proves that, the acceptance data, the similarity check, the test helper's
-      frozen copies (row 7), how the parts reach a release. Mark reviews each specification and starts the
-      implementation sessions. Until the last part ships, releases still carry the derived code under MIT (timing is
-      Mark's). That Claude's training saw the originals cannot be ruled out (doc section 9). Claude gives no legal opinion.
+      Phase 1, the similarity checker, Effort M; 15 phases, each one session, an estimate) -- scoping DONE S1129
+      (`docs/planning/nprcgenekeepr-license-scoping.md`); plan DONE S1130: `docs/planning/cleanroom-rewrite-plan.md`,
+      with Mark's rulings C1 (the implementer works in a Docker container that holds only the specification), C2 (one
+      rewrite here; pedkindraw copies it) and C3 (the tests against frozen copies of the old code compare with saved
+      results). **Next:** Phase 1 (plan section 5): `tools/cleanroom/similarity.R` and `fetchOriginals.R`, test-first,
+      the calibration table, and Mark's pass rule C4. Phase 2 (the container and its dry run) needs Docker Desktop
+      running on Mark's Mac. Batches after that: A (`dataframe2string()`, mate pairs; pilot), B (`kinship()`, twins),
+      C (`shrinkPedigree()`), D (the layout solver). Until batch D lands, releases still carry the derived code under
+      MIT (timing is Mark's). That Claude's training saw the originals cannot be ruled out. Claude gives no legal opinion.
 
 - [ ] **Read CRAN's check page for 3.0.0: the 5 flavors still on 2.0.0** (READY; Effort S;
       CRAN published 3.0.0 on 2026-11-01) --
@@ -89,8 +89,9 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       the kinship2-derived parts, which are rewritten (R11); nprcgenekeepr unchanged until Mark decides
       otherwise; `qcStudbook()` and `groupAddAssign()` stay here; input: data frames plus converters
       (R7); no file readers (R13). Phases 1-4 ran in this repository, Phase 5 on run in the new one. Pedixplorer (Bioconductor, kinship2's authors listed) was unknown before S1121.
-      S1129: nprcgenekeepr's own derived code gets a clean-room rewrite (L1, top item); whether pedkindraw's R11 rewrite
-      uses the same process is Mark's call before its Phase 7.
+      S1129-S1130: nprcgenekeepr's own derived code gets a clean-room rewrite (L1, top item); Mark's C2 (S1130): pedkindraw
+      copies that rewrite instead of writing its own, so its Phases 7, 8 and 10 wait on that plan's batches B, A+D and C
+      (`docs/planning/cleanroom-rewrite-plan.md` section 4.8); Phases 5-6 can go ahead.
 
 - [ ] **`BACKLOG.md`'s own ledger-size housekeeping -- editorial compression, not a
       `methodology_trim.py` config** (found S518, 2026-08-11, READY, Effort L; RECURRING --
