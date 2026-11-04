@@ -8,7 +8,7 @@
 tarballs `kinship2_1.9.6.2.tar.gz` and `Archive/kinship/kinship_1.1.3.tar.gz`.
 **Claude gives no legal opinion.** This document lists what the code and the records show, what CRAN's policy says
 and what each remedy would change and cost. Whether any of it is a license problem, and which remedy, is Mark's call.
-**Status:** scoping DONE; Mark's ruling in section 9.
+**Status:** scoping DONE; Mark's ruling L1 (section 9): a clean-room rewrite of the derived code, the license stays MIT.
 
 ---
 
@@ -223,12 +223,48 @@ content. Whichever remedy is chosen, the session that carries it out would ask M
 
 ## 9. Mark's ruling
 
-(Recorded below once Mark answers.)
+**L1 (Mark, S1129, 2026-11-03): clean-room rewrite, keep MIT.** The derived parts (section 4, rows 1-8, about 1,100
+lines) are rewritten through a clean-room process; `License: MIT + file LICENSE` stays; no relicense. Mark picked it
+from four options (relicense under GPL (>= 2), Claude's practical recommendation; relicense now and clean-room
+later; clean-room and keep MIT; ask the authors first). Before ruling he asked whether Claude can clean-room at all,
+since 7.2 says this session's Claude has read the originals. Claude's answer, which the plan starts from:
+
+- **Specification side.** A Claude session that has read the originals (as S1128 and S1129 did) writes a
+  specification: inputs, outputs, errors, the published method (section 7.2's references) and expected results as
+  data files; no code, variable names or control flow from the originals. Mark reviews it for anything that reads
+  as copied code.
+- **Implementation side.** Fresh Claude sessions that Mark starts in a separate folder write the code from the
+  specification alone. A fresh session carries none of an earlier session's reading; Claude's project memory is
+  kept per folder. The folder holds no copy of this repository; its R library has neither kinship2, nprcgenekeepr
+  nor Pedixplorer (any of them prints its source, e.g. `print(kinship2::kinship)`; Pedixplorer lists kinship2's
+  authors); web tools are off and reads outside the folder are denied in that folder's Claude Code permissions.
+- **Evidence.** The specification, the implementer's instructions and its transcripts are kept; a mechanical
+  text-similarity check compares the new code with the original files; results are checked on the specification
+  side against nprcgenekeepr with `identical()`.
+- **The limit, stated in the question Mark answered.** Claude cannot verify its training data. kinship2 and
+  Therneau's `kinship` have been public on CRAN for over a decade, so that the models were trained on them is
+  likely (an inference) and cannot be ruled out. The process records what the implementer was shown, not what it
+  never saw. Claude gives no legal opinion on whether that is enough.
+- **Estimate (not measured):** 7 to 10 sessions: specification, Mark's review, implementation, comparison.
+
+**Left open by L1** (for the plan session, or Mark where marked):
+1. Until the last part ships the package still carries the derived code under MIT; a release before then carries it
+   as 3.0.0 does. Release timing is Mark's.
+2. Row 7, the test helper's frozen copies: deleted with the performance tests that use them, or re-frozen from the
+   rewrite.
+3. Whether pedkindraw's R11 rewrite uses the same process (one specification, one implementation for both) is
+   Mark's call before pedkindraw's Phase 7.
+4. Attribution once the derived code is gone (section 7.6): what credit stays (Therneau is an `aut`), and
+   `REUSE.toml`'s "original project content" wording.
 
 ---
 
 ## 10. What follows
 
-The ruling's own carrying-out is a later session ("1 and done"): this session records the ruling and updates the
-`BACKLOG.md` item. Any change reaches CRAN users only with a release, whose timing is Mark's. The outreach drafts'
-four "MIT" lines (section 2) follow whatever the next release's license is, at send time.
+A planning session writes the clean-room plan in `docs/planning/`: the order of the parts (section 4's rows), the
+specification's format and where it lives, the sealed folder's setup and how an implementer session's first step
+proves it cannot read the originals (no repository, the three packages absent, web tools refused), the acceptance
+data, the similarity check and what result counts as a pass, row 7, and how the parts reach a release. Then the
+specification sessions, Mark's review, and the implementation sessions Mark starts in the sealed folder. Any change
+reaches CRAN users only with a release, whose timing is Mark's; the outreach drafts' four "MIT" lines (section 2)
+stay correct under L1.

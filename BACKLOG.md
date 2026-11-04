@@ -5,17 +5,16 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 ## Up Next
 
-- [ ] **nprcgenekeepr is MIT but ships code derived from GPL (>= 2) packages** (DECISION NEEDED -- which remedy,
-      Mark's call; the pickup is a scoping session, Effort M; found S1128, Mark's ruling to record it) -- Mark (S1128):
-      "I am perplexed by the use of kinship2 code with the MIT license. I do not think that is appropriate."
-      `DESCRIPTION` says `MIT + file LICENSE`. `docs/planning/pedkindraw-api-contract.md` section 3 lists the code, with
-      line numbers: `kinship()` copied from Terry Therneau's 2003 `kinship.s` (CRAN package `kinship`, GPL (>= 2)) and,
-      in August 2026, kinship2's X-chromosome and MZ-twin blocks (`R/kinship.R`, `R/mzTwinGroups.R`); `shrinkPedigree()`
-      and the layout solver's terms 1-2 re-expressed from kinship2; `comparePedigreeStructure()`'s mate-pair step.
-      Remedies named so far: relicense under GPL (>= 2); rewrite the derived parts from the published methods (what
-      pedkindraw does, R11); ask the authors (Therneau, an `aut` here; Jason Sinnwell, kinship2's maintainer); call
-      kinship2 instead (S1128 costs: memory, shrink speed, determinism, one-parent animals). Claude gives no legal
-      opinion. Any change reaches CRAN users only with a release.
+- [ ] **Clean-room rewrite of nprcgenekeepr's GPL (>= 2)-derived code, keep MIT** (Mark's ruling L1, S1129; READY --
+      the pickup is a planning session, Effort M for it; about 7-10 sessions overall, an estimate) -- scoping DONE
+      S1129: `docs/planning/nprcgenekeepr-license-scoping.md` (section 4: 8 derived parts, about 1,100 lines; section 9:
+      the ruling, the clean-room method and what L1 leaves open). Mark (S1128): kinship2 code under MIT "is not
+      appropriate". **Next:** the plan (doc section 10): the order of the parts, the specification's format, the sealed
+      folder for the implementer (no copy of this repository; neither kinship2, nprcgenekeepr nor Pedixplorer installed;
+      web tools off) and how its first step proves that, the acceptance data, the similarity check, the test helper's
+      frozen copies (row 7), how the parts reach a release. Mark reviews each specification and starts the
+      implementation sessions. Until the last part ships, releases still carry the derived code under MIT (timing is
+      Mark's). That Claude's training saw the originals cannot be ruled out (doc section 9). Claude gives no legal opinion.
 
 - [ ] **Read CRAN's check page for 3.0.0: the 5 flavors still on 2.0.0** (READY; Effort S;
       CRAN published 3.0.0 on 2026-11-01) --
@@ -90,6 +89,8 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       the kinship2-derived parts, which are rewritten (R11); nprcgenekeepr unchanged until Mark decides
       otherwise; `qcStudbook()` and `groupAddAssign()` stay here; input: data frames plus converters
       (R7); no file readers (R13). Phases 1-4 ran in this repository, Phase 5 on run in the new one. Pedixplorer (Bioconductor, kinship2's authors listed) was unknown before S1121.
+      S1129: nprcgenekeepr's own derived code gets a clean-room rewrite (L1, top item); whether pedkindraw's R11 rewrite
+      uses the same process is Mark's call before its Phase 7.
 
 - [ ] **`BACKLOG.md`'s own ledger-size housekeeping -- editorial compression, not a
       `methodology_trim.py` config** (found S518, 2026-08-11, READY, Effort L; RECURRING --
