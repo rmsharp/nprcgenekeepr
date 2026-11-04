@@ -8,7 +8,8 @@ S1129). Scoping: `docs/planning/nprcgenekeepr-license-scoping.md` (cited below a
 `88456e9aa`, where the scoping doc took its line numbers, so its section 4 line numbers hold.
 **Claude gives no legal opinion.** This plan sets out a process and records what it can and cannot show. Whether
 the result is enough is Mark's judgement (or counsel's).
-**Status:** plan; Phases 1-15 not started. Mark's rulings C1-C3 (section 2) were made this session.
+**Status:** plan; Phase 1 DONE S1131 (the similarity checker, originals cache, calibration and Mark's ruling C4);
+Phases 2-15 not started. Mark's rulings C1-C3 (section 2) were made in S1130.
 
 ---
 
@@ -45,9 +46,9 @@ and keep MIT. This plan turns L1 into phases.
 | C1 | The implementer sessions run in a **Docker container** on Mark's Mac: only the specification bundle is mounted, the R library lacks kinship2, nprcgenekeepr and Pedixplorer, and the network reaches only Claude's own service. Picked over a sandboxed folder on the Mac and a claude.ai cloud session (section 6) | S1130 | Mark |
 | C2 | **One rewrite, here.** pedkindraw takes its kinship2-free `kinship()`, twin grouping, `shrinkPedigree()`, layout solver and mate-pair step from this rewrite and copies them like any other nprcgenekeepr code; pedkindraw's own R11 rewrites are not done separately (scoping doc open item 3) | S1130 | Mark |
 | C3 | The tests that compare new code with frozen copies of the old code (row 7) **compare with saved results instead**: before a part is rewritten, Claude runs today's code on each test input and saves the results as data; the frozen copies are then deleted. Exact for kinship and shrinking; within 1e-7 raw units for layout positions | S1130 | Mark |
+| C4 | **The similarity pass rule:** a delivered file fails when, against any file in the originals cache, its raw containment at k = 15 (window 10) is above 0 or its longest run of normalized tokens is over 40 (the highest negative control reached 30). A fail goes to Mark, who may clear a stretch he judges trivial; each cleared stretch is listed with the batch's evidence. Picked over raw at k = 10 with a run of at most 30, and over reporting without a rule (`docs/research/cleanroom-similarity-calibration.md` section 5) | S1131 | Mark |
 
 **Still open (each is asked at the phase named):**
-- **C4, the similarity pass rule:** Mark rules it at the end of Phase 1 from the calibration table (section 4.4).
 - **Error and warning text** that matches an original word for word (for example `"All id values must be unique"`):
   kept for compatibility or reworded. Asked at each spec phase's review, per part.
 - **Attribution** once the derived code is gone (L1 open item 4): DESCRIPTION roles, `REUSE.toml`'s "original
@@ -270,6 +271,9 @@ paper's Figure S1 pedigree, and every error and warning case the current tests e
   nprcgenekeepr functions of similar length and no kinship2 origin against the same originals. Mark rules the pass
   rule (C4) from that table: for example, every delivered file below the highest negative control plus a stated
   margin, and no common run longer than N tokens apart from listed trivia. The numbers are not guessed here.
+  **Measured S1131:** only three of the seven positives score above the negatives (`kinship()`, `kinshipGeneral()`,
+  `shrinkPedigree()`); the four re-expressed parts score like unrelated code on every measure, so "should score high"
+  does not hold for them. The table, the ruling C4 and the fingerprint list are in the calibration doc.
 - **What it cannot show:** a low score shows the text was not copied. It does not show the idea was not followed,
   which a method rewrite is allowed to do, and it does not show independence. The process and the transcripts carry
   that.
@@ -341,8 +345,10 @@ Each phase is one session unless marked. The verification for every integration 
 - `lintr::lint_package()` with the package loaded;
 - `python3 methodology/quality_ratchet.py --run`, 12/12.
 
-### Phase 1: similarity checker, originals cache, calibration (this repository; strict TDD)
+### Phase 1: similarity checker, originals cache, calibration (this repository; strict TDD) -- DONE S1131
 
+- **Done S1131:** RED `fc0471d9c` (40 tests), GREEN `6652419a7`, REFACTOR `c21388997`, calibration and C4
+  `efad469b9`; `tools/cleanroom/test_fetchOriginals.R` and `runCalibration.R` were added beside the files below.
 - **DONE:**
   - `tools/cleanroom/similarity.R` and `tools/cleanroom/fetchOriginals.R`, with `tools/cleanroom/test_similarity.R`
     written first. The tests cover: identical files score 1; renamed identifiers score 1 normalized and low raw;

@@ -6,13 +6,16 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 ## Up Next
 
 - [ ] **Clean-room rewrite of nprcgenekeepr's GPL (>= 2)-derived code, keep MIT** (Mark's ruling L1, S1129; READY --
-      Phase 1, the similarity checker, Effort M; 15 phases, each one session, an estimate) -- scoping DONE S1129
-      (`docs/planning/nprcgenekeepr-license-scoping.md`); plan DONE S1130: `docs/planning/cleanroom-rewrite-plan.md`,
-      with Mark's rulings C1 (the implementer works in a Docker container that holds only the specification), C2 (one
-      rewrite here; pedkindraw copies it) and C3 (the tests against frozen copies of the old code compare with saved
-      results). **Next:** Phase 1 (plan section 5): `tools/cleanroom/similarity.R` and `fetchOriginals.R`, test-first,
-      the calibration table, and Mark's pass rule C4. Phase 2 (the container and its dry run) needs Docker Desktop
-      running on Mark's Mac. Batches after that: A (`dataframe2string()`, mate pairs; pilot), B (`kinship()`, twins),
+      Phase 2, the container and its dry run, Effort M, needs Docker Desktop running on Mark's Mac; 15 phases, each one
+      session, an estimate) -- scoping DONE S1129 (`docs/planning/nprcgenekeepr-license-scoping.md`); plan DONE S1130:
+      `docs/planning/cleanroom-rewrite-plan.md`, with Mark's rulings C1 (the implementer works in a Docker container that
+      holds only the specification), C2 (one rewrite here; pedkindraw copies it) and C3 (the tests against frozen copies
+      of the old code compare with saved results). Phase 1 DONE S1131: `tools/cleanroom/` (similarity check, originals
+      fetch, calibration), `docs/research/cleanroom-similarity-calibration.md`, and Mark's C4 (a file fails on any raw
+      15-token match or a masked run over 40). The check caught only 3 of today's 7 derived parts, so a pass means "not
+      copied as text", not "independent". **Next:** Phase 2 (plan section 5): the `cleanroom/container/` files,
+      `exportBatch.R` and `importBatch.R` test-first, `cleanroom/spec/common/`, and a dry run on a toy batch Z that Mark
+      runs. Batches after that: A (`dataframe2string()`, mate pairs; pilot), B (`kinship()`, twins),
       C (`shrinkPedigree()`), D (the layout solver). Until batch D lands, releases still carry the derived code under
       MIT (timing is Mark's). That Claude's training saw the originals cannot be ruled out. Claude gives no legal opinion.
 
