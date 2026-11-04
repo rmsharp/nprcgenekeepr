@@ -1,0 +1,548 @@
+# Plan: clean-room rewrite of nprcgenekeepr's GPL (>= 2)-derived code, license kept MIT
+
+**Date:** 2026-11-04 · **Session:** S1130 · **Type:** planning session
+(`methodology/workstreams/ARCHITECTURE_WORKSTREAM.md`). No package code was written or changed.
+**Item:** `BACKLOG.md`, "Clean-room rewrite of nprcgenekeepr's GPL (>= 2)-derived code, keep MIT" (Mark's ruling L1,
+S1129). Scoping: `docs/planning/nprcgenekeepr-license-scoping.md` (cited below as "scoping doc").
+**Measured at:** `8d4b116b9` (the S1130 claim). `R/`, `tests/`, `tools/` and `DESCRIPTION` are identical to
+`88456e9aa`, where the scoping doc took its line numbers, so its section 4 line numbers hold.
+**Claude gives no legal opinion.** This plan sets out a process and records what it can and cannot show. Whether
+the result is enough is Mark's judgement (or counsel's).
+**Status:** plan; Phases 1-15 not started. Mark's rulings C1-C3 (section 2) were made this session.
+
+---
+
+## 1. Context
+
+### 1.1 The problem
+
+nprcgenekeepr's `DESCRIPTION` says `License: MIT + file LICENSE`, but it ships eight parts, about 1,100 lines, copied
+or re-expressed from code under GPL (>= 2): Terry Therneau's `kinship` (2003), kinship2 1.9.6.2, and base R's
+`print.data.frame()` (scoping doc section 4). Mark ruled L1 (S1129): rewrite those parts through a clean-room process
+and keep MIT. This plan turns L1 into phases.
+
+### 1.2 Constraints
+
+- **Results do not change.** Every exported function keeps its arguments, defaults, results, errors and warnings
+  (the performance campaign's rulings D1 and D3, which the current tests pin). Section 3.6 gives the measured basis
+  for exact matching of kinship, and section 4.5 the one place exact matching is not required (layout positions, C3).
+- **No quality gate is loosened** (`methodology/SAFEGUARDS.md`, Blast Radius Limits). The twelve gates in
+  `methodology/.quality-gates.json` must pass after every integration phase.
+- **Strict TDD** (`CLAUDE.md`) on both sides of the wall (section 4.6).
+- **At most 5 files per commit** (`methodology/SAFEGUARDS.md`).
+- **Release timing is Mark's.** No phase needs a release (section 4.9).
+- **The limit L1 accepted:** Claude cannot verify its training data. kinship2 and Therneau's `kinship` have been
+  public for over a decade, so that the model was trained on them is likely (an inference) and cannot be ruled out.
+  The process records what the implementer was shown, not what it never saw (scoping doc section 9).
+
+---
+
+## 2. Rulings
+
+| Id | Ruling | Session | By |
+|---|---|---|---|
+| L1 | Clean-room rewrite of the derived code (scoping doc section 4, rows 1-8); `License: MIT + file LICENSE` stays | S1129 | Mark |
+| C1 | The implementer sessions run in a **Docker container** on Mark's Mac: only the specification bundle is mounted, the R library lacks kinship2, nprcgenekeepr and Pedixplorer, and the network reaches only Claude's own service. Picked over a sandboxed folder on the Mac and a claude.ai cloud session (section 6) | S1130 | Mark |
+| C2 | **One rewrite, here.** pedkindraw takes its kinship2-free `kinship()`, twin grouping, `shrinkPedigree()`, layout solver and mate-pair step from this rewrite and copies them like any other nprcgenekeepr code; pedkindraw's own R11 rewrites are not done separately (scoping doc open item 3) | S1130 | Mark |
+| C3 | The tests that compare new code with frozen copies of the old code (row 7) **compare with saved results instead**: before a part is rewritten, Claude runs today's code on each test input and saves the results as data; the frozen copies are then deleted. Exact for kinship and shrinking; within 1e-7 raw units for layout positions | S1130 | Mark |
+
+**Still open (each is asked at the phase named):**
+- **C4, the similarity pass rule:** Mark rules it at the end of Phase 1 from the calibration table (section 4.4).
+- **Error and warning text** that matches an original word for word (for example `"All id values must be unique"`):
+  kept for compatibility or reworded. Asked at each spec phase's review, per part.
+- **Attribution** once the derived code is gone (L1 open item 4): DESCRIPTION roles, `REUSE.toml`'s "original
+  project content" line, the help pages' credits. Phase 15.
+- **A NEWS line** for the rewrite (results unchanged, nothing user-facing): Phase 15.
+- **Release timing** (L1 open item 1): Mark's, at any time; section 4.9.
+- **pedkindraw's License line:** still ruled at pedkindraw's Phase 5. C2 means the parts it copies will be MIT
+  once each batch lands here (section 4.8).
+
+---
+
+## 3. Evidence inventory (measured S1130 at `8d4b116b9`)
+
+### 3.1 What gets replaced, by batch
+
+Whole functions are rewritten, not only their derived lines: the clean side writes each function from its
+specification, so no line of the old function survives in it.
+
+| Batch | Scoping row | Replaced | Lines | Exported | Callers in `R/` (code, not comments) |
+|---|---|---|---:|---|---|
+| A | 8 | `dataframe2string()`, `R/dataframe2string.R:27-72` | 46 | yes | none |
+| A | 6 | `.extractKinship2Structure()`, `R/comparePedigreeStructure.R:56-83`, and its roxygen block above it (including the "verbatim" note at `:21-24`) | 28 | no | none (test support; `data-raw/kinship2FidelityValidation.R` and the fidelity article call it) |
+| B | 1-3 | all of `R/kinship.R`: `kinship()` `:107-248`, `denseKinshipFits()` `:265`, `sparseKinship()` `:286`, `kinshipGeneral()` `:313-441` (today's-code fallback, the Therneau base), with their roxygen blocks; all of `R/mzTwinGroups.R` | 441 + 36 | `kinship()` | 8 files call `kinship()`: `gvaConvergence.R`, `kinshipForAnimals.R`, `makePedigreeDiagramData.R`, `modBreedingGroups.R`, `modSummaryStats.R`, `reportGV.R`, `reportMatePairs.R`, `simulateKinship.R`; `mzTwinGroups()` is called from `kinship.R` and `kinshipForAnimals.R` |
+| C | 4 | `shrinkPedigree()` and 7 helpers, `R/shrinkPedigree.R:98-368` (docs `:1-97`) | 271 | `shrinkPedigree()` | none |
+| D | 5 | `.solveJointQP()`, `R/makePedigreeDiagramData.R:1414-1583`, with its roxygen block above it. **Kept, not rewritten:** `.solveSeparationQP()` (`:1607`, S1060) and `.penaltyCrossprod()` (`R/penaltyCrossprod.R:24`, S1073), new code with no kinship2 origin recorded (re-checked by reading each at Phase 12) | 170 | no | `makePedigreeDiagramData.R:1324` (one call) |
+| B, D | 7 | `tests/testthat/helper-perfReference.R`: `kinshipReference()` `:1005-1130` (batch B), `solveJointQPReference()` `:1173-1345` (batch D), **deleted** (C3) | 126 + 173 | no | none |
+
+### 3.2 Every reference (grep, `git grep -lP` with a no-identifier-character boundary on both sides; `methodology/`, `docs/`, `renv/`, HTML and `PROJECT_LEARNINGS.md` excluded)
+
+The exported names keep their signatures, so most referencing files need no change; the "changes" column comes from
+reading each hit.
+
+| Symbol | Files | Changes at integration |
+|---|---|---|
+| `kinship(` | `R/`: the 8 files above; `tests/testthat/`: 56 files (129 call lines); `vignettes/`: 6 files (13 lines); `data-raw/`: 1; `tools/`: 1 | none (API unchanged), except the two below |
+| `kinshipGeneral` | `R/kinship.R`, `R/mzTwinGroups.R`, `tests/testthat/test_kinship.R`, `tests/testthat/test_kinshipMemoryEquivalence.R` | the two tests call the internal fallback directly, so they are rewritten (Phase 8) |
+| `denseKinshipFits`, `sparseKinship` | `R/kinship.R` only | gone with the file |
+| `mzTwinGroups` | `R/kinship.R`, `R/kinshipForAnimals.R`, `R/mzTwinGroups.R` | the call in `kinshipForAnimals.R` stays if the name and signature stay (spec B) |
+| `kinshipReference` | `helper-perfReference.R`, `test_kinshipMemoryEquivalence.R` | deleted; the test compares with saved results (C3) |
+| `shrinkPedigree` | 22 files: `NAMESPACE`, `NEWS.Rmd`/`.md`, `R/shrinkPedigree.R`, `_pkgdown.yml`, 4 in `data-raw/`, `inst/WORDLIST`, `man/shrinkPedigree.Rd`, 7 test files (`test_comparePedigreeStructure.R`, `test_inventoryTutorialSections.R`, `test_orderRootSubtrees.R`, `test_positionMatingUnitForest.R`, `test_shrinkPedigree.R`, `test_snapshotTutorialSection.R`, `test_solveJointQP.R`), 2 in `tools/pedigreeComparison/`, `vignettes/a2interactive.Rmd`, the fidelity article | `R/shrinkPedigree.R`, `man/shrinkPedigree.Rd` only |
+| `.bitSizeOf`, `.isParentOf`, `.findUnavailable`, `.excludeUnavailFounders`, `.strayMarryinIds`, `.findAvailNonInform`, `.findAvailAffected` | `R/shrinkPedigree.R` only | gone with the old code; the new helpers' names are the implementer's |
+| `.solveJointQP` | `R/makePedigreeDiagramData.R`, `R/penaltyCrossprod.R` (comment), `helper-perfCampaign.R`, `helper-perfReference.R`, `helper-reorderedSolveQP.R`, `test_diagramSolverEquivalence.R`, `test_perfBudget_diagramSolver.R`, `test_positionMatingUnitForest.R`, `test_solveJointQP.R` | the function; the equivalence and budget tests compare with saved positions (C3) |
+| `solveJointQPReference` | `helper-perfCampaign.R`, `helper-perfReference.R`, `test_diagramSolverEquivalence.R`, `test_perfBudget_diagramSolver.R` | deleted; repointed (C3) |
+| `.extractKinship2Structure` | `R/comparePedigreeStructure.R`, `data-raw/kinship2FidelityValidation.R`, `helper-comparePedigreeStructure.R`, `test_comparePedigreeStructure.R`, the fidelity article | the function only |
+| `dataframe2string` | `NAMESPACE`, `NEWS.Rmd`/`.md`, `R/dataframe2string.R`, `_pkgdown.yml`, `man/dataframe2string.Rd`, `test_dataframe2string.R`, `test_docsAuditSlice6eMinorFixes.R` | the function (and its Rd if the roxygen text changes) |
+
+### 3.3 Tests that pin the parts' results
+
+| Part | Pinning tests (measured) |
+|---|---|
+| `kinship()` | `test_kinship.R` (44 `expect_identical`/`expect_equal`); `test_kinshipMemoryEquivalence.R` (`identical()` against `kinshipReference()` on a seeded grid, unusual inputs with their errors and warnings, the sparse result); 56 test files call it |
+| `.solveJointQP()` | `test_diagramSolverEquivalence.R` (18 `expect_identical` against the frozen copy and the dense solve); `test_perfBudget_diagramSolver.R` (positions identical to the frozen copy, `:77`); `test_solveJointQP.R` (`expect_equal`, tolerances 1e-6 `:447` and 1e-7 `:536`) |
+| `shrinkPedigree()` | `test_shrinkPedigree.R` (22 expectations) |
+| `.extractKinship2Structure()` | `test_comparePedigreeStructure.R` (62 expectations) |
+| `dataframe2string()` | `test_dataframe2string.R` (`expect_true` on regular-expression matches of the text) |
+
+### 3.4 Quality gates the rewrite must keep passing
+
+All twelve gates run at every integration phase (`python3 methodology/quality_ratchet.py --run`). The ones whose
+measured step runs a rewritten part (traced in `tools/perf/harness.R`):
+- **batch B:** `perf_kinship_synthetic10000_peak_mb` (502 MB; `runStages()` measures `pedKinship()` on 10,000
+  animals) and `perf_reportGV_example_seconds` (0.3 s; `reportGV()` calls `kinship()`);
+- **batch D:** `perf_diagram_example_direct_seconds` (4.6 s).
+
+`perf_kinMatrix2LongForm_all_peak_mb` computes its kinship matrix outside the measured step, and
+`R/backfillColonySnapshots.R` names `kinship()` only in comments. Last run: 12/12 at `a1823f647`.
+
+### 3.5 Why the implementer cannot work on this Mac as it is (basis for C1)
+
+Copies of the originals found on this Mac (S1130):
+- `~/Library/Caches/org.R-project.R/R/renv/cache/v5/macos/R-4.6/aarch64-apple-darwin23/kinship2` (installed kinship2 1.9.6.2);
+- `.../renv/binary/macos/R-4.6/aarch64-apple-darwin23/repository/kinship2` (its binary);
+- three nprcgenekeepr libraries under `.../renv/library/nprcgenekeepr-*/`;
+- `~/Development/nprcgenekeepr_2.0.0.9000.tar.gz` and `~/Development/nprcgenekeepr_2.0.0.9000_20260919.tgz`;
+- this repository.
+
+The R libraries outside renv (`~/Library/R/arm64/4.6/library`, the R framework's) hold none of kinship2,
+nprcgenekeepr, Pedixplorer or 11 other pedigree packages checked. The home folder is `drwxr-x---` with group
+`staff`, which other macOS users normally belong to, so a second account would not seal it either. This account's
+Claude Code sessions carry web-capable tools from user-level plugins and connectors: Claude in Chrome, the Vercel
+plugin's URL fetch, and the claude.ai connectors (Gmail, Google Drive, Calendar, Claude Docs). `~/.claude/CLAUDE.md`
+does not exist; `~/.claude/settings.json` sets no sandbox and no additional directories. Docker 29.8.2 is installed;
+its daemon was not running.
+
+### 3.6 Exact matching is reachable for kinship (measured)
+
+On `examplePedigree` (3,694 animals, 8 generations), every value of `kinship()` times 2^20 is a whole number. So
+every value is an exact binary fraction, and any correct algorithm adds them without rounding: `identical()` is a
+fair acceptance rule for kinship, the X chromosome and twins. The layout solver is different: the diagram uses its
+positions unrounded (`nodes$x <- pos$x[posMatch] * xScale`, `R/makePedigreeDiagramData.R:2035`, 120 px per unit),
+and a quadratic solve's last bits depend on the order its sums are taken, hence C3's tolerance.
+
+---
+
+## 4. Design
+
+### 4.1 Two sides and one wall
+
+```
+ SPEC SIDE (this repository, sessions that have read      |  IMPLEMENTER SIDE (container, fresh sessions
+ the originals; follows SESSION_RUNNER)                   |  Mark starts; sees only the bundle)
+                                                          |
+ cleanroom/spec/common/ + cleanroom/spec/<batch>/ ---- exportBatch.R ----> /work/ (bundle + MANIFEST.sha256)
+   SPEC.md, cases/, expected/, tests/ (RED)               |      | selfcheck.sh (first step, every session)
+                                                          |      | TDD: GREEN, own RED/GREEN, REFACTOR
+ cleanroom/delivered/<batch>/  <------- importBatch.R ------ /work/out/{R,tests}/*.R + /work/evidence/
+   similarity.R, provenance test, swap into R/            |
+```
+
+Only two things cross the wall: the bundle going in and the delivered code and evidence coming out. Both are
+listed with SHA-256 sums in `cleanroom/ledger/` (committed).
+
+**Questions from the implementer** go into `/work/questions.md`; the session stops there. A spec-side session
+answers them in a numbered spec addendum, exported as a new bundle version. Mark relays files and does not answer
+technical questions himself, so every answer the implementer sees is a written addendum that has passed the same
+checks as the specification.
+
+### 4.2 The specification (one folder per batch, written in this repository)
+
+```
+cleanroom/                      # new top-level folder: .Rbuildignore'd; originals/ git-ignored
+  spec/common/                  # shared by every batch
+    CLAUDE.md                   # the implementer brief (rules below)
+    TDD.md                      # this project's TDD contract and phase-gate format, copied from CLAUDE.md
+    STYLE.md, .lintr            # naming, line length, lintr config (this repository's .lintr)
+    ALLOWED.md                  # R packages the code may use; helper files supplied, each with its SHA-256
+    helpers/                    # supplied non-derived code (batch D: .solveSeparationQP(), .penaltyCrossprod())
+  spec/<batch>/
+    SPEC.md                     # one section per function
+    cases/                      # inputs, .rds (version 3)
+    expected/                   # today's results (C3), .rds or digests (below)
+    tests/testthat/test-<fn>.R  # acceptance tests (RED in the container: no implementation exists)
+    budget.md                   # time and memory targets, from section 3.4
+  ledger/                       # export, approval, import records with SHA-256 sums
+  delivered/<batch>/            # what came back, unchanged (R/, tests/, evidence/)
+  originals/                    # git-ignored cache for the similarity check (Phase 1)
+```
+
+**Each `SPEC.md` section:** purpose; the exact signature (nprcgenekeepr's own exported API: names, defaults);
+input contract (types, lengths, missing values, ids); output contract (class, dimensions, dimnames, the sparse
+class); error and warning contract (each message's text, where tests or users depend on it); the method, in
+mathematics and prose, with its published source (`kinship()`: K. Lange (1997), *Mathematical and Statistical
+Methods for Genetic Analysis*, Springer, pp. 71-72, as `R/kinship.R:93-95` cites it; the X chromosome and shrinking: Sinnwell, Therneau and Schaid (2014),
+*Human Heredity* 78(2):91-93, and its supplement; the twin rule; the layout solver's objective as formulas);
+tie-breaking rules, stated wherever an order decides a result (for example `shrinkPedigree()`'s sort); the edge
+cases, enumerated; and what the function does not do.
+
+**Rules for the spec writer:** no code, variable names or control flow from the originals; no pseudo-code that
+follows them; no internal function names of the originals (they are the fingerprint list, section 4.3). Mark reviews
+every `SPEC.md` for anything that reads as copied code, and `exportBatch.R` refuses a bundle in which the similarity
+check (section 4.4) or the fingerprint scan finds a match.
+
+**Expected results** (C3) are generated by `tools/cleanroom/makeAcceptanceData.R` from today's code at the spec
+phase's commit, before that batch's old code is removed. They are results of running the program, data rather than
+code, treated as the scoping doc treated the kinship2 paper's example pedigree. A result whose `.rds` exceeds 1 MB
+(for example kinship on 3,694 or 10,000 animals) is stored as an MD5 of its values, written little-endian, plus its
+dimnames and class; the digest helper is in `common/helpers/`.
+
+**Inputs** (chosen per batch): the package's datasets (`examplePedigree`, `lacy1989Ped`, `pedOne`, `pedSix`,
+`qcPed`, `smallPed`, `rhesusPedigree`), the seeded grid of `test_kinshipMemoryEquivalence.R` (`seededPedigree()`),
+the 10,000-animal synthetic pedigree of the performance gates, the twin and X-chromosome fixtures, the kinship2
+paper's Figure S1 pedigree, and every error and warning case the current tests exercise.
+
+### 4.3 The container (C1)
+
+**Files** (`cleanroom/container/`, written in Phase 2):
+- `Dockerfile`: a `rocker/r-ver` base pinned by digest, 4.6.2 if that image exists (R 4.6.2 is dated 2026-10-29),
+  else the newest 4.6.x (the tag and its arm64 build are confirmed in Phase 2); R
+  packages installed at build time from `https://packagemanager.posit.co/cran/2026-10-31` (the date `renv.lock`
+  names). Only the allowlist goes in: `Matrix` 1.7-6, `quadprog` 1.5-8, `stringi` 1.8.9, `testthat` 3.3.2, `withr`
+  3.0.3, `lintr`, and their dependencies. The build fails if `installed.packages()` contains any name on the
+  forbidden list: kinship2, kinship, nprcgenekeepr, Pedixplorer, pedtools, ribd, BGmisc, ggpedigree, pedigree,
+  pedigreemm, optiSel, nadiv, GeneticsPed, pedtricks. Claude Code is installed at a pinned version, and `git` for the
+  implementer's own commits.
+- `firewall.sh`: default-deny egress; allows only the hosts Claude Code itself needs (the Anthropic API), on the
+  pattern of Claude Code's reference devcontainer `init-firewall.sh`. The exact host list is measured in Phase 2.
+- `settings.json` (copied to `/work/.claude/`): `permissions.deny` for `WebFetch`, `WebSearch` and every MCP tool;
+  `permissions.blockReadsOutsideWorkingDirectories: true`. **An inference to test, not a fact:** web search may run
+  on Anthropic's side, not in the container, so the firewall alone may not stop it, and the claude.ai connectors
+  follow the account, not the machine. The deny rules and the dry run's attempts are what count.
+- `run.sh`: `docker run` with one bind mount (`~/cleanroom-work/<batch>` to `/work`), no host home, the firewall on,
+  and a named volume holding only Claude Code's login.
+- `selfcheck.sh`: the implementer's first step in every session; output saved to
+  `/work/evidence/selfcheck-<UTC>.txt`. Each line below must read PASS:
+  1. `installed.packages()` equals the image's recorded list, and no forbidden name is in it;
+  2. `find / -xdev` for file names containing kinship, nprcgenekeepr or pedixplorer finds nothing outside `/work`;
+  3. a content search of the whole filesystem (except `/proc` and `/sys`) for the fingerprint list (internal names
+     of the originals, chosen in Phase 1) finds nothing, `/work` included;
+  4. `curl` to cran.r-project.org, cloud.r-project.org, packagemanager.posit.co, bioconductor.org, github.com,
+     raw.githubusercontent.com and pypi.org each fail; the Anthropic API answers;
+  5. `/proc/mounts` shows `/work` as the only host bind mount.
+
+  Then the session tries WebSearch and WebFetch once each and records the refusal, and Mark runs `/permissions` and
+  `/mcp`, so the transcript shows the deny rules and no MCP server.
+- `collect-evidence.sh`: copies the session transcript (Claude Code's JSONL under the container's `~/.claude/`; its
+  exact path and the `/export` command confirmed in Phase 2) and the implementer's `git log` to `/work/evidence/`.
+
+**Limits the container cannot remove:**
+- base R is inside it, and `print(base::print.data.frame)` shows that function's source, which is row 8's origin.
+  The brief forbids printing base functions' source, and the transcript and the similarity check are the evidence;
+- the model's training (section 1.2);
+- Mark's own conduct: he relays only files.
+
+### 4.4 The similarity check (`tools/cleanroom/similarity.R`, Phase 1)
+
+- **Originals** (fetched by `tools/cleanroom/fetchOriginals.R` into git-ignored `cleanroom/originals/`, each
+  tarball's SHA-256 pinned): kinship2 1.9.6.2 (CRAN `src/contrib/` or `Archive/kinship2/`), all `R/*.R`; kinship
+  1.1.3 (`Archive/kinship/`), all `R/*.R`; Therneau's 2003 `kinship.s` as first committed here
+  (`git show 6a05eeffd:R/GeneticValueAnalysis.R`); base R's `print.data.frame()` and `format.data.frame()`, deparsed
+  from the running R; and nprcgenekeepr's current derived functions, read with `git show <commit>:<file>` at the
+  batch's spec commit.
+- **Method:** tokens from `utils::getParseData()`, comments dropped. Two streams: raw, and normalized (every
+  identifier replaced by one placeholder). For each pair of delivered file and original file it reports: k-gram
+  fingerprint containment, by winnowing as MOSS does (Schleimer, Wilkerson and Aiken (2003), "Winnowing: local
+  algorithms for document fingerprinting", SIGMOD), the share of the new file's fingerprints found in the original;
+  and the longest common run of normalized tokens. S code that does not parse falls back to a regular-expression
+  tokenizer. String literals are reported separately (error text, section 2).
+- **Calibration** (Phase 1, written to `docs/research/cleanroom-similarity-calibration.md`): positive controls are
+  today's derived functions (rows 1-6, 8) against their originals, which should score high; negative controls are
+  nprcgenekeepr functions of similar length and no kinship2 origin against the same originals. Mark rules the pass
+  rule (C4) from that table: for example, every delivered file below the highest negative control plus a stated
+  margin, and no common run longer than N tokens apart from listed trivia. The numbers are not guessed here.
+- **What it cannot show:** a low score shows the text was not copied. It does not show the idea was not followed,
+  which a method rewrite is allowed to do, and it does not show independence. The process and the transcripts carry
+  that.
+
+### 4.5 Acceptance rules (C3)
+
+| Part | Rule against saved results |
+|---|---|
+| `kinship()` (all `chrtype`, `sparse`, `twinRelations` inputs), `mzTwinGroups()`, `shrinkPedigree()`, `.extractKinship2Structure()` | `identical()` (or an identical digest for large cases), errors and warnings included |
+| `dataframe2string()` | `identical()` text on every case |
+| `.solveJointQP()` | the same `id` set and `gen` identical; `x` within 1e-7 raw units (1.2e-5 px) of the saved positions; every `test_solveJointQP.R` structural expectation (separation, order) holds |
+
+### 4.6 TDD across the wall
+
+- **Spec phase (RED for the implementer):** the acceptance tests are written here and must fail in the container,
+  where nothing implements them. The spec session's own code (`makeAcceptanceData.R`, the export check) is
+  test-first in this repository.
+- **Implementer phase:** declares its phase at the top of every response and gates each transition with
+  `AskUserQuestion` to Mark, using this project's format (`common/TDD.md`). GREEN against the acceptance tests; its
+  own RED-first unit tests for helpers it invents; REFACTOR; `lintr` clean.
+- **Integration phase (this repository):** RED is `tests/testthat/test_cleanroomProvenance.R`, which, for each
+  rewritten file, checks that the shipped function's text equals the delivered text recorded in `cleanroom/ledger/`
+  (so the swap is exactly what came through the wall) and that `similarity.R`'s result for it meets C4. It fails
+  before the swap and passes after. The test reads `cleanroom/`, which is not in the CRAN tarball, so it skips when
+  that folder is absent. Then the swap is GREEN, and the C3 repoints and wording are REFACTOR.
+
+### 4.7 Order of the batches
+
+1. **Batch A: `dataframe2string()` and `.extractKinship2Structure()`** (74 lines, no app caller). A pilot that tests
+   the whole route (spec, wall, container, similarity, integration) on small parts before the core. Row 8 has shipped
+   in every release since 2018.
+2. **Batch B: `kinship()` and `mzTwinGroups()`** (477 lines). The largest exposure: in every release since 2017, behind
+   every kinship number in the app. Also unblocks pedkindraw's Phase 7 (C2).
+3. **Batch C: `shrinkPedigree()`** (271 lines; exported, no app caller; first shipped in 3.0.0).
+4. **Batch D: `.solveJointQP()`** (170 lines; the Pedigree Diagram tab's layout; first shipped in 3.0.0). Last
+   because its acceptance rule is a tolerance and its tests are the most interwoven (section 3.2).
+
+C and D are independent. If A and B go smoothly, Mark can merge C and D into one spec session, one implementation
+session and one integration session (saving 3 sessions). That is asked at Phase 9.
+
+### 4.8 pedkindraw (C2)
+
+pedkindraw's plan (`docs/planning/standalone-pedigree-package-plan.md` section 4) changes as follows:
+- **Phases 5-6** (skeleton, pedigree basics) go ahead independently.
+- **Phase 7** (kinship and twins) waits for Phase 8 here and copies the new `R/kinship.R` and `R/mzTwinGroups.R`.
+- **Phase 8** (layout engine) waits for Phases 5 and 14 here.
+- **Phase 10** (shrink) waits for Phase 11 here.
+
+Its R11 "write from the published methods" is met by these copies. Its License line is still ruled at its Phase 5;
+the copied parts will be MIT once each batch lands here.
+
+### 4.9 How the parts reach a release
+
+No phase needs a release. Each batch lands on `master` at its integration phase. A release before Phase 15 carries
+the parts not yet rewritten as 3.0.0 does (L1 open item 1). The first release after Phase 14 is the first with none
+of the derived code. Mark times every release; the license does not change, so CRAN's "highlight a license change"
+rule does not apply. Each integration updates its function's help text so that it no longer says the code is
+Therneau's or kinship2's (for example `R/kinship.R:17`'s "The code for the kinship function was written by Terry
+Therneau"), keeps the method references, and leaves `DESCRIPTION` roles and `REUSE.toml` to Phase 15.
+
+---
+
+## 5. Phases
+
+Each phase is one session unless marked. The verification for every integration phase is the build-equivalent in
+`CLAUDE.md`, "Build / Test / Verify":
+- the clean regression read (`sum(failed)` and `sum(error)` both 0);
+- `devtools::check()` with no errors or warnings;
+- `lintr::lint_package()` with the package loaded;
+- `python3 methodology/quality_ratchet.py --run`, 12/12.
+
+### Phase 1: similarity checker, originals cache, calibration (this repository; strict TDD)
+
+- **DONE:**
+  - `tools/cleanroom/similarity.R` and `tools/cleanroom/fetchOriginals.R`, with `tools/cleanroom/test_similarity.R`
+    written first. The tests cover: identical files score 1; renamed identifiers score 1 normalized and low raw;
+    unrelated code scores near 0; comments are ignored; S code that does not parse still tokenizes.
+  - `cleanroom/originals/` git-ignored and `^cleanroom$` in `.Rbuildignore`.
+  - The calibration table and the fingerprint list in `docs/research/cleanroom-similarity-calibration.md`.
+  - Mark's ruling C4 recorded in this plan's section 2.
+- **Verify:**
+  - `Rscript -e 'testthat::test_file("tools/cleanroom/test_similarity.R")'` with 0 failed;
+  - `git check-ignore cleanroom/originals/x` prints the path;
+  - `R CMD build` leaves no `cleanroom/` in the tarball (`tar tzf`).
+- **Surface:** this Mac, R 4.6.2. It measures text only (section 4.4).
+- **Stop.**
+
+### Phase 2: the container, the bundle scripts, the implementer brief, a dry run (this repository; Mark runs Docker)
+
+- **DONE:**
+  - The `cleanroom/container/` files (section 4.3).
+  - `tools/cleanroom/exportBatch.R` and `importBatch.R`, test-first (`tools/cleanroom/test_bundle.R`). The tests
+    cover: export copies only `spec/common` and `spec/<batch>`; it refuses without an approval record or with a
+    fingerprint match; import takes only `out/R/*.R`, `out/tests/**/*.R` and `evidence/`.
+  - `cleanroom/spec/common/`.
+  - A dry run on a toy batch `Z` (a small function unrelated to pedigrees). Mark builds the image, starts a session,
+    and every `selfcheck.sh` line reads PASS. The WebSearch and WebFetch attempts are refused, `/mcp` lists no server,
+    and the toy function comes back and is imported. The image digest, package list, self-check output and transcript
+    are committed under `cleanroom/delivered/Z/`.
+- **Verify:**
+  - the bundle tests pass;
+  - `docker build` exits 0 (its log is kept);
+  - `grep -c PASS` on the self-check file equals its line count;
+  - `importBatch.R Z` reproduces the manifest sums.
+- **Surface:** Mark's Mac with Docker Desktop (a Linux container). Claude cannot start Docker sessions for Mark;
+  Mark operates, and Claude in this repository reads the evidence files. It cannot show the model's training data.
+  The self-check proves absence only at the time it runs, so it runs at the start of every session.
+- **Stop.**
+
+### Phases 3-5: batch A
+
+- **Phase 3, spec A (this repository):**
+  - DONE: `cleanroom/spec/A/` (both functions); acceptance data from today's code; RED acceptance tests, shown
+    failing in a scratch R session with neither function defined; `exportBatch.R` checks clean; Mark's review and
+    approval recorded in `cleanroom/ledger/A-approval.md`; the bundle exported.
+  - Verify: `Rscript --vanilla -e 'testthat::test_dir("cleanroom/spec/A/tests/testthat", stop_on_failure = FALSE)'`
+    (no package loaded) reports every acceptance test failing for want of the functions;
+    `Rscript tools/cleanroom/exportBatch.R A --check` exits 0; the export record's sums match `MANIFEST.sha256`.
+  - Surface: this Mac.
+  - **Stop.**
+- **Phase 4, implementation A (container; Mark starts it; not run under this repository's `SESSION_RUNNER`):**
+  - DONE: `selfcheck.sh` all PASS; the acceptance tests GREEN in the container; `lintr` clean; `out/` and
+    `evidence/` written; `collect-evidence.sh` run.
+  - Verify (in the container): `selfcheck.sh` output all PASS; `Rscript -e 'testthat::test_dir("tests/testthat")'`
+    with 0 failed and 0 errors; `Rscript -e 'lintr::lint_dir("out/R")'` with no lints.
+  - Surface: the container (Linux R); the Mac re-runs everything at Phase 5 and is the authority.
+  - Its record enters this repository at Phase 5 (a `CHANGELOG.md` entry naming the container session, its date and
+    evidence path).
+  - **Stop.**
+- **Phase 5, integration A (this repository):**
+  - RED: `test_cleanroomProvenance.R` for both functions.
+  - GREEN: import, then swap `R/dataframe2string.R:27-72` and `R/comparePedigreeStructure.R:56-83` (and their
+    roxygen text), `devtools::document()`.
+  - Verify: the build-equivalent above; `similarity.R` meets C4; the acceptance tests also run here against the
+    package.
+  - Commits of at most 5 files (import; swap A1; swap A2; docs).
+  - **Stop.**
+
+**Phases 6-14** follow Phases 3-5: the same DONE pattern, verification commands (with the batch letter) and
+surfaces. Below are only what differs per batch.
+
+### Phases 6-8: batch B (`kinship()`, `mzTwinGroups()`)
+
+- **Phase 6, spec B:**
+  - Covers every `chrtype`, `sparse` and `twinRelations` path, today's errors and warnings (the error-text question
+    goes to Mark), and the budget from section 3.4.
+  - Expected results also cover `test_kinshipMemoryEquivalence.R`'s grid, unusual inputs and sparse cases, so C3's
+    repoint can reuse them.
+  - **Stop.**
+- **Phase 7, implementation B (container):** an **estimate** of 1-2 sessions; it is the largest part. **Stop** after
+  each.
+- **Phase 8, integration B:**
+  - Swap all of `R/kinship.R` and `R/mzTwinGroups.R`.
+  - Rewrite the two tests that call `kinshipGeneral()`.
+  - Repoint `test_kinshipMemoryEquivalence.R` to the saved results (C3) and retire its "never runs today's code"
+    blocks, which test routing to a fallback that no longer exists.
+  - Delete `kinshipReference()`.
+  - Update `kinship()`'s help text (section 4.9).
+  - The two batch-B gates (section 3.4) and the other ten must pass unloosened. If one fails, the session stops and a spec addendum (budget only)
+    goes back through the wall.
+  - **Stop.**
+
+### Phases 9-11: batch C (`shrinkPedigree()`)
+
+- **Phase 9:** spec C. The sort and tie rules are stated exactly, because shrinking's result depends on them (scoping
+  doc 7.4: nprcgenekeepr breaks ties by sorting). Mark is asked whether to merge C and D. **Stop.**
+- **Phase 10:** implementation C (container). **Stop.**
+- **Phase 11:** integration C: swap `R/shrinkPedigree.R:98-368` and its help text. **Stop.**
+
+### Phases 12-14: batch D (`.solveJointQP()`)
+
+- **Phase 12, spec D:**
+  - The objective's four terms and the anti-degeneracy row as formulas, the weights and defaults, the separation
+    constraints, and the input data frames' columns.
+  - `.solveSeparationQP()` and `.penaltyCrossprod()` supplied in `common/helpers/` after each is read and confirmed
+    to have no derived origin.
+  - Saved positions (C3) for the grid in `test_diagramSolverEquivalence.R` and the example's diagram.
+  - **Stop.**
+- **Phase 13:** implementation D (container). **Stop.**
+- **Phase 14, integration D:**
+  - Swap the function.
+  - Repoint `test_diagramSolverEquivalence.R`, `test_perfBudget_diagramSolver.R:77` and `helper-perfCampaign.R` to
+    the saved positions with C3's tolerance.
+  - Delete `solveJointQPReference()`, which empties row 7.
+  - `perf_diagram_example_direct_seconds` stays under 4.6 s.
+  - **Stop.**
+
+### Phase 15: closing (this repository; Mark's rulings)
+
+- **DONE:**
+  - A whole-package sweep: `similarity.R` over every tracked `.R` file in `R/`, `tests/`, `data-raw/`, `tools/` and
+    `vignettes/` against the originals, each finding read.
+  - Mark's attribution ruling carried out: `DESCRIPTION` roles, `REUSE.toml`, help-page credits.
+  - The NEWS line if Mark wants one.
+  - The scoping doc's status line; the `BACKLOG.md` item removed and its record moved to `CHANGELOG.md`.
+  - pedkindraw's `BACKLOG.md` item told which phases are unblocked.
+- **Verify:** the build-equivalent; the sweep's table; `git grep -n "verbatim\|ported from kinship2\|written by Terry
+  Therneau" -- R` returns only lines Mark ruled to keep.
+- **Stop.**
+
+**Session count (estimate, not measured):** 15, or 16 if Phase 7 needs two sessions; 12-13 if C and D are merged.
+That is above the scoping doc's 7-10 estimate, which counted neither the tooling (Phases 1-2) nor a separate
+integration session per batch.
+
+---
+
+## 6. Alternatives considered
+
+| Alternative | For | Against | Outcome |
+|---|---|---|---|
+| Relicense under GPL (>= 2) (scoping doc 7.1) | 1 session; no code change | not what Mark wants for the package | rejected, L1 |
+| Sandboxed folder on this Mac (Claude Code sandbox `denyRead`, deny rules, network blocked) | no Docker | the seal rests on settings working against the 7+ copies of section 3.5 and the user-level plugins | rejected, C1 |
+| claude.ai cloud session with a private specification repository | a separate VM that cannot see the Mac | R is not pre-installed; installing it needs an allowlist that also reaches CRAN for the whole session; untried | rejected, C1 |
+| A person who has not read the originals writes the code | the classic clean room; no training-exposure question | needs such a person; slower | not offered; open to Mark at any phase |
+| Separate rewrites for pedkindraw (its R11) | the packages stay independent | the shared parts are specified and written twice | rejected, C2 |
+| Retire the frozen-copy tests | less to maintain | less protection against a small change in results | rejected, C3 |
+| Deprecate the unused parts (rows 2, 4, 6, 8) instead of rewriting them (scoping doc 7.5) | less to rewrite | two releases; users lose functions; L1 covers rows 1-8 | not taken |
+
+---
+
+## 7. Impact analysis and scope boundary
+
+**Changes:**
+- the functions in section 3.1;
+- the two tests calling `kinshipGeneral()`;
+- the C3 repoints;
+- row 7's frozen copies (deleted);
+- the help text of rewritten functions;
+- new `cleanroom/` and `tools/cleanroom/`;
+- one `.Rbuildignore` line and one `.gitignore` line;
+- at Phase 15, `DESCRIPTION` roles and `REUSE.toml` (Mark's ruling).
+
+**Does not change:**
+- `License: MIT + file LICENSE`;
+- every exported function's arguments and results;
+- the app;
+- the datasets;
+- the 3.0.0 release and the git history (scoping doc section 1);
+- nprcgenekeepr code with no derived origin (scoping doc section 4, "Checked and not GPL-derived");
+- pedkindraw's repository (only its plan's waiting points, section 4.8).
+
+**Might break, and how it would show:** a result off by a bit (the C3 tests); a memory or time gate (the ratchet); a
+help page that still credits copied code (the Phase 15 grep).
+
+---
+
+## 8. Risks
+
+| Risk | Sign | Response |
+|---|---|---|
+| The spec leaks code | Mark's review; `exportBatch.R`'s similarity and fingerprint refusal | rewrite the passage; re-review |
+| The implementer cannot match a result | an acceptance test stays red | it records the case in `questions.md`; a spec addendum states the rule (often a tie or an order) |
+| A gate fails after the swap | ratchet | stop; a budget addendum goes through the wall; the threshold is never loosened |
+| Linux R in the container differs from macOS R | a test green in the container, red here | the Mac is the authority; the case returns as an addendum |
+| A web or connector tool is reachable in the container | dry run (Phase 2) or a later self-check | stop the batch; fix the settings; rerun the self-check before work continues |
+| The implementer prints base R's `print.data.frame` | the transcript | discard that session's output; start a fresh session |
+| Training exposure | cannot be detected | stated as the process's limit (section 1.2) |
+| Error text kept word for word from an original | the similarity check's string-literal report | Mark rules per message at each spec review |
+
+---
+
+## Appendix A: commands behind section 3 (S1130)
+
+```bash
+git diff --stat 88456e9aa HEAD -- R/ tests/ tools/ DESCRIPTION        # empty
+git grep -lP "(?<![A-Za-z0-9_.])<symbol>(?![A-Za-z0-9_.])" -- . ":!methodology" ":!renv" ":!docs" ":!*.html" ":!PROJECT_LEARNINGS.md"
+git grep -nP "(?<![A-Za-z0-9_.:])kinship\(" -- <dir> | grep -vE "^[^:]+:[0-9]+:[[:space:]]*#"   # code calls only
+find ~/Library/Caches/org.R-project.R/R/renv -maxdepth 7 -type d \( -name kinship2 -o -name nprcgenekeepr -o -name Pedixplorer \)
+Rscript --vanilla -e 'installed.packages()'                            # libraries outside renv
+Rscript -e 'pkgload::load_all("."); k <- kinship(examplePedigree$id, examplePedigree$sire, examplePedigree$dam, examplePedigree$gen); all(k * 2^20 == round(k * 2^20))'   # TRUE
+```
+
+Claude Code's isolation settings (deny rules, sandbox `denyRead`, `blockReadsOutsideWorkingDirectories`, cloud
+environment network levels) were read from https://code.claude.com/docs/en/permissions.md,
+`/sandboxing.md`, `/devcontainer.md` and `/cloud-environments.md` by a helper agent in S1130. Phase 2 tests them
+in the dry run rather than relying on the reading.
