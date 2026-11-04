@@ -212,6 +212,13 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-10-30.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1131
+date: 2026-11-04
+status: pending
+active_task: Clean-room rewrite plan Phase 1 (docs/planning/cleanroom-rewrite-plan.md section 5, design section 4.4), strict TDD: tools/cleanroom/test_similarity.R first (identical files score 1; renamed identifiers 1 normalized and low raw; unrelated near 0; comments ignored; S code that does not parse still tokenizes), then tools/cleanroom/similarity.R and fetchOriginals.R; cleanroom/originals/ git-ignored and ^cleanroom$ in .Rbuildignore; the calibration table and fingerprint list in docs/research/cleanroom-similarity-calibration.md; Mark's ruling C4 recorded in the plan's section 2. No package code change (Mark's pick, picker option 1).
+```
+
+```handoff
 session: S1130
 date: 2026-11-04
 status: complete

@@ -98,6 +98,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1131 Did
+**Deliverable:** clean-room rewrite plan Phase 1, the similarity checker, originals cache and calibration (IN PROGRESS; Mark's pick, option 1).
+**Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1130 Did
 **Deliverable: clean-room rewrite plan DONE** (Mark's pick, option 1): `docs/planning/cleanroom-rewrite-plan.md` (15 phases).
 Claim `8d4b116b9`; plan `ba88caf46`; rulings recorded in BACKLOG, scoping doc, pedkindraw plan `d9a56d68a`. Learning 1095. No package code.
