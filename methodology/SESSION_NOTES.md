@@ -99,28 +99,28 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1130 Did
-**Deliverable:** the clean-room rewrite plan for nprcgenekeepr's GPL (>= 2)-derived code, `docs/planning/` (IN PROGRESS; Mark's pick, option 1).
-**Ledger:** `CHANGELOG: pending`.
+**Deliverable: clean-room rewrite plan DONE** (Mark's pick, option 1): `docs/planning/cleanroom-rewrite-plan.md` (15 phases).
+Claim `8d4b116b9`; plan `ba88caf46`; rulings recorded in BACKLOG, scoping doc, pedkindraw plan `d9a56d68a`. Learning 1095. No package code.
+**Mark's rulings (one box, all three first try):** C1 the implementer works in a Docker container holding only the specification bundle;
+C2 one rewrite here, pedkindraw copies it (its Phases 7, 8, 10 wait on batches B, A+D, C); C3 frozen-copy tests compare with saved results.
+**Found:** 8 copies of the originals on this Mac (renv cache and binary of kinship2, 3 nprcgenekeepr libraries, 2 tarballs in ~/Development,
+this repo), and web-capable user-level tools (Chrome, Vercel fetch, claude.ai connectors). kinship values are exact binary fractions on
+examplePedigree (x 2^20 whole), so identical() fits kinship; layout x is used unrounded (`R/makePedigreeDiagramData.R:2035`), hence 1e-7.
+**Handoff evaluation of S1129: 9/10.** Helped: next_steps listed every item the plan had to cover (all 7 used); the `print(kinship2::kinship)`
+gotcha shaped the sealed library; "count non-comment calls" (8 R/ files: matched). Missing: no word that this Mac and account hold readable
+copies and web tools, which decided C1. Nothing wrong found.
+**Self: 8/10.** + exactness measured before choosing identical(); gates traced to the measured step; copies on disk counted; rulings first try.
+- the draft had two wrong line ranges and two wrong gates (fixed before commit); the zsh `=` slip S1129 warned of; `git grep -E` has no `\b`.
+- planning sessions want the deepest reasoning mode; Claude told Mark (`/effort max`) but the session ran as it was started.
+**Gotchas:** a function's range ends at its own `}`, not before the next definition (roxygen sits between). `git grep -E` ignores `\b`: use
+`-P`; macOS `grep` has no `-P`. Docker 29.8.2 installed, daemon off. `rocker/r-ver:4.6.2` may not exist yet (R 4.6.2 dated 2026-10-29).
+Ratchet 12/12 at `d9a56d68a` (54.2% idle before, 70.9% after); the rewrite's three gates: 0.18 s of 0.3, 3.58 s of 4.6, 456.1 MB of 502.
+**Next:** plan Phase 1 (section 5): `tools/cleanroom/similarity.R` and `fetchOriginals.R`, test-first, the calibration table, Mark's C4.
+Phase 2 needs Docker Desktop running. Or pedkindraw plan Phase 5 from its clone (License line first); its Phases 5-6 no longer wait on anything.
 
-### What Session 1129 Did
-**Deliverable: nprcgenekeepr license scoping DONE** (Mark's pick, option 1): `docs/planning/nprcgenekeepr-license-scoping.md`.
-Claim `88456e9aa`; scoping doc `24c09c66c`; ruling and BACKLOG `a1823f647`. Learning 1094. No package code changed; no legal opinion.
-**Mark's ruling L1:** a clean-room rewrite of the derived code, license stays MIT (over relicensing under GPL (>= 2), Claude's practical pick;
-relicense now plus clean room later; ask the authors). He first asked whether Claude can clean-room at all: the method is doc section 9.
-**Found:** the package began GPL-2 (first commit, 2017-03-02) with Therneau's 2003 code inside; MIT since 0.2.8 (`953144d1d`, 2017-09-25).
-8 derived parts, about 1,100 lines (doc section 4); new since S1128: `helper-perfReference.R`'s frozen copies, `dataframe2string()` from base R.
-kinship2-derived parts first shipped in 3.0.0; the Therneau base and the base-R branches in every release. 0 CRAN reverse dependencies.
-**Handoff evaluation of S1128: 9/10.** Helped: next_steps named this item and contract section 3 with line numbers (all held, R/ unchanged);
-the two BACKLOG readers with exact counts (53, 15: matched); the ratchet re-run rule. Missing: section 3 covered only the 37 copy-set files.
-**Self: 8/10.** + the whole-package search found two more shipped copies; git history found the 2017 switch; CRAN policy quoted; figures measured.
-- the first box had no clean-room option and Mark had to ask; "26 R/ files call kinship()" was 8 (fixed before showing); one zsh `=` slip.
-**Gotchas:** zsh expands a word starting with `=` (`echo ======` fails "not found"); quote it. `print(kinship2::kinship)` prints source, so a
-sealed implementer needs kinship2, nprcgenekeepr and Pedixplorer absent. Tarballs: CRAN `src/contrib/kinship2_1.9.6.2.tar.gz`, `Archive/kinship/`.
-Ratchet 12/12 at `a1823f647` (70.6% idle before, 73.2% after): S1128's two timing fails passed (0.21 s, 4.45 s), so load was their cause.
-**Next:** the clean-room plan (top `BACKLOG.md` item; doc section 10), a planning session. Or pedkindraw plan Phase 5 from its clone; Mark
-decides before pedkindraw's Phase 7 whether its R11 rewrite uses the same clean-room process.
-
-### Sessions 947-1128 (condensed S950 to S1129; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1129 (condensed S950 to S1130; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1129 (license scoping, Mark's ruling L1 clean-room rewrite, keep MIT; Learning 1094; hashes in `CHANGELOG.md`). **Gotchas kept:** zsh expands
+a word starting with `=`; quote it. CRAN tarballs: `src/contrib/kinship2_1.9.6.2.tar.gz` and `Archive/kinship/kinship_1.1.3.tar.gz`.
 S1128 (plan Phase 4: pedkindraw API contract, rulings R10-R13; Learning 1093; hashes in `CHANGELOG.md`). **Gotchas kept:** zsh does not split
 an unquoted `$list` (run loops in `bash -c`); a `formals()` entry with no default is an empty symbol (test `deparse() == ""`).
 S1127 (CRAN check page for 3.0.0: 8 of 13 flavors on 3.0.0, all OK; Learning 1092; hashes in `CHANGELOG.md`). **Gotchas kept:** the package page
