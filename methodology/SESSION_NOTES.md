@@ -99,32 +99,31 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1134 Did
-**Deliverable:** clean-room plan Phase 5, integration of batch A (IN PROGRESS; Mark's pick, option 1).
-**Ledger:** `CHANGELOG: pending`.
+**Deliverable: clean-room plan Phase 5 DONE** (Mark's pick, option 1): batch A integrated; Phase 4 (Mark's container) recorded.
+Claim `1d13222ca`. Import `d074571d6` `b4613a435` `642f3d1f0` `59ba97609`; RED `8ff5c9b98`; GREEN `c450be3ab` `c01d0f9ec`;
+REFACTOR `26b7f609d`; plan, BACKLOG `e0c131ef6`. Learning 1099. `dataframe2string()` and `.extractKinship2Structure()` are the clean-room code.
+**Mark's rulings (first try):** Phase 4 finished (import now); cleared the one C4 stretch as trivial; no screenshots; all 3 TDD gates, full option.
+**Batch A:** container `cleanroom-A`, Z's image, self-check 5 PASS, implementer RED `1d4cd6b` GREEN `c09418f`, Mark stopped at GREEN.
+Mac re-check: acceptance 63 blocks, own tests 31, 0 failed; C4: `dataframe2string()` raw 0 run 23, its helper `.padCells()` raw 0
+run 14, `.extractKinship2Structure()` raw 0.075 run 24 (its last statement, spec-fixed names, only against the old copy; cleared).
+**Verify:** provenance test 11/11; four mutation probes caught; full read 18,866 expectations 0 failed 0 errors; `check()` 0/0/0;
+lint 0; ratchet 12/12 at `26b7f609d` (results `4f3503c3952d`); `test_spec.R` 20 blocks 0 failed (4 Docker skipped).
+**Handoff evaluation of S1133: 9/10.** Helped: next_steps' exact line ranges (`R/dataframe2string.R:27-72`, `:56-83`) and order;
+"run `docker ps` first" found `cleanroom-A` running; the uncommitted-`R/` and C8 notes. Missing: that the swap breaks `test_spec.R`'s
+`todaysCodeA()` (one function by name; a helper came back). Wrong: none.
+**Self: 8/10.** + C4 measured and located before RED, every gate and question first try, probes, full build-equivalent. - the
+REFACTOR message says 26 pages (25); a plan note named a nonexistent `--commit`; zsh `$others` split again; a stray-brace edit.
+**Key files:** `tests/testthat/test_cleanroomProvenance.R` (`swaps` :26, blocks :84 :106 :132); `R/dataframe2string.R:26,58`;
+`R/comparePedigreeStructure.R:51-79`; `cleanroom/ledger/A-implementation.md`, `A-cleared.tsv`, `A-import.sha256`; `tools/cleanroom/test_spec.R:237`.
+**Gotchas:** never re-run `fetchOriginals.R` at `HEAD` now (plan Phase 6 note); `document()` uses roxygen2 8.1.1, so restore
+the 25 pages, `NAMESPACE` layout and `DESCRIPTION` after it (BACKLOG item); the original transcript is in `~/cleanroom-evidence/A/`;
+a new batch adds rows to `swaps`; `cleanroom-A` was still up at close (`docker ps`; Mark's shell, `--rm`).
+**Next:** plan Phase 6, spec B (`kinship()`, `mzTwinGroups()`), the way S1133 did A: probe edge cases, `makeAcceptanceData.R`
+cases, `cleanroom/spec/B/`, RED acceptance tests, Mark's approval, export. Or the roxygen2 decision, or pedkindraw Phase 5.
 
-### What Session 1133 Did
-**Deliverable: clean-room plan Phase 3 DONE** (Mark's pick, option 1): batch A's specification, approved by Mark and exported.
-Claim `4575e3b44`. Slice 1, `tools/cleanroom/makeAcceptanceData.R`: RED `6ece7a878`, GREEN `dff922ee2`, REFACTOR `6a89bc9f1`.
-Slice 2, `cleanroom/spec/A/`: RED `7a7eb52ea`, GREEN `1279815db` `b7a199a21`, REFACTOR `ec341d22f`. Approval and export
-`ad765b1bc`; plan, BACKLOG `e88f30d5d`. Learning 1098. No package code.
-**Mark's rulings (first try):** C9 keep the one-column run-together line (`a123`); C10 keep base R's two empty-table sentences;
-full REFACTOR twice; approve and export. Bundle `3f4200f22de7...`, 14 files in `~/cleanroom-work/A`, `shasum -c` 14 OK.
-**Batch A:** 37 cases for `dataframe2string()`, 24 for `.extractKinship2Structure()`, made from committed `R/`; 63 acceptance blocks
-fail with no code and pass with today's code, on the Mac and in the container; export check raw 0, longest run 18 of 40.
-**Handoff evaluation of S1132: 8/10.** Helped: next_steps listed every Phase 3 piece in order; key_files named spec/Z as the model
-and the export functions; the lint gotchas held. Missing: that Mark's dry-run container would still hold `cleanroom-Z`. Wrong: none.
-**Self: 7/10.** + both rulings and 8 gates first try; edge cases probed before RED. - a scripted rename broke a RED test (found at
-GREEN); the RED commit said 10 Z blocks passed (2 failed); the slice-2 REFACTOR gate said the digest would change (it did not).
-**Gotchas:** `run.sh` names each container `cleanroom-<batch>`, so Z's two Docker tests fail while Mark's S1132 `cleanroom-Z` shell
-is open (`docker ps`; it has `--rm`); deliver a dotted function in a file without the dot (the loader and lintr skip dot files);
-`makeAcceptanceData.R` refuses while `R/` has uncommitted changes, so `test_spec.R`'s make-again block fails then; still open from
-S1132: whether the brief's done criterion lints `out/tests` too. Ratchet 12/12 at `e88f30d5d` with the
-Mac 13% idle, then 3% (Spotlight, another project's tests); tarball about 3.49 MB.
-**Next:** Phase 4 is Mark's: leave the `cleanroom-Z` shell, run `/Users/rmsharp/Development/nprcgenekeepr/cleanroom/container/run.sh A`,
-then `claude` (self-check first, the implementer to GREEN), `collect-evidence.sh` after. Then Phase 5 here: `importBatch.R A`, RED
-`test_cleanroomProvenance.R`, swap `R/dataframe2string.R:27-72` and `R/comparePedigreeStructure.R:56-83`. Or pedkindraw Phase 5.
-
-### Sessions 947-1132 (condensed S950 to S1133; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1133 (condensed S950 to S1134; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1133 (plan Phase 3: batch A's specification, Mark's C9-C10; Learning 1098; hashes in `CHANGELOG.md`). **Gotchas kept:** deliver a
+dotted function in a file without the dot; `makeAcceptanceData.R` refuses while `R/` has uncommitted changes; an `.rds` records its R version.
 S1132 (plan Phase 2: container, bundle scripts, brief, dry run on Z; Mark's C5-C8; Learning 1097; hashes in `CHANGELOG.md`).
 **Gotchas kept:** an inner `# nolint end` closes every range (use `# nolint next:`); lint `git ls-files 'cleanroom/*.R'`, not
 `lint_dir("cleanroom")`; log in with `claude auth login` in the shell; image `nprc-cleanroom:test` for tests, `nprc-cleanroom` for Mark.
@@ -136,7 +135,6 @@ S1129 (license scoping, Mark's ruling L1 clean-room rewrite, keep MIT; Learning 
 a word starting with `=`; quote it. CRAN tarballs: `src/contrib/kinship2_1.9.6.2.tar.gz` and `Archive/kinship/kinship_1.1.3.tar.gz`.
 S1128 (plan Phase 4: pedkindraw API contract, rulings R10-R13; Learning 1093; hashes in `CHANGELOG.md`). **Gotchas kept:** zsh does not split
 an unquoted `$list` (run loops in `bash -c`); a `formals()` entry with no default is an empty symbol (test `deparse() == ""`).
-S1127 (CRAN check page: 8 of 13 flavors on 3.0.0, all OK; Learning 1092). **Gotchas kept:** `curl -L` (303); values sit in the next `<td>`.
 S1126 (plan Phase 3: input-style prototypes, Mark's ruling R7; Learning 1091; hashes in `CHANGELOG.md`). **Gotchas kept:** Pedixplorer renames
 `status`, `birth`, `affected` by default; its `fix_parents()` data-frame method errors (the vector form adds an all-NA `famid`; drop it);
 kinship2's `fixParents()` needs `pedigree(missid = "0")`.
@@ -150,8 +148,8 @@ S1122 (plan Phase 1 first session: function table, input checks, agreement; Lear
 need `R.home("library")` after the scratch library; `test_file()` sources `setup*.R` in a test's folder; BGmisc `ped2add()` is sparse by default and gives twice kinship.
 S1121 (plan for the kinship2-like package, `docs/planning/standalone-pedigree-package-plan.md`; Learning 1086; hashes in `CHANGELOG.md`). **Gotchas kept:**
 `BACKLOG.md`'s #138 cap cite is `R/modPedigree.R:454,466`, not `:453,465`; kinship2 is GPL and nprcgenekeepr MIT (plan section 1.3, Mark at Phase 4).
-S1119-S1120 (CRAN's check page read and re-read; Learnings 1084-1085). **Gotchas kept:** compare the "Last updated" stamp first; binary rows
-lag the flavors; linux-arm64-checks keeps only flagged packages (`gh run list -R r-devel/linux-arm64-checks --created <dates>`).
+S1119-S1120, S1127 (CRAN's check page; Learnings 1084-1085, 1092). **Gotchas kept:** compare the "Last updated" stamp first;
+`curl -L` (303); values sit in the next `<td>`; linux-arm64-checks keeps only flagged packages.
 S1118 (the SR3 block pinning open `BACKLOG.md` titles retired, with the tutorial pin item; Learning 1083; hashes in `CHANGELOG.md`). **Gotchas kept:**
 SR3's other block (`test_docsAuditSixRulings.R:63`) still requires "the documentation audit is finished" in the papers item; offer retiring it when that item finishes.
 S1117 (the browser and Quarto tests skip when the tool is missing; Learning 1082; hashes in `CHANGELOG.md`). **Gotchas kept:** use `skip_outcome()`,
