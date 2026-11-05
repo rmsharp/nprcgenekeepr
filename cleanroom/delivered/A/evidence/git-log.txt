@@ -1,0 +1,51 @@
+commit c09418f64426c529fcc21a9b52df9c40732f59c3
+Author: clean-room implementer <implementer@cleanroom.invalid>
+Date:   Thu Nov 5 22:18:34 2026 +0000
+
+    GREEN: implement dataframe2string, .padCells, .extractKinship2Structure
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ out/R/dataframe2string.R         | 41 ++++++++++++++++++++++++++++++++++++++++
+ out/R/extractKinship2Structure.R | 31 ++++++++++++++++++++++++++++++
+ 2 files changed, 72 insertions(+)
+
+commit 1d4cd6b091087756eb5da2d0ece0b4c7e59b3b4b
+Author: clean-room implementer <implementer@cleanroom.invalid>
+Date:   Thu Nov 5 22:17:32 2026 +0000
+
+    RED: unit tests for .padCells, dataframe2string, .extractKinship2Structure
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ out/tests/testthat/helper-load.R                   |   8 ++
+ out/tests/testthat/test-dataframe2string.R         |  99 +++++++++++++++++
+ out/tests/testthat/test-extractKinship2Structure.R | 120 +++++++++++++++++++++
+ out/tests/testthat/test-padCells.R                 |  37 +++++++
+ 4 files changed, 264 insertions(+)
+
+commit bdb21f13f5d222bb3e90d521a84eb1324dd772ab
+Author: clean-room implementer <implementer@cleanroom.invalid>
+Date:   Thu Nov 5 22:14:34 2026 +0000
+
+    Add batch A bundle as received
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ .lintr                                         |  20 +++
+ ALLOWED.md                                     |  18 ++
+ CLAUDE.md                                      |  61 +++++++
+ MANIFEST.sha256                                |  14 ++
+ SPEC.md                                        | 220 +++++++++++++++++++++++++
+ STYLE.md                                       |  17 ++
+ TDD.md                                         |  80 +++++++++
+ budget.md                                      |   5 +
+ cases/dataframe2string.rds                     | Bin 0 -> 2249 bytes
+ cases/extractKinship2Structure.rds             | Bin 0 -> 31309 bytes
+ evidence/selfcheck-20261105T221036Z.txt        |   5 +
+ expected/dataframe2string.rds                  | Bin 0 -> 1685 bytes
+ expected/extractKinship2Structure.rds          | Bin 0 -> 61693 bytes
+ tests/testthat/helper-delivered.R              |  10 ++
+ tests/testthat/test-dataframe2string.R         |  24 +++
+ tests/testthat/test-extractKinship2Structure.R |  25 +++
+ 16 files changed, 499 insertions(+)
