@@ -280,16 +280,6 @@ test_that("every script is valid bash and executable", {
 
 ## ---- the Docker block ----
 
-dockerReady <- function() {
-  identical(Sys.getenv("NPRC_RUN_DOCKER"), "true") &&
-    nzchar(Sys.which("docker")) &&
-    identical(suppressWarnings(system2(
-      "docker", "info",
-      stdout = FALSE, stderr = FALSE
-    )), 0L)
-}
-
-imageTag <- "nprc-cleanroom:test"
 
 # nolint next: object_usage_linter. runCommand() is in helper-cleanroom.R.
 docker <- function(args) runCommand("docker", args)
@@ -359,10 +349,11 @@ dockerWork <- function() {
 }
 
 runInContainer <- function(workRoot, command) {
+  tag <- imageTag # nolint: object_usage_linter. In helper-cleanroom.R.
   # nolint next: object_usage_linter. runCommand() is in helper-cleanroom.R.
   runCommand(
     "/bin/bash", c(containerFile("run.sh"), "Z", command),
-    env = c(CLEANROOM_WORK_ROOT = workRoot, CLEANROOM_IMAGE = imageTag)
+    env = c(CLEANROOM_WORK_ROOT = workRoot, CLEANROOM_IMAGE = tag)
   )
 }
 

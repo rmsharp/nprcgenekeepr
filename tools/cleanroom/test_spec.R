@@ -148,26 +148,34 @@ workCopy <- function(withCode, root = tempfile("work")) {
   root
 }
 
-## Runs Z's acceptance tests in a fresh R process: c(blocks, failing).
-acceptance <- function(work) {
-  # nolint next: object_usage_linter. runCommand() is in helper-cleanroom.R.
-  result <- withr::with_dir(work, runCommand(
-    "Rscript",
-    c("--vanilla", "-e", shQuote(paste(
-      "r <- as.data.frame(testthat::test_dir('tests/testthat',",
-      "reporter = 'silent', stop_on_failure = FALSE));",
-      "cat('RESULT', nrow(r), sum(r$failed > 0 | r$error), '\\n')"
-    ))),
-    # Reads the library paths; it does not set them.
-    # nolint next: undesirable_function_linter.
-    env = c(R_LIBS = paste(.libPaths(), collapse = ":"))
-  ))
-  line <- grep("^RESULT ", result$output, value = TRUE)
+## The R expression that runs the acceptance tests in tests/testthat and
+## prints "RESULT <blocks> <failing>", quoted for the shell.
+acceptanceRun <- shQuote(paste(
+  "r <- as.data.frame(testthat::test_dir('tests/testthat',",
+  "reporter = 'silent', stop_on_failure = FALSE));",
+  "cat('RESULT', nrow(r), sum(r$failed > 0 | r$error), '\\n')"
+))
+
+## The counts a RESULT line reports, c(blocks, failing); NA without one.
+acceptanceCounts <- function(output) {
+  line <- grep("^RESULT ", output, value = TRUE)
   if (length(line) != 1L) {
     return(c(blocks = NA_integer_, failing = NA_integer_))
   }
   counts <- as.integer(strsplit(line, " ", fixed = TRUE)[[1L]][2L:3L])
   c(blocks = counts[[1L]], failing = counts[[2L]])
+}
+
+## Runs Z's acceptance tests in a fresh R process: c(blocks, failing).
+acceptance <- function(work) {
+  # nolint next: object_usage_linter. runCommand() is in helper-cleanroom.R.
+  result <- withr::with_dir(work, runCommand(
+    "Rscript", c("--vanilla", "-e", acceptanceRun),
+    # Reads the library paths; it does not set them.
+    # nolint next: undesirable_function_linter.
+    env = c(R_LIBS = paste(.libPaths(), collapse = ":"))
+  ))
+  acceptanceCounts(result$output)
 }
 
 test_that("Z's acceptance tests all fail when no code is delivered", {
@@ -209,26 +217,17 @@ test_that("batch Z passes the export check against the originals cache", {
 
 ## ---- the Docker block ----
 
-dockerReady <- function() {
-  identical(Sys.getenv("NPRC_RUN_DOCKER"), "true") &&
-    nzchar(Sys.which("docker")) &&
-    identical(suppressWarnings(system2(
-      "docker", "info",
-      stdout = FALSE, stderr = FALSE
-    )), 0L)
-}
-
-imageTag <- "nprc-cleanroom:test"
 
 ## Runs a command in a run.sh container holding a work copy of Z.
 inContainer <- function(withCode, command) {
+  tag <- imageTag # nolint: object_usage_linter. In helper-cleanroom.R.
   workRoot <- tempfile("work")
   workCopy(withCode, file.path(workRoot, "Z"))
   if (!identical(suppressWarnings(system2(
-    "docker", c("image", "inspect", imageTag),
+    "docker", c("image", "inspect", tag),
     stdout = FALSE, stderr = FALSE
   )), 0L)) {
-    system2("docker", c("build", "-t", imageTag,
+    system2("docker", c("build", "-t", tag,
                         file.path(cleanroomDir, "container")),
             stdout = FALSE, stderr = FALSE)
   }
@@ -236,7 +235,7 @@ inContainer <- function(withCode, command) {
   result <- runCommand(
     "/bin/bash",
     c(file.path(cleanroomDir, "container", "run.sh"), "Z", command),
-    env = c(CLEANROOM_WORK_ROOT = workRoot, CLEANROOM_IMAGE = imageTag)
+    env = c(CLEANROOM_WORK_ROOT = workRoot, CLEANROOM_IMAGE = tag)
   )
   result$work <- file.path(workRoot, "Z")
   result
@@ -252,20 +251,12 @@ test_that("Z's bundle passes all five self-check lines in the container", {
 
 test_that("in the container Z's tests fail with no code, pass with it", {
   skip_if_not(dockerReady(), "NPRC_RUN_DOCKER=true and Docker running")
-  run <- c("Rscript", "-e", shQuote(paste(
-    "r <- as.data.frame(testthat::test_dir('tests/testthat',",
-    "reporter = 'silent', stop_on_failure = FALSE));",
-    "cat('RESULT', nrow(r), sum(r$failed > 0 | r$error), '\\n')"
-  )))
-  counts <- function(output) {
-    line <- grep("^RESULT ", output, value = TRUE)
-    as.integer(strsplit(line, " ", fixed = TRUE)[[1L]][2L:3L])
-  }
-  without <- counts(inContainer(FALSE, run)$output)
-  expect_gt(without[[1L]], 4L)
-  expect_identical(without[[2L]], without[[1L]])
-  with <- counts(inContainer(TRUE, run)$output)
-  expect_identical(with[[2L]], 0L)
+  run <- c("Rscript", "-e", acceptanceRun)
+  without <- acceptanceCounts(inContainer(FALSE, run)$output)
+  expect_gt(without[["blocks"]], 4L)
+  expect_identical(without[["failing"]], without[["blocks"]])
+  with <- acceptanceCounts(inContainer(TRUE, run)$output)
+  expect_identical(with[["failing"]], 0L)
 })
 
 # nolint end

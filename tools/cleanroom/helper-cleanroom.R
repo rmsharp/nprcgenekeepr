@@ -28,3 +28,16 @@ runCommand <- function(command, args = character(0L), env = character(0L)) {
   status <- attr(out, "status")
   list(status = if (is.null(status)) 0L else status, output = out)
 }
+
+## TRUE when the Docker tests are asked for (NPRC_RUN_DOCKER=true) and
+## Docker is running; they build and use the image tagged imageTag.
+dockerReady <- function() {
+  identical(Sys.getenv("NPRC_RUN_DOCKER"), "true") &&
+    nzchar(Sys.which("docker")) &&
+    identical(suppressWarnings(system2(
+      "docker", "info",
+      stdout = FALSE, stderr = FALSE
+    )), 0L)
+}
+
+imageTag <- "nprc-cleanroom:test"
