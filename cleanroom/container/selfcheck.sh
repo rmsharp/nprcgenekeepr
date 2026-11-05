@@ -31,14 +31,11 @@ for dir in /*; do
 done
 
 # 1: the R packages are the image's recorded list, and none is forbidden.
-packages_now=$(Rscript --vanilla -e 'ip <- installed.packages(); writeLines(sort(unique(paste(ip[, "Package"], ip[, "Version"])), method = "radix"))' 2>/dev/null)
-forbidden_now=$(Rscript --vanilla -e 'f <- readLines("/opt/cleanroom/forbidden-packages.txt"); f <- f[nzchar(f) & !startsWith(f, "#")]; cat(intersect(f, rownames(installed.packages())))' 2>/dev/null)
-if [ "$packages_now" = "$(cat /opt/cleanroom/packages.txt)" ] &&
-  [ -z "$forbidden_now" ]; then
+if problem=$(Rscript --vanilla /opt/cleanroom/packages.R check \
+  /opt/cleanroom/forbidden-packages.txt /opt/cleanroom/packages.txt 2>&1); then
   report 1 PASS "R packages are the list recorded at build; none forbidden"
 else
-  report 1 FAIL "R packages differ from /opt/cleanroom/packages.txt;" \
-    "forbidden: ${forbidden_now:-none}"
+  report 1 FAIL "$problem"
 fi
 
 # 2: no file name outside /work holds kinship, nprcgenekeepr or pedixplorer.

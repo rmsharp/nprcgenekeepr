@@ -42,8 +42,9 @@ RUN rm -f \
 
 # The build fails if a forbidden package is installed, and records what is
 # installed for the self-check's line 1.
-COPY forbidden-packages.txt /opt/cleanroom/
-RUN Rscript -e 'f <- readLines("/opt/cleanroom/forbidden-packages.txt"); f <- f[nzchar(f) & !startsWith(f, "#")]; ip <- installed.packages(); bad <- intersect(f, ip[, "Package"]); if (length(bad)) stop("forbidden packages installed: ", toString(bad)); writeLines(sort(unique(paste(ip[, "Package"], ip[, "Version"])), method = "radix"), "/opt/cleanroom/packages.txt")'
+COPY forbidden-packages.txt packages.R /opt/cleanroom/
+RUN Rscript /opt/cleanroom/packages.R record \
+      /opt/cleanroom/forbidden-packages.txt /opt/cleanroom/packages.txt
 
 # The implementer: an ordinary user. Its Claude Code login is kept in the
 # named volume run.sh mounts at ~/.claude.
@@ -72,7 +73,7 @@ ENV DISABLE_AUTOUPDATER=1 \
 COPY managed-settings.json /etc/claude-code/managed-settings.json
 COPY firewall.sh entrypoint.sh selfcheck.sh collect-evidence.sh nameScan.R name-hashes.txt /opt/cleanroom/
 RUN chmod 0644 /etc/claude-code/managed-settings.json /opt/cleanroom/*.txt \
-      /opt/cleanroom/nameScan.R \
+      /opt/cleanroom/nameScan.R /opt/cleanroom/packages.R \
  && chmod 0755 /opt/cleanroom/*.sh
 
 WORKDIR /work
