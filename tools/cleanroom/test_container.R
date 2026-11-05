@@ -197,19 +197,14 @@ runRunSh <- function(args, workRoot) {
     file.path(stub, "docker")
   )
   Sys.chmod(file.path(stub, "docker"), "755")
-  out <- withr::with_envvar(
-    c(PATH = paste(stub, Sys.getenv("PATH"), sep = ":"),
-      CLEANROOM_WORK_ROOT = workRoot),
-    suppressWarnings(system2(
-      "/bin/bash", c(containerFile("run.sh"), args),
-      stdout = TRUE, stderr = TRUE
-    ))
+  # nolint next: object_usage_linter. runCommand() is in helper-cleanroom.R.
+  result <- runCommand(
+    "/bin/bash", c(containerFile("run.sh"), args),
+    env = c(PATH = paste(stub, Sys.getenv("PATH"), sep = ":"),
+            CLEANROOM_WORK_ROOT = workRoot)
   )
-  status <- attr(out, "status")
-  list(
-    status = if (is.null(status)) 0L else status, output = out,
-    docker = if (file.exists(called)) readLines(called) else NULL
-  )
+  result$docker <- if (file.exists(called)) readLines(called) else NULL
+  result
 }
 
 test_that("run.sh refuses a bad batch name before Docker", {
@@ -296,12 +291,8 @@ dockerReady <- function() {
 
 imageTag <- "nprc-cleanroom:test"
 
-docker <- function(args) {
-  out <- suppressWarnings(system2("docker", args, stdout = TRUE,
-                                  stderr = TRUE))
-  status <- attr(out, "status")
-  list(status = if (is.null(status)) 0L else status, output = out)
-}
+# nolint next: object_usage_linter. runCommand() is in helper-cleanroom.R.
+docker <- function(args) runCommand("docker", args)
 
 test_that("the image builds", {
   skip_if_not(dockerReady(), "NPRC_RUN_DOCKER=true and Docker running")
@@ -368,15 +359,11 @@ dockerWork <- function() {
 }
 
 runInContainer <- function(workRoot, command) {
-  out <- withr::with_envvar(
-    c(CLEANROOM_WORK_ROOT = workRoot, CLEANROOM_IMAGE = imageTag),
-    suppressWarnings(system2(
-      "/bin/bash", c(containerFile("run.sh"), "Z", command),
-      stdout = TRUE, stderr = TRUE
-    ))
+  # nolint next: object_usage_linter. runCommand() is in helper-cleanroom.R.
+  runCommand(
+    "/bin/bash", c(containerFile("run.sh"), "Z", command),
+    env = c(CLEANROOM_WORK_ROOT = workRoot, CLEANROOM_IMAGE = imageTag)
   )
-  status <- attr(out, "status")
-  list(status = if (is.null(status)) 0L else status, output = out)
 }
 
 test_that("the self-check passes all five lines in a run.sh container", {

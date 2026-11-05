@@ -17,3 +17,14 @@ sourceRepoScript <- function(...) {
   path <- file.path(findRepoRoot(), ...) # nolint: object_usage_linter.
   if (file.exists(path)) source(path) # nolint: undesirable_function_linter.
 }
+
+## Runs a command with environment variables set (a named vector) and
+## returns its exit status and its output, standard error included.
+runCommand <- function(command, args = character(0L), env = character(0L)) {
+  out <- withr::with_envvar(env, suppressWarnings(system2(
+    command, args,
+    stdout = TRUE, stderr = TRUE
+  )))
+  status <- attr(out, "status")
+  list(status = if (is.null(status)) 0L else status, output = out)
+}

@@ -520,14 +520,10 @@ test_that("import refuses a batch that was never exported", {
 ## ---- the scripts' exit codes ----
 
 runScript <- function(script, args) {
-  withr::with_dir(repoRoot, {
-    out <- suppressWarnings(system2(
-      "Rscript", c(file.path("tools", "cleanroom", script), args),
-      stdout = TRUE, stderr = TRUE
-    ))
-  })
-  status <- attr(out, "status")
-  list(status = if (is.null(status)) 0L else status, output = out)
+  # nolint next: object_usage_linter. runCommand() is in helper-cleanroom.R.
+  withr::with_dir(repoRoot, runCommand(
+    "Rscript", c(file.path("tools", "cleanroom", script), args)
+  ))
 }
 
 test_that("exportBatch.R --check exits 0 when clean and 1 when refused", {
