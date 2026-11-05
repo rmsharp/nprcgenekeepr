@@ -1,0 +1,45 @@
+commit 5ddaf5ca450f415543e0ab75f9cd911a93566d83
+Author: clean-room implementer <implementer@cleanroom.invalid>
+Date:   Thu Nov 5 20:43:33 2026 +0000
+
+    GREEN: implement clampValues
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ out/R/clampValues.R | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+commit 3c7e80a3721eeff3961e3de185a4f2f3f518830b
+Author: clean-room implementer <implementer@cleanroom.invalid>
+Date:   Thu Nov 5 20:43:10 2026 +0000
+
+    RED: own tests for clampValues
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ out/tests/testthat/helper-source.R        |   5 ++
+ out/tests/testthat/test-clampValues-own.R | 114 ++++++++++++++++++++++++++++++
+ 2 files changed, 119 insertions(+)
+
+commit 2cf02c88d8b8972c0230fdbb38f99ff1a217540f
+Author: clean-room implementer <implementer@cleanroom.invalid>
+Date:   Thu Nov 5 20:42:28 2026 +0000
+
+    Import batch Z bundle as received
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ .lintr                                  |  20 ++++++++
+ ALLOWED.md                              |  18 +++++++
+ CLAUDE.md                               |  61 ++++++++++++++++++++++++
+ MANIFEST.sha256                         |  11 +++++
+ SPEC.md                                 |  62 +++++++++++++++++++++++++
+ STYLE.md                                |  17 +++++++
+ TDD.md                                  |  80 ++++++++++++++++++++++++++++++++
+ budget.md                               |   3 ++
+ cases/clampValues.rds                   | Bin 0 -> 396 bytes
+ evidence/selfcheck-20261105T204146Z.txt |   5 ++
+ expected/clampValues.rds                | Bin 0 -> 268 bytes
+ tests/testthat/helper-delivered.R       |  10 ++++
+ tests/testthat/test-clampValues.R       |  55 ++++++++++++++++++++++
+ 13 files changed, 342 insertions(+)

@@ -1,0 +1,5 @@
+1 PASS R packages are the list recorded at build; none forbidden
+2 PASS no file name outside /work holds kinship, nprcgenekeepr or pedixplorer
+3 PASS no fingerprint name in any readable file, /work included
+4 PASS 7 package and code hosts unreachable; api.anthropic.com answers (HTTP 404)
+5 PASS /work is the only folder mounted from the host
