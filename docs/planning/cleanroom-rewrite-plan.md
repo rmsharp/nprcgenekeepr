@@ -10,7 +10,8 @@ S1129). Scoping: `docs/planning/nprcgenekeepr-license-scoping.md` (cited below a
 the result is enough is Mark's judgement (or counsel's).
 **Status:** plan; Phase 1 DONE S1131 (the similarity checker, originals cache, calibration and Mark's ruling C4);
 Phase 2 DONE S1132 (the container, the bundle scripts, the implementer brief and the dry run on toy batch Z, with
-Mark's rulings C5-C8); Phases 3-15 not started. Mark's rulings C1-C3 (section 2) were made in S1130.
+Mark's rulings C5-C8); Phase 3 DONE S1133 (the specification of batch A, approved by Mark and exported, with his
+rulings C9-C10); Phases 4-15 not started. Mark's rulings C1-C3 (section 2) were made in S1130.
 
 ---
 
@@ -51,6 +52,8 @@ and keep MIT. This plan turns L1 into phases.
 | C5 | **The deny rules are managed settings**, `/etc/claude-code/managed-settings.json` in the image, owned by root, which no other settings file or flag can override; not `/work/.claude/settings.json`, which the implementer could edit | S1132 | Mark |
 | C6 | **The container holds only hashes of the fingerprint names** (`cleanroom/container/name-hashes.txt`, SHA-256 of each name's word part), so the implementer never sees the names; the self-check's line 3 hashes every word it finds. `[.pedigree` reduces to the plain word `pedigree`, already excluded, and drops out | S1132 | Mark |
 | C7 | **Files of the base image that mention fingerprint names are deleted at build**, not listed as exceptions and not dropped from the list: twelve (font settings and their package's install scripts and dpkg records, R's extensions manual, two survival docs), none holding pedigree code. A new mention in a later base image fails line 3 | S1132 | Mark |
+| C9 | **`dataframe2string()` keeps its one-column line:** with one column and the row names left out, every cell runs together on one line (`data.frame(a = 1:3)` gives `a123`); spec A requires it, so results do not change. A fix would be a separate item with its own NEWS line | S1133 | Mark |
+| C10 | **`dataframe2string()` keeps base R's empty-table wording**, `data frame with 0 columns and N rows` (`row` for 1) and `<0 rows> (or 0-length row names)`, word for word; the two tests that pin them stay. A similarity flag around them may be cleared as trivial (C4). `.extractKinship2Structure()` has no messages of its own | S1133 | Mark |
 | C8 | **A batch's transcript is committed as a cleaned copy** in `cleanroom/ledger/` (the conversation records only, reasoning signatures removed; no email or account ID); the original stays on Mark's Mac in `~/cleanroom-evidence/<batch>/`, its SHA-256 in the import record. Mark's screenshots of the session are committed | S1132 | Mark |
 
 **Still open (each is asked at the phase named):**
@@ -418,7 +421,14 @@ Each phase is one session unless marked. The verification for every integration 
 
 ### Phases 3-5: batch A
 
-- **Phase 3, spec A (this repository):**
+- **Phase 3, spec A (this repository):** DONE S1133. Slice 1, `tools/cleanroom/makeAcceptanceData.R`: RED
+  `6ece7a878`, GREEN `dff922ee2`, REFACTOR `6a89bc9f1`. Slice 2, `cleanroom/spec/A/`: RED `7a7eb52ea`, GREEN
+  `1279815db` `b7a199a21`, REFACTOR `ec341d22f`. Approval and export `ad765b1bc` (bundle `3f4200f22de7...`, 14 files).
+  37 cases for `dataframe2string()` and 24 for `.extractKinship2Structure()`; 63 acceptance blocks, all failing with
+  no code and all passing with today's code, on this Mac and in the container; export check raw 0, longest run 18 of
+  40. Three departures: the tests' loader `helper-delivered.R` moved to `spec/common/tests/testthat/` (Z's copy too);
+  the dotted function is delivered as `out/R/extractKinship2Structure.R`, because the loader and `lintr` skip dot
+  files; and the make-again test compares the data by value, since an `.rds` records the R version that wrote it.
   - DONE: `cleanroom/spec/A/` (both functions); acceptance data from today's code; RED acceptance tests, shown
     failing in a scratch R session with neither function defined; `exportBatch.R` checks clean; Mark's review and
     approval recorded in `cleanroom/ledger/A-approval.md`; the bundle exported.

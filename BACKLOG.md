@@ -5,23 +5,25 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 ## Up Next
 
-- [ ] **Clean-room rewrite of nprcgenekeepr's GPL (>= 2)-derived code, keep MIT** (Mark's ruling L1, S1129; READY --
-      Phase 3, the specification of batch A, Effort M; 15 phases, each one session, an estimate) -- scoping DONE S1129
-      (`docs/planning/nprcgenekeepr-license-scoping.md`); plan DONE S1130: `docs/planning/cleanroom-rewrite-plan.md`,
-      with Mark's rulings C1 (the implementer works in a Docker container that holds only the specification), C2 (one
-      rewrite here; pedkindraw copies it) and C3 (the tests against frozen copies of the old code compare with saved
-      results). Phase 1 DONE S1131: `tools/cleanroom/` (similarity check, originals fetch, calibration),
-      `docs/research/cleanroom-similarity-calibration.md`, and Mark's C4 (a file fails on any raw 15-token match or a
-      masked run over 40). The check caught only 3 of today's 7 derived parts, so a pass means "not copied as text",
-      not "independent". Phase 2 DONE S1132: the container (`cleanroom/container/`), the export and import scripts
-      (`tools/cleanroom/`), the implementer brief (`cleanroom/spec/common/`) and a dry run Mark ran on toy batch Z
-      (`cleanroom/ledger/Z-dryrun.md`), with Mark's C5-C8 (managed deny rules, hashed names, base-image mentions
-      deleted, a cleaned transcript). **Next:** Phase 3 (plan section 5): `cleanroom/spec/A/`, its acceptance data
-      from today's code (`tools/cleanroom/makeAcceptanceData.R`, test-first), RED acceptance tests, a clean
-      `exportBatch.R A --check`, and Mark's review and approval. Batches: A (`dataframe2string()`, mate pairs; pilot),
-      B (`kinship()`, twins), C (`shrinkPedigree()`), D (the layout solver). Until batch D lands, releases still carry
-      the derived code under MIT (timing is Mark's). That Claude's training saw the originals cannot be ruled out.
-      Claude gives no legal opinion.
+- [ ] **Clean-room rewrite of nprcgenekeepr's GPL (>= 2)-derived code, keep MIT** (Mark's ruling L1, S1129; BLOCKED --
+      on Phase 4, Mark's container session on batch A, then Phase 5 here, Effort M; 15 phases, each one session, an
+      estimate) -- scoping DONE S1129 (`docs/planning/nprcgenekeepr-license-scoping.md`); plan DONE S1130:
+      `docs/planning/cleanroom-rewrite-plan.md`, with Mark's rulings C1 (the implementer works in a Docker container
+      that holds only the specification), C2 (one rewrite here; pedkindraw copies it) and C3 (the tests against frozen
+      copies of the old code compare with saved results). Phase 1 DONE S1131: `tools/cleanroom/` (similarity check,
+      originals fetch, calibration), `docs/research/cleanroom-similarity-calibration.md`, and Mark's C4 (a file fails
+      on any raw 15-token match or a masked run over 40). The check caught only 3 of today's 7 derived parts, so a
+      pass means "not copied as text", not "independent". Phase 2 DONE S1132: the container (`cleanroom/container/`),
+      the export and import scripts (`tools/cleanroom/`), the implementer brief (`cleanroom/spec/common/`) and a dry
+      run Mark ran on toy batch Z (`cleanroom/ledger/Z-dryrun.md`), with Mark's C5-C8 (managed deny rules, hashed
+      names, base-image mentions deleted, a cleaned transcript). Phase 3 DONE S1133: batch A's specification
+      (`cleanroom/spec/A/`, its data made by `tools/cleanroom/makeAcceptanceData.R`), approved by Mark and exported to
+      `~/cleanroom-work/A`, with his C9-C10 (`dataframe2string()` keeps its one-column line and base R's empty-table
+      wording). **Next:** Phase 4, Mark's container session (`cleanroom/container/run.sh A`, after leaving the S1132
+      `cleanroom-Z` shell); then Phase 5 here (plan section 5): `importBatch.R A`, RED `test_cleanroomProvenance.R`,
+      the swap. Batches: A (`dataframe2string()`, mate pairs; pilot), B (`kinship()`, twins), C (`shrinkPedigree()`),
+      D (the layout solver). Until batch D lands, releases still carry the derived code under MIT (timing is Mark's).
+      That Claude's training saw the originals cannot be ruled out. Claude gives no legal opinion.
 
 - [ ] **Read CRAN's check page for 3.0.0: the 5 flavors still on 2.0.0** (READY; Effort S;
       CRAN published 3.0.0 on 2026-11-01) --
