@@ -29,6 +29,15 @@ runCommand <- function(command, args = character(0L), env = character(0L)) {
   list(status = if (is.null(status)) 0L else status, output = out)
 }
 
+## Runs one of this folder's scripts with Rscript from the project root:
+## its exit status and output, as runCommand() gives them.
+runScript <- function(script, args = character(0L)) {
+  # nolint next: object_usage_linter. findRepoRoot() is sourced above.
+  withr::with_dir(findRepoRoot(), runCommand(
+    "Rscript", c(file.path("tools", "cleanroom", script), args)
+  ))
+}
+
 ## TRUE when the Docker tests are asked for (NPRC_RUN_DOCKER=true) and
 ## Docker is running; they build and use the image tagged imageTag.
 dockerReady <- function() {

@@ -30,10 +30,6 @@ readSpec <- function(...) {
   if (file.exists(path)) readLines(path, warn = FALSE) else character(0L)
 }
 
-listed <- function(dir) {
-  sort(list.files(dir, recursive = TRUE, all.files = TRUE), method = "radix")
-}
-
 allowlist <- c("Matrix", "quadprog", "stringi", "testthat", "withr", "lintr")
 
 referenceClamp <- c(
@@ -62,7 +58,7 @@ referenceFunction <- function() {
 
 test_that("spec/common holds the brief and its four companions only", {
   expect_identical(
-    listed(commonDir),
+    allFiles(commonDir),
     c(".lintr", "ALLOWED.md", "CLAUDE.md", "STYLE.md", "TDD.md")
   )
 })
@@ -100,7 +96,7 @@ test_that("ALLOWED.md names the image's allowlist and the helper files", {
   }, NA)))
   helpers <- file.path(commonDir, "helpers")
   if (dir.exists(helpers)) {
-    for (file in listed(helpers)) {
+    for (file in allFiles(helpers)) {
       sum <- unname(tools::sha256sum(file.path(helpers, file)))
       expect_match(allowed, sum, fixed = TRUE, info = file)
     }
@@ -125,7 +121,7 @@ test_that("the brief states every rule of the wall", {
 
 test_that("spec/Z holds the toy batch's files", {
   expect_identical(
-    listed(batchDir),
+    allFiles(batchDir),
     c("SPEC.md", "budget.md", "cases/clampValues.rds",
       "expected/clampValues.rds", "tests/testthat/helper-delivered.R",
       "tests/testthat/test-clampValues.R")

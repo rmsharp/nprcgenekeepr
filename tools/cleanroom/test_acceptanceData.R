@@ -22,8 +22,6 @@ sourceRepoScript("cleanroom", "container", "nameScan.R")
 sourceCleanroomScript("exportBatch.R")
 sourceCleanroomScript("makeAcceptanceData.R")
 
-repoRoot <- findRepoRoot()
-
 ## A made-up function and its cases.
 scaleBy <- function(x, by = 2.0) x * by
 scaleCases <- list(
@@ -31,11 +29,6 @@ scaleCases <- list(
   named = list(x = 3.0, by = 10.0),
   vector = list(1L:3L)
 )
-
-## The files under dir, sorted.
-listed <- function(dir) {
-  sort(list.files(dir, recursive = TRUE, all.files = TRUE), method = "radix")
-}
 
 ## The serialization version an .rds file was written with.
 rdsVersion <- function(path) {
@@ -110,7 +103,8 @@ test_that("writeAcceptanceData() writes cases/ and expected/ only", {
   specDir <- tempfile("spec")
   results <- acceptanceResults(scaleBy, scaleCases)
   writeAcceptanceData(specDir, "scale", scaleCases, results)
-  expect_identical(listed(specDir), c("cases/scale.rds", "expected/scale.rds"))
+  expect_identical(allFiles(specDir),
+                   c("cases/scale.rds", "expected/scale.rds"))
   expect_identical(readRDS(file.path(specDir, "cases", "scale.rds")),
                    scaleCases)
   expect_identical(readRDS(file.path(specDir, "expected", "scale.rds")),
@@ -181,7 +175,7 @@ test_that("writeAcceptanceData() refuses a file over the size limit", {
     writeAcceptanceData(specDir, "big", cases, big, maxBytes = 2000L),
     "store a digest (plan section 4.2)", fixed = TRUE
   )
-  expect_identical(listed(specDir), character(0L))
+  expect_identical(allFiles(specDir), character(0L))
 })
 
 ## ---- makeAcceptanceData() ----
@@ -194,11 +188,11 @@ test_that("makeAcceptanceData() writes every function's cases and results", {
     functions = list(scale = scaleBy, negate = negate),
     cases = list(scale = scaleCases, negate = list(a = list(4L)))
   )
-  expect_identical(listed(specDir), c(
+  expect_identical(allFiles(specDir), c(
     "cases/negate.rds", "cases/scale.rds",
     "expected/negate.rds", "expected/scale.rds"
   ))
-  expect_setequal(written, file.path(specDir, listed(specDir)))
+  expect_setequal(written, file.path(specDir, allFiles(specDir)))
   expect_identical(readRDS(file.path(specDir, "expected", "negate.rds")),
                    list(a = -4L))
 })
@@ -248,25 +242,17 @@ test_that("uncommittedCode() refuses a folder that is not a repository", {
   expect_error(uncommittedCode(tempdir()), "git status failed", fixed = TRUE)
 })
 
-## ---- the command line ----
-
-runScript <- function(args) {
-  # nolint next: object_usage_linter. runCommand() is in helper-cleanroom.R.
-  withr::with_dir(repoRoot, runCommand(
-    "Rscript",
-    c(file.path("tools", "cleanroom", "makeAcceptanceData.R"), args)
-  ))
-}
+## ---- the command line (runScript() is in helper-cleanroom.R) ----
 
 test_that("the script exits 2 without a batch", {
-  result <- runScript(character(0L))
+  result <- runScript("makeAcceptanceData.R")
   expect_identical(result$status, 2L)
   expect_true(any(grepl("usage: makeAcceptanceData.R", result$output,
                         fixed = TRUE)))
 })
 
 test_that("the script exits 1 for a batch with no cases", {
-  result <- runScript("Q")
+  result <- runScript("makeAcceptanceData.R", "Q")
   expect_identical(result$status, 1L)
   expect_true(any(grepl("no acceptance cases for batch Q", result$output,
                         fixed = TRUE)))

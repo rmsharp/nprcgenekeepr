@@ -24,8 +24,6 @@ sourceRepoScript("cleanroom", "container", "nameScan.R")
 sourceCleanroomScript("exportBatch.R")
 sourceCleanroomScript("importBatch.R")
 
-repoRoot <- findRepoRoot()
-
 ## An original the C4 cases copy from.
 originalCode <- c(
   "summarizeSpread <- function(values, weights = NULL, trim = 0.1) {",
@@ -517,14 +515,7 @@ test_that("import refuses a batch that was never exported", {
                "no export record ledger/Z-export.sha256")
 })
 
-## ---- the scripts' exit codes ----
-
-runScript <- function(script, args) {
-  # nolint next: object_usage_linter. runCommand() is in helper-cleanroom.R.
-  withr::with_dir(repoRoot, runCommand(
-    "Rscript", c(file.path("tools", "cleanroom", script), args)
-  ))
-}
+## ---- the scripts' exit codes (runScript() is in helper-cleanroom.R) ----
 
 test_that("exportBatch.R --check exits 0 when clean and 1 when refused", {
   root <- makeCleanroom()
