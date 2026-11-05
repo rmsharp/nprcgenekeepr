@@ -17,10 +17,6 @@
 ## Data paths use "/" on every system.
 # nolint start: nonportable_path_linter.
 
-## Each batch's cases: a function returning list(functions, cases), both
-## named by the case-set name. None yet.
-acceptanceCases <- list()
-
 ## Refuses an empty case list and names that are missing or repeated.
 requireCaseNames <- function(cases) {
   if (!length(cases)) {
@@ -156,6 +152,175 @@ uncommittedCode <- function(repoRoot, paths = "R") {
   }
   sort(substring(out, 4L), method = "radix")
 }
+
+## ---- batch A: dataframe2string() and .extractKinship2Structure() ----
+## The inputs: those today's tests and the help page's example use, the
+## package's small pedigrees, and the edge cases measured in S1133
+## (docs/planning/cleanroom-rewrite-plan.md Phase 3). Each case is a list of
+## arguments.
+
+## dataframe2string()'s cases.
+frameCasesA <- function() {
+  sireAges <- summary(nprcgenekeepr::qcStudbook(
+    nprcgenekeepr::pedOne,
+    reportErrors = TRUE
+  ))$sp
+  twoRows <- data.frame(a = 1L:2L, b = c("x", "y"))
+  numbers <- data.frame(p = c(pi, exp(1.0)), q = 1L:2L)
+  mixed <- data.frame(
+    n = c(1.5, NA), s = c(NA, "q"), f = factor(c("u", NA)), l = c(TRUE, NA)
+  )
+  withMatrix <- data.frame(id = 1L:2L)
+  withMatrix$mat <- matrix(1L:4L, 2L)
+  otherClass <- data.frame(a = 1L:2L, b = 3L:4L)
+  class(otherClass) <- c("otherFrame", "data.frame")
+  plain <- function(object, ...) list(object = object, ...)
+  list(
+    sireAgesNoRowNames = plain(sireAges, addRowNames = FALSE, digits = 2L),
+    sireAgesRowNames = plain(sireAges, addRowNames = TRUE, digits = 2L),
+    sireAgesExtraArgument = plain(sireAges, rowNames = FALSE, digits = 2L),
+    sireAgesNoRows = plain(sireAges[0L, ], addRowNames = FALSE, digits = 2L),
+    sireAgesNoColumns = plain(sireAges[, 0L], addRowNames = FALSE,
+                              digits = 2L),
+    sireAgesPlainRowNames = plain(data.frame(sireAges, row.names = NULL),
+                                  addRowNames = FALSE, digits = 2L),
+    noRows = plain(data.frame(a = 1L)[0L, , drop = FALSE]),
+    noColumnsOneRow = plain(data.frame(a = 1L)[, 0L, drop = FALSE]),
+    noColumnsThreeRows = plain(data.frame(a = 1L:3L)[, 0L, drop = FALSE]),
+    noColumnsNoRows = plain(data.frame()),
+    twoRows = plain(twoRows),
+    pedOne = plain(nprcgenekeepr::pedOne),
+    pedSix = plain(nprcgenekeepr::pedSix),
+    lacy1989Ped = plain(nprcgenekeepr::lacy1989Ped),
+    smallPed = plain(nprcgenekeepr::smallPed, addRowNames = FALSE),
+    qcPedHead = plain(utils::head(nprcgenekeepr::qcPed, 12L)),
+    oneColumnNoRowNames = plain(data.frame(a = 1L:3L), addRowNames = FALSE),
+    oneColumnRowNames = plain(data.frame(a = 1L:3L)),
+    oneColumnPadding = plain(data.frame(abcd = c("a", "ab", "abc")),
+                             addRowNames = FALSE),
+    unevenPadding = plain(data.frame(abcd = c("a", "ab", "abc"), z = 1L:3L),
+                          addRowNames = FALSE),
+    missingValues = plain(mixed),
+    missingDate = plain(data.frame(d = as.Date(c("2020-01-02", NA)),
+                                   z = 1L:2L)),
+    wideCharacters = plain(data.frame(
+      w = c("été", "日本", "a"), z = 1L:3L
+    )),
+    textRowNames = plain(data.frame(a = 1L:2L, row.names = c("r1", "second"))),
+    rowNamesText = plain(twoRows, addRowNames = "yes"),
+    rowNamesMissing = plain(twoRows, addRowNames = NA),
+    rowNamesTwice = plain(twoRows, addRowNames = c(TRUE, TRUE)),
+    rowNamesFalse = plain(twoRows, addRowNames = FALSE),
+    defaultDigits = plain(numbers),
+    twoDigits = plain(numbers, digits = 2L),
+    matrixColumn = plain(withMatrix),
+    emptyColumnName = plain(stats::setNames(data.frame(1L:2L, 3L:4L),
+                                            c("", "b"))),
+    missingColumnName = plain(stats::setNames(data.frame(1L:2L, 3L:4L),
+                                              c(NA, "b"))),
+    listColumn = plain(data.frame(id = 1L:2L, l = I(list(1L:2L, "a")))),
+    scientific = plain(data.frame(x = c(1e-10, 123456789.0), y = 1L:2L)),
+    negativeNumbers = plain(data.frame(x = c(-1.25, 10.0, -300.0),
+                                       y = c("a", "bb", "ccc"))),
+    otherClass = plain(otherClass)
+  )
+}
+
+## Parent positions as a pedigree object holds them: each animal's father
+## and mother as positions in id, 0 when unknown or not in the pedigree.
+parentPositions <- function(ped) {
+  position <- function(parent) {
+    at <- match(parent, ped$id)
+    at[is.na(at)] <- 0L
+    at
+  }
+  list(id = ped$id, findex = position(ped$sire), mindex = position(ped$dam))
+}
+
+## .extractKinship2Structure()'s cases.
+pedigreeCasesA <- function() {
+  ped <- function(id, findex, mindex) {
+    list(id = id, findex = findex, mindex = mindex)
+  }
+  trio <- ped(c("F1", "M1", "C1"), c(0L, 0L, 1L), c(0L, 0L, 2L))
+  multiMate <- ped(
+    c("P1", "P2", "P3", "C1", "C2", "C3", "C4"),
+    c(0L, 0L, 0L, 1L, 1L, 1L, 1L), c(0L, 0L, 0L, 2L, 2L, 3L, 2L)
+  )
+  numberIds <- multiMate
+  numberIds$id <- c(101.0, 102.0, 103.0, 1.0, 2.0, 3.0, 100000.0)
+  factorIds <- multiMate
+  factorIds$id <- factor(multiMate$id)
+  doubles <- multiMate
+  doubles$findex <- as.double(multiMate$findex)
+  doubles$mindex <- as.double(multiMate$mindex)
+  extra <- c(multiMate, list(sex = c(1L, 2L, 2L, 1L, 2L, 1L, 2L)))
+  shown <- function(pedLike, displayedIds) {
+    list(pedLike = pedLike, displayedIds = displayedIds)
+  }
+  list(
+    trio = list(pedLike = trio),
+    trioShown = shown(trio, c("M1", "C1")),
+    trioShownNone = shown(trio, NULL),
+    trioShownFactor = shown(trio, factor(c("C1", "F1"))),
+    trioShownNumbers = shown(trio, c(2.0, 10.0)),
+    loneFounder = list(pedLike = ped("F1", 0L, 0L)),
+    oneKnownParent = list(pedLike = ped(
+      c("F1", "M1", "C1", "C2"), c(0L, 0L, 1L, 0L), c(0L, 0L, 0L, 2L)
+    )),
+    multiMate = list(pedLike = multiMate),
+    sevenSubjects = list(pedLike = ped(
+      c("A", "B", "C", "D", "X", "Y", "Z"),
+      c(0L, 0L, 0L, 0L, 1L, 3L, 3L), c(0L, 0L, 0L, 0L, 2L, 4L, 4L)
+    )),
+    twoFathers = list(pedLike = ped(
+      c("M", "F1", "F2", "C1", "C2", "C3"),
+      c(0L, 0L, 0L, 2L, 3L, 2L), c(0L, 0L, 0L, 1L, 1L, 1L)
+    )),
+    swappedRoles = list(pedLike = ped(
+      c("A", "B", "C1", "C2"), c(0L, 0L, 1L, 2L), c(0L, 0L, 2L, 1L)
+    )),
+    childFirst = list(pedLike = ped(
+      c("C", "F", "M"), c(2L, 0L, 0L), c(3L, 0L, 0L)
+    )),
+    noParents = list(pedLike = ped(c("a", "b"), c(0L, 0L), c(0L, 0L))),
+    empty = list(pedLike = ped(character(0L), integer(0L), integer(0L))),
+    factorIds = list(pedLike = factorIds),
+    factorIdsNoParents = list(pedLike = ped(
+      factor(c("a", "b")), c(0L, 0L), c(0L, 0L)
+    )),
+    numberIds = list(pedLike = numberIds),
+    doublePositions = list(pedLike = doubles),
+    extraFields = list(pedLike = extra),
+    dataFrameInput = list(pedLike = as.data.frame(multiMate)),
+    lacy1989Ped = list(pedLike = parentPositions(nprcgenekeepr::lacy1989Ped)),
+    smallPed = list(pedLike = parentPositions(nprcgenekeepr::smallPed)),
+    qcPed = list(pedLike = parentPositions(nprcgenekeepr::qcPed)),
+    examplePedigree = list(
+      pedLike = parentPositions(nprcgenekeepr::examplePedigree)
+    )
+  )
+}
+
+## Batch A: today's two functions and their cases, named by the case set
+## (the delivered file's name, without the leading dot).
+batchA <- function() {
+  ns <- asNamespace("nprcgenekeepr")
+  list(
+    functions = list(
+      dataframe2string = ns$dataframe2string,
+      extractKinship2Structure = ns$.extractKinship2Structure
+    ),
+    cases = list(
+      dataframe2string = frameCasesA(),
+      extractKinship2Structure = pedigreeCasesA()
+    )
+  )
+}
+
+## Each batch's cases: a function returning list(functions, cases), both
+## named by the case-set name.
+acceptanceCases <- list(A = batchA)
 
 if (sys.nframe() == 0L) {
   # nolint next: undesirable_function_linter.
