@@ -98,6 +98,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1134 Did
+**Deliverable:** clean-room plan Phase 5, integration of batch A (IN PROGRESS; Mark's pick, option 1).
+**Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1133 Did
 **Deliverable: clean-room plan Phase 3 DONE** (Mark's pick, option 1): batch A's specification, approved by Mark and exported.
 Claim `4575e3b44`. Slice 1, `tools/cleanroom/makeAcceptanceData.R`: RED `6ece7a878`, GREEN `dff922ee2`, REFACTOR `6a89bc9f1`.
