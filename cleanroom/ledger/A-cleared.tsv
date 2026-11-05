@@ -1,0 +1,2 @@
+file	original	tokens	clearedBy	session
+R/extractKinship2Structure.R	nprcgenekeepr-6652419a7/comparePedigreeStructure.R	) , stringsAsFactors = FALSE ) list ( parentChildEdges = parentChildEdges , matePairs = matePairs , individuals = as.character ( displayedIds ) ) }	Mark	S1134
