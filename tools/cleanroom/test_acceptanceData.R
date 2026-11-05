@@ -192,7 +192,7 @@ test_that("makeAcceptanceData() writes every function's cases and results", {
   written <- makeAcceptanceData(
     specDir,
     functions = list(scale = scaleBy, negate = negate),
-    cases = list(scaleBy = scaleCases, negate = list(a = list(4L)))
+    cases = list(scale = scaleCases, negate = list(a = list(4L)))
   )
   expect_identical(listed(specDir), c(
     "cases/negate.rds", "cases/scale.rds",
