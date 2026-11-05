@@ -50,6 +50,9 @@ referenceClamp <- c(
   "}"
 )
 
+## Z's delivered code, as batchWorkCopy() takes it.
+referenceCodeZ <- list(clampValues.R = referenceClamp)
+
 referenceFunction <- function() {
   env <- new.env()
   eval(parse(text = referenceClamp), env)
@@ -58,10 +61,11 @@ referenceFunction <- function() {
 
 ## ---- spec/common ----
 
-test_that("spec/common holds the brief and its four companions only", {
+test_that("spec/common holds the brief, its four companions and the loader", {
   expect_identical(
     allFiles(commonDir),
-    c(".lintr", "ALLOWED.md", "CLAUDE.md", "STYLE.md", "TDD.md")
+    c(".lintr", "ALLOWED.md", "CLAUDE.md", "STYLE.md", "TDD.md",
+      "tests/testthat/helper-delivered.R")
   )
 })
 
@@ -125,23 +129,22 @@ test_that("spec/Z holds the toy batch's files", {
   expect_identical(
     allFiles(batchDir),
     c("SPEC.md", "budget.md", "cases/clampValues.rds",
-      "expected/clampValues.rds", "tests/testthat/helper-delivered.R",
-      "tests/testthat/test-clampValues.R")
+      "expected/clampValues.rds", "tests/testthat/test-clampValues.R")
   )
 })
 
-## A work folder as export makes it (the bundle at its top), with out/R/
-## empty or holding the reference clampValues().
-workCopy <- function(withCode, root = tempfile("work")) {
+## A work folder for a batch as export makes it, with out/R/ holding code: a
+## named list of file lines (none by default).
+batchWorkCopy <- function(batch, code = list(), root = tempfile("work")) {
   # nolint next: object_usage_linter. exportBatch.R is sourced first.
-  files <- bundleFiles("Z", cleanroomDir)
+  files <- bundleFiles(batch, cleanroomDir)
   # nolint next: object_usage_linter. exportBatch.R is sourced first.
   copyFiles(
     file.path(cleanroomDir, files$source), file.path(root, files$target)
   )
   dir.create(file.path(root, "out", "R"), recursive = TRUE)
-  if (withCode) {
-    writeLines(referenceClamp, file.path(root, "out", "R", "clampValues.R"))
+  for (file in names(code)) {
+    writeLines(code[[file]], file.path(root, "out", "R", file))
   }
   root
 }
@@ -164,7 +167,8 @@ acceptanceCounts <- function(output) {
   c(blocks = counts[[1L]], failing = counts[[2L]])
 }
 
-## Runs Z's acceptance tests in a fresh R process: c(blocks, failing).
+## Runs a work folder's acceptance tests in a fresh R process:
+## c(blocks, failing).
 acceptance <- function(work) {
   # nolint next: object_usage_linter. runCommand() is in helper-cleanroom.R.
   result <- withr::with_dir(work, runCommand(
@@ -177,13 +181,13 @@ acceptance <- function(work) {
 }
 
 test_that("Z's acceptance tests all fail when no code is delivered", {
-  counts <- acceptance(workCopy(withCode = FALSE))
+  counts <- acceptance(batchWorkCopy("Z"))
   expect_gt(counts[["blocks"]], 4L)
   expect_identical(counts[["failing"]], counts[["blocks"]])
 })
 
 test_that("Z's acceptance tests pass with the reference clampValues()", {
-  counts <- acceptance(workCopy(withCode = TRUE))
+  counts <- acceptance(batchWorkCopy("Z", referenceCodeZ))
   expect_gt(counts[["blocks"]], 4L)
   expect_identical(counts[["failing"]], 0L)
 })
@@ -245,22 +249,6 @@ todaysCodeA <- function() {
   )
 }
 
-## A work folder for a batch as export makes it, with out/R/ holding code: a
-## named list of file lines (none by default).
-batchWorkCopy <- function(batch, code = list(), root = tempfile("work")) {
-  # nolint next: object_usage_linter. exportBatch.R is sourced first.
-  files <- bundleFiles(batch, cleanroomDir)
-  # nolint next: object_usage_linter. exportBatch.R is sourced first.
-  copyFiles(
-    file.path(cleanroomDir, files$source), file.path(root, files$target)
-  )
-  dir.create(file.path(root, "out", "R"), recursive = TRUE)
-  for (file in names(code)) {
-    writeLines(code[[file]], file.path(root, "out", "R", file))
-  }
-  root
-}
-
 ## The .rds files of batch A's case sets, under cases/ and expected/.
 dataFilesA <- c(
   file.path("cases", paste0(names(setsA), ".rds")),
@@ -272,7 +260,6 @@ test_that("spec/A holds batch A's files", {
     allFiles(batchDirA),
     sort(c(
       "SPEC.md", "budget.md", dataFilesA,
-      "tests/testthat/helper-delivered.R",
       "tests/testthat/test-dataframe2string.R",
       "tests/testthat/test-extractKinship2Structure.R"
     ), method = "radix")
@@ -335,48 +322,6 @@ test_that("batch A passes the export check against the originals cache", {
 
 ## ---- the Docker block ----
 
-
-## Runs a command in a run.sh container holding a work copy of Z.
-inContainer <- function(withCode, command) {
-  tag <- imageTag # nolint: object_usage_linter. In helper-cleanroom.R.
-  workRoot <- tempfile("work")
-  workCopy(withCode, file.path(workRoot, "Z"))
-  if (!identical(suppressWarnings(system2(
-    "docker", c("image", "inspect", tag),
-    stdout = FALSE, stderr = FALSE
-  )), 0L)) {
-    system2("docker", c("build", "-t", tag,
-                        file.path(cleanroomDir, "container")),
-            stdout = FALSE, stderr = FALSE)
-  }
-  # nolint next: object_usage_linter. runCommand() is in helper-cleanroom.R.
-  result <- runCommand(
-    "/bin/bash",
-    c(file.path(cleanroomDir, "container", "run.sh"), "Z", command),
-    env = c(CLEANROOM_WORK_ROOT = workRoot, CLEANROOM_IMAGE = tag)
-  )
-  result$work <- file.path(workRoot, "Z")
-  result
-}
-
-test_that("Z's bundle passes all five self-check lines in the container", {
-  skip_if_not(dockerReady(), "NPRC_RUN_DOCKER=true and Docker running")
-  result <- inContainer(FALSE, "/opt/cleanroom/selfcheck.sh")
-  expect_identical(result$status, 0L,
-                   info = paste(result$output, collapse = "\n"))
-  expect_identical(sum(grepl("^[1-5] PASS ", result$output)), 5L)
-})
-
-test_that("in the container Z's tests fail with no code, pass with it", {
-  skip_if_not(dockerReady(), "NPRC_RUN_DOCKER=true and Docker running")
-  run <- c("Rscript", "-e", acceptanceRun)
-  without <- acceptanceCounts(inContainer(FALSE, run)$output)
-  expect_gt(without[["blocks"]], 4L)
-  expect_identical(without[["failing"]], without[["blocks"]])
-  with <- acceptanceCounts(inContainer(TRUE, run)$output)
-  expect_identical(with[["failing"]], 0L)
-})
-
 ## Runs a command in a run.sh container holding a work copy of a batch, with
 ## out/R/ holding code (a named list of file lines).
 inContainerFor <- function(batch, code, command) {
@@ -398,6 +343,24 @@ inContainerFor <- function(batch, code, command) {
     env = c(CLEANROOM_WORK_ROOT = workRoot, CLEANROOM_IMAGE = tag)
   )
 }
+
+test_that("Z's bundle passes all five self-check lines in the container", {
+  skip_if_not(dockerReady(), "NPRC_RUN_DOCKER=true and Docker running")
+  result <- inContainerFor("Z", list(), "/opt/cleanroom/selfcheck.sh")
+  expect_identical(result$status, 0L,
+                   info = paste(result$output, collapse = "\n"))
+  expect_identical(sum(grepl("^[1-5] PASS ", result$output)), 5L)
+})
+
+test_that("in the container Z's tests fail with no code, pass with it", {
+  skip_if_not(dockerReady(), "NPRC_RUN_DOCKER=true and Docker running")
+  run <- c("Rscript", "-e", acceptanceRun)
+  without <- acceptanceCounts(inContainerFor("Z", list(), run)$output)
+  expect_gt(without[["blocks"]], 4L)
+  expect_identical(without[["failing"]], without[["blocks"]])
+  with <- acceptanceCounts(inContainerFor("Z", referenceCodeZ, run)$output)
+  expect_identical(with[["failing"]], 0L)
+})
 
 test_that("A's bundle passes all five self-check lines in the container", {
   skip_if_not(dockerReady(), "NPRC_RUN_DOCKER=true and Docker running")
