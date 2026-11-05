@@ -9,7 +9,8 @@ S1129). Scoping: `docs/planning/nprcgenekeepr-license-scoping.md` (cited below a
 **Claude gives no legal opinion.** This plan sets out a process and records what it can and cannot show. Whether
 the result is enough is Mark's judgement (or counsel's).
 **Status:** plan; Phase 1 DONE S1131 (the similarity checker, originals cache, calibration and Mark's ruling C4);
-Phases 2-15 not started. Mark's rulings C1-C3 (section 2) were made in S1130.
+Phase 2 DONE S1132 (the container, the bundle scripts, the implementer brief and the dry run on toy batch Z, with
+Mark's rulings C5-C8); Phases 3-15 not started. Mark's rulings C1-C3 (section 2) were made in S1130.
 
 ---
 
@@ -47,6 +48,10 @@ and keep MIT. This plan turns L1 into phases.
 | C2 | **One rewrite, here.** pedkindraw takes its kinship2-free `kinship()`, twin grouping, `shrinkPedigree()`, layout solver and mate-pair step from this rewrite and copies them like any other nprcgenekeepr code; pedkindraw's own R11 rewrites are not done separately (scoping doc open item 3) | S1130 | Mark |
 | C3 | The tests that compare new code with frozen copies of the old code (row 7) **compare with saved results instead**: before a part is rewritten, Claude runs today's code on each test input and saves the results as data; the frozen copies are then deleted. Exact for kinship and shrinking; within 1e-7 raw units for layout positions | S1130 | Mark |
 | C4 | **The similarity pass rule:** a delivered file fails when, against any file in the originals cache, its raw containment at k = 15 (window 10) is above 0 or its longest run of normalized tokens is over 40 (the highest negative control reached 30). A fail goes to Mark, who may clear a stretch he judges trivial; each cleared stretch is listed with the batch's evidence. Picked over raw at k = 10 with a run of at most 30, and over reporting without a rule (`docs/research/cleanroom-similarity-calibration.md` section 5) | S1131 | Mark |
+| C5 | **The deny rules are managed settings**, `/etc/claude-code/managed-settings.json` in the image, owned by root, which no other settings file or flag can override; not `/work/.claude/settings.json`, which the implementer could edit | S1132 | Mark |
+| C6 | **The container holds only hashes of the fingerprint names** (`cleanroom/container/name-hashes.txt`, SHA-256 of each name's word part), so the implementer never sees the names; the self-check's line 3 hashes every word it finds. `[.pedigree` reduces to the plain word `pedigree`, already excluded, and drops out | S1132 | Mark |
+| C7 | **Files of the base image that mention fingerprint names are deleted at build**, not listed as exceptions and not dropped from the list: twelve (font settings and their package's install scripts and dpkg records, R's extensions manual, two survival docs), none holding pedigree code. A new mention in a later base image fails line 3 | S1132 | Mark |
+| C8 | **A batch's transcript is committed as a cleaned copy** in `cleanroom/ledger/` (the conversation records only, reasoning signatures removed; no email or account ID); the original stays on Mark's Mac in `~/cleanroom-evidence/<batch>/`, its SHA-256 in the import record. Mark's screenshots of the session are committed | S1132 | Mark |
 
 **Still open (each is asked at the phase named):**
 - **Error and warning text** that matches an original word for word (for example `"All id values must be unique"`):
@@ -252,6 +257,22 @@ paper's Figure S1 pedigree, and every error and warning case the current tests e
 - the model's training (section 1.2);
 - Mark's own conduct: he relays only files.
 
+**As built (S1132), where it differs from the list above or adds to it:**
+- the base image is Ubuntu 26.04 (`resolute`), so packages come from
+  `https://packagemanager.posit.co/cran/__linux__/resolute/2026-10-31` (arm64 binaries; the build takes about a minute);
+- the settings are managed settings (C5); line 3 compares hashes (C6) and the base image's twelve mentions are
+  deleted (C7); `packages.R` holds the package list and the forbidden check for the build and for line 1;
+- a seventh file, `entrypoint.sh`, starts the firewall as root and then runs the command as the implementer with
+  `setpriv` (no capabilities, no new privileges); `nameScan.R` and `name-hashes.txt` go into `/opt/cleanroom/` too;
+- the firewall's hosts, from Claude Code's network page (read S1132): `api.anthropic.com`, `claude.ai`,
+  `platform.claude.com`, `claude.com`; DNS goes to the container's resolver; the addresses are looked up once, at start;
+- the transcript is `~/.claude/projects/-work/<session>.jsonl`; `collect-evidence.sh` copies it out and deletes it
+  from the login volume. Mark runs it after leaving Claude Code;
+- **logging in:** the login screen's URL (465 characters) breaks when copied; `claude auth login` in the container's
+  shell prints it on one line;
+- **the web tools are absent, not refused:** with the managed deny rules, WebSearch and WebFetch are not in the
+  implementer's tool list at all, and `/mcp` shows no server (the claude.ai connectors did not follow the login).
+
 ### 4.4 The similarity check (`tools/cleanroom/similarity.R`, Phase 1)
 
 - **Originals** (fetched by `tools/cleanroom/fetchOriginals.R` into git-ignored `cleanroom/originals/`, each
@@ -363,8 +384,18 @@ Each phase is one session unless marked. The verification for every integration 
 - **Surface:** this Mac, R 4.6.2. It measures text only (section 4.4).
 - **Stop.**
 
-### Phase 2: the container, the bundle scripts, the implementer brief, a dry run (this repository; Mark runs Docker)
+### Phase 2: the container, the bundle scripts, the implementer brief, a dry run (this repository; Mark runs Docker) -- DONE S1132
 
+- **Done S1132:** slice 1, the name scan and bundle scripts (RED `07827ae24`, GREEN `9e756eb9b`, REFACTOR
+  `192ac28bc`); slice 2, the container (RED `d030d1964`, GREEN `8b1a03d88` `c25be44c6`, REFACTOR `6f0a2992b`
+  `cf437c47b`); slice 3, `spec/common/` and toy batch Z, `clampValues()` (RED `81fbeafd0`, GREEN `72a3f35ef`
+  `04be7922c` `707245706`, REFACTOR `cebd0fd2f`); approval, export and image `7335b3eb2`; the dry run `733f12d40`
+  `397ad9216` `689db9e3d`. Tests: `tools/cleanroom/test_nameScan.R`, `test_bundle.R`, `test_container.R`,
+  `test_spec.R` (the last two have Docker blocks, `NPRC_RUN_DOCKER=true`). The dry run's record is
+  `cleanroom/ledger/Z-dryrun.md`. Two departures: the image record and build log are in `cleanroom/ledger/`
+  (`Z-image.md`, `Z-docker-build.log`), not `cleanroom/delivered/Z/`, because `importBatch.R` refuses a
+  `delivered/<batch>` that already holds files; and the transcript is a cleaned copy in `cleanroom/ledger/` (C8).
+  The WebSearch and WebFetch "attempts" could not be made: the tools are absent (section 4.3, as built).
 - **DONE:**
   - The `cleanroom/container/` files (section 4.3).
   - `tools/cleanroom/exportBatch.R` and `importBatch.R`, test-first (`tools/cleanroom/test_bundle.R`). The tests
