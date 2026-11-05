@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": ["WebFetch", "WebSearch", "mcp__*"],
+    "disableBypassPermissionsMode": "disable",
+    "blockReadsOutsideWorkingDirectories": true,
+    "blockWritesOutsideWorkingDirectories": true
+  },
+  "disableClaudeAiConnectors": true,
+  "enableAllProjectMcpServers": false
+}

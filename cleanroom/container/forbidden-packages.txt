@@ -1,0 +1,17 @@
+# R packages the clean-room image must not hold
+# (docs/planning/cleanroom-rewrite-plan.md section 4.3). The Dockerfile's build
+# and the self-check's line 1 both read this list.
+kinship2
+kinship
+nprcgenekeepr
+Pedixplorer
+pedtools
+ribd
+BGmisc
+ggpedigree
+pedigree
+pedigreemm
+optiSel
+nadiv
+GeneticsPed
+pedtricks
