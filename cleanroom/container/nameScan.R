@@ -123,9 +123,9 @@ if (sys.nframe() == 0L) {
   if (length(args) == 3L && args[[1L]] == "hash") {
     writeNameHashes(args[[2L]], args[[3L]])
   } else if (length(args) == 3L && args[[1L]] == "scan-words") {
-    found <- scanWords(
-      readLines(args[[3L]], warn = FALSE), readNameHashes(args[[2L]])
-    )
+    ## A pipe (/dev/stdin) is read raw, with a warning that says only that.
+    words <- suppressWarnings(readLines(args[[3L]], warn = FALSE))
+    found <- scanWords(words, readNameHashes(args[[2L]]))
     if (length(found)) {
       writeLines(found)
       quit(status = 1L)
