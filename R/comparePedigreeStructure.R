@@ -54,32 +54,33 @@
 #'   \code{individuals} (\code{displayedIds}, coerced to character).
 #' @noRd
 .extractKinship2Structure <- function(pedLike, displayedIds = pedLike$id) {
-  hasFather <- pedLike$findex > 0L
-  hasMother <- pedLike$mindex > 0L
-  parentChildEdges <- rbind(
-    data.frame(child = pedLike$id[hasFather],
-               parent = pedLike$id[pedLike$findex[hasFather]],
-               role = rep("father", sum(hasFather)),
-               stringsAsFactors = FALSE),
-    data.frame(child = pedLike$id[hasMother],
-               parent = pedLike$id[pedLike$mindex[hasMother]],
-               role = rep("mother", sum(hasMother)),
-               stringsAsFactors = FALSE)
-  )
-
-  hasBoth <- hasFather & hasMother
-  pairKey <- paste(pedLike$findex[hasBoth], pedLike$mindex[hasBoth],
-                    sep = "_")
-  keep <- !duplicated(pairKey)
-  matePairs <- data.frame(
-    parent1 = pedLike$id[pedLike$findex[hasBoth][keep]],
-    parent2 = pedLike$id[pedLike$mindex[hasBoth][keep]],
-    nChildren = as.integer(table(pairKey)[pairKey[keep]]),
+  id <- pedLike$id
+  findex <- pedLike$findex
+  mindex <- pedLike$mindex
+  withFather <- which(findex > 0L)
+  withMother <- which(mindex > 0L)
+  parentChildEdges <- data.frame(
+    child = id[c(withFather, withMother)],
+    parent = id[c(findex[withFather], mindex[withMother])],
+    role = rep(c("father", "mother"),
+               c(length(withFather), length(withMother))),
     stringsAsFactors = FALSE
   )
-
-  list(parentChildEdges = parentChildEdges, matePairs = matePairs,
-       individuals = as.character(displayedIds))
+  withBoth <- which(findex > 0L & mindex > 0L)
+  pairKey <- paste(findex[withBoth], mindex[withBoth])
+  distinctKeys <- unique(pairKey)
+  firstChild <- withBoth[match(distinctKeys, pairKey)]
+  matePairs <- data.frame(
+    parent1 = id[findex[firstChild]],
+    parent2 = id[mindex[firstChild]],
+    nChildren = tabulate(match(pairKey, distinctKeys), length(distinctKeys)),
+    stringsAsFactors = FALSE
+  )
+  list(
+    parentChildEdges = parentChildEdges,
+    matePairs = matePairs,
+    individuals = as.character(displayedIds)
+  )
 }
 
 #' Extract nprcgenekeepr's parent-child and mate-pair structure
