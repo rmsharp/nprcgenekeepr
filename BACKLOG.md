@@ -5,25 +5,26 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 ## Up Next
 
-- [ ] **Clean-room rewrite of nprcgenekeepr's GPL (>= 2)-derived code, keep MIT** (Mark's ruling L1, S1129; BLOCKED --
-      on Phase 4, Mark's container session on batch A, then Phase 5 here, Effort M; 15 phases, each one session, an
-      estimate) -- scoping DONE S1129 (`docs/planning/nprcgenekeepr-license-scoping.md`); plan DONE S1130:
-      `docs/planning/cleanroom-rewrite-plan.md`, with Mark's rulings C1 (the implementer works in a Docker container
-      that holds only the specification), C2 (one rewrite here; pedkindraw copies it) and C3 (the tests against frozen
-      copies of the old code compare with saved results). Phase 1 DONE S1131: `tools/cleanroom/` (similarity check,
-      originals fetch, calibration), `docs/research/cleanroom-similarity-calibration.md`, and Mark's C4 (a file fails
-      on any raw 15-token match or a masked run over 40). The check caught only 3 of today's 7 derived parts, so a
-      pass means "not copied as text", not "independent". Phase 2 DONE S1132: the container (`cleanroom/container/`),
-      the export and import scripts (`tools/cleanroom/`), the implementer brief (`cleanroom/spec/common/`) and a dry
-      run Mark ran on toy batch Z (`cleanroom/ledger/Z-dryrun.md`), with Mark's C5-C8 (managed deny rules, hashed
-      names, base-image mentions deleted, a cleaned transcript). Phase 3 DONE S1133: batch A's specification
-      (`cleanroom/spec/A/`, its data made by `tools/cleanroom/makeAcceptanceData.R`), approved by Mark and exported to
-      `~/cleanroom-work/A`, with his C9-C10 (`dataframe2string()` keeps its one-column line and base R's empty-table
-      wording). **Next:** Phase 4, Mark's container session (`cleanroom/container/run.sh A`, after leaving the S1132
-      `cleanroom-Z` shell); then Phase 5 here (plan section 5): `importBatch.R A`, RED `test_cleanroomProvenance.R`,
-      the swap. Batches: A (`dataframe2string()`, mate pairs; pilot), B (`kinship()`, twins), C (`shrinkPedigree()`),
-      D (the layout solver). Until batch D lands, releases still carry the derived code under MIT (timing is Mark's).
+- [ ] **Clean-room rewrite of nprcgenekeepr's GPL (>= 2)-derived code, keep MIT** (Mark's ruling L1, S1129; READY --
+      Phase 6, the specification of batch B, Effort M; 15 phases, each one session, an estimate) -- scoping DONE
+      S1129 (`docs/planning/nprcgenekeepr-license-scoping.md`); plan DONE S1130: `docs/planning/cleanroom-rewrite-plan.md`,
+      Mark's rulings C1-C10 in its section 2. Phases 1-3 DONE S1131-S1133 (the similarity check and C4, the container and
+      bundle scripts, batch A's specification). Phase 4 DONE 2026-11-05 (Mark's container session); Phase 5 DONE S1134:
+      `dataframe2string()` and `.extractKinship2Structure()` are now the clean-room code (`cleanroom/ledger/A-implementation.md`;
+      one stretch Mark cleared under C4, `A-cleared.tsv`; guard `tests/testthat/test_cleanroomProvenance.R`). The check
+      caught only 3 of today's 7 derived parts, so a pass means "not copied as text", not "independent". **Next:** Phase 6,
+      spec B (`kinship()`, `mzTwinGroups()`), the way Phase 3 did A; read the plan's Phase 6 note on re-fetching the
+      originals cache first. Batches: A done; B (`kinship()`, twins), C (`shrinkPedigree()`), D (the layout solver).
+      Until batch D lands, releases still carry the derived code under MIT (timing is Mark's).
       That Claude's training saw the originals cannot be ruled out. Claude gives no legal opinion.
+
+- [ ] **roxygen2 8.1.1 in the renv library re-lays out generated files** (found S1134; DECISION NEEDED -- adopt 8.1.1
+      in a commit of its own, or keep 8.0.0's output; Effort S) -- `DESCRIPTION` records `Config/roxygen2/version: 8.0.0`,
+      but the renv library holds 8.1.1, linked 2026-10-31 17:10, likely during S1111's renv work (roxygen2 is in no lock
+      file since S721 moved it to `Config/Needs/dev`). `devtools::document()`
+      with it groups `NAMESPACE`'s `importFrom()` lines, rewrites 25 other help pages (a data page's `\usage{data(pedOne)}`
+      becomes `\usage{pedOne}`) and moves that version line. S1134 restored those and removed its one import line by hand;
+      until this is settled, every `document()` run needs the same restore.
 
 - [ ] **Read CRAN's check page for 3.0.0: the 5 flavors still on 2.0.0** (READY; Effort S;
       CRAN published 3.0.0 on 2026-11-01) --

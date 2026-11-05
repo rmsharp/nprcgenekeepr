@@ -11,7 +11,9 @@ the result is enough is Mark's judgement (or counsel's).
 **Status:** plan; Phase 1 DONE S1131 (the similarity checker, originals cache, calibration and Mark's ruling C4);
 Phase 2 DONE S1132 (the container, the bundle scripts, the implementer brief and the dry run on toy batch Z, with
 Mark's rulings C5-C8); Phase 3 DONE S1133 (the specification of batch A, approved by Mark and exported, with his
-rulings C9-C10); Phases 4-15 not started. Mark's rulings C1-C3 (section 2) were made in S1130.
+rulings C9-C10); Phase 4 DONE 2026-11-05 (Mark's container session on batch A); Phase 5 DONE S1134 (batch A
+integrated: `dataframe2string()` and `.extractKinship2Structure()` are the clean-room code, with one stretch Mark
+cleared under C4); Phases 6-15 not started. Mark's rulings C1-C3 (section 2) were made in S1130.
 
 ---
 
@@ -438,6 +440,9 @@ Each phase is one session unless marked. The verification for every integration 
   - Surface: this Mac.
   - **Stop.**
 - **Phase 4, implementation A (container; Mark starts it; not run under this repository's `SESSION_RUNNER`):**
+  - **Done 2026-11-05 (Mark):** container `cleanroom-A`, image `sha256:529e1491fe17...` (Z's), 22:10-22:18 UTC;
+    self-check 5 PASS; the implementer's RED `1d4cd6b` (31 blocks of its own) and GREEN `c09418f`; Mark stopped at
+    GREEN. Record: `cleanroom/ledger/A-implementation.md`.
   - DONE: `selfcheck.sh` all PASS; the acceptance tests GREEN in the container; `lintr` clean; `out/` and
     `evidence/` written; `collect-evidence.sh` run.
   - Verify (in the container): `selfcheck.sh` output all PASS; `Rscript -e 'testthat::test_dir("tests/testthat")'`
@@ -447,6 +452,19 @@ Each phase is one session unless marked. The verification for every integration 
     evidence path).
   - **Stop.**
 - **Phase 5, integration A (this repository):**
+  - **Done S1134:** import `d074571d6` `b4613a435` `642f3d1f0` `59ba97609`, RED `8ff5c9b98`, GREEN `c450be3ab`
+    `c01d0f9ec`, REFACTOR `26b7f609d`. The Mac re-check: acceptance 63 blocks and the implementer's 31, 0 failed;
+    `out/R` 0 lints. C4: `dataframe2string()` and its helper `.padCells()` raw 0 (runs 23 and 14); the delivered
+    `.extractKinship2Structure()` raw 0.075, one 24-token stretch, its last statement, every name in it fixed by
+    SPEC.md, against only the cache's copy of the old function (none against kinship2, kinship, Therneau or base
+    R): Mark cleared it as trivial (`cleanroom/ledger/A-cleared.tsv`). Four departures: the import ran before
+    RED, as records, so RED fails on the text rather than on a missing file; the provenance test accepts a raw
+    15-token match only inside a cleared stretch, checking every shared 15-gram, not just the winnowed ones; the
+    original transcript went to `~/cleanroom-evidence/A/` and a cleaned copy to the ledger (C8); and
+    `devtools::document()` with the renv library's roxygen2 8.1.1 re-laid out 25 unrelated pages and `NAMESPACE`,
+    so those were restored and the one import line removed by hand. Verify: the clean regression read 0 failed,
+    0 errors (18,866 expectations); `devtools::check()` 0 errors, 0 warnings, 0 notes; `lint_package()` 0; the
+    ratchet 12/12 at `26b7f609d`; four mutation probes each caught.
   - RED: `test_cleanroomProvenance.R` for both functions.
   - GREEN: import, then swap `R/dataframe2string.R:27-72` and `R/comparePedigreeStructure.R:56-83` (and their
     roxygen text), `devtools::document()`.
@@ -465,6 +483,12 @@ surfaces. Below are only what differs per batch.
     goes to Mark), and the budget from section 3.4.
   - Expected results also cover `test_kinshipMemoryEquivalence.R`'s grid, unusual inputs and sparse cases, so C3's
     repoint can reuse them.
+  - **Found S1134:** do not re-run `fetchOriginals.R` at `HEAD` (its default) after batch A's swap: it adds a
+    `nprcgenekeepr-<commit>/` folder whose `dataframe2string.R` and `comparePedigreeStructure.R` hold the clean-room
+    code, and `test_cleanroomProvenance.R` then fails C4 against them. The cache's `nprcgenekeepr-6652419a7/` already
+    holds B's, C's and D's files as they are today (`cmp`, S1134); a new fetch calls
+    `fetchOriginals(nprcCommit = <a commit before d074571d6>)` (the script itself always uses `HEAD`) or leaves those
+    two files out of the new folder.
   - **Stop.**
 - **Phase 7, implementation B (container):** an **estimate** of 1-2 sessions; it is the largest part. **Stop** after
   each.
