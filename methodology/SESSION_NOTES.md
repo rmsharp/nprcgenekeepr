@@ -99,40 +99,37 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1132 Did
-**Deliverable:** clean-room plan Phase 2, the container, export and import scripts, spec/common and Mark's toy dry run (IN PROGRESS; Mark's pick, option 1).
-**Ledger:** `CHANGELOG: pending`.
+**Deliverable: clean-room plan Phase 2 DONE** (Mark's pick, option 1, whole phase): container, bundle scripts, brief, dry run on Z.
+Claim `2308762f4`. Slice 1, name scan and export/import: RED `07827ae24`, GREEN `9e756eb9b`, REFACTOR `192ac28bc`. Slice 2, container:
+RED `d030d1964`, GREEN `8b1a03d88` `c25be44c6`, REFACTOR `6f0a2992b` `cf437c47b`. Slice 3, `spec/common` and Z `clampValues()`: RED
+`81fbeafd0`, GREEN `72a3f35ef` `04be7922c` `707245706`, REFACTOR `cebd0fd2f`. Approval, export, image `7335b3eb2`; dry run `733f12d40`
+`397ad9216` `689db9e3d`; plan, BACKLOG `c583342b9`. Learning 1097. No package code.
+**Mark's rulings (first try):** whole phase; C5 managed deny rules; C6 hashed names in the image; C7 delete the base image's name
+mentions (asked as 8 files, 12 needed, told after); Z approved; C8 cleaned transcript, original in `~/cleanroom-evidence/Z/`; screenshots.
+**Dry run (Mark):** self-check 5 PASS; WebSearch/WebFetch absent from the tool list; `/mcp` none; implementer RED `3c7e80a`, GREEN
+`5ddaf5c`, stop at GREEN; import 7 files; Mac re-check: acceptance 26, own 91, 0 failed; C4 raw 0, run 20 (`cleanroom/ledger/Z-dryrun.md`).
+**Handoff evaluation of S1131: 8/10.** Helped: next_steps named test_bundle.R first, the six files, the rocker tag to confirm, and that
+container files were unmeasured against the names (the base image hit). Missing: nothing it could know (Ubuntu 26.04, the login URL).
+Wrong: none of its own; the plan's settings path and in-image name list exposed what the wall hides (C5, C6).
+**Self: 8/10.** + rulings and 9 gates first try; both plan flaws found before RED; dry run end to end. - a commit said 14 deleted files
+(12; redone before push); a gate said 5 files where 6 needed two commits; inner `# nolint end` hit twice; dry-run steps too long.
+**Gotchas:** an inner `# nolint end` closes every range (use `# nolint next:`); `lint_dir("cleanroom")` lints the ignored originals
+(lint `git ls-files 'cleanroom/*.R'`); `delivered/Z`'s own test keeps one lint (`structure()`; the brief lints only out/R); login with
+`claude auth login` in the shell; image `nprc-cleanroom:test` for tests, `nprc-cleanroom` for Mark; volume `nprc-cleanroom-login` stays.
+Ratchet 12/12 at `c583342b9` (72% idle): the four timing gates S1131 saw fail at 0.0% idle pass. Tarball 3,490,055 B.
+**Next:** plan Phase 3, spec A: `tools/cleanroom/makeAcceptanceData.R` test-first, `cleanroom/spec/A/` (`dataframe2string()`,
+`.extractKinship2Structure()`), RED acceptance tests, `exportBatch.R A --check`, Mark's review and approval. Or pedkindraw Phase 5.
 
-### What Session 1131 Did
-**Deliverable: clean-room plan Phase 1 DONE** (Mark's pick, option 1): similarity check, originals fetch, calibration, Mark's C4.
-Claim `0d43c316b`; RED `fc0471d9c` (40 tests); GREEN `6652419a7`; REFACTOR `c21388997`; calibration, C4 `efad469b9`; plan, BACKLOG
-`7a149505c`. Learning 1096. No package code. `tools/cleanroom/`, `docs/research/cleanroom-similarity-calibration.md`, ignore lines.
-**Mark's rulings (all first try):** the four TDD gates (full scope); C4: a delivered file fails on any raw 15-token match (window 10)
-or a masked run over 40, against any file in the originals cache; a fail goes to Mark, who may clear listed trivia.
-**Found:** only 3 of 7 derived parts score above unrelated code (kinship pair: raw 0.066/0.085, runs 83/84; shrinkPedigree raw 0.003);
-the other 4 look unrelated at k 10, 15, 25, so a pass means "not copied as text" (plan 4.4 corrected). 14 negatives: raw 0 at every k,
-runs at most 30; against today's derived functions 98 pairs, 0 fail. Fingerprints: 75 + 10 names, `pedigree` dropped as a plain word.
-**Handoff evaluation of S1130: 8/10.** Helped: next_steps named every file, the five test cases, the 2003 `git show` path, the CRAN
-paths; key_files' ranges built the positive controls. Missing: the 2003 file holds other functions. Wrong: the plan's untested
-"positives should score high" (4 of 7 do not), so C4 rests on raw containment and the run.
-**Self: 8/10.** + gates and C4 first try; rule measured against the derived functions before recording; the 3-of-7 limit told before
-the options. - first calibration run let `dataframe2string()` be its own negative (caught, fixed before Mark saw it); a zsh glob broke a
-build chain (printed a meaningless 0); `runCalibration.R` is untested wiring (precedent: `tools/pedigreeComparison/run*.R`).
-**Gotchas:** `test_file()` loads helpers only from the test's folder; `getParseText()` needs the whole parse table; never edit a running
-Rscript; zsh `rm -f x_*` with no match stops an `&&` chain (use `bash -c`). kinship2 1.9.6.2 is in `src/contrib` (Archive 404).
-`fetchOriginals.R` (5 s) and `runCalibration.R` (162 s) rebuild the git-ignored cache and `calibration.tsv`.
-Ratchet 8/12 at `7a149505c`: 4 timing gates failed at 0.0% idle (another project's pytest); R/, tests/, tools/perf/ unchanged since 12/12.
-**Next:** plan Phase 2: `cleanroom/container/`, `exportBatch.R`/`importBatch.R` test-first (C4 via `compareCode()`, the fingerprint
-list), `cleanroom/spec/common/`, Mark's dry run on toy batch Z (Docker Desktop on; confirm `rocker/r-ver:4.6.2`). Or pedkindraw Phase 5.
-
-### Sessions 947-1130 (condensed S950 to S1131; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1131 (condensed S950 to S1132; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1131 (plan Phase 1: similarity check, originals fetch, calibration, Mark's C4; Learning 1096; hashes in `CHANGELOG.md`). **Gotchas kept:**
+`test_file()` loads helpers only from the test's folder; `getParseText()` needs the whole parse table; never edit a running Rscript.
 S1130 (clean-room rewrite plan, Mark's rulings C1-C3; Learning 1095; hashes in `CHANGELOG.md`). **Gotchas kept:** a function's range ends
 at its own `}` (roxygen sits between); `git grep -E` ignores `\b` (use `-P`); macOS `grep` has no `-P`.
 S1129 (license scoping, Mark's ruling L1 clean-room rewrite, keep MIT; Learning 1094; hashes in `CHANGELOG.md`). **Gotchas kept:** zsh expands
 a word starting with `=`; quote it. CRAN tarballs: `src/contrib/kinship2_1.9.6.2.tar.gz` and `Archive/kinship/kinship_1.1.3.tar.gz`.
 S1128 (plan Phase 4: pedkindraw API contract, rulings R10-R13; Learning 1093; hashes in `CHANGELOG.md`). **Gotchas kept:** zsh does not split
 an unquoted `$list` (run loops in `bash -c`); a `formals()` entry with no default is an empty symbol (test `deparse() == ""`).
-S1127 (CRAN check page for 3.0.0: 8 of 13 flavors on 3.0.0, all OK; Learning 1092; hashes in `CHANGELOG.md`). **Gotchas kept:** the package page
-answers 303 without `curl -L`; its Version and Published values sit in the next `<td>`; in zsh quote `--include='*.R'`.
+S1127 (CRAN check page: 8 of 13 flavors on 3.0.0, all OK; Learning 1092). **Gotchas kept:** `curl -L` (303); values sit in the next `<td>`.
 S1126 (plan Phase 3: input-style prototypes, Mark's ruling R7; Learning 1091; hashes in `CHANGELOG.md`). **Gotchas kept:** Pedixplorer renames
 `status`, `birth`, `affected` by default; its `fix_parents()` data-frame method errors (the vector form adds an all-NA `famid`; drop it);
 kinship2's `fixParents()` needs `pedigree(missid = "0")`.
@@ -146,11 +143,8 @@ S1122 (plan Phase 1 first session: function table, input checks, agreement; Lear
 need `R.home("library")` after the scratch library; `test_file()` sources `setup*.R` in a test's folder; BGmisc `ped2add()` is sparse by default and gives twice kinship.
 S1121 (plan for the kinship2-like package, `docs/planning/standalone-pedigree-package-plan.md`; Learning 1086; hashes in `CHANGELOG.md`). **Gotchas kept:**
 `BACKLOG.md`'s #138 cap cite is `R/modPedigree.R:454,466`, not `:453,465`; kinship2 is GPL and nprcgenekeepr MIT (plan section 1.3, Mark at Phase 4).
-S1120 (CRAN's check page re-read, unchanged; Windows binaries still 2.0.0; Learning 1085; hashes in `CHANGELOG.md`). **Gotchas kept:** compare the page's
-"Last updated" stamp first; the package page answers 303 to curl without `-L`; its binary rows lag separately from the check flavors.
-S1119 (CRAN's check page read for 3.0.0; the linux-arm64 OK left out the read fix's tests; Learning 1084; hashes in `CHANGELOG.md`). **Gotchas kept:**
-linux-arm64-checks keeps only flagged packages, so no folder means OK: find runs with `gh run list -R r-devel/linux-arm64-checks --created <dates>`;
-a passing check log prints no test counts.
+S1119-S1120 (CRAN's check page read and re-read; Learnings 1084-1085). **Gotchas kept:** compare the "Last updated" stamp first; binary rows
+lag the flavors; linux-arm64-checks keeps only flagged packages (`gh run list -R r-devel/linux-arm64-checks --created <dates>`).
 S1118 (the SR3 block pinning open `BACKLOG.md` titles retired, with the tutorial pin item; Learning 1083; hashes in `CHANGELOG.md`). **Gotchas kept:**
 SR3's other block (`test_docsAuditSixRulings.R:63`) still requires "the documentation audit is finished" in the papers item; offer retiring it when that item finishes.
 S1117 (the browser and Quarto tests skip when the tool is missing; Learning 1082; hashes in `CHANGELOG.md`). **Gotchas kept:** use `skip_outcome()`,
