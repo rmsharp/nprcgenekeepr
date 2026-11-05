@@ -99,32 +99,31 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1133 Did
-**Deliverable:** clean-room plan Phase 3, the specification of batch A (IN PROGRESS; Mark's pick, option 1).
-**Ledger:** `CHANGELOG: pending`.
+**Deliverable: clean-room plan Phase 3 DONE** (Mark's pick, option 1): batch A's specification, approved by Mark and exported.
+Claim `4575e3b44`. Slice 1, `tools/cleanroom/makeAcceptanceData.R`: RED `6ece7a878`, GREEN `dff922ee2`, REFACTOR `6a89bc9f1`.
+Slice 2, `cleanroom/spec/A/`: RED `7a7eb52ea`, GREEN `1279815db` `b7a199a21`, REFACTOR `ec341d22f`. Approval and export
+`ad765b1bc`; plan, BACKLOG `e88f30d5d`. Learning 1098. No package code.
+**Mark's rulings (first try):** C9 keep the one-column run-together line (`a123`); C10 keep base R's two empty-table sentences;
+full REFACTOR twice; approve and export. Bundle `3f4200f22de7...`, 14 files in `~/cleanroom-work/A`, `shasum -c` 14 OK.
+**Batch A:** 37 cases for `dataframe2string()`, 24 for `.extractKinship2Structure()`, made from committed `R/`; 63 acceptance blocks
+fail with no code and pass with today's code, on the Mac and in the container; export check raw 0, longest run 18 of 40.
+**Handoff evaluation of S1132: 8/10.** Helped: next_steps listed every Phase 3 piece in order; key_files named spec/Z as the model
+and the export functions; the lint gotchas held. Missing: that Mark's dry-run container would still hold `cleanroom-Z`. Wrong: none.
+**Self: 7/10.** + both rulings and 8 gates first try; edge cases probed before RED. - a scripted rename broke a RED test (found at
+GREEN); the RED commit said 10 Z blocks passed (2 failed); the slice-2 REFACTOR gate said the digest would change (it did not).
+**Gotchas:** `run.sh` names each container `cleanroom-<batch>`, so Z's two Docker tests fail while Mark's S1132 `cleanroom-Z` shell
+is open (`docker ps`; it has `--rm`); deliver a dotted function in a file without the dot (the loader and lintr skip dot files);
+`makeAcceptanceData.R` refuses while `R/` has uncommitted changes, so `test_spec.R`'s make-again block fails then; still open from
+S1132: whether the brief's done criterion lints `out/tests` too. Ratchet 12/12 at `e88f30d5d` with the
+Mac 13% idle, then 3% (Spotlight, another project's tests); tarball about 3.49 MB.
+**Next:** Phase 4 is Mark's: leave the `cleanroom-Z` shell, run `/Users/rmsharp/Development/nprcgenekeepr/cleanroom/container/run.sh A`,
+then `claude` (self-check first, the implementer to GREEN), `collect-evidence.sh` after. Then Phase 5 here: `importBatch.R A`, RED
+`test_cleanroomProvenance.R`, swap `R/dataframe2string.R:27-72` and `R/comparePedigreeStructure.R:56-83`. Or pedkindraw Phase 5.
 
-### What Session 1132 Did
-**Deliverable: clean-room plan Phase 2 DONE** (Mark's pick, option 1, whole phase): container, bundle scripts, brief, dry run on Z.
-Claim `2308762f4`. Slice 1, name scan and export/import: RED `07827ae24`, GREEN `9e756eb9b`, REFACTOR `192ac28bc`. Slice 2, container:
-RED `d030d1964`, GREEN `8b1a03d88` `c25be44c6`, REFACTOR `6f0a2992b` `cf437c47b`. Slice 3, `spec/common` and Z `clampValues()`: RED
-`81fbeafd0`, GREEN `72a3f35ef` `04be7922c` `707245706`, REFACTOR `cebd0fd2f`. Approval, export, image `7335b3eb2`; dry run `733f12d40`
-`397ad9216` `689db9e3d`; plan, BACKLOG `c583342b9`. Learning 1097. No package code.
-**Mark's rulings (first try):** whole phase; C5 managed deny rules; C6 hashed names in the image; C7 delete the base image's name
-mentions (asked as 8 files, 12 needed, told after); Z approved; C8 cleaned transcript, original in `~/cleanroom-evidence/Z/`; screenshots.
-**Dry run (Mark):** self-check 5 PASS; WebSearch/WebFetch absent from the tool list; `/mcp` none; implementer RED `3c7e80a`, GREEN
-`5ddaf5c`, stop at GREEN; import 7 files; Mac re-check: acceptance 26, own 91, 0 failed; C4 raw 0, run 20 (`cleanroom/ledger/Z-dryrun.md`).
-**Handoff evaluation of S1131: 8/10.** Helped: next_steps named test_bundle.R first, the six files, the rocker tag to confirm, and that
-container files were unmeasured against the names (the base image hit). Missing: nothing it could know (Ubuntu 26.04, the login URL).
-Wrong: none of its own; the plan's settings path and in-image name list exposed what the wall hides (C5, C6).
-**Self: 8/10.** + rulings and 9 gates first try; both plan flaws found before RED; dry run end to end. - a commit said 14 deleted files
-(12; redone before push); a gate said 5 files where 6 needed two commits; inner `# nolint end` hit twice; dry-run steps too long.
-**Gotchas:** an inner `# nolint end` closes every range (use `# nolint next:`); `lint_dir("cleanroom")` lints the ignored originals
-(lint `git ls-files 'cleanroom/*.R'`); `delivered/Z`'s own test keeps one lint (`structure()`; the brief lints only out/R); login with
-`claude auth login` in the shell; image `nprc-cleanroom:test` for tests, `nprc-cleanroom` for Mark; volume `nprc-cleanroom-login` stays.
-Ratchet 12/12 at `c583342b9` (72% idle): the four timing gates S1131 saw fail at 0.0% idle pass. Tarball 3,490,055 B.
-**Next:** plan Phase 3, spec A: `tools/cleanroom/makeAcceptanceData.R` test-first, `cleanroom/spec/A/` (`dataframe2string()`,
-`.extractKinship2Structure()`), RED acceptance tests, `exportBatch.R A --check`, Mark's review and approval. Or pedkindraw Phase 5.
-
-### Sessions 947-1131 (condensed S950 to S1132; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1132 (condensed S950 to S1133; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1132 (plan Phase 2: container, bundle scripts, brief, dry run on Z; Mark's C5-C8; Learning 1097; hashes in `CHANGELOG.md`).
+**Gotchas kept:** an inner `# nolint end` closes every range (use `# nolint next:`); lint `git ls-files 'cleanroom/*.R'`, not
+`lint_dir("cleanroom")`; log in with `claude auth login` in the shell; image `nprc-cleanroom:test` for tests, `nprc-cleanroom` for Mark.
 S1131 (plan Phase 1: similarity check, originals fetch, calibration, Mark's C4; Learning 1096; hashes in `CHANGELOG.md`). **Gotchas kept:**
 `test_file()` loads helpers only from the test's folder; `getParseText()` needs the whole parse table; never edit a running Rscript.
 S1130 (clean-room rewrite plan, Mark's rulings C1-C3; Learning 1095; hashes in `CHANGELOG.md`). **Gotchas kept:** a function's range ends
@@ -194,45 +193,31 @@ test on a missing package; `dplyr` stays in Suggests for `test_makeRelationsClas
 S1097 (CRAN plan Phase 3 DONE; D1 = A and the owner's other rulings; Learning 1063; hashes in `CHANGELOG.md`): the DOI, `cran/archive/`, two
 examples that run, `test_cranHygiene.R`, `helper-rbuildignore.R`. **Gotchas kept:** run `run_examples()` after a check or delete its
 `Rplots.pdf`; `manText()` holds a `\doi{}` twice; `test_perfHarness.R` still reads `.Rbuildignore` itself.
-S1096 (CRAN plan Phase 2 DONE by owner ruling on 520 s, one tarball also read 617 s; Learning 1062; hashes in `CHANGELOG.md`): R's
-`cleanEx()` swept memory before each of 216 examples, slowed by Matrix and ggplot2 loading with the package; both now load on first
-use. **Gotchas kept:** fetch win-builder's `examples_and_tests/` and compare CPU, not the total; upload twice before cutting;
-`load_all()` loads every Imports package, so `test_packageLoadLight.R`'s fresh-R block runs only from an install; R code reading a
-sparse Matrix names `Matrix::`; shell env vars go before `Rscript`.
-S1094-S1095 (CRAN plan Phase 2; Learnings 1060-1061; hashes in `CHANGELOG.md`): S1095, 652 to 564 s (the `getGeneticDiversityStats`
-example reads `qcPedGvReport`; `.getAncestorsOnPath()` looks an id up once; CRAN runs 79 test files that call all 236 exports);
-S1094, the S1092 cut measured at 652 s and `readWithFinalNewline()`'s newline one `writeBin()` byte. **Gotchas kept:** trace exports
-with `loadNamespace()`, `trace()`, then `library()`; `test_dir()`'s `real` misses time outside `test_that()`; a new test file runs on
-CRAN until `slowTestFiles.txt` names it; tell win-builder results apart by failing lines and test totals; keep the claim stub to two
-lines (this file sits near the Read tool's 25,000 tokens).
-S1091-S1093 (the CRAN 3.0.0 plan, its Phase 2 cut and its Phase 1; Learnings 1057-1059; hashes in `CHANGELOG.md`): S1093, every
-package read goes through `readWithFinalNewline()` (R's utils `readtablehead()`, `io.c:910`, misreads a quoted last value on
-linux-arm64; container `ngk-arm64-s1093` kept); S1092, a CRAN check skips the files `tests/testthat/slowTestFiles.txt` names; S1091,
-the plan (`docs/planning/cran-3.0.0-submission-plan.md`, decisions D1-D6). **Gotchas kept:** set the CRAN repo before an incoming
-check, time CRAN mode with `env_vars = c(NOT_CRAN = "false")` and read `00check.log`'s `Status:`; rank in the check's own layout; a
-same-named win-builder upload is refused until the queued one is processed; compare check counts from one command; Docker here runs
-linux/arm64.
-S1089-S1090 (Learnings 1055-1056; hashes in `CHANGELOG.md`): S1090, the red `test-coverage.yaml` run fixed in the tests
-(`rSourceAvailable()`, `tests/testthat/helper-rSource.R`); S1089, `BACKLOG.md` 234 to 208 lines and a #138 item. **Gotchas kept:**
-covr's layout: `R CMD INSTALL --no-docs --install-tests --library=<scratch> .`, then outside the repo `test_file(<f>, package =
-"nprcgenekeepr", load_package = "installed")`; #138's title says 1,500 nodes, the cap is 750 animals (`R/modPedigree.R:453,465`).
+S1096 (CRAN plan Phase 2 DONE by owner ruling on 520 s; Learning 1062; hashes in `CHANGELOG.md`): Matrix and ggplot2 load on
+first use, so R's `cleanEx()` no longer sweeps them before each example. **Gotchas kept:** fetch win-builder's `examples_and_tests/`
+and compare CPU, not the total; `load_all()` loads every Imports package, so `test_packageLoadLight.R`'s fresh-R block runs only from
+an install; R code reading a sparse Matrix names `Matrix::`; shell env vars go before `Rscript`.
+S1094-S1095 (CRAN plan Phase 2; Learnings 1060-1061; hashes in `CHANGELOG.md`): examples and tests 652 to 564 s on win-builder.
+**Gotchas kept:** trace exports with `loadNamespace()`, `trace()`, then `library()`; a new test file runs on CRAN until
+`slowTestFiles.txt` names it; tell win-builder results apart by failing lines and test totals.
+S1091-S1093 (the CRAN 3.0.0 plan, `docs/planning/cran-3.0.0-submission-plan.md`, and its Phases 1-2; Learnings 1057-1059; hashes in
+`CHANGELOG.md`): package reads go through `readWithFinalNewline()` (R's `readtablehead()` misreads a quoted last value on
+linux-arm64); a CRAN check skips the files `slowTestFiles.txt` names. **Gotchas kept:** time CRAN mode with `env_vars = c(NOT_CRAN =
+"false")` and read `00check.log`'s `Status:`; a same-named win-builder upload is refused until the queued one is processed.
+S1089-S1090 (Learnings 1055-1056; hashes in `CHANGELOG.md`): the red `test-coverage.yaml` run fixed in the tests
+(`rSourceAvailable()`, `tests/testthat/helper-rSource.R`); `BACKLOG.md` 234 to 208 lines and a #138 item. **Gotchas kept:** covr's
+layout: `R CMD INSTALL --no-docs --install-tests --library=<scratch> .`, then outside the repo `test_file(<f>, package =
+"nprcgenekeepr", load_package = "installed")`.
 S1088: `methodology/CHANGELOG.md` trimmed 201,025 to 32,331 B (`--force --cut 2026-10-27` after `SRF_RED` 1.0038) (Learning 1054). **Gotchas kept:** `SRF_RED` fires once the
 file regrows past 201,025 B, so read `--check` at Phase 0 and put `--force` in the picker; `--cut` and its date are two shell words.
-S1085-S1087 (evaluations 9/10, self 8/10; Learnings 1051-1053; hashes in `CHANGELOG.md`): S1087, the tutorial's "### Kinship of
-Identical Twins" (`vignettes/a2interactive.Rmd:608-643`) and `plotSnapshotTrends(ncol = 3L)` (`:1042-1064`), no guard for omitted
-exports; S1086, the Dates not built table says "Already in the history; not built again." for a date already built
-(`rebuiltSnapshotDates()`, `R/backfillColonySnapshots.R:286`); S1085, failed dates warn as kind `backfillFailedDates` and the pop-up
-says "N of M dates could not be built and are listed under Dates not built." (`R/modSnapshotTrends.R:411-422`). **Gotchas kept:**
-render the tutorial with `knit_root_dir` in `vignettes/`; no digits in inventoried prose; `buildTwice()`/`handBuiltServerArgs()` at
-`test_modSnapshotTrends.R:1048-1058`; a `DT::renderDT()` output in `testServer()` holds no rows; a picture of uncommitted code needs a
-scratch install; read `uptime` before a ratchet run.
-S1081-S1084 (evaluations 9/10, self 7-8/10; Learnings 1047-1050; hashes in `CHANGELOG.md`): S1084, `findOffspring()` reads
-`sire`/`dam` as text (`idsAsText()`, `R/findOffspring.R:37-38`); S1083, number and factor ids taken as text where five functions
-start (`R/toCharacter.R:33-63`) and `kinship(sparse = TRUE)` is the fast fill made sparse; S1082, the Realized Relatedness table
-lists only parent-offspring and sibling pairs (`varianceKindPairs()`; 13-18 s to 0.6 s); S1081, Mate Pair builds only male-female
-pairs, "All alive" by `isLivingAnimal()` (9.5 s to 0.1 s). **Gotchas kept:** a pre-fix swap under `load_all()` replaces both
-`asNamespace()` and `package:nprcgenekeepr`; test ids that are not row numbers; no `methods::`; a long-form subset keeps
-cell-position row names; an allocation-window test needs lopsided colonies; give `saveRDS()`/`Rprofmem()` absolute paths.
+S1085-S1087 (Learnings 1051-1053; hashes and file lines in `CHANGELOG.md`): the tutorial's twin-kinship section and
+`plotSnapshotTrends(ncol = 3L)`; Build Earlier Snapshots' messages for dates already built or failed. **Gotchas kept:** render the
+tutorial with `knit_root_dir` in `vignettes/`; a `DT::renderDT()` output in `testServer()` holds no rows; a picture of uncommitted
+code needs a scratch install.
+S1081-S1084 (Learnings 1047-1050; hashes and file lines in `CHANGELOG.md`): ids read as text where five functions start
+(`R/toCharacter.R`, `findOffspring()`); Realized Relatedness lists only parent-offspring and sibling pairs (13-18 s to 0.6 s); Mate Pair
+builds only male-female pairs (9.5 s to 0.1 s). **Gotchas kept:** a pre-fix swap under `load_all()` replaces both `asNamespace()` and
+`package:nprcgenekeepr`; a long-form subset keeps cell-position row names; give `saveRDS()`/`Rprofmem()` absolute paths.
 S1077-S1080 (Learnings 1043-1046; condensed S1096, hashes and file lines in `CHANGELOG.md`): Summary Statistics builds the
 relationship table inside each download (S1080); the `reportGV` gate times the middle of 5 runs (S1078); Rectilinear edge buttons stay
 above the over-limit message (S1077). **Gotchas kept:** the tie order is pinned only by `groupAddAssignReference()`
