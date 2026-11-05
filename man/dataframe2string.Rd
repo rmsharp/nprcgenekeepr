@@ -25,7 +25,8 @@ the data.frame provided to the function, with rows separated by newline
 characters.
 }
 \description{
-Adapted from print.data.frame
+Each column is formatted with \code{format.data.frame()} and every
+cell is centered in its column.
 }
 \examples{
 library(nprcgenekeepr)

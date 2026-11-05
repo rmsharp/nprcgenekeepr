@@ -3,7 +3,8 @@
 
 #' Convert a data frame to a character vector
 #'
-#' Adapted from print.data.frame
+#' Each column is formatted with \code{format.data.frame()} and every
+#' cell is centered in its column.
 #'
 #' @param object dataframe
 #' Rows are joined with newline characters, so the result is one string.
@@ -18,8 +19,6 @@
 #' the data.frame provided to the function, with rows separated by newline
 #' characters.
 #'
-#' @importFrom stringi stri_length
-#' @importFrom stringi stri_pad_both
 #' @export
 #' @examples
 #' library(nprcgenekeepr)

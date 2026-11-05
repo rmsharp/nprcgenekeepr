@@ -239,16 +239,13 @@ todaysCodeA <- function() {
     readLines(file.path(repoRoot, "R", file), warn = FALSE)
   }
   frameCode <- lines("dataframe2string.R")
+  # nolint next: object_usage_linter. similarity.R is sourced first.
+  frameNames <- definedFunctionNames(frameCode)
   list(
-    dataframe2string.R = c(
-      "stri_length <- stringi::stri_length",
-      "stri_pad_both <- stringi::stri_pad_both",
+    dataframe2string.R = unlist(lapply(frameNames, function(name) {
       # nolint next: object_usage_linter. similarity.R is sourced first.
-      unlist(lapply(definedFunctionNames(frameCode), function(name) {
-        # nolint next: object_usage_linter. similarity.R is sourced first.
-        extractFunctionCode(frameCode, name)
-      }))
-    ),
+      extractFunctionCode(frameCode, name)
+    })),
     # nolint next: object_usage_linter. similarity.R is sourced first.
     extractKinship2Structure.R = extractFunctionCode(
       lines("comparePedigreeStructure.R"), ".extractKinship2Structure"

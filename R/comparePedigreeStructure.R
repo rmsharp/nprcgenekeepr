@@ -18,11 +18,6 @@
 #' these fields are ever read. A real \code{kinship2::pedigree()} object
 #' satisfies this contract structurally, with no special-casing.
 #'
-#' The mate-pair derivation re-implements, verbatim, the unexported
-#' \code{spouselist} logic inside kinship2's own \code{align.pedigree()}
-#' (\code{any(findex > 0 & mindex > 0)}, deduplicated by
-#' \code{(findex, mindex)} pair) -- not invented logic.
-#'
 #' Also carries \code{individuals} -- the id set actually being compared,
 #' not just who is related to whom. This exists because a fully isolated
 #' individual (no parents, never anyone's mate or parent) contributes zero
