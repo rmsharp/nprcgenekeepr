@@ -231,16 +231,23 @@ setsA <- c(
 ## Today's code for batch A, read from R/ in this working tree: the lines of
 ## each delivered file, named as the brief names them. It is the reference
 ## that shows A's acceptance tests can pass; it never crosses the wall.
+## R/dataframe2string.R is read whole, every function it defines, so that a
+## helper beside dataframe2string() (the delivered .padCells(), swapped in at
+## plan Phase 5) is part of it.
 todaysCodeA <- function() {
   lines <- function(file) {
     readLines(file.path(repoRoot, "R", file), warn = FALSE)
   }
+  frameCode <- lines("dataframe2string.R")
   list(
     dataframe2string.R = c(
       "stri_length <- stringi::stri_length",
       "stri_pad_both <- stringi::stri_pad_both",
       # nolint next: object_usage_linter. similarity.R is sourced first.
-      extractFunctionCode(lines("dataframe2string.R"), "dataframe2string")
+      unlist(lapply(definedFunctionNames(frameCode), function(name) {
+        # nolint next: object_usage_linter. similarity.R is sourced first.
+        extractFunctionCode(frameCode, name)
+      }))
     ),
     # nolint next: object_usage_linter. similarity.R is sourced first.
     extractKinship2Structure.R = extractFunctionCode(
