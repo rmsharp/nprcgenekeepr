@@ -116,7 +116,8 @@ the call with exactly this message:
 8. `chrtype` is `"x"` and `sex` is `NULL` or not as long as `id`:
    `invalid sex vector`
 9. a row of `twinRelations` with the code `"MZ twin"` has an `id1` or `id2`
-   that matches no element of `id`, a missing one included: the text of
+   that matches no element of `id` (matched as `match()` matches, so a
+   missing one matches only a missing value in `id`): the text of
    `mzTwinIdsAbsentMessage` (see `mzTwinGroups()` below),
    `All twinRelations id1/id2 values must be present in id.`
 
