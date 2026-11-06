@@ -21,6 +21,9 @@ sourceCleanroomScript("similarity.R")
 sourceRepoScript("cleanroom", "container", "nameScan.R")
 sourceCleanroomScript("exportBatch.R")
 sourceCleanroomScript("makeAcceptanceData.R")
+## The digest helper the bundle supplies (plan section 4.2): a result too
+## large to store is stored as its digest.
+sourceRepoScript("cleanroom", "spec", "common", "helpers", "valuesDigest.R")
 
 ## A made-up function and its cases.
 scaleBy <- function(x, by = 2.0) x * by
@@ -204,6 +207,101 @@ test_that("makeAcceptanceData() refuses functions and cases named apart", {
                        cases = list(other = scaleCases)),
     "functions and cases are named differently", fixed = TRUE
   )
+})
+
+## ---- valuesDigest(), errorOf() and digestOf() (batch B, plan Phase 6) ----
+
+## The MD5 values below were computed outside R, in Python, from the values
+## packed little-endian: struct.pack("<4d", 0.5, 0, 0, 0.5) and
+## struct.pack("<3i", 1, 2, 3), and from no bytes at all.
+halfIdentity <- matrix(c(0.5, 0.0, 0.0, 0.5), 2L,
+                       dimnames = list(c("a", "b"), c("a", "b")))
+
+test_that("valuesDigest() gives the type, the attributes and an MD5", {
+  digest <- valuesDigest(halfIdentity)
+  expect_named(digest, c("type", "attributes", "md5"))
+  expect_identical(digest$type, "double")
+  expect_identical(digest$attributes, attributes(halfIdentity))
+  expect_identical(digest$md5, "b64ab5ae647882332ddaebfb1095b4e0")
+  expect_identical(valuesDigest(1L:3L)$md5, "2a1dd1e1e59d0a384c26951e316cd7e6")
+  expect_null(valuesDigest(1L:3L)$attributes)
+  expect_identical(valuesDigest(numeric(0L))$md5,
+                   "d41d8cd98f00b204e9800998ecf8427e")
+})
+
+test_that("valuesDigest() lists the attributes by name, in any order", {
+  x <- 1L:4L
+  attr(x, "zeta") <- "z"
+  dim(x) <- c(2L, 2L)
+  digest <- valuesDigest(x)
+  expect_named(digest$attributes, c("dim", "zeta"))
+  y <- matrix(1L:4L, 2L)
+  attr(y, "zeta") <- "z"
+  expect_identical(valuesDigest(y), digest)
+})
+
+test_that("equal values give equal digests and any change shows", {
+  same <- diag(2L) / 2L
+  dimnames(same) <- dimnames(halfIdentity)
+  expect_identical(valuesDigest(same), valuesDigest(halfIdentity))
+  changed <- halfIdentity
+  changed[2L, 1L] <- 0.25
+  expect_false(identical(valuesDigest(changed)$md5,
+                         valuesDigest(halfIdentity)$md5))
+  expect_false(identical(valuesDigest(c(1.0, NA))$md5,
+                         valuesDigest(c(1.0, NaN))$md5))
+  expect_false(identical(valuesDigest(1L:2L)$type,
+                         valuesDigest(c(1.0, 2.0))$type))
+  renamed <- halfIdentity
+  dimnames(renamed) <- list(c("x", "y"), c("x", "y"))
+  expect_identical(valuesDigest(renamed)$md5, valuesDigest(halfIdentity)$md5)
+  expect_false(identical(valuesDigest(renamed), valuesDigest(halfIdentity)))
+})
+
+test_that("valuesDigest() gives the same MD5 whatever its chunk length", {
+  x <- matrix(seq(0.0, 1.0, length.out = 35L), 5L)
+  expect_identical(valuesDigest(x, chunkLength = 3L), valuesDigest(x))
+  expect_identical(valuesDigest(x, chunkLength = 35L), valuesDigest(x))
+  expect_identical(valuesDigest(c(TRUE, NA, FALSE), chunkLength = 1L),
+                   valuesDigest(c(TRUE, NA, FALSE)))
+})
+
+test_that("valuesDigest() refuses text, lists, factors and sparse matrices", {
+  for (x in list(c("a", "b"), list(1.0), factor("a"),
+                 Matrix::Diagonal(2L))) {
+    expect_error(valuesDigest(x),
+                 "valuesDigest() takes numbers or logical values", fixed = TRUE)
+  }
+})
+
+test_that("errorOf() gives the message of the error a call stops with", {
+  stops <- function(x) stop(sprintf("bad %s", x), call. = FALSE)
+  expect_identical(errorOf(stops)("input"), "bad input")
+  results <- acceptanceResults(errorOf(stops), list(one = list("x")))
+  expect_identical(results, list(one = "bad x"))
+})
+
+test_that("a case of errorOf() whose call does not stop is refused", {
+  expect_error(
+    acceptanceResults(errorOf(scaleBy), list(quiet = list(1.0))),
+    "case quiet failed: the call gave no error", fixed = TRUE
+  )
+})
+
+test_that("a case of errorOf() whose call warns before it stops is refused", {
+  warnsThenStops <- function() {
+    warning("first", call. = FALSE)
+    stop("then", call. = FALSE)
+  }
+  expect_error(
+    acceptanceResults(errorOf(warnsThenStops), list(noisy = list())),
+    "case noisy gave a warning: first", fixed = TRUE
+  )
+})
+
+test_that("digestOf() gives the digest of the call's result", {
+  digest <- digestOf(scaleBy)(halfIdentity, by = 1.0)
+  expect_identical(digest, valuesDigest(halfIdentity))
 })
 
 ## ---- uncommittedCode() ----

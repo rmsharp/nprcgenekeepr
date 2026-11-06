@@ -61,13 +61,14 @@ referenceFunction <- function() {
 
 ## ---- spec/common ----
 
-test_that("spec/common holds the brief, its four companions and the loader", {
+test_that("spec/common holds the brief, its companions, loader and helper", {
   expect_identical(
     allFiles(commonDir),
     c(".lintr", "ALLOWED.md", "CLAUDE.md", "STYLE.md", "TDD.md",
-      "tests/testthat/helper-delivered.R")
+      "helpers/valuesDigest.R", "tests/testthat/helper-delivered.R")
   )
 })
+
 
 test_that("TDD.md holds CLAUDE.md's TDD contract word for word", {
   claude <- readLines(file.path(repoRoot, "CLAUDE.md"), warn = FALSE)
@@ -179,6 +180,25 @@ acceptance <- function(work) {
   ))
   acceptanceCounts(result$output)
 }
+
+test_that("the tests' loader sources helpers/, then the delivered code", {
+  work <- tempfile("work")
+  dir.create(file.path(work, "helpers"), recursive = TRUE)
+  dir.create(file.path(work, "out", "R"), recursive = TRUE)
+  dir.create(file.path(work, "tests", "testthat"), recursive = TRUE)
+  writeLines("helperValue <- 41L", file.path(work, "helpers", "supplied.R"))
+  writeLines("addOne <- function() helperValue + 1L",
+             file.path(work, "out", "R", "addOne.R"))
+  file.copy(file.path(commonDir, "tests", "testthat", "helper-delivered.R"),
+            file.path(work, "tests", "testthat"))
+  writeLines(
+    "test_that('the helper reaches the code', expect_identical(addOne(), 42L))",
+    file.path(work, "tests", "testthat", "test-addOne.R")
+  )
+  counts <- acceptance(work)
+  expect_identical(counts[["blocks"]], 1L)
+  expect_identical(counts[["failing"]], 0L)
+})
 
 test_that("Z's acceptance tests all fail when no code is delivered", {
   counts <- acceptance(batchWorkCopy("Z"))
