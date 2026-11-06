@@ -99,33 +99,33 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1135 Did
-**Deliverable:** clean-room plan Phase 6, the specification of batch B (IN PROGRESS; Mark's pick, option 1).
-**Ledger:** `CHANGELOG: pending`.
+**Deliverable: clean-room plan Phase 6 DONE** (Mark's pick, option 1): spec B (`kinship()`, `mzTwinGroups()`) approved and exported.
+Claim `acb97a8d9`; C11-C12 `a874cac35`; slice 1 RED `f4a56aa3f` GREEN `03ce3367c` REFACTOR `084827c95`; slice 2 RED `47747edff`
+GREEN `22b1967d2` `0bc9e0dc7` `815b7cb08` `2eb2494c3` REFACTOR `81a7deb49`; `a8d444978`; C13 `dd8fa9975` RED `ba9ebdd25` GREEN `5dad70154`;
+approval, export `b1cb405c0`. Learning 1100. **Mark's rulings (first try):** C11 malformed inputs get clear new errors; C12 two
+original messages kept; C13 `fatherId`/`motherId` (asked for at the review). All 9 TDD gates, full option.
+**Spec B:** sets `kinship` 171, `kinshipDigest` 4 (`valuesDigest()`), `kinshipError` 11 (`errorOf()`), `mzTwinGroups` 12; 208 blocks
+fail with no code, pass with today's code plus C11's checks (`referenceChecksB`), Mac and container (self-check 5 PASS); budget
+test 502 MB on the 6,090 colony; export raw 0, run 21 of 40; bundle `985c88ee...` in `~/cleanroom-work/B`, `shasum -c` 20 OK.
+**Verify:** `test_spec.R` 31 blocks 0 failed (6 Docker skipped; B's 2 run with `NPRC_RUN_DOCKER=true`); `test_acceptanceData.R` 30;
+`lint_package()` 0; 24 tracked cleanroom `.R` files 0 lints. No `R/` change, so no full read or `check()`.
+**Handoff evaluation of S1134: 8/10.** Helped: next steps in order; "run `docker ps`" (`cleanroom-A` still up, so only B's Docker
+blocks ran); the Phase 6 fetch note (the cache sufficed). Missing: `makeAcceptanceData.R` refuses errors and results over 1 MB,
+both of which spec B needs (the plan says so, the handoff did not). Wrong: none.
+**Self: 7/10.** + measured before each of 4 questions, every question and gate first try. - the spec kept dotted names behind a
+`nolint` line instead of asking (STYLE.md says camelCase): Mark's one correction; a probe used length-1 `NA` parents; check 9's
+wording fixed only while preparing the review.
+**Key files:** `cleanroom/spec/B/SPEC.md`, `tests/testthat/test-kinship.R`; `cleanroom/spec/common/helpers/` (`valuesDigest.R`,
+`sexCodes.R`); `tools/cleanroom/makeAcceptanceData.R` (`errorOf` :73, batch B builders); `tools/cleanroom/test_spec.R` (`referenceChecksB`
+:380); `cleanroom/ledger/B-approval.md`; plan Phase 6 "Done S1135" and "For Phase 8".
+**Gotchas:** C11 and C13 change `kinship()`'s interface at Phase 8 (help page; NEWS at Phase 15); `test_kinshipMemoryEquivalence.R`'s
+"unusual inputs" block will fail after the swap until repointed; `makeAcceptanceData.R B` copies the test's builders (drop them
+there at Phase 8); `cleanroom-A` was still up at close.
+**Next:** Phase 7 is Mark's: `cleanroom/container/run.sh B`, as for A. Then Phase 8 here (plan "For Phase 8" note). Or the roxygen2 decision.
 
-### What Session 1134 Did
-**Deliverable: clean-room plan Phase 5 DONE** (Mark's pick, option 1): batch A integrated; Phase 4 (Mark's container) recorded.
-Claim `1d13222ca`. Import `d074571d6` `b4613a435` `642f3d1f0` `59ba97609`; RED `8ff5c9b98`; GREEN `c450be3ab` `c01d0f9ec`;
-REFACTOR `26b7f609d`; plan, BACKLOG `e0c131ef6`. Learning 1099. `dataframe2string()` and `.extractKinship2Structure()` are the clean-room code.
-**Mark's rulings (first try):** Phase 4 finished (import now); cleared the one C4 stretch as trivial; no screenshots; all 3 TDD gates, full option.
-**Batch A:** container `cleanroom-A`, Z's image, self-check 5 PASS, implementer RED `1d4cd6b` GREEN `c09418f`, Mark stopped at GREEN.
-Mac re-check: acceptance 63 blocks, own tests 31, 0 failed; C4: `dataframe2string()` raw 0 run 23, its helper `.padCells()` raw 0
-run 14, `.extractKinship2Structure()` raw 0.075 run 24 (its last statement, spec-fixed names, only against the old copy; cleared).
-**Verify:** provenance test 11/11; four mutation probes caught; full read 18,866 expectations 0 failed 0 errors; `check()` 0/0/0;
-lint 0; ratchet 12/12 at `26b7f609d` (results `4f3503c3952d`); `test_spec.R` 20 blocks 0 failed (4 Docker skipped).
-**Handoff evaluation of S1133: 9/10.** Helped: next_steps' exact line ranges (`R/dataframe2string.R:27-72`, `:56-83`) and order;
-"run `docker ps` first" found `cleanroom-A` running; the uncommitted-`R/` and C8 notes. Missing: that the swap breaks `test_spec.R`'s
-`todaysCodeA()` (one function by name; a helper came back). Wrong: none.
-**Self: 8/10.** + C4 measured and located before RED, every gate and question first try, probes, full build-equivalent. - the
-REFACTOR message says 26 pages (25); a plan note named a nonexistent `--commit`; zsh `$others` split again; a stray-brace edit.
-**Key files:** `tests/testthat/test_cleanroomProvenance.R` (`swaps` :26, blocks :84 :106 :132); `R/dataframe2string.R:26,58`;
-`R/comparePedigreeStructure.R:51-79`; `cleanroom/ledger/A-implementation.md`, `A-cleared.tsv`, `A-import.sha256`; `tools/cleanroom/test_spec.R:237`.
-**Gotchas:** never re-run `fetchOriginals.R` at `HEAD` now (plan Phase 6 note); `document()` uses roxygen2 8.1.1, so restore
-the 25 pages, `NAMESPACE` layout and `DESCRIPTION` after it (BACKLOG item); the original transcript is in `~/cleanroom-evidence/A/`;
-a new batch adds rows to `swaps`; `cleanroom-A` was still up at close (`docker ps`; Mark's shell, `--rm`).
-**Next:** plan Phase 6, spec B (`kinship()`, `mzTwinGroups()`), the way S1133 did A: probe edge cases, `makeAcceptanceData.R`
-cases, `cleanroom/spec/B/`, RED acceptance tests, Mark's approval, export. Or the roxygen2 decision, or pedkindraw Phase 5.
-
-### Sessions 947-1133 (condensed S950 to S1134; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1134 (condensed S950 to S1135; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1134 (plan Phase 5: batch A integrated, Mark cleared one C4 stretch; Learning 1099; hashes in `CHANGELOG.md`). **Gotchas kept:** never re-run
+`fetchOriginals.R` at `HEAD`; `document()` uses roxygen2 8.1.1, so restore the 25 pages, `NAMESPACE` and `DESCRIPTION` after it.
 S1133 (plan Phase 3: batch A's specification, Mark's C9-C10; Learning 1098; hashes in `CHANGELOG.md`). **Gotchas kept:** deliver a
 dotted function in a file without the dot; `makeAcceptanceData.R` refuses while `R/` has uncommitted changes; an `.rds` records its R version.
 S1132 (plan Phase 2: container, bundle scripts, brief, dry run on Z; Mark's C5-C8; Learning 1097; hashes in `CHANGELOG.md`).
@@ -293,12 +293,9 @@ vignette moved to it; `df_print: paged` is accepted under it but draws nothing; 
 --run` overwrites the results file.
 S1033-S1034 (hashes in `CHANGELOG.md`; Learnings 999-1000): the ten red archive-proof scripts re-derived, none a loss, and the owner ruled "leave them"
 (`docs/audits/SHARD_VERIFY_REVERIFY_2026-10-22.md`). **Gotchas kept:** a pick on a decision item is the item, not the ruling; zsh: `printf -- '---\n'`, never `echo "==="`.
-S1032: methodology sync, 7 of 10 synced files updated from the methodology checkout `515b3a7e` (dashboard 2.23.0, trimmer 1.8.1 with this project's `SESSION_NOTES.md` patch re-applied,
-`quality_ratchet.py` 1.5.1, four docs); `SESSION_RUNNER.md`, `SAFEGUARDS.md` and `close_out_report.py` held back at the owner's word, because the script reads the `HANDOFFS.md`
-front-matter example box as the newest receipt and refuses (write-up and a tested 4-line fix, posted nowhere: `docs/audits/CLOSE_OUT_REPORT_EXAMPLE_BOX_2026-10-22.md`;
-`BACKLOG.md:215`). Patch `e90a9b997` (Learning 998). **Gotchas kept:** a held-back file is restored with `git checkout -- <file>` (a new one deleted)
-before the sync commit; the checklist's trimmer `--cut 1` dry run needs two or more trimmable records (a borrowed copy in a scratch worktree); zsh `path` is `PATH` and `$c:name`
-is a modifier; run background work directly, not in a nested `( ... ) &`; `.quality-gates-results.json` is gitignored (it sits in `methodology/`) and `--run` overwrites it.
+S1032: methodology sync, 7 of 10 files from checkout `515b3a7e` (trimmer patch re-applied, `e90a9b997`; Learning 998); `SESSION_RUNNER.md`,
+`SAFEGUARDS.md` and `close_out_report.py` held back at the owner's word (`docs/audits/CLOSE_OUT_REPORT_EXAMPLE_BOX_2026-10-22.md`, a BACKLOG item).
+**Gotchas kept:** restore a held-back file with `git checkout -- <file>` before the sync commit; the trimmer dry run needs two trimmable records.
 S1031: `methodology/HANDOFFS.md` trimmed from 207,726 B to 28,615 B, 41 of 44 receipts archived to `methodology/archive/HANDOFFS-through-2026-10-21.md` (owner pick, "Trim
 HANDOFFS.md"; the plain run was refused with `SRF_RED`, 1.0638, 178,760 B regrown in 8 days, and the owner took `--force`; housekeeping, no code).
 (Learning 997) **Gotchas kept:** the plain trim run is refused while the regrowth exceeds the last trim's drop; `--force` without `--write` is a
