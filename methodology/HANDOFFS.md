@@ -212,6 +212,13 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-10-30.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1135
+date: 2026-11-05
+status: pending
+active_task: Clean-room rewrite plan Phase 6, the specification of batch B, kinship() and mzTwinGroups() (docs/planning/cleanroom-rewrite-plan.md sections 4.2 and 5, Phases 6-8), strict TDD where code is written: probe edge cases of every chrtype, sparse and twinRelations path; tools/cleanroom/makeAcceptanceData.R cases for B; cleanroom/spec/B/; RED acceptance tests; Mark's question on error texts; a clean exportBatch.R B --check; Mark's review and approval, then export. No package code change. Do not re-run fetchOriginals.R at HEAD (plan Phase 6 note).
+```
+
+```handoff
 session: S1134
 date: 2026-11-05
 status: complete

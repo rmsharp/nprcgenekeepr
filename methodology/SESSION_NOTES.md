@@ -98,6 +98,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1135 Did
+**Deliverable:** clean-room plan Phase 6, the specification of batch B (IN PROGRESS; Mark's pick, option 1).
+**Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1134 Did
 **Deliverable: clean-room plan Phase 5 DONE** (Mark's pick, option 1): batch A integrated; Phase 4 (Mark's container) recorded.
 Claim `1d13222ca`. Import `d074571d6` `b4613a435` `642f3d1f0` `59ba97609`; RED `8ff5c9b98`; GREEN `c450be3ab` `c01d0f9ec`;
