@@ -98,6 +98,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1136 Did
+**Deliverable:** clean-room plan Phase 8, integration of batch B (IN PROGRESS; Mark's pick, option 1).
+**Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1135 Did
 **Deliverable: clean-room plan Phase 6 DONE** (Mark's pick, option 1): spec B (`kinship()`, `mzTwinGroups()`) approved and exported.
 Claim `acb97a8d9`; C11-C12 `a874cac35`; slice 1 RED `f4a56aa3f` GREEN `03ce3367c` REFACTOR `084827c95`; slice 2 RED `47747edff`

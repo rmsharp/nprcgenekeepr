@@ -212,6 +212,13 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-10-30.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1136
+date: 2026-11-06
+status: pending
+active_task: Clean-room rewrite plan Phase 8, integration of batch B (docs/planning/cleanroom-rewrite-plan.md section 5, Phase 8 and the Phase 6 "For Phase 8" note), strict TDD: record Mark's Phase 7 container session (~/cleanroom-work/B: self-check 5 PASS, implementer RED db3ef2f, GREEN 09cea71), import it with tools/cleanroom/importBatch.R B, add batch B to tests/testthat/test_cleanroomProvenance.R, swap all of R/kinship.R and R/mzTwinGroups.R (keep mzTwinIdsAbsentMessage), rewrite the two tests that call kinshipGeneral(), repoint test_kinshipMemoryEquivalence.R to the saved cases, delete kinshipReference(), update kinship()'s help page (C11 errors, C13 fatherId/motherId); the twelve gates unloosened.
+```
+
+```handoff
 session: S1135
 date: 2026-11-05
 status: complete
