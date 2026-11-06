@@ -195,6 +195,37 @@ acceptance <- function(work) {
   acceptanceCounts(result$output)
 }
 
+## Expects a batch's bundle to pass the export check (the similarity check
+## and the fingerprint scan) against the originals cache; skips without it.
+expectExportClean <- function(batch) {
+  skip_if_not(dir.exists(file.path(cleanroomDir, "originals")),
+              "no originals cache: run tools/cleanroom/fetchOriginals.R")
+  # nolint next: object_usage_linter. exportBatch.R is sourced first.
+  result <- checkBundle(
+    batch, cleanroomDir,
+    file.path(repoRoot, "tools", "cleanroom", "results", "fingerprints.txt")
+  )
+  expect_identical(nrow(result$problems), 0L,
+                   info = paste(result$problems$detail, collapse = "\n"))
+  expect_true(result$ok)
+}
+
+## Expects makeAcceptanceData.R to make a batch's data files again, into a
+## temporary folder, equal by value to those in its spec folder.
+expectMadeAgain <- function(batch, dataFiles, specFolder) {
+  specDir <- tempfile(paste0("spec", batch))
+  # nolint next: object_usage_linter. runScript() is in helper-cleanroom.R.
+  result <- runScript("makeAcceptanceData.R", c(batch, "--spec-dir", specDir))
+  expect_identical(result$status, 0L,
+                   info = paste(result$output, collapse = "\n"))
+  # nolint next: object_usage_linter. exportBatch.R is sourced first.
+  expect_identical(allFiles(specDir), sort(dataFiles, method = "radix"))
+  for (file in dataFiles) {
+    expect_identical(readRDS(file.path(specDir, file)),
+                     readRDS(file.path(specFolder, file)), info = file)
+  }
+}
+
 test_that("the tests' loader sources helpers/, then the delivered code", {
   work <- tempfile("work")
   dir.create(file.path(work, "helpers"), recursive = TRUE)
@@ -239,16 +270,7 @@ test_that("Z's saved results are the reference's results on its cases", {
 })
 
 test_that("batch Z passes the export check against the originals cache", {
-  originals <- file.path(cleanroomDir, "originals")
-  skip_if_not(dir.exists(originals),
-              "no originals cache: run tools/cleanroom/fetchOriginals.R")
-  result <- checkBundle(
-    "Z", cleanroomDir,
-    file.path(repoRoot, "tools", "cleanroom", "results", "fingerprints.txt")
-  )
-  expect_identical(nrow(result$problems), 0L,
-                   info = paste(result$problems$detail, collapse = "\n"))
-  expect_true(result$ok)
+  expectExportClean("Z")
 })
 
 ## ---- batch A: dataframe2string() and .extractKinship2Structure() ----
@@ -333,29 +355,11 @@ test_that("A's saved results are today's results on its cases", {
 })
 
 test_that("makeAcceptanceData.R A makes the same data again", {
-  specDir <- tempfile("specA")
-  # nolint next: object_usage_linter. runScript() is in helper-cleanroom.R.
-  result <- runScript("makeAcceptanceData.R", c("A", "--spec-dir", specDir))
-  expect_identical(result$status, 0L,
-                   info = paste(result$output, collapse = "\n"))
-  expect_identical(allFiles(specDir), sort(dataFilesA, method = "radix"))
-  for (file in dataFilesA) {
-    expect_identical(readRDS(file.path(specDir, file)),
-                     readRDS(file.path(batchDirA, file)), info = file)
-  }
+  expectMadeAgain("A", dataFilesA, batchDirA)
 })
 
 test_that("batch A passes the export check against the originals cache", {
-  originals <- file.path(cleanroomDir, "originals")
-  skip_if_not(dir.exists(originals),
-              "no originals cache: run tools/cleanroom/fetchOriginals.R")
-  result <- checkBundle(
-    "A", cleanroomDir,
-    file.path(repoRoot, "tools", "cleanroom", "results", "fingerprints.txt")
-  )
-  expect_identical(nrow(result$problems), 0L,
-                   info = paste(result$problems$detail, collapse = "\n"))
-  expect_true(result$ok)
+  expectExportClean("A")
 })
 
 ## ---- batch B: kinship() and mzTwinGroups() ----
@@ -467,29 +471,11 @@ test_that("B's saved results are today's results on its cases", {
 })
 
 test_that("makeAcceptanceData.R B makes the same data again", {
-  specDir <- tempfile("specB")
-  # nolint next: object_usage_linter. runScript() is in helper-cleanroom.R.
-  result <- runScript("makeAcceptanceData.R", c("B", "--spec-dir", specDir))
-  expect_identical(result$status, 0L,
-                   info = paste(result$output, collapse = "\n"))
-  expect_identical(allFiles(specDir), sort(dataFilesB, method = "radix"))
-  for (file in dataFilesB) {
-    expect_identical(readRDS(file.path(specDir, file)),
-                     readRDS(file.path(batchDirB, file)), info = file)
-  }
+  expectMadeAgain("B", dataFilesB, batchDirB)
 })
 
 test_that("batch B passes the export check against the originals cache", {
-  originals <- file.path(cleanroomDir, "originals")
-  skip_if_not(dir.exists(originals),
-              "no originals cache: run tools/cleanroom/fetchOriginals.R")
-  result <- checkBundle(
-    "B", cleanroomDir,
-    file.path(repoRoot, "tools", "cleanroom", "results", "fingerprints.txt")
-  )
-  expect_identical(nrow(result$problems), 0L,
-                   info = paste(result$problems$detail, collapse = "\n"))
-  expect_true(result$ok)
+  expectExportClean("B")
 })
 
 ## ---- the Docker block ----
@@ -516,12 +502,19 @@ inContainerFor <- function(batch, code, command) {
   )
 }
 
-test_that("Z's bundle passes all five self-check lines in the container", {
+## Expects all five self-check lines to read PASS in a container holding a
+## batch's bundle; skips unless the Docker tests are asked for.
+expectSelfCheck <- function(batch) {
+  # nolint next: object_usage_linter. dockerReady() is in helper-cleanroom.R.
   skip_if_not(dockerReady(), "NPRC_RUN_DOCKER=true and Docker running")
-  result <- inContainerFor("Z", list(), "/opt/cleanroom/selfcheck.sh")
+  result <- inContainerFor(batch, list(), "/opt/cleanroom/selfcheck.sh")
   expect_identical(result$status, 0L,
                    info = paste(result$output, collapse = "\n"))
   expect_identical(sum(grepl("^[1-5] PASS ", result$output)), 5L)
+}
+
+test_that("Z's bundle passes all five self-check lines in the container", {
+  expectSelfCheck("Z")
 })
 
 test_that("in the container Z's tests fail with no code, pass with it", {
@@ -535,11 +528,7 @@ test_that("in the container Z's tests fail with no code, pass with it", {
 })
 
 test_that("A's bundle passes all five self-check lines in the container", {
-  skip_if_not(dockerReady(), "NPRC_RUN_DOCKER=true and Docker running")
-  result <- inContainerFor("A", list(), "/opt/cleanroom/selfcheck.sh")
-  expect_identical(result$status, 0L,
-                   info = paste(result$output, collapse = "\n"))
-  expect_identical(sum(grepl("^[1-5] PASS ", result$output)), 5L)
+  expectSelfCheck("A")
 })
 
 test_that("in the container A's tests fail with no code, pass with today's", {
@@ -553,11 +542,7 @@ test_that("in the container A's tests fail with no code, pass with today's", {
 })
 
 test_that("B's bundle passes all five self-check lines in the container", {
-  skip_if_not(dockerReady(), "NPRC_RUN_DOCKER=true and Docker running")
-  result <- inContainerFor("B", list(), "/opt/cleanroom/selfcheck.sh")
-  expect_identical(result$status, 0L,
-                   info = paste(result$output, collapse = "\n"))
-  expect_identical(sum(grepl("^[1-5] PASS ", result$output)), 5L)
+  expectSelfCheck("B")
 })
 
 test_that("in the container B's tests fail with no code, pass with today's", {

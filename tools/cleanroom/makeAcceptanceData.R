@@ -377,6 +377,9 @@ seededPedigree <- function(n, seed) {
   })
 }
 
+## n unknown parents, as text.
+unknownIds <- function(n) rep(NA_character_, n)
+
 ## kinship()'s arguments for a pedigree with id, sire, dam and gen.
 pedArgs <- function(p, ...) list(p$id, p$sire, p$dam, p$gen, ...)
 
@@ -526,7 +529,7 @@ kinshipTestCasesB <- function() {
   sexUnknown <- replace(fam1$sex, 10L, "U")
   twins <- smallPedB(c("s", "d", "t1", "t2"), c(NA, NA, "s", "s"),
                      c(NA, NA, "d", "d"))
-  noParents <- c(NA_character_, NA_character_)
+  noParents <- unknownIds(2L)
   list(
     fam1 = pedArgs(fam1),
     `fam1, x` = pedArgs(fam1, chrtype = "x", sex = fam1$sex),
@@ -560,9 +563,9 @@ edgeCasesB <- function() {
   trioIds <- c("P", "Q", "K")
   trioSire <- c(NA, NA, "P")
   trioDam <- c(NA, NA, "Q")
-  none <- rep(NA_character_, 3L)
+  none <- unknownIds(3L)
   mfs <- list(c("M", "F", "S"), c(NA, NA, "M"), c(NA, NA, "F"), c(0L, 0L, 1L))
-  two <- c(NA_character_, NA_character_)
+  two <- unknownIds(2L)
   list(
     `MZ twins of unequal self-kinship` = pedArgs(
       inbred, twinRelations = twinPairs("Y", "Z")
@@ -665,7 +668,7 @@ kinshipDigestCasesB <- function() {
 ## The inputs today's kinship() stops on, with the messages Mark kept (C12).
 kinshipErrorCasesB <- function() {
   p <- seededPedigree(12L, 1L)
-  two <- c(NA_character_, NA_character_)
+  two <- unknownIds(2L)
   list(
     `checked: a duplicated id` = list(c(p$id[1L], p$id[-12L]), p$sire, p$dam,
                                       p$gen),
