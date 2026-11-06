@@ -1,6 +1,11 @@
 ## Copyright(c) 2017-2026 R. Mark Sharp
 ## This file is part of nprcgenekeepr
 
+# The message kinship() stops with when an MZ twin id is not in id.
+mzTwinIdsAbsentMessage <-
+  # nolint next: nonportable_path_linter. A message, not a path.
+  "All twinRelations id1/id2 values must be present in id."
+
 #' Group chained MZ twin declarations
 #'
 #' Union-find over the declared MZ twin pairs, as kinship2's own mzgrp: A-B
@@ -14,23 +19,26 @@
 #' @return An integer vector of length \code{n}: each position's group, named
 #'   by the smallest position in it.
 #' @noRd
+# Returns an integer vector of length n: for each position, the smallest
+# position of the group that chains of (first, second) pairs join it to.
 mzTwinGroups <- function(first, second, n) {
-  group <- seq_len(n)
-  repeat {
-    if (all(group[first] == group[second])) {
-      break
+  parent <- seq_len(n)
+  findRoot <- function(p) {
+    while (parent[[p]] != p) {
+      p <- parent[[p]]
     }
-    for (i in seq_along(first)) {
-      group[first[i]] <- group[second[i]] <- min(group[c(first[i], second[i])])
+    p
+  }
+  for (k in seq_along(first)) {
+    a <- findRoot(as.integer(first[[k]]))
+    b <- findRoot(as.integer(second[[k]]))
+    if (a != b) {
+      parent[[max(a, b)]] <- min(a, b)
     }
   }
-  group
+  # Every parent is at or below its position, so one pass upward resolves.
+  for (p in seq_len(n)) {
+    parent[[p]] <- parent[[parent[[p]]]]
+  }
+  parent
 }
-
-## The error for an MZ declaration naming an animal the ids do not hold:
-## kinship() and twinRelationsForSet() raise it (kinshipGeneral() keeps its
-## own copy of the text, word for word).
-# nolint start: nonportable_path_linter.
-mzTwinIdsAbsentMessage <-
-  "All twinRelations id1/id2 values must be present in id."
-# nolint end: nonportable_path_linter.
