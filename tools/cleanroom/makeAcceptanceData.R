@@ -737,9 +737,281 @@ batchB <- function() {
   )
 }
 
+## ---- batch C: shrinkPedigree() ----
+## The inputs: the fixtures of tests/testthat/test_shrinkPedigree.R, the help
+## page's example and the vignette's two calls, small and seeded pedigrees of
+## the package's data, and the edge cases measured in S1137
+## (docs/planning/cleanroom-rewrite-plan.md Phase 9). Each case is a list of
+## arguments. Every input passes Mark's ruling C15's checks, and no tie in them
+## is between ids that byte order and the locale order differently (C16), so
+## today's results are the results spec C requires.
+
+## A pedigree data frame of id, sire and dam, with any further columns.
+pedC <- function(id, sire, dam, ...) {
+  data.frame(id = id, sire = sire, dam = dam, ..., stringsAsFactors = FALSE)
+}
+
+## shrinkPedigree()'s arguments.
+shrinkArgs <- function(ped, genotyped, ...) {
+  list(ped = ped, genotyped = genotyped, ...)
+}
+
+## Two founders and their two offspring, and one offspring.
+familyC <- function() {
+  pedC(c("F1", "F2", "C1", "C2"), c(NA, NA, "F1", "F1"), c(NA, NA, "F2", "F2"))
+}
+trioC <- function() pedC(c("F1", "F2", "C1"), c(NA, NA, "F1"), c(NA, NA, "F2"))
+
+## The fixtures of test_shrinkPedigree.R that give a result.
+shrinkTestCasesC <- function() {
+  family <- familyC()
+  couple <- pedC(c("P3", "P4", "C4", "G3", "C4a"), c(NA, NA, "P3", NA, "C4"),
+                 c(NA, NA, "P4", NA, "G3"))
+  remarried <- pedC(c("P3", "P4", "P5", "C1", "C2"),
+                    c(NA, NA, NA, "P3", "P3"), c(NA, NA, NA, "P4", "P5"))
+  stray <- pedC(c("F1", "F2", "C1", "X"), c(NA, NA, "F1", NA),
+                c(NA, NA, "F2", NA))
+  priority <- pedC(c("G1", "G2", "M1", "L1", "L2", "L3", "G3"),
+                   c(NA, NA, "G1", "M1", "M1", "M1", NA),
+                   c(NA, NA, "G2", "G3", "G3", "G3", NA))
+  numberTie <- pedC(c("F1", "F2", "9", "10"), c(NA, NA, "F1", "F1"),
+                    c(NA, NA, "F2", "F2"))
+  cascade <- pedC(c("F1", "F2", "G", "M", "L"), c(NA, NA, NA, "F1", "M"),
+                  c(NA, NA, NA, "F2", "G"))
+  composite <- pedC(
+    c("P1", "P2", "P3", "P4", "P5", "P6", "C1", "C2", "C3", "C4", "C4a",
+      "G3", "M1", "L1", "L2", "L3"),
+    c(NA, NA, NA, NA, NA, NA, "P1", "P1", "P1", "P3", "C4", NA, "P1", "M1",
+      "M1", "M1"),
+    c(NA, NA, NA, NA, NA, NA, "P2", "P2", "P2", "P4", "P6", NA, "P2", "G3",
+      "G3", "G3")
+  )
+  list(
+    `an ungenotyped leaf` = shrinkArgs(family, c(TRUE, TRUE, FALSE, TRUE),
+                                       affected = c(NA, NA, TRUE, TRUE)),
+    `a founder couple with one child` = shrinkArgs(
+      couple, c(FALSE, FALSE, TRUE, TRUE, TRUE),
+      affected = c(NA, NA, TRUE, NA, TRUE)
+    ),
+    `a sire with two mates` = shrinkArgs(
+      remarried, c(FALSE, FALSE, FALSE, TRUE, TRUE),
+      affected = c(NA, NA, NA, TRUE, TRUE)
+    ),
+    `a childless founder, genotyped` = shrinkArgs(
+      stray, rep(TRUE, 4L), affected = c(NA, NA, TRUE, TRUE)
+    ),
+    `an uninformative offspring` = shrinkArgs(
+      family, rep(TRUE, 4L), affected = c(NA, NA, FALSE, TRUE)
+    ),
+    `an uninformative offspring, affected unknown` = shrinkArgs(
+      family, rep(TRUE, 4L), affected = c(NA, NA, NA, TRUE)
+    ),
+    `a parent not genotyped` = shrinkArgs(
+      trioC(), c(TRUE, FALSE, TRUE), affected = c(NA, NA, FALSE)
+    ),
+    `one known parent` = shrinkArgs(
+      pedC(c("F1", "C1"), c(NA, "F1"), c(NA, NA)), c(TRUE, TRUE),
+      affected = c(NA, FALSE)
+    ),
+    `the third trim's order` = shrinkArgs(
+      priority, c(TRUE, FALSE, TRUE, TRUE, TRUE, TRUE, FALSE),
+      affected = c(NA, NA, TRUE, NA, FALSE, TRUE, NA), maxBits = 1.0
+    ),
+    `a tie between 9 and 10` = shrinkArgs(
+      numberTie, c(TRUE, FALSE, TRUE, TRUE), affected = c(NA, NA, FALSE, FALSE),
+      maxBits = 1.0
+    ),
+    `no affected given` = shrinkArgs(family, rep(TRUE, 4L)),
+    `a cascade in the third trim` = shrinkArgs(
+      cascade, rep(TRUE, 5L), affected = c(NA, NA, NA, TRUE, TRUE),
+      maxBits = 0.0
+    ),
+    `every tier` = shrinkArgs(
+      composite,
+      c(TRUE, TRUE, FALSE, FALSE, TRUE, TRUE, TRUE, FALSE, TRUE, TRUE, TRUE,
+        FALSE, TRUE, TRUE, TRUE, TRUE),
+      affected = c(NA, NA, NA, NA, NA, NA, FALSE, NA, TRUE, TRUE, TRUE, NA,
+                   TRUE, NA, FALSE, TRUE),
+      maxBits = 1.0
+    )
+  )
+}
+
+## The help page's example, the vignette's two calls and the package's data.
+shrinkDataCasesC <- function() {
+  three <- c("id", "sire", "dam")
+  example <- nprcgenekeepr::examplePedigree
+  qc <- nprcgenekeepr::qcPed
+  rhesus <- nprcgenekeepr::rhesusPedigree
+  living <- is.na(qc$exit)
+  seeded <- function(n, share) withr::with_seed(1L, stats::runif(n) < share)
+  list(
+    `the help page's example` = shrinkArgs(example[, three],
+                                           rep(TRUE, nrow(example)),
+                                           maxBits = 16L),
+    `the vignette's qcPed, living animals genotyped` = shrinkArgs(
+      qc[, three], living
+    ),
+    `the vignette's qcPed, maxBits 8` = shrinkArgs(qc[, three], living,
+                                                   maxBits = 8L),
+    `qcPed, every column, a third genotyped` = shrinkArgs(
+      qc, seeded(nrow(qc), 0.3)
+    ),
+    `rhesusPedigree, a third genotyped, a tenth affected` = shrinkArgs(
+      rhesus[, three], seeded(nrow(rhesus), 0.3),
+      affected = withr::with_seed(2L, stats::runif(nrow(rhesus)) < 0.1)
+    ),
+    `smallPed, every column, all genotyped` = shrinkArgs(
+      nprcgenekeepr::smallPed, rep(TRUE, nrow(nprcgenekeepr::smallPed))
+    ),
+    `lacy1989Ped, all genotyped, maxBits 0` = shrinkArgs(
+      nprcgenekeepr::lacy1989Ped, rep(TRUE, 7L), maxBits = 0L
+    )
+  )
+}
+
+## Edge cases measured in S1137, each showing one rule of SPEC.md.
+shrinkEdgeCasesC <- function() {
+  family <- familyC()
+  trio <- trioC()
+  named <- family
+  rownames(named) <- c("w", "x", "y", "z")
+  chain <- pedC(c("S1", "D1", "S2", "D2", "C1", "C2", "G"),
+                c(NA, NA, NA, NA, "S2", "S1", "C2"),
+                c(NA, NA, NA, NA, "D2", "D1", "C1"))
+  textAffected <- pedC(c("F1", "F2", "C1", "C2"), c(NA, NA, "F1", "F1"),
+                       c(NA, NA, "F2", "F2"),
+                       affected = c(NA, NA, "TRUE", "FALSE"),
+                       sex = factor(c("M", "F", "M", "F")))
+  capitals <- pedC(c("F1", "F2", "B", "A"), c(NA, NA, "F1", "F1"),
+                   c(NA, NA, "F2", "F2"))
+  list(
+    `own sire` = shrinkArgs(pedC(c("F2", "C1"), c(NA, "C1"), c(NA, "F2")),
+                            c(TRUE, TRUE)),
+    `a cycle` = shrinkArgs(pedC(c("A", "B"), c("B", "A"), c(NA, NA)),
+                           c(FALSE, FALSE)),
+    `a cycle, genotyped` = shrinkArgs(
+      pedC(c("A", "B", "C"), c("B", "A", "A"), c(NA, NA, NA)),
+      rep(TRUE, 3L), maxBits = 0L
+    ),
+    `a removed sire still named by a child` = shrinkArgs(
+      pedC(c("S", "D", "C1", "C2"), c(NA, NA, "S", "S"), c(NA, NA, "D", NA)),
+      c(FALSE, FALSE, TRUE, TRUE), affected = c(NA, NA, TRUE, TRUE)
+    ),
+    `couples in a chain` = shrinkArgs(chain, c(rep(FALSE, 6L), TRUE),
+                                      affected = rep(TRUE, 7L)),
+    `two couples` = shrinkArgs(chain, c(rep(FALSE, 4L), rep(TRUE, 3L)),
+                               affected = rep(TRUE, 7L)),
+    `a couple whose one child is a genotyped leaf` = shrinkArgs(
+      pedC(c("S", "D", "C1"), c(NA, NA, "S"), c(NA, NA, "D")),
+      c(FALSE, FALSE, TRUE), affected = c(NA, NA, TRUE)
+    ),
+    `numeric ids` = shrinkArgs(
+      data.frame(id = c(100000.0, 2.0, 3.0), sire = c(NA, NA, 100000.0),
+                 dam = c(NA, NA, 2.0)),
+      c(TRUE, TRUE, FALSE), affected = c(NA, NA, NA)
+    ),
+    `factor ids` = shrinkArgs(
+      data.frame(id = factor(c("F1", "F2", "C1")),
+                 sire = factor(c(NA, NA, "F1")), dam = factor(c(NA, NA, "F2"))),
+      c(TRUE, TRUE, FALSE)
+    ),
+    `genotyped as 0 and 1` = shrinkArgs(trio, c(1.0, 0.0, 1.0)),
+    `genotyped as text` = shrinkArgs(trio, c("TRUE", "FALSE", "TRUE")),
+    `genotyped as a factor` = shrinkArgs(trio,
+                                         factor(c("TRUE", "FALSE", "TRUE"))),
+    `genotyped as a list` = shrinkArgs(trio, list(TRUE, FALSE, TRUE)),
+    `genotyped with names, read by position` = shrinkArgs(
+      family, c(C2 = TRUE, C1 = FALSE, F2 = TRUE, F1 = TRUE),
+      affected = c(NA, NA, TRUE, TRUE)
+    ),
+    `the affected column` = shrinkArgs(
+      cbind(trio, affected = c(NA, NA, TRUE)), rep(TRUE, 3L)
+    ),
+    `the affected argument over the column` = shrinkArgs(
+      cbind(trio, affected = c(NA, NA, TRUE)), rep(TRUE, 3L),
+      affected = rep(FALSE, 3L)
+    ),
+    `affected as other text` = shrinkArgs(trio, rep(TRUE, 3L),
+                                          affected = c("a", "b", "c")),
+    `affected as numbers` = shrinkArgs(trio, rep(TRUE, 3L),
+                                       affected = c(0.0, 0.0, 2.0)),
+    `an affected column of text, a factor column` = shrinkArgs(
+      textAffected, rep(TRUE, 4L)
+    ),
+    `maxBits Inf` = shrinkArgs(trio, rep(TRUE, 3L),
+                               affected = rep(TRUE, 3L), maxBits = Inf),
+    `maxBits -Inf` = shrinkArgs(trio, rep(TRUE, 3L),
+                                affected = rep(TRUE, 3L), maxBits = -Inf),
+    `maxBits 1.5` = shrinkArgs(family, c(TRUE, FALSE, TRUE, TRUE),
+                               affected = c(NA, NA, FALSE, FALSE),
+                               maxBits = 1.5),
+    `no rows` = shrinkArgs(trio[0L, ], logical(0L)),
+    `text row names` = shrinkArgs(named, c(TRUE, TRUE, FALSE, TRUE),
+                                  affected = c(NA, NA, TRUE, TRUE)),
+    `a tie between capitals` = shrinkArgs(capitals, c(TRUE, FALSE, TRUE, TRUE),
+                                          affected = c(NA, NA, FALSE, FALSE),
+                                          maxBits = 1.0)
+  )
+}
+
+## The cases of the shrinkPedigree set: every one gives a result, quietly.
+shrinkCasesC <- function() {
+  named <- function(prefix, cases) {
+    stats::setNames(cases, paste0(prefix, ": ", names(cases)))
+  }
+  c(
+    named("tests", shrinkTestCasesC()),
+    named("data", shrinkDataCasesC()),
+    named("edge", shrinkEdgeCasesC())
+  )
+}
+
+## The inputs today's shrinkPedigree() stops on with its own four messages,
+## which C15 keeps.
+shrinkErrorCasesC <- function() {
+  trio <- trioC()
+  list(
+    `checked: no sire or dam column` = shrinkArgs(data.frame(id = "A"), TRUE),
+    `checked: no id column` = shrinkArgs(data.frame(sire = NA, dam = NA), TRUE),
+    `checked: a matrix` = shrinkArgs(as.matrix(trio), rep(TRUE, 3L)),
+    `checked: no pedigree` = shrinkArgs(NULL, logical(0L)),
+    `checked: genotyped short` = shrinkArgs(trio, TRUE),
+    `checked: genotyped NULL` = shrinkArgs(trio, NULL),
+    `checked: genotyped missing` = shrinkArgs(trio, c(TRUE, NA, TRUE)),
+    `checked: genotyped as words` = shrinkArgs(trio, c("yes", "no", "yes")),
+    `checked: affected short` = shrinkArgs(trio, rep(TRUE, 3L),
+                                           affected = TRUE),
+    `checked: affected long` = shrinkArgs(trio, rep(TRUE, 3L),
+                                          affected = rep(TRUE, 4L)),
+    `order: no sire column before genotyped short` = shrinkArgs(
+      data.frame(id = "A", dam = NA), c(TRUE, TRUE)
+    ),
+    `order: genotyped short before missing` = shrinkArgs(trio, c(TRUE, NA)),
+    `order: genotyped missing before affected short` = shrinkArgs(
+      trio, c(TRUE, NA, TRUE), affected = TRUE
+    )
+  )
+}
+
+## Batch C: today's function and its two case sets.
+batchC <- function() {
+  ns <- asNamespace("nprcgenekeepr")
+  list(
+    functions = list(
+      shrinkPedigree = ns$shrinkPedigree,
+      shrinkPedigreeError = errorOf(ns$shrinkPedigree)
+    ),
+    cases = list(
+      shrinkPedigree = shrinkCasesC(),
+      shrinkPedigreeError = shrinkErrorCasesC()
+    )
+  )
+}
+
 ## Each batch's cases: a function returning list(functions, cases), both
 ## named by the case-set name.
-acceptanceCases <- list(A = batchA, B = batchB)
+acceptanceCases <- list(A = batchA, B = batchB, C = batchC)
 
 if (sys.nframe() == 0L) {
   # nolint next: undesirable_function_linter.
