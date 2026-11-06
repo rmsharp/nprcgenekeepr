@@ -8,6 +8,8 @@
 ## can pass and that its saved results are right. Batch A,
 ## dataframe2string() and .extractKinship2Structure() (plan Phase 3), takes
 ## today's code from R/ as its reference the same way.
+## Batch B, kinship() and mzTwinGroups() (plan Phase 6), takes today's code
+## plus Mark's ruling C11's input checks, which today's code lacks.
 ## The Docker block needs NPRC_RUN_DOCKER=true and Docker running.
 ## Run from the project root:
 ##   Rscript -e 'testthat::test_file("tools/cleanroom/test_spec.R")'
@@ -21,6 +23,8 @@ library(testthat) # nolint: undesirable_function_linter.
 sourceCleanroomScript("similarity.R")
 sourceRepoScript("cleanroom", "container", "nameScan.R")
 sourceCleanroomScript("exportBatch.R")
+sourceCleanroomScript("makeAcceptanceData.R")
+sourceRepoScript("cleanroom", "spec", "common", "helpers", "valuesDigest.R")
 
 repoRoot <- findRepoRoot()
 cleanroomDir <- file.path(repoRoot, "cleanroom")
@@ -65,10 +69,20 @@ test_that("spec/common holds the brief, its companions, loader and helper", {
   expect_identical(
     allFiles(commonDir),
     c(".lintr", "ALLOWED.md", "CLAUDE.md", "STYLE.md", "TDD.md",
-      "helpers/valuesDigest.R", "tests/testthat/helper-delivered.R")
+      "helpers/sexCodes.R", "helpers/valuesDigest.R",
+      "tests/testthat/helper-delivered.R")
   )
 })
 
+
+test_that("helpers/sexCodes.R defines the package's own sexCodes", {
+  supplied <- new.env()
+  sys.source(file.path(commonDir, "helpers", "sexCodes.R"), supplied)
+  package <- new.env()
+  sys.source(file.path(repoRoot, "R", "sexCodes.R"), package)
+  expect_identical(ls(supplied), "sexCodes")
+  expect_identical(supplied$sexCodes, package$sexCodes)
+})
 
 test_that("TDD.md holds CLAUDE.md's TDD contract word for word", {
   claude <- readLines(file.path(repoRoot, "CLAUDE.md"), warn = FALSE)
@@ -344,6 +358,140 @@ test_that("batch A passes the export check against the originals cache", {
   expect_true(result$ok)
 })
 
+## ---- batch B: kinship() and mzTwinGroups() ----
+
+batchDirB <- file.path(cleanroomDir, "spec", "B")
+
+## Batch B's case sets, each with the function it tests and how its saved
+## results were made from today's code: plainly, as an error message
+## (errorOf()) or as a digest (digestOf()), both in makeAcceptanceData.R.
+setsB <- data.frame(
+  set = c("kinship", "kinshipDigest", "kinshipError", "mzTwinGroups"),
+  fn = c("kinship", "kinship", "kinship", "mzTwinGroups"),
+  made = c("plain", "digest", "error", "plain")
+)
+
+## Mark's ruling C11 (plan section 2), checked before today's kinship() runs:
+## the reference that shows B's tests can pass, kept on this side of the wall.
+referenceChecksB <- c(
+  "kinshipToday <- kinship",
+  "kinship <- function(id, father.id, mother.id, pdepth, sparse = FALSE,",
+  "                    twinRelations = NULL, chrtype = \"autosome\",",
+  "                    sex = NULL) {",
+  "  if (!isTRUE(sparse) && !isFALSE(sparse)) {",
+  "    stop(\"sparse must be TRUE or FALSE\")",
+  "  }",
+  "  if (!length(id)) stop(\"id must hold at least one animal\")",
+  "  if (!is.atomic(pdepth)) {",
+  "    stop(\"pdepth must be a vector of generation numbers\")",
+  "  }",
+  "  n <- length(id)",
+  "  if (length(father.id) != n || length(mother.id) != n ||",
+  "        length(pdepth) != n) {",
+  "    stop(\"father.id, mother.id and pdepth must each be as long as id\")",
+  "  }",
+  "  if (anyNA(pdepth)) stop(\"pdepth must not be missing for any animal\")",
+  "  kinshipToday(id, father.id, mother.id, pdepth, sparse = sparse,",
+  "               twinRelations = twinRelations, chrtype = chrtype,",
+  "               sex = sex)",
+  "}"
+)
+
+## Today's code for batch B, read from R/ in this working tree: R/kinship.R
+## and R/mzTwinGroups.R whole, named as the brief names the delivered files.
+## With checks = TRUE, the C11 reference is added after kinship(). It never
+## crosses the wall.
+todaysCodeB <- function(checks = TRUE) {
+  lines <- function(file) {
+    readLines(file.path(repoRoot, "R", file), warn = FALSE)
+  }
+  list(
+    kinship.R = c(lines("kinship.R"), if (checks) referenceChecksB),
+    mzTwinGroups.R = lines("mzTwinGroups.R")
+  )
+}
+
+## The .rds files of batch B's case sets, under cases/ and expected/.
+dataFilesB <- c(
+  file.path("cases", paste0(setsB$set, ".rds")),
+  file.path("expected", paste0(setsB$set, ".rds"))
+)
+
+test_that("spec/B holds batch B's files", {
+  expect_identical(
+    allFiles(batchDirB),
+    sort(c(
+      "SPEC.md", "budget.md", dataFilesB,
+      "tests/testthat/test-kinship.R", "tests/testthat/test-mzTwinGroups.R"
+    ), method = "radix")
+  )
+})
+
+test_that("B's acceptance tests all fail when no code is delivered", {
+  counts <- acceptance(batchWorkCopy("B"))
+  expect_gt(counts[["blocks"]], 100L)
+  expect_identical(counts[["failing"]], counts[["blocks"]])
+})
+
+test_that("B's acceptance tests pass with today's code and C11's checks", {
+  counts <- acceptance(batchWorkCopy("B", todaysCodeB()))
+  expect_gt(counts[["blocks"]], 100L)
+  expect_identical(counts[["failing"]], 0L)
+})
+
+test_that("B's acceptance tests catch today's code without C11's checks", {
+  counts <- acceptance(batchWorkCopy("B", todaysCodeB(checks = FALSE)))
+  expect_gt(counts[["failing"]], 0L)
+  expect_lt(counts[["failing"]], 20L)
+})
+
+test_that("B's saved results are today's results on its cases", {
+  today <- new.env()
+  helpers <- file.path(commonDir, "helpers")
+  for (file in allFiles(helpers)) sys.source(file.path(helpers, file), today)
+  for (code in todaysCodeB(checks = FALSE)) eval(parse(text = code), today)
+  # nolint next: object_usage_linter. makeAcceptanceData.R is sourced first.
+  wrap <- list(plain = identity, digest = digestOf, error = errorOf)
+  for (i in seq_len(nrow(setsB))) {
+    set <- setsB$set[[i]]
+    cases <- readRDS(file.path(batchDirB, "cases", paste0(set, ".rds")))
+    expected <- readRDS(file.path(batchDirB, "expected", paste0(set, ".rds")))
+    expect_gte(length(cases), 4L)
+    expect_named(expected, names(cases))
+    fn <- wrap[[setsB$made[[i]]]](get(setsB$fn[[i]], envir = today))
+    for (name in names(cases)) {
+      expect_identical(do.call(fn, cases[[name]]), expected[[name]],
+                       info = paste(set, name))
+    }
+  }
+})
+
+test_that("makeAcceptanceData.R B makes the same data again", {
+  specDir <- tempfile("specB")
+  # nolint next: object_usage_linter. runScript() is in helper-cleanroom.R.
+  result <- runScript("makeAcceptanceData.R", c("B", "--spec-dir", specDir))
+  expect_identical(result$status, 0L,
+                   info = paste(result$output, collapse = "\n"))
+  expect_identical(allFiles(specDir), sort(dataFilesB, method = "radix"))
+  for (file in dataFilesB) {
+    expect_identical(readRDS(file.path(specDir, file)),
+                     readRDS(file.path(batchDirB, file)), info = file)
+  }
+})
+
+test_that("batch B passes the export check against the originals cache", {
+  originals <- file.path(cleanroomDir, "originals")
+  skip_if_not(dir.exists(originals),
+              "no originals cache: run tools/cleanroom/fetchOriginals.R")
+  result <- checkBundle(
+    "B", cleanroomDir,
+    file.path(repoRoot, "tools", "cleanroom", "results", "fingerprints.txt")
+  )
+  expect_identical(nrow(result$problems), 0L,
+                   info = paste(result$problems$detail, collapse = "\n"))
+  expect_true(result$ok)
+})
+
 ## ---- the Docker block ----
 
 ## Runs a command in a run.sh container holding a work copy of a batch, with
@@ -401,6 +549,24 @@ test_that("in the container A's tests fail with no code, pass with today's", {
   expect_gt(without[["blocks"]], 20L)
   expect_identical(without[["failing"]], without[["blocks"]])
   with <- acceptanceCounts(inContainerFor("A", todaysCodeA(), run)$output)
+  expect_identical(with[["failing"]], 0L)
+})
+
+test_that("B's bundle passes all five self-check lines in the container", {
+  skip_if_not(dockerReady(), "NPRC_RUN_DOCKER=true and Docker running")
+  result <- inContainerFor("B", list(), "/opt/cleanroom/selfcheck.sh")
+  expect_identical(result$status, 0L,
+                   info = paste(result$output, collapse = "\n"))
+  expect_identical(sum(grepl("^[1-5] PASS ", result$output)), 5L)
+})
+
+test_that("in the container B's tests fail with no code, pass with today's", {
+  skip_if_not(dockerReady(), "NPRC_RUN_DOCKER=true and Docker running")
+  run <- c("Rscript", "-e", acceptanceRun)
+  without <- acceptanceCounts(inContainerFor("B", list(), run)$output)
+  expect_gt(without[["blocks"]], 100L)
+  expect_identical(without[["failing"]], without[["blocks"]])
+  with <- acceptanceCounts(inContainerFor("B", todaysCodeB(), run)$output)
   expect_identical(with[["failing"]], 0L)
 })
 
