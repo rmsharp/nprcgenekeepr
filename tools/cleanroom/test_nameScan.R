@@ -9,7 +9,8 @@
 ## into words made of letters, digits and dots; every run of a word's dotted
 ## parts is a candidate. A name is compared by its word part: symbols are
 ## dropped and dots trimmed from its ends ("%*%.x" is "x").
-## The names below are made up; none is a real fingerprint name.
+## The names below are made up; none is a real fingerprint name, except in
+## the last two blocks, which read the real list.
 ## Run from the project root:
 ##   Rscript -e 'testthat::test_file("tools/cleanroom/test_nameScan.R")'
 
@@ -153,6 +154,38 @@ test_that("the container's hash file matches the fingerprint list", {
   for (core in cores) {
     expect_false(grepl(core, text, fixed = TRUE), info = core)
   }
+})
+
+## Mark's ruling C17 (docs/planning/cleanroom-rewrite-plan.md section 2):
+## bitSize is an element of shrinkPedigree()'s exported result, and of
+## kinship2's exported shrink function's, so it is public and leaves list A;
+## the internal names of the shrink parts stay.
+test_that("bitSize is off the fingerprint list; the other shrink names stay", {
+  lines <- readLines(file.path(
+    repoRoot, "tools", "cleanroom", "results", "fingerprints.txt"
+  ))
+  names <- lines[nzchar(lines) & !startsWith(lines, "#")]
+  expect_false("bitSize" %in% names)
+  for (name in c("excludeStrayMarryin", "excludeUnavailFounders",
+                 "findAvailAffected", "findAvailNonInform", "findUnavailable",
+                 "pedigree.shrink", "pedigree.trim", "plot.pedigree.shrink",
+                 "print.pedigree.shrink", ".bitSizeOf", ".isParentOf",
+                 ".strayMarryinIds")) {
+    expect_true(name %in% names, info = name)
+  }
+  hashes <- readNameHashes(
+    file.path(repoRoot, "cleanroom", "container", "name-hashes.txt")
+  )
+  expect_false(hashNames("bitSize") %in% hashes)
+  expect_match(grep("^# excluded:", lines, value = TRUE),
+               "result names: bitSize", fixed = TRUE)
+  headA <- grep("^# list A: ", lines)
+  headB <- grep("^# list B: ", lines)
+  inA <- lines[seq.int(headA + 1L, headB - 1L)]
+  expect_identical(
+    as.integer(sub("^# list A: ([0-9]+) .*$", "\\1", lines[[headA]])),
+    sum(nzchar(inA) & !startsWith(inA, "#"))
+  )
 })
 
 # nolint end

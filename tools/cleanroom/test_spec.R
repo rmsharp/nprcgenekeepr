@@ -10,6 +10,8 @@
 ## today's code from R/ as its reference the same way.
 ## Batch B, kinship() and mzTwinGroups() (plan Phase 6), takes today's code
 ## plus Mark's ruling C11's input checks, which today's code lacks.
+## Batch C, shrinkPedigree() (plan Phase 9), takes today's code plus Mark's
+## rulings C15 (input checks) and C16 (ties in byte order).
 ## The Docker block needs NPRC_RUN_DOCKER=true and Docker running.
 ## Run from the project root:
 ##   Rscript -e 'testthat::test_file("tools/cleanroom/test_spec.R")'
@@ -486,6 +488,161 @@ test_that("batch B passes the export check against the originals cache", {
   expectExportClean("B")
 })
 
+## ---- batch C: shrinkPedigree() ----
+
+batchDirC <- file.path(cleanroomDir, "spec", "C")
+
+## Batch C's case sets, each with the function it tests and how its saved
+## results were made from today's code (as for batch B).
+setsC <- data.frame(
+  set = c("shrinkPedigree", "shrinkPedigreeError"),
+  fn = c("shrinkPedigree", "shrinkPedigree"),
+  made = c("plain", "error")
+)
+
+## Mark's ruling C16 (plan section 2): a tie goes to the first id in byte
+## order. Today's line, and the line that replaces it in the reference.
+c16Today <- "chosen <- sort(candidates[best])[1L]"
+c16Rule <- "chosen <- sort(candidates[best], method = \"radix\")[1L]"
+
+## Mark's ruling C15: the input checks, in SPEC.md's order, before today's
+## shrinkPedigree() runs; today's own four checks are repeated in their
+## places. With the C16 line, the reference that shows C's tests can pass,
+## kept on this side of the wall.
+referenceChecksC <- c(
+  "shrinkPedigreeToday <- shrinkPedigree",
+  "shrinkPedigree <- function(ped, genotyped, affected = NULL,",
+  "                           maxBits = 16L) {",
+  "  absent <- setdiff(c(\"id\", \"sire\", \"dam\"), names(ped))",
+  "  if (length(absent)) stop(\"Pedigree is missing \", toString(absent))",
+  "  if (!is.data.frame(ped)) stop(\"ped must be a data frame\")",
+  "  n <- nrow(ped)",
+  "  if (length(genotyped) != n) {",
+  "    stop(\"genotyped must be the same length as nrow(ped) (\", n, \")\")",
+  "  }",
+  "  if (anyNA(as.logical(genotyped))) {",
+  "    stop(\"NA values not allowed in genotyped vector.\")",
+  "  }",
+  "  status <- affected",
+  "  if (is.null(status)) {",
+  "    status <- if (\"affected\" %in% names(ped)) ped$affected else",
+  "      rep(FALSE, n)",
+  "  }",
+  "  if (length(as.logical(status)) != n) {",
+  "    stop(\"affected must be the same length as nrow(ped) (\", n, \")\")",
+  "  }",
+  "  if (!is.numeric(maxBits) || length(maxBits) != 1L || is.na(maxBits)) {",
+  "    stop(\"maxBits must be one number\")",
+  "  }",
+  "  id <- as.character(ped$id)",
+  "  if (anyNA(id) || !all(nzchar(id))) {",
+  "    stop(\"No id may be missing or empty\")",
+  "  }",
+  "  if (anyDuplicated(id)) stop(\"No id may appear twice\")",
+  "  sires <- as.character(ped$sire)",
+  "  dams <- as.character(ped$dam)",
+  "  if (!all(c(sires, dams) %in% c(id, NA))) {",
+  "    stop(\"Every sire and dam must be NA or an id in ped\")",
+  "  }",
+  "  if (length(intersect(sires[!is.na(sires)], dams[!is.na(dams)]))) {",
+  "    stop(\"An animal cannot be both a sire and a dam\")",
+  "  }",
+  "  shrinkPedigreeToday(ped, genotyped, affected, maxBits)",
+  "}"
+)
+
+## Today's code for batch C: R/shrinkPedigree.R whole and R/isFounder.R's
+## isFounder(), which it calls, read from git at the last commit that changed
+## R/shrinkPedigree.R (R/isFounder.R last changed before it), so that they stay
+## the old code after the integration swaps the clean-room code into R/;
+## named as the brief names the delivered file. With changes = TRUE, the C16
+## line replaces today's and the C15 reference follows. It never crosses the
+## wall.
+batchCCodeCommit <- "ff8f3c941"
+todaysCodeC <- function(changes = TRUE) {
+  lines <- function(file) {
+    # nolint next: object_usage_linter. runCommand() is in helper-cleanroom.R.
+    shown <- runCommand("git", c(
+      "-C", repoRoot, "show", sprintf("%s:R/%s", batchCCodeCommit, file)
+    ))
+    stopifnot(shown$status == 0L)
+    shown$output
+  }
+  code <- c(
+    lines("shrinkPedigree.R"),
+    # nolint next: object_usage_linter. similarity.R is sourced first.
+    extractFunctionCode(lines("isFounder.R"), "isFounder")
+  )
+  if (changes) {
+    at <- which(trimws(code) == c16Today)
+    stopifnot(length(at) == 1L)
+    code[[at]] <- sub(c16Today, c16Rule, code[[at]], fixed = TRUE)
+    code <- c(code, referenceChecksC)
+  }
+  list(shrinkPedigree.R = code)
+}
+
+## The .rds files of batch C's case sets, under cases/ and expected/.
+dataFilesC <- c(
+  file.path("cases", paste0(setsC$set, ".rds")),
+  file.path("expected", paste0(setsC$set, ".rds"))
+)
+
+test_that("spec/C holds batch C's files", {
+  expect_identical(
+    allFiles(batchDirC),
+    sort(c(
+      "SPEC.md", "budget.md", dataFilesC,
+      "tests/testthat/test-shrinkPedigree.R"
+    ), method = "radix")
+  )
+})
+
+test_that("C's acceptance tests all fail when no code is delivered", {
+  counts <- acceptance(batchWorkCopy("C"))
+  expect_gt(counts[["blocks"]], 30L)
+  expect_identical(counts[["failing"]], counts[["blocks"]])
+})
+
+test_that("C's acceptance tests pass with today's code plus C15 and C16", {
+  counts <- acceptance(batchWorkCopy("C", todaysCodeC()))
+  expect_gt(counts[["blocks"]], 30L)
+  expect_identical(counts[["failing"]], 0L)
+})
+
+test_that("C's acceptance tests catch today's code without C15 and C16", {
+  counts <- acceptance(batchWorkCopy("C", todaysCodeC(changes = FALSE)))
+  expect_gt(counts[["failing"]], 0L)
+  expect_lt(counts[["failing"]], 20L)
+})
+
+test_that("C's saved results are today's results on its cases", {
+  today <- new.env()
+  for (code in todaysCodeC(changes = FALSE)) eval(parse(text = code), today)
+  # nolint next: object_usage_linter. makeAcceptanceData.R is sourced first.
+  wrap <- list(plain = identity, error = errorOf)
+  for (i in seq_len(nrow(setsC))) {
+    set <- setsC$set[[i]]
+    cases <- readRDS(file.path(batchDirC, "cases", paste0(set, ".rds")))
+    expected <- readRDS(file.path(batchDirC, "expected", paste0(set, ".rds")))
+    expect_gte(length(cases), 4L)
+    expect_named(expected, names(cases))
+    fn <- wrap[[setsC$made[[i]]]](get(setsC$fn[[i]], envir = today))
+    for (name in names(cases)) {
+      expect_identical(do.call(fn, cases[[name]]), expected[[name]],
+                       info = paste(set, name))
+    }
+  }
+})
+
+test_that("makeAcceptanceData.R C makes the same data again", {
+  expectMadeAgain("C", dataFilesC, batchDirC)
+})
+
+test_that("batch C passes the export check against the originals cache", {
+  expectExportClean("C")
+})
+
 ## ---- the Docker block ----
 
 ## Runs a command in a run.sh container holding a work copy of a batch, with
@@ -560,6 +717,20 @@ test_that("in the container B's tests fail with no code, pass with today's", {
   expect_gt(without[["blocks"]], 100L)
   expect_identical(without[["failing"]], without[["blocks"]])
   with <- acceptanceCounts(inContainerFor("B", todaysCodeB(), run)$output)
+  expect_identical(with[["failing"]], 0L)
+})
+
+test_that("C's bundle passes all five self-check lines in the container", {
+  expectSelfCheck("C")
+})
+
+test_that("in the container C's tests fail with no code, pass with today's", {
+  skip_if_not(dockerReady(), "NPRC_RUN_DOCKER=true and Docker running")
+  run <- c("Rscript", "-e", acceptanceRun)
+  without <- acceptanceCounts(inContainerFor("C", list(), run)$output)
+  expect_gt(without[["blocks"]], 30L)
+  expect_identical(without[["failing"]], without[["blocks"]])
+  with <- acceptanceCounts(inContainerFor("C", todaysCodeC(), run)$output)
   expect_identical(with[["failing"]], 0L)
 })
 
