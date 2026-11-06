@@ -72,14 +72,14 @@ acceptanceResults <- function(fn, cases) {
 ## stop is refused.
 errorOf <- function(fn) {
   function(...) {
-    message <- tryCatch({
+    text <- tryCatch({
       fn(...)
       NULL
     }, error = conditionMessage)
-    if (is.null(message)) {
+    if (is.null(text)) {
       stop("the call gave no error", call. = FALSE)
     }
-    message
+    text
   }
 }
 

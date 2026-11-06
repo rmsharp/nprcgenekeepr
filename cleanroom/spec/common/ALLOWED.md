@@ -20,4 +20,4 @@ Do not copy them into `out/R/`, and do not change them.
 
 | File | What it is | SHA-256 |
 |---|---|---|
-| `valuesDigest.R` | `valuesDigest(x)`: the type, the attributes and an MD5 of the values of a result too large to store whole; the acceptance tests compare such results by it | `78f2971163295053d57c0e02c3f5d0e053f47232dcde04ced8620b5ffc876380` |
+| `valuesDigest.R` | `valuesDigest(x)`: the type, the attributes and an MD5 of the values of a result too large to store whole; the acceptance tests compare such results by it | `bce6f40fbef386c69d97547100f0e5ddc7d470fee6ba8258a84a182c2b4aa9db` |

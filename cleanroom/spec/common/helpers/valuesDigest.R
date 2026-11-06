@@ -9,22 +9,22 @@ valuesDigest <- function(x, chunkLength = 1000000L) {
   if (is.object(x) || !typeof(x) %in% c("double", "integer", "logical")) {
     stop("valuesDigest() takes numbers or logical values", call. = FALSE)
   }
-  file <- tempfile(fileext = ".bin")
-  on.exit(unlink(file))
-  con <- file(file, "wb")
+  path <- tempfile(fileext = ".bin")
+  on.exit(unlink(path))
+  con <- file(path, "wb")
   starts <- if (length(x)) seq(1L, length(x), by = chunkLength) else integer()
   for (start in starts) {
     end <- min(start + chunkLength - 1L, length(x))
     writeBin(x[start:end], con, endian = "little")
   }
   close(con)
-  attributes <- attributes(x)
-  if (!is.null(attributes)) {
-    attributes <- attributes[order(names(attributes))]
+  kept <- attributes(x)
+  if (!is.null(kept)) {
+    kept <- kept[order(names(kept))]
   }
   list(
     type = typeof(x),
-    attributes = attributes,
-    md5 = unname(tools::md5sum(file))
+    attributes = kept,
+    md5 = unname(tools::md5sum(path))
   )
 }
