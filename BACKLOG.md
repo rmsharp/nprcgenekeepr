@@ -5,18 +5,22 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 ## Up Next
 
-- [ ] **Clean-room rewrite of nprcgenekeepr's GPL (>= 2)-derived code, keep MIT** (Mark's ruling L1, S1129; READY --
-      Phase 6, the specification of batch B, Effort M; 15 phases, each one session, an estimate) -- scoping DONE
-      S1129 (`docs/planning/nprcgenekeepr-license-scoping.md`); plan DONE S1130: `docs/planning/cleanroom-rewrite-plan.md`,
-      Mark's rulings C1-C10 in its section 2. Phases 1-3 DONE S1131-S1133 (the similarity check and C4, the container and
-      bundle scripts, batch A's specification). Phase 4 DONE 2026-11-05 (Mark's container session); Phase 5 DONE S1134:
-      `dataframe2string()` and `.extractKinship2Structure()` are now the clean-room code (`cleanroom/ledger/A-implementation.md`;
-      one stretch Mark cleared under C4, `A-cleared.tsv`; guard `tests/testthat/test_cleanroomProvenance.R`). The check
-      caught only 3 of today's 7 derived parts, so a pass means "not copied as text", not "independent". **Next:** Phase 6,
-      spec B (`kinship()`, `mzTwinGroups()`), the way Phase 3 did A; read the plan's Phase 6 note on re-fetching the
-      originals cache first. Batches: A done; B (`kinship()`, twins), C (`shrinkPedigree()`), D (the layout solver).
-      Until batch D lands, releases still carry the derived code under MIT (timing is Mark's).
-      That Claude's training saw the originals cannot be ruled out. Claude gives no legal opinion.
+- [ ] **Clean-room rewrite of nprcgenekeepr's GPL (>= 2)-derived code, keep MIT** (Mark's ruling L1, S1129; BLOCKED --
+      on Phase 7, Mark's container session for batch B; then Phase 8, integration B, READY for Claude, Effort M;
+      15 phases, each one session, an estimate) -- scoping DONE S1129 (`docs/planning/nprcgenekeepr-license-scoping.md`);
+      plan DONE S1130: `docs/planning/cleanroom-rewrite-plan.md`, Mark's rulings C1-C13 in its section 2. Phases 1-5
+      DONE S1131-S1134 and Mark's container session (batch A integrated: `dataframe2string()` and
+      `.extractKinship2Structure()` are the clean-room code, guard `tests/testthat/test_cleanroomProvenance.R`). Phase 6
+      DONE S1135: spec B (`kinship()`, `mzTwinGroups()`) approved and exported to `~/cleanroom-work/B` (bundle
+      `985c88ee...`, `cleanroom/ledger/B-approval.md`); C11 gives `kinship()`'s malformed inputs clear new errors and C13
+      renames its `father.id`/`mother.id` to `fatherId`/`motherId`, both user-visible at Phase 8 (help page; NEWS at
+      Phase 15). **Next:** Phase 7, Mark runs `cleanroom/container/run.sh B` the way he ran A (an estimate of 1-2
+      sessions); then Phase 8 here: import, `test_cleanroomProvenance.R` for B, swap all of `R/kinship.R` and
+      `R/mzTwinGroups.R`, repoint `test_kinshipMemoryEquivalence.R` to the saved cases (plan Phase 6 "For Phase 8"
+      note). Batches: A and B's spec done; C (`shrinkPedigree()`), D (the layout solver). The check caught only 3 of
+      today's 7 derived parts, so a pass means "not copied as text", not "independent". Until batch D lands, releases
+      still carry the derived code under MIT (timing is Mark's). That Claude's training saw the originals cannot be
+      ruled out. Claude gives no legal opinion.
 
 - [ ] **roxygen2 8.1.1 in the renv library re-lays out generated files** (found S1134; DECISION NEEDED -- adopt 8.1.1
       in a commit of its own, or keep 8.0.0's output; Effort S) -- `DESCRIPTION` records `Config/roxygen2/version: 8.0.0`,

@@ -13,7 +13,8 @@ Phase 2 DONE S1132 (the container, the bundle scripts, the implementer brief and
 Mark's rulings C5-C8); Phase 3 DONE S1133 (the specification of batch A, approved by Mark and exported, with his
 rulings C9-C10); Phase 4 DONE 2026-11-05 (Mark's container session on batch A); Phase 5 DONE S1134 (batch A
 integrated: `dataframe2string()` and `.extractKinship2Structure()` are the clean-room code, with one stretch Mark
-cleared under C4); Phases 6-15 not started. Mark's rulings C1-C3 (section 2) were made in S1130.
+cleared under C4); Phase 6 DONE S1135 (the specification of batch B, approved by Mark and exported, with his
+rulings C11-C13); Phases 7-15 not started. Mark's rulings C1-C3 (section 2) were made in S1130.
 
 ---
 
@@ -492,6 +493,25 @@ surfaces. Below are only what differs per batch.
     holds B's, C's and D's files as they are today (`cmp`, S1134); a new fetch calls
     `fetchOriginals(nprcCommit = <a commit before d074571d6>)` (the script itself always uses `HEAD`) or leaves those
     two files out of the new folder.
+  - **Done S1135:** claim `acb97a8d9`; C11-C12 `a874cac35`; slice 1, the tools (RED `f4a56aa3f`, GREEN `03ce3367c`,
+    REFACTOR `084827c95`); slice 2, `cleanroom/spec/B/` (RED `47747edff`, GREEN `22b1967d2` `0bc9e0dc7` `815b7cb08`
+    `2eb2494c3`, REFACTOR `81a7deb49`); check 9's wording `a8d444978`; C13 `dd8fa9975`, RED `ba9ebdd25`, GREEN
+    `5dad70154`; approval and export `b1cb405c0` (bundle `985c88ee...`, 20 files, `shasum -c` 20 OK). Sets: `kinship`
+    171 cases, `kinshipDigest` 4 (the example whole and trimmed, the gate's 6,090-animal colony), `kinshipError` 11,
+    `mzTwinGroups` 12; 208 acceptance blocks, all failing with no code and passing with today's code plus C11's checks,
+    on this Mac and in the container (self-check 5 PASS); export check raw 0, longest run 21 of 40. Departures:
+    `valuesDigest()` records the type, the attributes sorted by name and the values' MD5 (attributes cover the plan's
+    dimnames and class); errors and digests are saved through `errorOf()` and `digestOf()` in `makeAcceptanceData.R`,
+    whose generic part is unchanged; C11's ten inputs and their messages are written out in `test-kinship.R`, not saved
+    data, as they are not today's results; `spec/common/helpers/sexCodes.R` supplies the package's `sexCodes`, and the
+    tests' loader sources `helpers/` before `out/R/` (batch D's helpers arrive the same way); the memory budget is an
+    acceptance test (502 MB); the test file's grid, sparse and checked builders are copied into `makeAcceptanceData.R`.
+  - **For Phase 8 (derived from the files, not run):** the swap changes the exported argument names (C13), so
+    `kinship()`'s roxygen `@param` lines and `man/kinship.Rd` change, and `test_kinshipMemoryEquivalence.R`'s
+    "unusual inputs" block gets C11's messages instead of today's; its grid, sparse and checked cases are saved as
+    `grid: <name>`, `sparse: <name>` and `checked: <name>` in `cleanroom/spec/B/cases/kinship.rds` (the three example
+    cases in `kinshipDigest.rds`), so the repoint can read them and drop the builders. `R/mzTwinGroups.R` must keep
+    `mzTwinIdsAbsentMessage` (`R/kinshipForAnimals.R` uses it and `mzTwinGroups()`).
   - **Stop.**
 - **Phase 7, implementation B (container):** an **estimate** of 1-2 sessions; it is the largest part. **Stop** after
   each.
