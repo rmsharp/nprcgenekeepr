@@ -1,0 +1,64 @@
+commit 09cea71627e31319f3c134f0de75572b86eba7e7
+Author: Implementer <rmsharp@me.com>
+Date:   Fri Nov 6 06:44:00 2026 +0000
+
+    GREEN: kinship() and mzTwinGroups()
+    
+    Implements both functions from SPEC.md. All acceptance tests pass
+    (421 expectations, budget case peak 357.6 MB of 502 MB). Two of my own
+    RED tests had wrong expectations and were corrected: a pair list that
+    never joined its two groups, and a missing-id case where the mother was
+    also given as NA.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ out/R/kinship.R                        | 137 +++++++++++++++++++++++++++++++++
+ out/R/mzTwinGroups.R                   |  28 +++++++
+ out/tests/testthat/test-kinship.R      |   2 +-
+ out/tests/testthat/test-mzTwinGroups.R |   2 +-
+ 4 files changed, 167 insertions(+), 2 deletions(-)
+
+commit db3ef2fcb9a0f72cabcdfa8bf1df0323628788ee
+Author: Implementer <rmsharp@me.com>
+Date:   Fri Nov 6 06:40:23 2026 +0000
+
+    RED: own tests for kinship() and mzTwinGroups()
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ out/tests/testthat/helper-load.R       |   8 +++
+ out/tests/testthat/test-kinship.R      | 128 +++++++++++++++++++++++++++++++++
+ out/tests/testthat/test-mzTwinGroups.R |  45 ++++++++++++
+ 3 files changed, 181 insertions(+)
+
+commit 286d90b34231a93103a3ec05eae2b4ebe3a2d352
+Author: Implementer <rmsharp@me.com>
+Date:   Fri Nov 6 06:38:49 2026 +0000
+
+    Batch B bundle as received
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ .gitignore                         |   1 +
+ .lintr                             |  20 +++
+ ALLOWED.md                         |  24 +++
+ CLAUDE.md                          |  61 ++++++++
+ MANIFEST.sha256                    |  20 +++
+ SPEC.md                            | 292 +++++++++++++++++++++++++++++++++++++
+ STYLE.md                           |  17 +++
+ TDD.md                             |  80 ++++++++++
+ budget.md                          |  31 ++++
+ cases/kinship.rds                  | Bin 0 -> 16978 bytes
+ cases/kinshipDigest.rds            | Bin 0 -> 82411 bytes
+ cases/kinshipError.rds             | Bin 0 -> 623 bytes
+ cases/mzTwinGroups.rds             | Bin 0 -> 373 bytes
+ expected/kinship.rds               | Bin 0 -> 148707 bytes
+ expected/kinshipDigest.rds         | Bin 0 -> 71920 bytes
+ expected/kinshipError.rds          | Bin 0 -> 372 bytes
+ expected/mzTwinGroups.rds          | Bin 0 -> 334 bytes
+ helpers/sexCodes.R                 |   4 +
+ helpers/valuesDigest.R             |  30 ++++
+ tests/testthat/helper-delivered.R  |  14 ++
+ tests/testthat/test-kinship.R      | 176 ++++++++++++++++++++++
+ tests/testthat/test-mzTwinGroups.R |  35 +++++
+ 22 files changed, 805 insertions(+)
