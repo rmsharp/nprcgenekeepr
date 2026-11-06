@@ -20,4 +20,5 @@ Do not copy them into `out/R/`, and do not change them.
 
 | File | What it is | SHA-256 |
 |---|---|---|
+| `sexCodes.R` | `sexCodes`, the package's named sex codes (`male`, `female`, `hermaphrodite`, `unknown`); code that compares an animal's sex uses its elements, never the letters themselves | `5f67c38ba8b97e92fb12ae274b78d0b43931b56f40ca2eeaace2411203dddb3c` |
 | `valuesDigest.R` | `valuesDigest(x)`: the type, the attributes and an MD5 of the values of a result too large to store whole; the acceptance tests compare such results by it | `bce6f40fbef386c69d97547100f0e5ddc7d470fee6ba8258a84a182c2b4aa9db` |
