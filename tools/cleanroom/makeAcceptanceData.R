@@ -176,6 +176,11 @@ uncommittedCode <- function(repoRoot, paths = "R") {
   sort(substring(out, 4L), method = "radix")
 }
 
+## Cases named "<prefix>: <name>", so that a case set's groups read apart.
+prefixed <- function(prefix, cases) {
+  stats::setNames(cases, paste0(prefix, ": ", names(cases)))
+}
+
 ## ---- batch A: dataframe2string() and .extractKinship2Structure() ----
 ## The inputs: those today's tests and the help page's example use, the
 ## package's small pedigrees, and the edge cases measured in S1133
@@ -632,18 +637,15 @@ edgeCasesB <- function() {
 kinshipCasesB <- function() {
   grid <- gridCasesB()
   p <- seededPedigree(12L, 1L)
-  named <- function(prefix, cases) {
-    stats::setNames(cases, paste0(prefix, ": ", names(cases)))
-  }
   c(
-    named("grid", grid),
-    named("sparse", sparseCasesB(grid)),
-    named("checked", list(`a missing id` = pedArgs(
+    prefixed("grid", grid),
+    prefixed("sparse", sparseCasesB(grid)),
+    prefixed("checked", list(`a missing id` = pedArgs(
       list(id = replace(p$id, 2L, NA), sire = p$sire, dam = p$dam,
            gen = p$gen)
     ))),
-    named("kinship tests", kinshipTestCasesB()),
-    named("edge", edgeCasesB())
+    prefixed("kinship tests", kinshipTestCasesB()),
+    prefixed("edge", edgeCasesB())
   )
 }
 
@@ -957,13 +959,10 @@ shrinkEdgeCasesC <- function() {
 
 ## The cases of the shrinkPedigree set: every one gives a result, quietly.
 shrinkCasesC <- function() {
-  named <- function(prefix, cases) {
-    stats::setNames(cases, paste0(prefix, ": ", names(cases)))
-  }
   c(
-    named("tests", shrinkTestCasesC()),
-    named("data", shrinkDataCasesC()),
-    named("edge", shrinkEdgeCasesC())
+    prefixed("tests", shrinkTestCasesC()),
+    prefixed("data", shrinkDataCasesC()),
+    prefixed("edge", shrinkEdgeCasesC())
   )
 }
 

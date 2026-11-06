@@ -228,6 +228,66 @@ expectMadeAgain <- function(batch, dataFiles, specFolder) {
   }
 }
 
+## The .rds files of a batch's case sets (a data frame with a set column),
+## under cases/ and expected/.
+dataFilesOf <- function(sets) {
+  c(
+    file.path("cases", paste0(sets$set, ".rds")),
+    file.path("expected", paste0(sets$set, ".rds"))
+  )
+}
+
+## Expects a batch's acceptance tests, more than minBlocks blocks, all to fail
+## when no code is delivered.
+expectAllFail <- function(batch, minBlocks) {
+  counts <- acceptance(batchWorkCopy(batch))
+  expect_gt(counts[["blocks"]], minBlocks)
+  expect_identical(counts[["failing"]], counts[["blocks"]])
+}
+
+## Expects a batch's acceptance tests, more than minBlocks blocks, all to pass
+## with code (a named list of file lines) delivered.
+expectAllPass <- function(batch, code, minBlocks) {
+  counts <- acceptance(batchWorkCopy(batch, code))
+  expect_gt(counts[["blocks"]], minBlocks)
+  expect_identical(counts[["failing"]], 0L)
+}
+
+## Expects a batch's acceptance tests to catch code that lacks a ruling's
+## changes: some blocks fail, fewer than maxFailing.
+expectCaught <- function(batch, code, maxFailing = 20L) {
+  counts <- acceptance(batchWorkCopy(batch, code))
+  expect_gt(counts[["failing"]], 0L)
+  expect_lt(counts[["failing"]], maxFailing)
+}
+
+## Expects each case set's saved results to be code's results on its cases,
+## code (a named list of file lines) evaluated after the supplied helpers.
+## sets is a data frame of each set, the function it tests and how its
+## results were made: plain, digest or error, as makeAcceptanceData.R's
+## digestOf() and errorOf() make them.
+expectSavedResults <- function(specFolder, sets, code, minCases) {
+  today <- new.env()
+  helpers <- file.path(commonDir, "helpers")
+  # nolint next: object_usage_linter. exportBatch.R is sourced first.
+  for (file in allFiles(helpers)) sys.source(file.path(helpers, file), today)
+  for (lines in code) eval(parse(text = lines), today)
+  # nolint next: object_usage_linter. makeAcceptanceData.R is sourced first.
+  wrap <- list(plain = identity, digest = digestOf, error = errorOf)
+  for (i in seq_len(nrow(sets))) {
+    set <- sets$set[[i]]
+    cases <- readRDS(file.path(specFolder, "cases", paste0(set, ".rds")))
+    expected <- readRDS(file.path(specFolder, "expected", paste0(set, ".rds")))
+    expect_gte(length(cases), minCases)
+    expect_named(expected, names(cases))
+    fn <- wrap[[sets$made[[i]]]](get(sets$fn[[i]], envir = today))
+    for (name in names(cases)) {
+      expect_identical(do.call(fn, cases[[name]]), expected[[name]],
+                       info = paste(set, name))
+    }
+  }
+}
+
 test_that("the tests' loader sources helpers/, then the delivered code", {
   work <- tempfile("work")
   dir.create(file.path(work, "helpers"), recursive = TRUE)
@@ -248,15 +308,11 @@ test_that("the tests' loader sources helpers/, then the delivered code", {
 })
 
 test_that("Z's acceptance tests all fail when no code is delivered", {
-  counts <- acceptance(batchWorkCopy("Z"))
-  expect_gt(counts[["blocks"]], 4L)
-  expect_identical(counts[["failing"]], counts[["blocks"]])
+  expectAllFail("Z", 4L)
 })
 
 test_that("Z's acceptance tests pass with the reference clampValues()", {
-  counts <- acceptance(batchWorkCopy("Z", referenceCodeZ))
-  expect_gt(counts[["blocks"]], 4L)
-  expect_identical(counts[["failing"]], 0L)
+  expectAllPass("Z", referenceCodeZ, 4L)
 })
 
 test_that("Z's saved results are the reference's results on its cases", {
@@ -280,10 +336,11 @@ test_that("batch Z passes the export check against the originals cache", {
 batchDirA <- file.path(cleanroomDir, "spec", "A")
 
 ## Batch A's case sets, each named for its delivered file, with the function
-## it tests.
-setsA <- c(
-  dataframe2string = "dataframe2string",
-  extractKinship2Structure = ".extractKinship2Structure"
+## it tests; their results were made plainly.
+setsA <- data.frame(
+  set = c("dataframe2string", "extractKinship2Structure"),
+  fn = c("dataframe2string", ".extractKinship2Structure"),
+  made = "plain"
 )
 
 ## Today's code for batch A, read from R/ in this working tree: the lines of
@@ -311,11 +368,7 @@ todaysCodeA <- function() {
   )
 }
 
-## The .rds files of batch A's case sets, under cases/ and expected/.
-dataFilesA <- c(
-  file.path("cases", paste0(names(setsA), ".rds")),
-  file.path("expected", paste0(names(setsA), ".rds"))
-)
+dataFilesA <- dataFilesOf(setsA)
 
 test_that("spec/A holds batch A's files", {
   expect_identical(
@@ -329,31 +382,15 @@ test_that("spec/A holds batch A's files", {
 })
 
 test_that("A's acceptance tests all fail when no code is delivered", {
-  counts <- acceptance(batchWorkCopy("A"))
-  expect_gt(counts[["blocks"]], 20L)
-  expect_identical(counts[["failing"]], counts[["blocks"]])
+  expectAllFail("A", 20L)
 })
 
 test_that("A's acceptance tests pass with today's code", {
-  counts <- acceptance(batchWorkCopy("A", todaysCodeA()))
-  expect_gt(counts[["blocks"]], 20L)
-  expect_identical(counts[["failing"]], 0L)
+  expectAllPass("A", todaysCodeA(), 20L)
 })
 
 test_that("A's saved results are today's results on its cases", {
-  today <- new.env()
-  for (code in todaysCodeA()) eval(parse(text = code), today)
-  for (set in names(setsA)) {
-    cases <- readRDS(file.path(batchDirA, "cases", paste0(set, ".rds")))
-    expected <- readRDS(file.path(batchDirA, "expected", paste0(set, ".rds")))
-    expect_gte(length(cases), 10L)
-    expect_named(expected, names(cases))
-    fn <- get(setsA[[set]], envir = today)
-    for (name in names(cases)) {
-      expect_identical(do.call(fn, cases[[name]]), expected[[name]],
-                       info = paste(set, name))
-    }
-  }
+  expectSavedResults(batchDirA, setsA, todaysCodeA(), 10L)
 })
 
 test_that("makeAcceptanceData.R A makes the same data again", {
@@ -425,11 +462,7 @@ todaysCodeB <- function(checks = TRUE) {
   )
 }
 
-## The .rds files of batch B's case sets, under cases/ and expected/.
-dataFilesB <- c(
-  file.path("cases", paste0(setsB$set, ".rds")),
-  file.path("expected", paste0(setsB$set, ".rds"))
-)
+dataFilesB <- dataFilesOf(setsB)
 
 test_that("spec/B holds batch B's files", {
   expect_identical(
@@ -442,42 +475,19 @@ test_that("spec/B holds batch B's files", {
 })
 
 test_that("B's acceptance tests all fail when no code is delivered", {
-  counts <- acceptance(batchWorkCopy("B"))
-  expect_gt(counts[["blocks"]], 100L)
-  expect_identical(counts[["failing"]], counts[["blocks"]])
+  expectAllFail("B", 100L)
 })
 
 test_that("B's acceptance tests pass with today's code and C11's checks", {
-  counts <- acceptance(batchWorkCopy("B", todaysCodeB()))
-  expect_gt(counts[["blocks"]], 100L)
-  expect_identical(counts[["failing"]], 0L)
+  expectAllPass("B", todaysCodeB(), 100L)
 })
 
 test_that("B's acceptance tests catch today's code without C11's checks", {
-  counts <- acceptance(batchWorkCopy("B", todaysCodeB(checks = FALSE)))
-  expect_gt(counts[["failing"]], 0L)
-  expect_lt(counts[["failing"]], 20L)
+  expectCaught("B", todaysCodeB(checks = FALSE))
 })
 
 test_that("B's saved results are today's results on its cases", {
-  today <- new.env()
-  helpers <- file.path(commonDir, "helpers")
-  for (file in allFiles(helpers)) sys.source(file.path(helpers, file), today)
-  for (code in todaysCodeB(checks = FALSE)) eval(parse(text = code), today)
-  # nolint next: object_usage_linter. makeAcceptanceData.R is sourced first.
-  wrap <- list(plain = identity, digest = digestOf, error = errorOf)
-  for (i in seq_len(nrow(setsB))) {
-    set <- setsB$set[[i]]
-    cases <- readRDS(file.path(batchDirB, "cases", paste0(set, ".rds")))
-    expected <- readRDS(file.path(batchDirB, "expected", paste0(set, ".rds")))
-    expect_gte(length(cases), 4L)
-    expect_named(expected, names(cases))
-    fn <- wrap[[setsB$made[[i]]]](get(setsB$fn[[i]], envir = today))
-    for (name in names(cases)) {
-      expect_identical(do.call(fn, cases[[name]]), expected[[name]],
-                       info = paste(set, name))
-    }
-  }
+  expectSavedResults(batchDirB, setsB, todaysCodeB(checks = FALSE), 4L)
 })
 
 test_that("makeAcceptanceData.R B makes the same data again", {
@@ -582,11 +592,7 @@ todaysCodeC <- function(changes = TRUE) {
   list(shrinkPedigree.R = code)
 }
 
-## The .rds files of batch C's case sets, under cases/ and expected/.
-dataFilesC <- c(
-  file.path("cases", paste0(setsC$set, ".rds")),
-  file.path("expected", paste0(setsC$set, ".rds"))
-)
+dataFilesC <- dataFilesOf(setsC)
 
 test_that("spec/C holds batch C's files", {
   expect_identical(
@@ -599,40 +605,19 @@ test_that("spec/C holds batch C's files", {
 })
 
 test_that("C's acceptance tests all fail when no code is delivered", {
-  counts <- acceptance(batchWorkCopy("C"))
-  expect_gt(counts[["blocks"]], 30L)
-  expect_identical(counts[["failing"]], counts[["blocks"]])
+  expectAllFail("C", 30L)
 })
 
 test_that("C's acceptance tests pass with today's code plus C15 and C16", {
-  counts <- acceptance(batchWorkCopy("C", todaysCodeC()))
-  expect_gt(counts[["blocks"]], 30L)
-  expect_identical(counts[["failing"]], 0L)
+  expectAllPass("C", todaysCodeC(), 30L)
 })
 
 test_that("C's acceptance tests catch today's code without C15 and C16", {
-  counts <- acceptance(batchWorkCopy("C", todaysCodeC(changes = FALSE)))
-  expect_gt(counts[["failing"]], 0L)
-  expect_lt(counts[["failing"]], 20L)
+  expectCaught("C", todaysCodeC(changes = FALSE))
 })
 
 test_that("C's saved results are today's results on its cases", {
-  today <- new.env()
-  for (code in todaysCodeC(changes = FALSE)) eval(parse(text = code), today)
-  # nolint next: object_usage_linter. makeAcceptanceData.R is sourced first.
-  wrap <- list(plain = identity, error = errorOf)
-  for (i in seq_len(nrow(setsC))) {
-    set <- setsC$set[[i]]
-    cases <- readRDS(file.path(batchDirC, "cases", paste0(set, ".rds")))
-    expected <- readRDS(file.path(batchDirC, "expected", paste0(set, ".rds")))
-    expect_gte(length(cases), 4L)
-    expect_named(expected, names(cases))
-    fn <- wrap[[setsC$made[[i]]]](get(setsC$fn[[i]], envir = today))
-    for (name in names(cases)) {
-      expect_identical(do.call(fn, cases[[name]]), expected[[name]],
-                       info = paste(set, name))
-    }
-  }
+  expectSavedResults(batchDirC, setsC, todaysCodeC(changes = FALSE), 4L)
 })
 
 test_that("makeAcceptanceData.R C makes the same data again", {
@@ -678,18 +663,26 @@ expectSelfCheck <- function(batch) {
   expect_identical(sum(grepl("^[1-5] PASS ", result$output)), 5L)
 }
 
+## Expects a batch's acceptance tests, in the container, to number more than
+## minBlocks blocks and all fail with no code, and none to fail with code (a
+## named list of file lines); skips unless the Docker tests are asked for.
+expectInContainer <- function(batch, code, minBlocks) {
+  # nolint next: object_usage_linter. dockerReady() is in helper-cleanroom.R.
+  skip_if_not(dockerReady(), "NPRC_RUN_DOCKER=true and Docker running")
+  run <- c("Rscript", "-e", acceptanceRun)
+  without <- acceptanceCounts(inContainerFor(batch, list(), run)$output)
+  expect_gt(without[["blocks"]], minBlocks)
+  expect_identical(without[["failing"]], without[["blocks"]])
+  with <- acceptanceCounts(inContainerFor(batch, code, run)$output)
+  expect_identical(with[["failing"]], 0L)
+}
+
 test_that("Z's bundle passes all five self-check lines in the container", {
   expectSelfCheck("Z")
 })
 
 test_that("in the container Z's tests fail with no code, pass with it", {
-  skip_if_not(dockerReady(), "NPRC_RUN_DOCKER=true and Docker running")
-  run <- c("Rscript", "-e", acceptanceRun)
-  without <- acceptanceCounts(inContainerFor("Z", list(), run)$output)
-  expect_gt(without[["blocks"]], 4L)
-  expect_identical(without[["failing"]], without[["blocks"]])
-  with <- acceptanceCounts(inContainerFor("Z", referenceCodeZ, run)$output)
-  expect_identical(with[["failing"]], 0L)
+  expectInContainer("Z", referenceCodeZ, 4L)
 })
 
 test_that("A's bundle passes all five self-check lines in the container", {
@@ -697,13 +690,7 @@ test_that("A's bundle passes all five self-check lines in the container", {
 })
 
 test_that("in the container A's tests fail with no code, pass with today's", {
-  skip_if_not(dockerReady(), "NPRC_RUN_DOCKER=true and Docker running")
-  run <- c("Rscript", "-e", acceptanceRun)
-  without <- acceptanceCounts(inContainerFor("A", list(), run)$output)
-  expect_gt(without[["blocks"]], 20L)
-  expect_identical(without[["failing"]], without[["blocks"]])
-  with <- acceptanceCounts(inContainerFor("A", todaysCodeA(), run)$output)
-  expect_identical(with[["failing"]], 0L)
+  expectInContainer("A", todaysCodeA(), 20L)
 })
 
 test_that("B's bundle passes all five self-check lines in the container", {
@@ -711,13 +698,7 @@ test_that("B's bundle passes all five self-check lines in the container", {
 })
 
 test_that("in the container B's tests fail with no code, pass with today's", {
-  skip_if_not(dockerReady(), "NPRC_RUN_DOCKER=true and Docker running")
-  run <- c("Rscript", "-e", acceptanceRun)
-  without <- acceptanceCounts(inContainerFor("B", list(), run)$output)
-  expect_gt(without[["blocks"]], 100L)
-  expect_identical(without[["failing"]], without[["blocks"]])
-  with <- acceptanceCounts(inContainerFor("B", todaysCodeB(), run)$output)
-  expect_identical(with[["failing"]], 0L)
+  expectInContainer("B", todaysCodeB(), 100L)
 })
 
 test_that("C's bundle passes all five self-check lines in the container", {
@@ -725,13 +706,7 @@ test_that("C's bundle passes all five self-check lines in the container", {
 })
 
 test_that("in the container C's tests fail with no code, pass with today's", {
-  skip_if_not(dockerReady(), "NPRC_RUN_DOCKER=true and Docker running")
-  run <- c("Rscript", "-e", acceptanceRun)
-  without <- acceptanceCounts(inContainerFor("C", list(), run)$output)
-  expect_gt(without[["blocks"]], 30L)
-  expect_identical(without[["failing"]], without[["blocks"]])
-  with <- acceptanceCounts(inContainerFor("C", todaysCodeC(), run)$output)
-  expect_identical(with[["failing"]], 0L)
+  expectInContainer("C", todaysCodeC(), 30L)
 })
 
 # nolint end
