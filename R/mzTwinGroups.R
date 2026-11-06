@@ -8,8 +8,8 @@ mzTwinIdsAbsentMessage <-
 
 #' Group chained MZ twin declarations
 #'
-#' Union-find over the declared MZ twin pairs, as kinship2's own mzgrp: A-B
-#' and B-C make A, B and C one group. \code{kinship()} corrects each group's
+#' Groups the animals of chained MZ twin declarations: A-B and B-C make A, B
+#' and C one group. \code{kinship()} corrects each group's
 #' kinship (R/kinship.R), and \code{twinRelationsForSet()} declares the
 #' members of each group that a trimmed pedigree holds (R/kinshipForAnimals.R).
 #'
