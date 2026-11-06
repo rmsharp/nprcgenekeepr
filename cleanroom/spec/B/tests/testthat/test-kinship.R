@@ -46,9 +46,9 @@ stopping <- readSet("kinshipError")
 
 test_that("the arguments and their defaults are as SPEC.md states", {
   arguments <- formals(kinship)
-  expect_named(arguments, c("id", "father.id", "mother.id", "pdepth",
+  expect_named(arguments, c("id", "fatherId", "motherId", "pdepth",
                             "sparse", "twinRelations", "chrtype", "sex"))
-  for (name in c("id", "father.id", "mother.id", "pdepth")) {
+  for (name in c("id", "fatherId", "motherId", "pdepth")) {
     expect_identical(deparse(arguments[[name]]), "", info = name)
   }
   expect_false(arguments$sparse)
@@ -130,7 +130,7 @@ test_that("check 4: parents or generations of another length stop", {
     `one generation long` = list(id, sire, dam, c(gen, 0L)),
     `one sire short` = list(id, sire[-1L], dam, gen),
     `one dam short` = list(id, sire, dam[-1L], gen)
-  ), "father.id, mother.id and pdepth must each be as long as id")
+  ), "fatherId, motherId and pdepth must each be as long as id")
 })
 
 test_that("check 5: a missing generation stops", {
@@ -152,7 +152,7 @@ test_that("the input checks come first, in SPEC.md's order", {
   expectStops(list(
     `one sire short, a missing generation` = list(id, sire[-1L], dam,
                                                   replace(gen, 3L, NA))
-  ), "father.id, mother.id and pdepth must each be as long as id")
+  ), "fatherId, motherId and pdepth must each be as long as id")
   expectStops(list(
     `a missing generation, a repeated id` = list(
       replace(id, 2L, id[[1L]]), sire, dam, replace(gen, 3L, NA)
