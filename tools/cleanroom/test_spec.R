@@ -379,7 +379,7 @@ setsB <- data.frame(
 ## the reference that shows B's tests can pass, kept on this side of the wall.
 referenceChecksB <- c(
   "kinshipToday <- kinship",
-  "kinship <- function(id, father.id, mother.id, pdepth, sparse = FALSE,",
+  "kinship <- function(id, fatherId, motherId, pdepth, sparse = FALSE,",
   "                    twinRelations = NULL, chrtype = \"autosome\",",
   "                    sex = NULL) {",
   "  if (!isTRUE(sparse) && !isFALSE(sparse)) {",
@@ -390,12 +390,12 @@ referenceChecksB <- c(
   "    stop(\"pdepth must be a vector of generation numbers\")",
   "  }",
   "  n <- length(id)",
-  "  if (length(father.id) != n || length(mother.id) != n ||",
+  "  if (length(fatherId) != n || length(motherId) != n ||",
   "        length(pdepth) != n) {",
-  "    stop(\"father.id, mother.id and pdepth must each be as long as id\")",
+  "    stop(\"fatherId, motherId and pdepth must each be as long as id\")",
   "  }",
   "  if (anyNA(pdepth)) stop(\"pdepth must not be missing for any animal\")",
-  "  kinshipToday(id, father.id, mother.id, pdepth, sparse = sparse,",
+  "  kinshipToday(id, fatherId, motherId, pdepth, sparse = sparse,",
   "               twinRelations = twinRelations, chrtype = chrtype,",
   "               sex = sex)",
   "}"

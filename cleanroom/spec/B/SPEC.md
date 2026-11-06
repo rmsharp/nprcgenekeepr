@@ -49,13 +49,11 @@ rules, including what happens with unusual input, are those of the section
 
 ### Signature
 
-`kinship(id, father.id, mother.id, pdepth, sparse = FALSE,
+`kinship(id, fatherId, motherId, pdepth, sparse = FALSE,
 twinRelations = NULL, chrtype = "autosome", sex = NULL)`, with exactly these
 eight arguments in this order: the first four have no default, `sparse`
 defaults to `FALSE`, `twinRelations` to `NULL`, `chrtype` to `"autosome"`
-and `sex` to `NULL`. It goes in `out/R/kinship.R`. Two argument names hold
-a dot and are fixed: put `# nolint: object_name_linter.` on the line that
-names them, so that `lintr` accepts them.
+and `sex` to `NULL`. It goes in `out/R/kinship.R`.
 
 ### Input
 
@@ -63,12 +61,12 @@ Let `n` be the number of animals, `length(id)`.
 
 - `id`: the animals, a vector of length `n`: text, numbers or a factor. It
   may carry names, and a value may be missing (`NA`).
-- `father.id`, `mother.id`: vectors of length `n`. For animal `i`, its
-  father is the animal of `id` that `father.id[i]` matches, matched as
-  base R's `match(father.id, id)` matches (a factor by its labels, a number
+- `fatherId`, `motherId`: vectors of length `n`. For animal `i`, its
+  father is the animal of `id` that `fatherId[i]` matches, matched as
+  base R's `match(fatherId, id)` matches (a factor by its labels, a number
   against a number, and a missing value against a missing value in `id`, if
   `id` has one). When it matches nothing, the father is unknown. The same
-  for `mother.id`. Parents' sexes are not checked, and an animal may even
+  for `motherId`. Parents' sexes are not checked, and an animal may even
   be named as its own parent.
 - `pdepth`: an atomic vector of length `n`, with no missing value: the
   animals' generation numbers. Usually they are whole numbers, 0 for an
@@ -105,8 +103,8 @@ the call with exactly this message:
 2. `id` is empty: `id must hold at least one animal`
 3. `pdepth` is not an atomic vector (`NULL`, a list, a function):
    `pdepth must be a vector of generation numbers`
-4. `father.id`, `mother.id` or `pdepth` is not as long as `id`:
-   `father.id, mother.id and pdepth must each be as long as id`
+4. `fatherId`, `motherId` or `pdepth` is not as long as `id`:
+   `fatherId, motherId and pdepth must each be as long as id`
 5. `pdepth` has a missing value: `pdepth must not be missing for any animal`
 6. `id` holds a value twice (two missing values count as a repeat):
    `All id values must be unique`
