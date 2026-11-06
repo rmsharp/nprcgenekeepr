@@ -5,22 +5,18 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 ## Up Next
 
-- [ ] **Clean-room rewrite of nprcgenekeepr's GPL (>= 2)-derived code, keep MIT** (Mark's ruling L1, S1129; BLOCKED --
-      on Phase 7, Mark's container session for batch B; then Phase 8, integration B, READY for Claude, Effort M;
-      15 phases, each one session, an estimate) -- scoping DONE S1129 (`docs/planning/nprcgenekeepr-license-scoping.md`);
-      plan DONE S1130: `docs/planning/cleanroom-rewrite-plan.md`, Mark's rulings C1-C13 in its section 2. Phases 1-5
-      DONE S1131-S1134 and Mark's container session (batch A integrated: `dataframe2string()` and
-      `.extractKinship2Structure()` are the clean-room code, guard `tests/testthat/test_cleanroomProvenance.R`). Phase 6
-      DONE S1135: spec B (`kinship()`, `mzTwinGroups()`) approved and exported to `~/cleanroom-work/B` (bundle
-      `985c88ee...`, `cleanroom/ledger/B-approval.md`); C11 gives `kinship()`'s malformed inputs clear new errors and C13
-      renames its `father.id`/`mother.id` to `fatherId`/`motherId`, both user-visible at Phase 8 (help page; NEWS at
-      Phase 15). **Next:** Phase 7, Mark runs `cleanroom/container/run.sh B` the way he ran A (an estimate of 1-2
-      sessions); then Phase 8 here: import, `test_cleanroomProvenance.R` for B, swap all of `R/kinship.R` and
-      `R/mzTwinGroups.R`, repoint `test_kinshipMemoryEquivalence.R` to the saved cases (plan Phase 6 "For Phase 8"
-      note). Batches: A and B's spec done; C (`shrinkPedigree()`), D (the layout solver). The check caught only 3 of
-      today's 7 derived parts, so a pass means "not copied as text", not "independent". Until batch D lands, releases
-      still carry the derived code under MIT (timing is Mark's). That Claude's training saw the originals cannot be
-      ruled out. Claude gives no legal opinion.
+- [ ] **Clean-room rewrite of nprcgenekeepr's GPL (>= 2)-derived code, keep MIT** (Mark's ruling L1, S1129; READY --
+      Phase 9, spec C, for Claude, Effort M; 15 phases, each one session, an estimate) -- scoping DONE S1129
+      (`docs/planning/nprcgenekeepr-license-scoping.md`); plan DONE S1130: `docs/planning/cleanroom-rewrite-plan.md`,
+      Mark's rulings C1-C13 in its section 2. Batches A and B DONE (Phases 1-8, S1131-S1136 and Mark's two container
+      sessions): `dataframe2string()`, `.extractKinship2Structure()`, `kinship()` and `mzTwinGroups()` are the clean-room
+      code, guard `tests/testthat/test_cleanroomProvenance.R`. Batch B changed `kinship()` for users: C11's clear errors
+      for malformed input and C13's `fatherId`/`motherId` (help page done S1136; the NEWS line waits for Phase 15).
+      **Next:** Phase 9, spec C (`shrinkPedigree()`, `R/shrinkPedigree.R:98-368`), the way S1133 and S1135 wrote A and
+      B; it asks Mark whether to merge C and D (one spec, one container and one integration session instead of two
+      each). Then D (the layout solver). The check caught only 3 of today's 7 derived parts, so a pass means "not
+      copied as text", not "independent". Until batch D lands, releases still carry the derived code under MIT (timing
+      is Mark's). That Claude's training saw the originals cannot be ruled out. Claude gives no legal opinion.
 
 - [ ] **roxygen2 8.1.1 in the renv library re-lays out generated files** (found S1134; DECISION NEEDED -- adopt 8.1.1
       in a commit of its own, or keep 8.0.0's output; Effort S) -- `DESCRIPTION` records `Config/roxygen2/version: 8.0.0`,
@@ -105,7 +101,7 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       (R7); no file readers (R13). Phases 1-4 ran in this repository, Phase 5 on run in the new one. Pedixplorer (Bioconductor, kinship2's authors listed) was unknown before S1121.
       S1129-S1130: nprcgenekeepr's own derived code gets a clean-room rewrite (L1, top item); Mark's C2 (S1130): pedkindraw
       copies that rewrite instead of writing its own, so its Phases 7, 8 and 10 wait on that plan's batches B, A+D and C
-      (`docs/planning/cleanroom-rewrite-plan.md` section 4.8); Phases 5-6 can go ahead.
+      (`docs/planning/cleanroom-rewrite-plan.md` section 4.8); Phases 5-6 can go ahead, and batch B landed S1136.
 
 - [ ] **`BACKLOG.md`'s own ledger-size housekeeping -- editorial compression, not a
       `methodology_trim.py` config** (found S518, 2026-08-11, READY, Effort L; RECURRING --

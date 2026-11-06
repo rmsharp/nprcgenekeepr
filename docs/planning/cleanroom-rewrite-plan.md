@@ -14,7 +14,9 @@ Mark's rulings C5-C8); Phase 3 DONE S1133 (the specification of batch A, approve
 rulings C9-C10); Phase 4 DONE 2026-11-05 (Mark's container session on batch A); Phase 5 DONE S1134 (batch A
 integrated: `dataframe2string()` and `.extractKinship2Structure()` are the clean-room code, with one stretch Mark
 cleared under C4); Phase 6 DONE S1135 (the specification of batch B, approved by Mark and exported, with his
-rulings C11-C13); Phases 7-15 not started. Mark's rulings C1-C3 (section 2) were made in S1130.
+rulings C11-C13); Phase 7 DONE 2026-11-06 (Mark's container session on batch B); Phase 8 DONE S1136 (batch B
+integrated: `kinship()` and `mzTwinGroups()` are the clean-room code, with two stretches Mark cleared under C4);
+Phases 9-15 not started. Mark's rulings C1-C3 (section 2) were made in S1130.
 
 ---
 
@@ -515,7 +517,32 @@ surfaces. Below are only what differs per batch.
   - **Stop.**
 - **Phase 7, implementation B (container):** an **estimate** of 1-2 sessions; it is the largest part. **Stop** after
   each.
+  - **Done 2026-11-06 (Mark), in one session:** container `cleanroom-B`, image `sha256:529e1491fe17...` (Z's and A's),
+    06:36-06:45 UTC; self-check 5 PASS; the implementer's RED `db3ef2f` (15 blocks of its own) and GREEN `09cea71`;
+    Mark stopped at GREEN. Record: `cleanroom/ledger/B-implementation.md`.
 - **Phase 8, integration B:**
+  - **Done S1136:** import `917bf6443` `3a0de3261` `ee28939e7` `e093fabb1`, RED `35b80f04b`, GREEN `234f20fd3`
+    `622bfd8ea`, REFACTOR `9500859be` `01acee882`. The Mac re-check: acceptance 208 blocks (421 expectations) and the
+    implementer's 15, 0 failed; `out/R` 0 lints. C4: `mzTwinGroups()` raw 0 (run 19); `kinship()` raw 0.010 (run
+    29), two stretches fixed by SPEC.md (the signature's end, 20 tokens; the `chrtype` line, 18) against only the
+    cache's copies of this package's own old `kinship()`: Mark cleared both (`cleanroom/ledger/B-cleared.tsv`, one row
+    per original). Mark's rulings: the repointed kinship blocks read the saved results from `cleanroom/` (so they skip
+    on CI and in `check()`, as the provenance test does); the help page's Author lines go. Departures: `methods` joined
+    `DESCRIPTION` Imports (the delivered code calls `methods::new()`, which R CMD check's dependency check flags
+    otherwise); `reportGVReference()` (`helper-perfReference.R`) also called `kinshipReference()` and now calls
+    `kinship()`; `test_spec.R`'s batch B "today's code" is read from git at `22b1967d2`, the data commit, so its
+    blocks keep testing the old code; the grid builder stays for the long-form tests' inputs (made by `kinship()`),
+    and only `checkedKinshipCases()` and `sparseKinshipCases()` were dropped; the implementer set its git author to
+    Mark's login email, so the cleaned transcript replaces it with `<email removed>` (C8) while
+    `evidence/git-log.txt` keeps it as delivered; roxygen2 8.1.1's re-layout of 25 pages, `NAMESPACE` and the
+    `DESCRIPTION` version line was restored by hand. Verify: the clean regression read 0 failed, 0 errors (18,726
+    expectations); the acceptance tests against `R/` 208 blocks, 0 failed; `devtools::check()` 0 errors, 0 warnings,
+    0 notes; `lint_package()` 0; the ratchet 12/12 at `01acee882` (`reportGV` 0.18 s, kinship memory 456.3 MB); in
+    Chrome against a scratch install, `test-e2e-genetic-value-module.R` (7 blocks) and
+    `test-e2e-twin-relations-cross-tab.R` (1), 0 failed.
+  - **For Phase 9 (derived, not run):** never re-run `fetchOriginals.R` at `HEAD` (Phase 6 note): the clean-room
+    `kinship.R` and `mzTwinGroups.R` would now join the cache too. `tools/cleanroom/runCalibration.R` reads `R/`, so
+    since batches A and B it no longer reproduces S1131's calibration; it is a record script no test runs.
   - Swap all of `R/kinship.R` and `R/mzTwinGroups.R`.
   - Rewrite the two tests that call `kinshipGeneral()`.
   - Repoint `test_kinshipMemoryEquivalence.R` to the saved results (C3) and retire its "never runs today's code"
