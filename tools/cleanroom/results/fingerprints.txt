@@ -1,4 +1,4 @@
-# list A: 75 names the GPL originals define
+# list A: 74 names the GPL originals define
 %*%.bdsmatrix
 %*%.gchol.bdsmatrix
 [.pedigree
@@ -20,7 +20,6 @@ bdsmatrix
 bdsmatrix.ibd
 bdsmatrix.reconcile
 besthint
-bitSize
 check.hint
 coxme
 coxme.control
@@ -85,4 +84,4 @@ strata2
 denseKinshipFits
 kinshipGeneral
 sparseKinship
-# excluded: 236 exports, 17742 names from 64 held packages, plain words: pedigree
+# excluded: 236 exports, 17742 names from 64 held packages, plain words: pedigree, result names: bitSize

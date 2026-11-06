@@ -164,7 +164,11 @@ heldNames <- unlist(lapply(heldPackages, function(package) {
 ## kinship2's pedigree() constructor is also the plain word every
 ## specification uses, so a search for it would always fire.
 plainWords <- "pedigree"
-exclude <- unique(c(exports, heldNames, plainWords))
+## Names of elements of exported results, public on both sides: bitSize is in
+## shrinkPedigree()'s result and in kinship2's exported shrink function's
+## (Mark's ruling C17, docs/planning/cleanroom-rewrite-plan.md section 2).
+resultNames <- "bitSize"
+exclude <- unique(c(exports, heldNames, plainWords, resultNames))
 isGpl <- grepl("^(kinship2-|kinship-|therneau2003)", originalFiles)
 gplCode <- originalCode[isGpl]
 listA <- fingerprintNames(gplCode, exclude)
@@ -182,9 +186,12 @@ writeLines(
     sprintf("# list B: %d internal names of the derived parts", length(listB)),
     listB,
     sprintf(
-      "# excluded: %d exports, %d names from %d held packages, plain words: %s",
+      paste(
+        "# excluded: %d exports, %d names from %d held packages,",
+        "plain words: %s, result names: %s"
+      ),
       length(exports), length(unique(heldNames)), length(heldPackages),
-      toString(plainWords)
+      toString(plainWords), toString(resultNames)
     )
   ),
   file.path(resultsDir, "fingerprints.txt")
