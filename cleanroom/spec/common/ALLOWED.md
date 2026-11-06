@@ -14,5 +14,10 @@ itself; no other package may be installed or used.
 
 ## Supplied helper files
 
-No helper files are supplied yet. A batch that needs one lists it here with
-its SHA-256, and it arrives in `/work/helpers/`.
+These arrive in `/work/helpers/`. The tests' loader sources each of them
+before your code, so your code and your tests may call what they define.
+Do not copy them into `out/R/`, and do not change them.
+
+| File | What it is | SHA-256 |
+|---|---|---|
+| `valuesDigest.R` | `valuesDigest(x)`: the type, the attributes and an MD5 of the values of a result too large to store whole; the acceptance tests compare such results by it | `78f2971163295053d57c0e02c3f5d0e053f47232dcde04ced8620b5ffc876380` |

@@ -67,6 +67,29 @@ acceptanceResults <- function(fn, cases) {
   results
 }
 
+## A function that runs fn and gives the message of the error it stops with,
+## so that a case set can hold today's errors as data; a call that does not
+## stop is refused.
+errorOf <- function(fn) {
+  function(...) {
+    message <- tryCatch({
+      fn(...)
+      NULL
+    }, error = conditionMessage)
+    if (is.null(message)) {
+      stop("the call gave no error", call. = FALSE)
+    }
+    message
+  }
+}
+
+## A function that runs fn and gives the digest of its result, for a result
+## too large to store (valuesDigest(), supplied in spec/common/helpers/).
+digestOf <- function(fn) {
+  # nolint next: object_usage_linter. valuesDigest.R is sourced first.
+  function(...) valuesDigest(fn(...))
+}
+
 ## Refuses a case-set name that is not safe as a file name.
 validCaseSetName <- function(name) {
   if (!is.character(name) || length(name) != 1L || is.na(name) ||
@@ -325,6 +348,8 @@ acceptanceCases <- list(A = batchA)
 if (sys.nframe() == 0L) {
   # nolint next: undesirable_function_linter.
   source(file.path("tools", "cleanroom", "exportBatch.R"))
+  # nolint next: undesirable_function_linter.
+  source(file.path("cleanroom", "spec", "common", "helpers", "valuesDigest.R"))
   # nolint next: object_usage_linter. exportBatch.R is sourced above.
   parsed <- parseScriptArgs(
     commandArgs(trailingOnly = TRUE),
