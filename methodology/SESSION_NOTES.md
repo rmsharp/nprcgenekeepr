@@ -99,35 +99,31 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1136 Did
-**Deliverable:** clean-room plan Phase 8, integration of batch B (IN PROGRESS; Mark's pick, option 1).
-**Ledger:** `CHANGELOG: pending`.
+**Deliverable: clean-room plan Phase 8 DONE** (Mark's pick, option 1): batch B integrated; Phase 7 (Mark's container, one session) recorded.
+Claim `58e624882`. Import `917bf6443` `3a0de3261` `ee28939e7` `e093fabb1`; RED `35b80f04b`; GREEN `234f20fd3` `622bfd8ea`;
+REFACTOR `9500859be` `01acee882`; plan, BACKLOG `ce90b2f64`. Learning 1101. **Mark (all first try):** Phase 7 finished at GREEN;
+C4's two `kinship()` stretches (signature end, `chrtype` line; SPEC.md fixes both) cleared; saved results read from `cleanroom/`;
+the help page's Author lines deleted. All 3 TDD gates, full option.
+**Result:** `kinship()` (C11 errors, `fatherId`/`motherId`) and `mzTwinGroups()` byte for byte as delivered; `methods` in Imports;
+`kinshipReference()` deleted, `reportGVReference()` calls `kinship()`; `test_spec.R` reads B's old code from git at `22b1967d2`.
+**Verify:** full read 0 failed, 0 errors (18,726); acceptance vs `R/` 208 blocks 0 failed; `check()` 0/0/0; lint 0; ratchet 12/12
+at `01acee882` (`reportGV` 0.18 s, kinship 456.3 MB); E2E genetic-value (7 blocks) and twin cross-tab (1) in Chrome, 0 failed.
+**Handoff evaluation of S1135: 8/10.** Helped: the "For Phase 8" note (case-name prefixes, keep `mzTwinIdsAbsentMessage`, C13's help
+page); "drop the test's builders"; the stray-session move (B's evidence held one transcript). Missing: `reportGVReference()` also calls
+`kinshipReference()`; `test_spec.R`'s "catch without C11" block reads `R/`; two help-text tests read `kinship()`'s roxygen. Wrong: none.
+**Self: 8/10.** + measured before every question (Mac re-check, C4 stretches, gates; a full run on a swapped copy found the unplanned
+breaks); 3 questions and 3 gates first try; C8's no-email rule applied to the transcript. - zsh slips (`path`, `echo ===`); one
+`shasum -c` run from the wrong folder.
+**Key files:** `cleanroom/ledger/B-implementation.md`, `B-cleared.tsv`; `R/kinship.R`, `R/mzTwinGroups.R`;
+`tests/testthat/test_kinshipMemoryEquivalence.R` (C11 and saved-result blocks), `test_kinship.R` (C13), `test_cleanroomProvenance.R`
+(`swaps`); `tools/cleanroom/test_spec.R` (`todaysCodeB`); plan Phase 8 "Done S1136".
+**Gotchas:** in zsh never `while read ... path` (it is `PATH`); C11 and C13 owe a NEWS line at Phase 15; `kinship()`'s twinRelations
+help says it has no `sex` argument (it has one; not fixed, not asked); `runCalibration.R` reads `R/` (stale since batch A).
+**Next:** Phase 9, spec C (`shrinkPedigree()`), as S1133 and S1135 did A and B; ask Mark whether to merge C and D. Or the roxygen2 decision.
 
-### What Session 1135 Did
-**Deliverable: clean-room plan Phase 6 DONE** (Mark's pick, option 1): spec B (`kinship()`, `mzTwinGroups()`) approved and exported.
-Claim `acb97a8d9`; C11-C12 `a874cac35`; slice 1 RED `f4a56aa3f` GREEN `03ce3367c` REFACTOR `084827c95`; slice 2 RED `47747edff`
-GREEN `22b1967d2` `0bc9e0dc7` `815b7cb08` `2eb2494c3` REFACTOR `81a7deb49`; `a8d444978`; C13 `dd8fa9975` RED `ba9ebdd25` GREEN `5dad70154`;
-approval, export `b1cb405c0`. Learning 1100. **Mark's rulings (first try):** C11 malformed inputs get clear new errors; C12 two
-original messages kept; C13 `fatherId`/`motherId` (asked for at the review). All 9 TDD gates, full option.
-**Spec B:** sets `kinship` 171, `kinshipDigest` 4 (`valuesDigest()`), `kinshipError` 11 (`errorOf()`), `mzTwinGroups` 12; 208 blocks
-fail with no code, pass with today's code plus C11's checks (`referenceChecksB`), Mac and container (self-check 5 PASS); budget
-test 502 MB on the 6,090 colony; export raw 0, run 21 of 40; bundle `985c88ee...` in `~/cleanroom-work/B`, `shasum -c` 20 OK.
-**Verify:** `test_spec.R` 31 blocks 0 failed (6 Docker skipped; B's 2 run with `NPRC_RUN_DOCKER=true`); `test_acceptanceData.R` 30;
-`lint_package()` 0; 24 tracked cleanroom `.R` files 0 lints. No `R/` change, so no full read or `check()`.
-**Handoff evaluation of S1134: 8/10.** Helped: next steps in order; "run `docker ps`" (`cleanroom-A` still up, so only B's Docker
-blocks ran); the Phase 6 fetch note (the cache sufficed). Missing: `makeAcceptanceData.R` refuses errors and results over 1 MB,
-both of which spec B needs (the plan says so, the handoff did not). Wrong: none.
-**Self: 7/10.** + measured before each of 4 questions, every question and gate first try. - the spec kept dotted names behind a
-`nolint` line instead of asking (STYLE.md says camelCase): Mark's one correction; a probe used length-1 `NA` parents; check 9's
-wording fixed only while preparing the review.
-**Key files:** `cleanroom/spec/B/SPEC.md`, `tests/testthat/test-kinship.R`; `cleanroom/spec/common/helpers/` (`valuesDigest.R`,
-`sexCodes.R`); `tools/cleanroom/makeAcceptanceData.R` (`errorOf` :73, batch B builders); `tools/cleanroom/test_spec.R` (`referenceChecksB`
-:380); `cleanroom/ledger/B-approval.md`; plan Phase 6 "Done S1135" and "For Phase 8".
-**Gotchas:** C11 and C13 change `kinship()`'s interface at Phase 8 (help page; NEWS at Phase 15); `test_kinshipMemoryEquivalence.R`'s
-"unusual inputs" block will fail after the swap until repointed; `makeAcceptanceData.R B` copies the test's builders (drop them
-there at Phase 8); `cleanroom-A` was still up at close.
-**Next:** Phase 7 is Mark's: `cleanroom/container/run.sh B`, as for A. Then Phase 8 here (plan "For Phase 8" note). Or the roxygen2 decision.
-
-### Sessions 947-1134 (condensed S950 to S1135; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1135 (condensed S950 to S1136; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1135 (plan Phase 6: spec B approved and exported, Mark's C11-C13; Learning 1100; hashes in `CHANGELOG.md`). **Gotchas kept:** the
+`match.arg()` message has curly quotes in a UTF-8 session; another batch's Docker blocks collide with a same-named container (`docker ps`).
 S1134 (plan Phase 5: batch A integrated, Mark cleared one C4 stretch; Learning 1099; hashes in `CHANGELOG.md`). **Gotchas kept:** never re-run
 `fetchOriginals.R` at `HEAD`; `document()` uses roxygen2 8.1.1, so restore the 25 pages, `NAMESPACE` and `DESCRIPTION` after it.
 S1133 (plan Phase 3: batch A's specification, Mark's C9-C10; Learning 1098; hashes in `CHANGELOG.md`). **Gotchas kept:** deliver a
