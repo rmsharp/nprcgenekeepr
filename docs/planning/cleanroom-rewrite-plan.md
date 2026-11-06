@@ -62,6 +62,7 @@ and keep MIT. This plan turns L1 into phases.
 | C11 | **`kinship()`'s malformed inputs get clear new errors:** the ten inputs today's code sends to its fallback (`id`, `father.id`, `mother.id` and `pdepth` of different lengths; no animals; a missing generation; generations that are not a vector; `sparse` not exactly `TRUE` or `FALSE`) stop with one plain message each, worded by Claude and approved at the spec B review, instead of R's internal messages (6) or a wrong matrix (3; `sparse = 0` gave the right one). Spec B states them; they are not today's results. A NEWS line at Phase 15. Picked over leaving them unspecified and over pinning today's outcome, which would describe the old code's steps | S1135 | Mark |
 | C12 | **`kinship()` keeps two messages word for word:** `All id values must be unique` (also in Therneau's 2003 code, kinship 1.1.3 and kinship2) and `invalid sex vector` (kinship2). The twin message is the package's own and `match.arg()`'s is base R's; both stay too | S1135 | Mark |
 | C13 | **`kinship()`'s parent arguments become `fatherId` and `motherId`** (were `father.id` and `mother.id`): Mark wants no new names with a dot, camelCase preferred. The dotted names came from Therneau's 2003 code (`6a05eeffd`), not kinship2 (whose `kinship()` takes `dadid` and `momid`); no call in `R/`, the tests or the vignettes passes them by name, but a user's script that does breaks, so Phase 8 changes the help page and the Phase 15 NEWS line names the change. CRAN reverse dependencies were not checked (the dated repository has no package index). An exception to constraint 1.2 for these two names | S1135 | Mark |
+| C14 | **Batches C and D merge after their specifications:** spec C (Phase 9) and spec D (Phase 12) stay separate sessions, one function each, but both go into `cleanroom/spec/C/` and one bundle (batch C) is exported once spec D is approved; one container session (Phases 10 and 13 together) and one integration session (Phases 11 and 14 together) follow. About 4 sessions instead of 6 (the plan's estimate). Picked over keeping C and D separate (C lands first) and over merging the specifications too (one session writing both) | S1137 | Mark |
 | C8 | **A batch's transcript is committed as a cleaned copy** in `cleanroom/ledger/` (the conversation records only, reasoning signatures removed; no email or account ID); the original stays on Mark's Mac in `~/cleanroom-evidence/<batch>/`, its SHA-256 in the import record. Mark's screenshots of the session are committed | S1132 | Mark |
 
 **Still open (each is asked at the phase named):**
@@ -556,7 +557,8 @@ surfaces. Below are only what differs per batch.
 ### Phases 9-11: batch C (`shrinkPedigree()`)
 
 - **Phase 9:** spec C. The sort and tie rules are stated exactly, because shrinking's result depends on them (scoping
-  doc 7.4: nprcgenekeepr breaks ties by sorting). Mark is asked whether to merge C and D. **Stop.**
+  doc 7.4: nprcgenekeepr breaks ties by sorting). Mark is asked whether to merge C and D. **Asked S1137:** C14,
+  merged after the specifications, so spec C is approved but not exported until spec D joins it. **Stop.**
 - **Phase 10:** implementation C (container). **Stop.**
 - **Phase 11:** integration C: swap `R/shrinkPedigree.R:98-368` and its help text. **Stop.**
 
