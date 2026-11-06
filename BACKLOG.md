@@ -6,15 +6,17 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 ## Up Next
 
 - [ ] **Clean-room rewrite of nprcgenekeepr's GPL (>= 2)-derived code, keep MIT** (Mark's ruling L1, S1129; READY --
-      Phase 9, spec C, for Claude, Effort M; 15 phases, each one session, an estimate) -- scoping DONE S1129
+      Phase 12, spec D, for Claude, Effort M; 15 phases, about 13 sessions with C14, an estimate) -- scoping DONE S1129
       (`docs/planning/nprcgenekeepr-license-scoping.md`); plan DONE S1130: `docs/planning/cleanroom-rewrite-plan.md`,
-      Mark's rulings C1-C13 in its section 2. Batches A and B DONE (Phases 1-8, S1131-S1136 and Mark's two container
+      Mark's rulings C1-C17 in its section 2. Batches A and B DONE (Phases 1-8, S1131-S1136 and Mark's two container
       sessions): `dataframe2string()`, `.extractKinship2Structure()`, `kinship()` and `mzTwinGroups()` are the clean-room
       code, guard `tests/testthat/test_cleanroomProvenance.R`. Batch B changed `kinship()` for users: C11's clear errors
       for malformed input and C13's `fatherId`/`motherId` (help page done S1136; the NEWS line waits for Phase 15).
-      **Next:** Phase 9, spec C (`shrinkPedigree()`, `R/shrinkPedigree.R:98-368`), the way S1133 and S1135 wrote A and
-      B; it asks Mark whether to merge C and D (one spec, one container and one integration session instead of two
-      each). Then D (the layout solver). The check caught only 3 of today's 7 derived parts, so a pass means "not
+      Spec C (`shrinkPedigree()`) DONE S1137, approved, not exported: Mark's C14 merges C and D after their
+      specifications, so spec D joins `cleanroom/spec/C/` and one bundle goes out. C15 (clear errors for bad input)
+      and C16 (ties in byte order) change `shrinkPedigree()` for users at integration; their NEWS line waits for Phase
+      15. **Next:** Phase 12, spec D (`.solveJointQP()`, `R/makePedigreeDiagramData.R:1414`), into `cleanroom/spec/C/`;
+      see the plan's "For Phase 12" note (rebuild Mark's image for C17 before the container session). The check caught only 3 of today's 7 derived parts, so a pass means "not
       copied as text", not "independent". Until batch D lands, releases still carry the derived code under MIT (timing
       is Mark's). That Claude's training saw the originals cannot be ruled out. Claude gives no legal opinion.
 

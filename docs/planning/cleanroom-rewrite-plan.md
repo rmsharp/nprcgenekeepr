@@ -16,7 +16,8 @@ integrated: `dataframe2string()` and `.extractKinship2Structure()` are the clean
 cleared under C4); Phase 6 DONE S1135 (the specification of batch B, approved by Mark and exported, with his
 rulings C11-C13); Phase 7 DONE 2026-11-06 (Mark's container session on batch B); Phase 8 DONE S1136 (batch B
 integrated: `kinship()` and `mzTwinGroups()` are the clean-room code, with two stretches Mark cleared under C4);
-Phases 9-15 not started. Mark's rulings C1-C3 (section 2) were made in S1130.
+Phase 9 DONE S1137 (the specification of batch C, approved by Mark and kept for export with spec D, his rulings
+C14-C17); Phases 10-15 not started. Mark's rulings C1-C3 (section 2) were made in S1130.
 
 ---
 
@@ -562,6 +563,32 @@ surfaces. Below are only what differs per batch.
 - **Phase 9:** spec C. The sort and tie rules are stated exactly, because shrinking's result depends on them (scoping
   doc 7.4: nprcgenekeepr breaks ties by sorting). Mark is asked whether to merge C and D. **Asked S1137:** C14,
   merged after the specifications, so spec C is approved but not exported until spec D joins it. **Stop.**
+  - **Done S1137:** claim `58e282892`; rulings C14 `a986e541c`, C15-C17 `733734410`, C15's sire-and-dam case
+    `3ed9f1990`; RED `0a5644afd`; GREEN `e49c6cfff` (C17) `1d993cc23` (cases) `dbb7313c3` (data) `100537962`
+    (`SPEC.md`, `budget.md`, `test-shrinkPedigree.R`); REFACTOR `7cd92299c`. Sets: `shrinkPedigree` 45 cases (the 13
+    fixtures of `test_shrinkPedigree.R` that give a result, the help page's example, the vignette's two calls, seeded
+    `qcPed` and `rhesusPedigree`, `smallPed`, `lacy1989Ped`, 25 edge cases), `shrinkPedigreeError` 13 (today's four
+    messages and their order); 67 acceptance blocks, all failing with no code, none with today's code plus a C15/C16
+    reference kept in `test_spec.R`, and exactly the 8 new blocks with today's code unchanged, on this Mac and in the
+    test image rebuilt for C17 (`nprc-cleanroom:test` `6f2eeac47d85`; self-check 5 PASS). Measured before the
+    rulings: today's code stops with R's internal messages on the C15 inputs (none in the package's datasets); 310
+    ties on the package's data, byte order and the locale pick the same id in all; the container's R sorts as the Mac's
+    (English, ICU). Mark reviewed `SPEC.md` in full and accepted it, the wording of all ten checks, check 4's
+    near-copy of kinship2's message kept as today's text, no source cited, and the 3.0.0 result names. Approval of
+    the files at these SHA-256 (first 8): `SPEC.md` `c871d94b`, `budget.md` `b07fe0fe`, `test-shrinkPedigree.R`
+    `d9f5f938`, `cases/shrinkPedigree.rds` `b38a75f5`, `cases/shrinkPedigreeError.rds` `3e5b2051`,
+    `expected/shrinkPedigree.rds` `bd3f62da`, `expected/shrinkPedigreeError.rds` `2455f278`. Departures: no
+    `ledger/C-approval.md` yet (`exportBatch.R` needs the bundle's digest, which changes when spec D joins); today's
+    code for the reference is read from git at `ff8f3c941`, the last change to `R/shrinkPedigree.R`, plus
+    `isFounder()`, which the delivered code may not call (the spec states the founder rule); `test_spec.R`'s batch
+    blocks share helpers now (REFACTOR). Build-ignored files only; no package code.
+  - **For Phase 12 (derived from the files, not run):** spec D goes into `cleanroom/spec/C/` (C14): `SPEC.md`'s first
+    paragraph and "How the acceptance tests check your code" then cover two functions; `test_spec.R`'s
+    "spec/C holds batch C's files" lists D's files too, and `setsC` gains D's sets. Check first that spec C's seven
+    files still have the hashes above. After Mark approves D, write `cleanroom/ledger/C-approval.md` for the whole
+    bundle and export it as batch C. Mark's image `nprc-cleanroom` (`529e1491fe17`) still holds the old hash file:
+    rebuild it (`docker build -t nprc-cleanroom cleanroom/container`) before the container session, or self-check
+    line 3 fails on `bitSize`.
 - **Phase 10:** implementation C (container). **Stop.**
 - **Phase 11:** integration C: swap `R/shrinkPedigree.R:98-368` and its help text. **Stop.**
 
