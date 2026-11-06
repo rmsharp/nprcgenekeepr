@@ -50,6 +50,7 @@ Imports:
     lifecycle,
     lubridate,
     Matrix,
+    methods,
     openxlsx,
     plotrix,
     quadprog,
