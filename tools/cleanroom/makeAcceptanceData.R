@@ -341,9 +341,402 @@ batchA <- function() {
   )
 }
 
+## ---- batch B: kinship() and mzTwinGroups() ----
+## The inputs: the grid, the sparse cases and the checked inputs of
+## tests/testthat/test_kinshipMemoryEquivalence.R (copied here, so that its
+## plan Phase 8 repoint can read the saved cases instead), test_kinship.R's
+## own fixtures, the edge cases measured in S1135, and the 6,090-animal
+## colony of the memory gate (docs/planning/cleanroom-rewrite-plan.md
+## section 3.4). Each case is a list of arguments.
+
+## The package's namespace, for its internal functions.
+packageB <- function() asNamespace("nprcgenekeepr")
+
+## A seeded pedigree of n animals in birth order: a fifth are founders, each
+## later animal draws a sire and a dam from the animals before it, one parent
+## in ten is unknown, and one animal in twenty has an unknown sex.
+seededPedigree <- function(n, seed) {
+  withr::with_seed(seed, {
+    id <- sprintf("A%03d", seq_len(n))
+    founders <- max(2L, n %/% 5L)
+    sire <- dam <- rep(NA_character_, n)
+    sex <- sample(c("M", "F"), n, replace = TRUE)
+    sex[seq_len(founders)] <- rep_len(c("M", "F"), founders)
+    for (i in seq.int(founders + 1L, n)) {
+      males <- which(sex[seq_len(i - 1L)] == "M")
+      females <- which(sex[seq_len(i - 1L)] == "F")
+      sire[i] <- id[males[sample.int(length(males), 1L)]]
+      dam[i] <- id[females[sample.int(length(females), 1L)]]
+      if (stats::runif(1L) < 0.1) sire[i] <- NA
+      if (stats::runif(1L) < 0.1) dam[i] <- NA
+    }
+    unknown <- stats::runif(n) < 0.05
+    sex[unknown] <- sample(c("U", NA), sum(unknown), replace = TRUE)
+    list(id = id, sire = sire, dam = dam,
+         gen = nprcgenekeepr::findGeneration(id, sire, dam), sex = sex)
+  })
+}
+
+## kinship()'s arguments for a pedigree with id, sire, dam and gen.
+pedArgs <- function(p, ...) list(p$id, p$sire, p$dam, p$gen, ...)
+
+## A data frame of declared twin pairs.
+twinPairs <- function(id1, id2, code = "MZ twin", factors = FALSE) {
+  data.frame(id1 = id1, id2 = id2, code = code, stringsAsFactors = factors)
+}
+
+## One seeded pedigree's calls: both chromosome types, chained MZ twins, and
+## the generation numbers bent in each way the method reads them.
+seededKinshipCases <- function(seed) {
+  p <- seededPedigree(40L, seed)
+  base <- pedArgs(p)
+  x <- list(chrtype = "x", sex = p$sex)
+  kids <- which(!is.na(p$sire) & !is.na(p$dam))
+  twins <- twinPairs(p$id[kids[1L:2L]], p$id[kids[2L:3L]])
+  shuffled <- withr::with_seed(seed, sample(p$gen))
+  selfSire <- replace(p$sire, 40L, p$id[40L])
+  absentDam <- replace(p$dam, 39L, "nobody")
+  bent <- function(gen) list(p$id, p$sire, p$dam, gen)
+  cases <- list(
+    autosome = base,
+    x = c(base, x),
+    `MZ twins` = c(base, list(twinRelations = twins)),
+    `MZ twins, x` = c(base, list(twinRelations = twins), x),
+    `generations shuffled` = bent(shuffled),
+    `generations shuffled, x` = c(bent(shuffled), x),
+    `generations + 0.5` = bent(p$gen + 0.5),
+    `generations doubled` = bent(p$gen * 2L),
+    `all generation 0` = bent(0L * p$gen),
+    `all generation 1` = bent(0L * p$gen + 1L),
+    `all generation 1, x` = c(bent(0L * p$gen + 1L), x),
+    `own sire` = list(p$id, selfSire, p$dam, p$gen),
+    `own sire, x` = c(list(p$id, selfSire, p$dam, p$gen), x),
+    `dam not in the pedigree` = list(p$id, p$sire, absentDam, p$gen),
+    `generations as text` = bent(as.character(p$gen)),
+    `ids as factors` = list(factor(p$id), factor(p$sire), factor(p$dam),
+                            p$gen),
+    `every sex unknown, x` = c(base, list(chrtype = "x", sex = rep(NA, 40L))),
+    `chrtype "X"` = c(base, list(chrtype = "X", sex = p$sex))
+  )
+  names(cases) <- sprintf("seed %d, %s", seed, names(cases))
+  cases
+}
+
+## The example studbook QC'd as the app does, the living animals its
+## population, untrimmed (3,694 animals), and as the app trims it (708).
+exampleColonyB <- function(trim) {
+  ns <- packageB()
+  sb <- nprcgenekeepr::qcStudbook(
+    nprcgenekeepr::examplePedigree, minSireAge = 2L, minDamAge = 2L,
+    reportChanges = FALSE, reportErrors = FALSE
+  )
+  p <- nprcgenekeepr::setPopulation(sb, sb$id[ns$isLivingAnimal(sb)])
+  p$pedNum <- nprcgenekeepr::findPedigreeNumber(p$id, p$sire, p$dam)
+  if (!"gen" %in% names(p)) {
+    p$gen <- nprcgenekeepr::findGeneration(p$id, p$sire, p$dam)
+  }
+  if (trim) ns$trimToAnalysisPopulation(p) else p
+}
+
+## Figure S1's family of the kinship2 paper (test_kinship.R's fam1).
+familyS1 <- function() {
+  fam1 <- data.frame(
+    id = as.character(1L:10L),
+    sire = c(NA, NA, "1", "1", NA, NA, "3", "6", "6", "8"),
+    dam = c(NA, NA, "2", "2", NA, NA, "5", "4", "4", "7"),
+    sex = c("M", "F", "M", "F", "F", "M", "F", "M", "M", "F"),
+    stringsAsFactors = FALSE
+  )
+  fam1$gen <- nprcgenekeepr::findGeneration(fam1$id, fam1$sire, fam1$dam)
+  fam1
+}
+
+## A pedigree data frame from id, sire, dam and sex, with its generations.
+smallPedB <- function(id, sire, dam, sex = NA_character_) {
+  p <- data.frame(id = id, sire = sire, dam = dam, sex = sex,
+                  stringsAsFactors = FALSE)
+  p$gen <- nprcgenekeepr::findGeneration(p$id, p$sire, p$dam)
+  p
+}
+
+## The grid of test_kinshipMemoryEquivalence.R, the three example cases
+## left out (they are stored as digests).
+gridCasesB <- function() {
+  qc <- nprcgenekeepr::qcStudbook(
+    nprcgenekeepr::qcPed, minSireAge = 2L, minDamAge = 2L,
+    reportChanges = FALSE, reportErrors = FALSE
+  )
+  genotyped <- nprcgenekeepr::pedWithGenotype
+  genotyped$gen <- nprcgenekeepr::findGeneration(
+    genotyped$id, genotyped$sire, genotyped$dam
+  )
+  fam1 <- familyS1()
+  twins89 <- twinPairs("8", "9")
+  unknownDam <- smallPedB(
+    c("F1", "M1", "U", "S", "J", "D"), c(NA, NA, "M1", "M1", "S", "S"),
+    c(NA, NA, "F1", "U", NA, NA), c("F", "M", "U", "M", "M", "F")
+  )
+  c(
+    list(
+      lacy1989Ped = pedArgs(nprcgenekeepr::lacy1989Ped),
+      qcPed = pedArgs(qc),
+      `qcPed, x` = pedArgs(qc, chrtype = "x", sex = qc$sex),
+      pedWithGenotype = pedArgs(genotyped),
+      `fam1, MZ twins` = pedArgs(fam1, twinRelations = twins89),
+      `fam1, MZ twins, x` = pedArgs(fam1, twinRelations = twins89,
+                                    chrtype = "x", sex = fam1$sex),
+      `a son of an unknown-sex dam, x` = pedArgs(unknownDam, chrtype = "x",
+                                                 sex = unknownDam$sex),
+      `one founder` = list("A", NA, NA, 0L),
+      `one animal, parents not in the pedigree` = list("A", "S", "D", 1L),
+      `one male, x` = list("A", NA, NA, 0L, chrtype = "x", sex = "M"),
+      `one animal of unknown sex, x` = list("A", NA, NA, 0L,
+                                            chrtype = "x", sex = "U")
+    ),
+    unlist(lapply(c(1L, 7L, 2026L), seededKinshipCases), recursive = FALSE)
+  )
+}
+
+## The sparse cases of test_kinshipMemoryEquivalence.R: the grid with
+## sparse = TRUE, and five more.
+sparseCasesB <- function(grid) {
+  cases <- lapply(grid, function(args) c(args, list(sparse = TRUE)))
+  p <- seededPedigree(12L, 1L)
+  founders <- smallPedB(c("a", "b", "c"), NA_character_, NA_character_,
+                        c("M", "F", "F"))
+  noDam <- smallPedB(c("M1", "F1", "S"), c(NA, NA, "M1"), NA_character_,
+                     c("M", "F", "M"))
+  c(cases, list(
+    `sparse = TRUE` = pedArgs(p, sparse = TRUE),
+    `sparse = TRUE, x` = pedArgs(p, sparse = TRUE, chrtype = "x",
+                                 sex = p$sex),
+    `founders only` = pedArgs(founders, sparse = TRUE),
+    `founders only, x` = pedArgs(founders, sparse = TRUE, chrtype = "x",
+                                 sex = founders$sex),
+    `a son with no known dam, x` = pedArgs(noDam, sparse = TRUE,
+                                           chrtype = "x", sex = noDam$sex)
+  ))
+}
+
+## test_kinship.R's own fixtures that the grid does not hold.
+kinshipTestCasesB <- function() {
+  fam1 <- familyS1()
+  trio <- smallPedB(c("P1", "P2", "A", "B", "C"),
+                    c(NA, NA, "P1", "P1", "P1"), c(NA, NA, "P2", "P2", "P2"))
+  sexUnknown <- replace(fam1$sex, 10L, "U")
+  twins <- smallPedB(c("s", "d", "t1", "t2"), c(NA, NA, "s", "s"),
+                     c(NA, NA, "d", "d"))
+  noParents <- c(NA_character_, NA_character_)
+  list(
+    fam1 = pedArgs(fam1),
+    `fam1, x` = pedArgs(fam1, chrtype = "x", sex = fam1$sex),
+    `fam1, autosome named` = pedArgs(fam1, chrtype = "autosome"),
+    `fam1, x, sparse` = pedArgs(fam1, sparse = TRUE, chrtype = "x",
+                                sex = fam1$sex),
+    `fam1, x, an animal of unknown sex` = pedArgs(fam1, chrtype = "x",
+                                                  sex = sexUnknown),
+    `trio, MZ twins chained` = pedArgs(
+      trio, twinRelations = twinPairs(c("A", "B"), c("B", "C"))
+    ),
+    `trio, DZ twins` = pedArgs(trio, twinRelations = twinPairs("A", "B",
+                                                               "DZ twin")),
+    `trio, UZ twins` = pedArgs(trio, twinRelations = twinPairs("A", "B",
+                                                               "UZ twin")),
+    `two founders` = list(c("A", "B"), noParents, noParents, c(0L, 0L)),
+    `one founder, female, x` = list("A", NA, NA, 0L, chrtype = "x",
+                                    sex = "F"),
+    `twins, sparse` = pedArgs(twins, sparse = TRUE,
+                              twinRelations = twinPairs("t1", "t2"))
+  )
+}
+
+## Edge cases measured in S1135, each showing one rule of SPEC.md.
+edgeCasesB <- function() {
+  inbred <- smallPedB(c("S", "D", "X", "Z", "Y"), c(NA, NA, "S", "S", "S"),
+                      c(NA, NA, "D", "D", "X"))
+  mzFounders <- smallPedB(c("A", "B", "M", "F", "C", "D", "G"),
+                          c(NA, NA, NA, NA, "M", "M", "C"),
+                          c(NA, NA, NA, NA, "A", "B", "D"))
+  trioIds <- c("P", "Q", "K")
+  trioSire <- c(NA, NA, "P")
+  trioDam <- c(NA, NA, "Q")
+  none <- rep(NA_character_, 3L)
+  mfs <- list(c("M", "F", "S"), c(NA, NA, "M"), c(NA, NA, "F"), c(0L, 0L, 1L))
+  two <- c(NA_character_, NA_character_)
+  list(
+    `MZ twins of unequal self-kinship` = pedArgs(
+      inbred, twinRelations = twinPairs("Y", "Z")
+    ),
+    `MZ founders with descendants` = pedArgs(
+      mzFounders, twinRelations = twinPairs("A", "B")
+    ),
+    `MZ founders, all generation 0` = list(c("A", "B"), two, two, c(0L, 0L),
+                                           twinRelations = twinPairs("A", "B")),
+    `MZ twins as factors` = list(c("A", "B"), two, two, c(0L, 0L),
+                                 twinRelations = twinPairs("A", "B",
+                                                           factors = TRUE)),
+    `MZ pair given twice, both ways` = list(
+      c("A", "B", "C"), none, none, c(0L, 0L, 1L),
+      twinRelations = twinPairs(c("A", "B"), c("B", "A"))
+    ),
+    `two MZ groups` = list(
+      c("A", "B", "C", "D"), rep(NA, 4L), rep(NA, 4L), c(1L, 1L, 1L, 1L),
+      twinRelations = twinPairs(c("A", "C"), c("B", "D"))
+    ),
+    `twin table with no rows` = list(c("A", "B"), two, two, c(0L, 0L),
+                                     twinRelations = twinPairs(character(0L),
+                                                               character(0L),
+                                                               character(0L))),
+    `DZ twin not in the pedigree` = list(
+      c("A", "B"), two, two, c(0L, 0L),
+      twinRelations = twinPairs("A", "zz", "DZ twin")
+    ),
+    `generations all -1` = list(trioIds, trioSire, trioDam, c(-1L, -1L, -1L)),
+    `generations 0 and -1` = list(trioIds, trioSire, trioDam, c(0L, 0L, -1L)),
+    `generations 1 only` = list(c("A", "B"), two, two, c(1L, 1L)),
+    `generations 0.5 and 2` = list(c("A", "B"), two, two, c(0.5, 2.0)),
+    `numeric ids` = list(c(1.0, 2.0, 3.0), c(NA, NA, 1.0), c(NA, NA, 2.0),
+                         c(0.0, 0.0, 1.0)),
+    `named ids` = list(c(A = "A", B = "B"), two, two, c(0L, 0L)),
+    `chrtype "a"` = list("A", NA, NA, 0L, chrtype = "a"),
+    `chrtype "AUTO"` = list("A", NA, NA, 0L, chrtype = "AUTO"),
+    `chrtype both values` = list(c("A", "B"), two, two, c(0L, 0L),
+                                 chrtype = c("autosome", "x")),
+    `autosome, a sex of another length` = list(c("A", "B"), two, two,
+                                               c(0L, 0L), sex = "M"),
+    `x, sex as a factor` = c(mfs, list(chrtype = "x",
+                                       sex = factor(c("M", "F", "M")))),
+    `x, sex "m" and "H"` = c(mfs, list(chrtype = "x",
+                                       sex = c("m", "H", "M"))),
+    `x, an unknown-sex founder, a later generation` = list(
+      c("U", "F", "S"), none, c(NA, NA, "F"), c(0L, 0L, 1L),
+      chrtype = "x", sex = c("U", "F", "M")
+    ),
+    `x, an unknown-sex founder, all generation 0` = list(
+      c("U", "F"), two, two, c(0L, 0L), chrtype = "x", sex = c("U", "F")
+    ),
+    `x, an unknown-sex founder, all generation 0, sparse` = list(
+      c("U", "F"), two, two, c(0L, 0L), sparse = TRUE, chrtype = "x",
+      sex = c("U", "F")
+    ),
+    `x, males only, sparse` = list(c("A", "B"), two, two, c(0L, 0L),
+                                   sparse = TRUE, chrtype = "x",
+                                   sex = c("M", "M"))
+  )
+}
+
+## The cases of the kinship set: every one gives a matrix, quietly.
+kinshipCasesB <- function() {
+  grid <- gridCasesB()
+  p <- seededPedigree(12L, 1L)
+  named <- function(prefix, cases) {
+    stats::setNames(cases, paste0(prefix, ": ", names(cases)))
+  }
+  c(
+    named("grid", grid),
+    named("sparse", sparseCasesB(grid)),
+    named("checked", list(`a missing id` = pedArgs(
+      list(id = replace(p$id, 2L, NA), sire = p$sire, dam = p$dam,
+           gen = p$gen)
+    ))),
+    named("kinship tests", kinshipTestCasesB()),
+    named("edge", edgeCasesB())
+  )
+}
+
+## The cases whose matrix is too large to store: the example, whole and as
+## the app trims it, and the colony of the memory gate.
+kinshipDigestCasesB <- function() {
+  whole <- exampleColonyB(trim = FALSE)
+  trimmed <- exampleColonyB(trim = TRUE)
+  perf <- new.env()
+  # nolint next: undesirable_function_linter.
+  sys.source(file.path("tools", "perf", "harness.R"), envir = perf)
+  colony <- perf$synthetic10000(FALSE)$ped
+  list(
+    `grid: example (all 3,694)` = pedArgs(whole),
+    `grid: example (app trim)` = pedArgs(trimmed),
+    `grid: example (app trim), x` = pedArgs(trimmed, chrtype = "x",
+                                            sex = trimmed$sex),
+    `budget: synthetic colony (6,090)` = pedArgs(colony)
+  )
+}
+
+## The inputs today's kinship() stops on, with the messages Mark kept (C12).
+kinshipErrorCasesB <- function() {
+  p <- seededPedigree(12L, 1L)
+  two <- c(NA_character_, NA_character_)
+  list(
+    `checked: a duplicated id` = list(c(p$id[1L], p$id[-12L]), p$sire, p$dam,
+                                      p$gen),
+    `checked: an unknown chrtype` = pedArgs(p, chrtype = "y"),
+    `checked: x without a sex` = pedArgs(p, chrtype = "x"),
+    `checked: x with a short sex` = pedArgs(p, chrtype = "x", sex = "M"),
+    `checked: a twin not in the pedigree` = pedArgs(
+      p, twinRelations = twinPairs("zz", p$id[2L])
+    ),
+    `edge: chrtype with a space` = list("A", NA, NA, 0L, chrtype = "x "),
+    `edge: x with a long sex` = list(c("A", "B"), two, two, c(0L, 0L),
+                                     chrtype = "x", sex = c("M", "F", "M")),
+    `edge: a missing twin id` = list(c("A", "B"), two, two, c(0L, 0L),
+                                     twinRelations = twinPairs(NA, "A")),
+    `edge: a duplicated id before x without a sex` = list(
+      c("A", "A"), two, two, c(0L, 0L), chrtype = "x"
+    ),
+    `edge: an unknown chrtype before a short sex` = list(
+      c("A", "B"), two, two, c(0L, 0L), chrtype = "y", sex = "M"
+    ),
+    `edge: x without a sex before an absent twin` = list(
+      c("A", "B"), two, two, c(0L, 0L), chrtype = "x",
+      twinRelations = twinPairs("A", "zz")
+    )
+  )
+}
+
+## mzTwinGroups()'s cases: positions of declared pairs and their count.
+mzCasesB <- function() {
+  pairs <- function(first, second, n) {
+    list(first = first, second = second, n = n)
+  }
+  list(
+    `no pairs` = pairs(integer(0L), integer(0L), 3L),
+    `no pairs, no positions` = pairs(integer(0L), integer(0L), 0L),
+    `one pair` = pairs(1L, 2L, 2L),
+    `one pair, more positions` = pairs(2L, 4L, 5L),
+    `a chain` = pairs(c(1L, 2L), c(2L, 3L), 3L),
+    `a chain given backwards` = pairs(c(3L, 2L), c(2L, 1L), 3L),
+    `a chain out of order` = pairs(c(3L, 1L, 2L), c(4L, 2L, 3L), 5L),
+    `a long descending chain` = pairs(c(5.0, 4.0, 3.0, 2.0),
+                                      c(4.0, 3.0, 2.0, 1.0), 6.0),
+    `two groups` = pairs(c(1L, 3L), c(2L, 4L), 4L),
+    `a pair given twice` = pairs(c(1L, 2L), c(2L, 1L), 2L),
+    `a position paired with itself` = pairs(1L, 1L, 2L),
+    `two groups joined late` = pairs(c(4L, 1L, 2L), c(5L, 3L, 5L), 6L)
+  )
+}
+
+## Batch B: today's two functions and their four case sets.
+batchB <- function() {
+  ns <- packageB()
+  list(
+    functions = list(
+      kinship = ns$kinship,
+      kinshipDigest = digestOf(ns$kinship),
+      kinshipError = errorOf(ns$kinship),
+      mzTwinGroups = ns$mzTwinGroups
+    ),
+    cases = list(
+      kinship = kinshipCasesB(),
+      kinshipDigest = kinshipDigestCasesB(),
+      kinshipError = kinshipErrorCasesB(),
+      mzTwinGroups = mzCasesB()
+    )
+  )
+}
+
 ## Each batch's cases: a function returning list(functions, cases), both
 ## named by the case-set name.
-acceptanceCases <- list(A = batchA)
+acceptanceCases <- list(A = batchA, B = batchB)
 
 if (sys.nframe() == 0L) {
   # nolint next: undesirable_function_linter.
