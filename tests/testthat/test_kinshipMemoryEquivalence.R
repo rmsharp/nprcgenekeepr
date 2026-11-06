@@ -20,6 +20,12 @@
 ## ruling S1059, as in Phases 1-5), so it gives today's result, or today's
 ## error, by construction. So each block compares the new code with frozen
 ## copies of today's functions (helper-perfReference.R) using identical().
+##
+## kinship() itself was rewritten by the clean-room plan's batch B
+## (docs/planning/cleanroom-rewrite-plan.md Phase 8), so its blocks compare it
+## with results saved before the rewrite (Mark's ruling C3), and inputs of the
+## wrong shape now stop with Mark's C11 messages. The grid below still makes
+## the long-form tests' matrices.
 
 ## A seeded pedigree of n animals in birth order: a fifth are founders, each
 ## later animal draws a sire and a dam from the animals before it, one parent
@@ -151,9 +157,10 @@ kinshipGrid <- local({
   }
 })
 
-## Inputs kinship()'s new code was not built for, and inputs it checks the way
-## today's code does: each must give today's value, error and warnings.
-oddKinshipCases <- function() {
+## kinship()'s inputs of the wrong shape (Mark's ruling C11): before the
+## clean-room rewrite they ran a fallback of today's code, which gave R's own
+## messages or a wrong matrix; now each stops with one plain message.
+malformedKinshipCases <- function() {
   p <- seededPedigree(12L, 1L)
   list(
     `sparse = NA` = list(p$id, p$sire, p$dam, p$gen, sparse = NA),
@@ -171,24 +178,20 @@ oddKinshipCases <- function() {
   )
 }
 
-## Inputs of the ordinary shape that today's code stops on or reads in its own
-## way (a missing id is matched by a missing parent): the new code must give
-## the same message or matrix.
-checkedKinshipCases <- function() {
-  p <- seededPedigree(12L, 1L)
-  list(
-    `a duplicated id` = list(c(p$id[1L], p$id[-12L]), p$sire, p$dam, p$gen),
-    `an unknown chrtype` = list(p$id, p$sire, p$dam, p$gen, chrtype = "y"),
-    `x without a sex` = list(p$id, p$sire, p$dam, p$gen, chrtype = "x"),
-    `x with a short sex` = list(p$id, p$sire, p$dam, p$gen, chrtype = "x",
-                                sex = "M"),
-    `a twin not in the pedigree` = list(
-      p$id, p$sire, p$dam, p$gen,
-      twinRelations = data.frame(id1 = "zz", id2 = p$id[2L], code = "MZ twin")
-    ),
-    `a missing id` = list(replace(p$id, 2L, NA), p$sire, p$dam, p$gen)
-  )
-}
+## The message each malformed input stops with.
+malformedKinshipMessages <- c(
+  `sparse = NA` = "sparse must be TRUE or FALSE",
+  `sparse = 0` = "sparse must be TRUE or FALSE",
+  `no animals` = "id must hold at least one animal",
+  `a missing generation` = "pdepth must not be missing for any animal",
+  `one generation short` =
+    "fatherId, motherId and pdepth must each be as long as id",
+  `one sire short` = "fatherId, motherId and pdepth must each be as long as id",
+  `one dam short` = "fatherId, motherId and pdepth must each be as long as id",
+  `no generations` = "pdepth must be a vector of generation numbers",
+  `generations as a list` = "pdepth must be a vector of generation numbers",
+  `generations as a function` = "pdepth must be a vector of generation numbers"
+)
 
 expectSameOutcomes <- function(cases, new, today) {
   for (name in names(cases)) {
@@ -197,80 +200,87 @@ expectSameOutcomes <- function(cases, new, today) {
   }
 }
 
-test_that("kinship() gives today's matrix on the grid", {
-  expectSameOutcomes(kinshipGrid(), kinship, kinshipReference)
-})
-
-test_that("on the grid kinship() never runs today's code", {
-  local_mocked_bindings(kinshipGeneral = function(...) {
-    stop("today's kinship() ran on an ordinary input")
-  })
-  expectSameOutcomes(kinshipGrid(), kinship, kinshipReference)
-})
-
-test_that("unusual kinship() inputs give today's value, error and warnings", {
-  expectSameOutcomes(oddKinshipCases(), kinship, kinshipReference)
-  expectSameOutcomes(checkedKinshipCases(), kinship, kinshipReference)
-})
-
-test_that("unusual kinship() inputs run today's code and the others the new", {
-  local_mocked_bindings(kinshipGeneral = function(...) "today's code")
-  for (name in names(oddKinshipCases())) {
-    expect_identical(do.call(kinship, oddKinshipCases()[[name]]),
-                     "today's code", info = name)
-  }
-  for (name in names(checkedKinshipCases())) {
-    expect_false(identical(outcome(kinship, checkedKinshipCases()[[name]]),
-                           list(value = "today's code",
-                                warnings = character(0L))),
-                 info = name)
+test_that("malformed kinship() inputs stop with Mark's C11 messages", {
+  cases <- malformedKinshipCases()
+  expect_named(cases, names(malformedKinshipMessages))
+  for (name in names(cases)) {
+    expect_identical(outcome(kinship, cases[[name]]),
+                     list(error = malformedKinshipMessages[[name]],
+                          warnings = character(0L)),
+                     info = name)
   }
 })
 
-## kinship(sparse = TRUE) is the new code's n x n fill turned into today's
-## sparse matrix (owner ruling S1083: today's code took 42.6 s on the example's
-## 3,694 animals, the fill 0.34 s). The grid's pedigrees but the example's
-## (today's sparse code is too slow for them here), each with sparse = TRUE;
-## the two sparse cases that were unusual inputs before S1083; and pedigrees
-## of founders only, where today's sparse matrix is a diagonal one, and an X
-## chromosome son with no known dam, whose row has no kinship but his own.
-sparseKinshipCases <- function() {
-  grid <- kinshipGrid()
-  grid <- grid[!startsWith(names(grid), "example")]
-  cases <- lapply(grid, function(args) c(args, list(sparse = TRUE)))
-  p <- seededPedigree(12L, 1L)
-  founders <- data.frame(id = c("a", "b", "c"), sire = NA_character_,
-                         dam = NA_character_, gen = 0L,
-                         sex = c("M", "F", "F"), stringsAsFactors = FALSE)
-  noDam <- data.frame(id = c("M1", "F1", "S"), sire = c(NA, NA, "M1"),
-                      dam = NA_character_, sex = c("M", "F", "M"),
-                      stringsAsFactors = FALSE)
-  noDam$gen <- findGeneration(noDam$id, noDam$sire, noDam$dam)
-  args <- function(ped, ...) {
-    list(ped$id, ped$sire, ped$dam, ped$gen, sparse = TRUE, ...)
-  }
-  c(cases, list(
-    `sparse = TRUE` = list(p$id, p$sire, p$dam, p$gen, sparse = TRUE),
-    `sparse = TRUE, x` = list(p$id, p$sire, p$dam, p$gen, sparse = TRUE,
-                              chrtype = "x", sex = p$sex),
-    `founders only` = args(founders),
-    `founders only, x` = args(founders, chrtype = "x", sex = founders$sex),
-    `a son with no known dam, x` = args(noDam, chrtype = "x",
-                                        sex = noDam$sex)
-  ))
+## kinship()'s results saved before the clean-room rewrite (Mark's ruling C3):
+## tools/cleanroom/makeAcceptanceData.R ran today's code at 22b1967d2 on this
+## file's grid, sparse cases and checked inputs (copied there) and saved them
+## in cleanroom/spec/B/cases/ and expected/, named "grid: ", "sparse: " and
+## "checked: " (the example's three grid cases as digests). cleanroom/ is not
+## in the built package, so these blocks skip without it.
+savedKinshipDir <- file.path(testthat::test_path("..", ".."), "cleanroom",
+                             "spec", "B")
+
+skipUnlessSavedKinship <- function() {
+  skip_on_cran()
+  skip_if_not(dir.exists(savedKinshipDir), "no cleanroom/: not the source tree")
 }
 
-test_that("kinship(sparse = TRUE) gives today's sparse matrix", {
-  cases <- sparseKinshipCases()
-  expect_length(cases, 70L)
-  expectSameOutcomes(cases, kinship, kinshipReference)
+## The cases of a saved set whose names start with prefix, and their results.
+savedKinship <- function(set, prefix) {
+  read <- function(folder) {
+    readRDS(file.path(savedKinshipDir, folder, paste0(set, ".rds")))
+  }
+  cases <- read("cases")
+  expected <- read("expected")
+  keep <- startsWith(names(cases), prefix)
+  list(cases = cases[keep], expected = expected[keep])
+}
+
+## Expects each saved case to give its saved result, as summary() gives it
+## (the result itself by default), and no warning.
+expectSavedKinship <- function(saved, summary = identity) {
+  for (name in names(saved$cases)) {
+    expect_identical(
+      outcome(function(...) summary(kinship(...)), saved$cases[[name]]),
+      list(value = saved$expected[[name]], warnings = character(0L)),
+      info = name
+    )
+  }
+}
+
+test_that("kinship() gives the saved matrix on the grid", {
+  skipUnlessSavedKinship()
+  grid <- savedKinship("kinship", "grid: ")
+  expect_length(grid$cases, 65L)
+  expectSavedKinship(grid)
+  helpers <- new.env()
+  sys.source(file.path(savedKinshipDir, "..", "common", "helpers",
+                       "valuesDigest.R"), envir = helpers)
+  example <- savedKinship("kinshipDigest", "grid: ")
+  expect_length(example$cases, 3L)
+  expectSavedKinship(example, helpers$valuesDigest)
 })
 
-test_that("kinship(sparse = TRUE) never runs today's code", {
-  local_mocked_bindings(kinshipGeneral = function(...) {
-    stop("today's kinship() ran on sparse = TRUE")
-  })
-  expectSameOutcomes(sparseKinshipCases(), kinship, kinshipReference)
+test_that("checked kinship() inputs give the saved message or matrix", {
+  skipUnlessSavedKinship()
+  expectSavedKinship(savedKinship("kinship", "checked: "))
+  stops <- savedKinship("kinshipError", "checked: ")
+  expect_length(stops$cases, 5L)
+  for (name in names(stops$cases)) {
+    expect_identical(outcome(kinship, stops$cases[[name]]),
+                     list(error = stops$expected[[name]],
+                          warnings = character(0L)),
+                     info = name)
+  }
+})
+
+## kinship(sparse = TRUE): a ddiMatrix when no two animals have a kinship,
+## otherwise a dgCMatrix, as before the rewrite (owner ruling S1083).
+test_that("kinship(sparse = TRUE) gives the saved sparse matrix", {
+  skipUnlessSavedKinship()
+  sparse <- savedKinship("kinship", "sparse: ")
+  expect_length(sparse$cases, 70L)
+  expectSavedKinship(sparse)
 })
 
 ## The kinship matrices the long-form tests read: one per grid case but the
@@ -284,7 +294,7 @@ longFormMatrices <- local({
       grid <- kinshipGrid()
       keep <- !grepl("all 3,694", names(grid), fixed = TRUE)
       fromGrid <- lapply(grid[keep], function(args) {
-        do.call(kinshipReference, args)
+        do.call(kinship, args)
       })
       trim <- fromGrid[["example (app trim)"]]
       mats <<- c(fromGrid, list(
@@ -302,8 +312,8 @@ longFormMatrices <- local({
 ## Matrices kinMatrix2LongForm()'s new code was not built for, and odd
 ## removeDups values: each must give today's value, error and warnings.
 oddLongFormCases <- function() {
-  k <- kinshipReference(lacy1989Ped$id, lacy1989Ped$sire, lacy1989Ped$dam,
-                        lacy1989Ped$gen)
+  k <- kinship(lacy1989Ped$id, lacy1989Ped$sire, lacy1989Ped$dam,
+               lacy1989Ped$gen)
   n <- nrow(k)
   ints <- k * 64L
   storage.mode(ints) <- "integer"
@@ -392,7 +402,7 @@ test_that("highKinshipPairs() keeps the pairs today's long form and filter keep"
 highKinshipCases <- function() {
   qc <- qcStudbook(nprcgenekeepr::qcPed, minSireAge = 2L, minDamAge = 2L,
                    reportChanges = FALSE, reportErrors = FALSE)
-  qcKmat <- kinshipReference(qc$id, qc$sire, qc$dam, qc$gen)
+  qcKmat <- kinship(qc$id, qc$sire, qc$dam, qc$gen)
   group <- exampleGroupInput()
   groupKmat <- group$kmat[group$candidates, group$candidates]
   inputs <- list(
@@ -446,7 +456,7 @@ test_that("getAnimalsWithHighKinship() does not build the whole long form", {
 test_that("an unusual matrix or threshold gives today's lists and errors", {
   qc <- qcStudbook(nprcgenekeepr::qcPed, minSireAge = 2L, minDamAge = 2L,
                    reportChanges = FALSE, reportErrors = FALSE)
-  kmat <- kinshipReference(qc$id, qc$sire, qc$dam, qc$gen)
+  kmat <- kinship(qc$id, qc$sire, qc$dam, qc$gen)
   groups <- list(nprcgenekeepr::examplePedigree$id[1L:3L])
   argsWith <- function(k, threshold) {
     list(k, qc, threshold, groups, ignore = list(c("F", "F")), minAge = 1)

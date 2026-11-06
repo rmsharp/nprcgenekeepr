@@ -24,9 +24,11 @@ rDir <- file.path(pkgRoot, "R")
 ## The delivered R files swapped into the package: the batch, the file under
 ## cleanroom/delivered/<batch>/, and the package file holding its functions.
 swaps <- data.frame(
-  batch = c("A", "A"),
-  delivered = c("R/dataframe2string.R", "R/extractKinship2Structure.R"),
-  shipped = c("R/dataframe2string.R", "R/comparePedigreeStructure.R")
+  batch = c("A", "A", "B", "B"),
+  delivered = c("R/dataframe2string.R", "R/extractKinship2Structure.R",
+                "R/kinship.R", "R/mzTwinGroups.R"),
+  shipped = c("R/dataframe2string.R", "R/comparePedigreeStructure.R",
+              "R/kinship.R", "R/mzTwinGroups.R")
 )
 
 skipUnlessSourceTree <- function() {

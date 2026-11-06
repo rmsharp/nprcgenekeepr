@@ -401,13 +401,21 @@ referenceChecksB <- c(
   "}"
 )
 
-## Today's code for batch B, read from R/ in this working tree: R/kinship.R
-## and R/mzTwinGroups.R whole, named as the brief names the delivered files.
+## Today's code for batch B: R/kinship.R and R/mzTwinGroups.R whole, as they
+## were at the commit B's saved results were made from (B-approval.md), read
+## from git so that they stay the old code after plan Phase 8 swaps the
+## clean-room code into R/; named as the brief names the delivered files.
 ## With checks = TRUE, the C11 reference is added after kinship(). It never
 ## crosses the wall.
+batchBDataCommit <- "22b1967d2"
 todaysCodeB <- function(checks = TRUE) {
   lines <- function(file) {
-    readLines(file.path(repoRoot, "R", file), warn = FALSE)
+    # nolint next: object_usage_linter. runCommand() is in helper-cleanroom.R.
+    shown <- runCommand("git", c(
+      "-C", repoRoot, "show", sprintf("%s:R/%s", batchBDataCommit, file)
+    ))
+    stopifnot(shown$status == 0L)
+    shown$output
   }
   list(
     kinship.R = c(lines("kinship.R"), if (checks) referenceChecksB),
