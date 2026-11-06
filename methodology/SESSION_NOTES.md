@@ -99,33 +99,36 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1137 Did
-**Deliverable:** clean-room plan Phase 9, batch C's specification (`shrinkPedigree()`) (IN PROGRESS; Mark's pick, option 1).
-**Ledger:** `CHANGELOG: pending`.
+**Deliverable: clean-room plan Phase 9 DONE** (Mark's pick, option 1): spec C (`shrinkPedigree()`) approved, not exported (C14).
+Claim `58e282892`; C14 `a986e541c`; C15-C17 `733734410` `3ed9f1990`; RED `0a5644afd`; GREEN `e49c6cfff` `1d993cc23` `dbb7313c3`
+`100537962`; REFACTOR `7cd92299c`; plan, BACKLOG `6ec77f55c`. Learning 1102. **Mark (all first try, all the recommended option):**
+C14 merge C and D after their specs (one bundle, one container and one integration session); C15 clear errors for bad input, the
+sire-and-dam case added at PRE-RED; C16 ties in byte order; C17 `bitSize` off the fingerprint list. Accepted SPEC.md, all ten checks'
+wording, check 4's kept text, no source cited. All 3 TDD gates, full option.
+**Result:** `cleanroom/spec/C/` (SPEC.md, budget.md, 45 + 13 cases, `test-shrinkPedigree.R`, 67 blocks); `fingerprints.txt` 74 in
+list A, `name-hashes.txt` 77; `test_spec.R` batch C blocks and shared helpers; test image `nprc-cleanroom:test` rebuilt (`6f2eeac47d85`).
+**Verify:** acceptance: no code 67/67 fail, today's code plus the C15/C16 reference 0, unchanged code 8 (the new blocks), Mac and
+container; `test_spec.R` with Docker 40 blocks 0 failed 0 skipped; nameScan 12, acceptanceData 30, bundle 34, container 22, 0 failed;
+lint 0 on changed files, `lint_package()` 0; ratchet 11/12 at `6ec77f55c` (`perf_backfill_jmac_seconds` 3.18 s of 1.3 at load 136-154,
+another project's vitest; `R/` unchanged since S1136's 12/12, so load is the likely cause, unconfirmed). No package code.
+**Handoff evaluation of S1136: 8/10.** Helped: "Next" named the exact steps (probe before RED, state the tie rule, cases in
+`makeAcceptanceData.R`, ask about C and D); B's "read today's code from git at the data commit" pattern, reused for C; `runCalibration.R`
+reads `R/` (mattered for C17). Missing: `shrinkPedigree()` calls `isFounder()`, which the reference must carry. Wrong: none.
+**Self: 7/10.** + measured before every question (C15 probe, 310 ties, the container's sort run in the image, the datasets); 5 questions
+and 3 gates first try. - told Mark "76 s" from a probe that ran every trial twice (36.4 s); "84 hashes" before counting (77, amended);
+a `modifyList()` test-helper bug and a C15-breaking cycle case, both caught by runs, not by reading.
+**Key files:** `cleanroom/spec/C/SPEC.md` (checks 1-10, the removal pass, the three trims), `tests/testthat/test-shrinkPedigree.R`;
+`tools/cleanroom/makeAcceptanceData.R` (`batchC()`, `prefixed()`); `tools/cleanroom/test_spec.R` (`referenceChecksC`, `todaysCodeC`,
+`batchCCodeCommit` `ff8f3c941`, `expectAllFail()` etc.); `tools/cleanroom/results/fingerprints.txt`; plan Phase 9 "Done S1137".
+**Gotchas:** rerun `quality_ratchet.py --run` on an idle machine first (11/12 under load, above); Mark's image `nprc-cleanroom` (`529e1491fe17`) has the old hash file: rebuild before the container session or line 3
+fails on `bitSize`; no `ledger/C-approval.md` until spec D is in (export needs the final digest); C15 and C16 owe a NEWS line at
+Phase 15; `utils::modifyList()` merges lists recursively (a data frame replaced by a list is merged back).
+**Next:** Phase 12, spec D (`.solveJointQP()`) into `cleanroom/spec/C/`, per the plan's "For Phase 12" note; check spec C's seven
+hashes first. Or the roxygen2 decision.
 
-### What Session 1136 Did
-**Deliverable: clean-room plan Phase 8 DONE** (Mark's pick, option 1): batch B integrated; Phase 7 (Mark's container, one session) recorded.
-Claim `58e624882`. Import `917bf6443` `3a0de3261` `ee28939e7` `e093fabb1`; RED `35b80f04b`; GREEN `234f20fd3` `622bfd8ea`;
-REFACTOR `9500859be` `01acee882`; plan, BACKLOG `ce90b2f64`. Learning 1101. **Mark (all first try):** Phase 7 finished at GREEN;
-C4's two `kinship()` stretches (signature end, `chrtype` line; SPEC.md fixes both) cleared; saved results read from `cleanroom/`;
-the help page's Author lines deleted. All 3 TDD gates, full option.
-**Result:** `kinship()` (C11 errors, `fatherId`/`motherId`) and `mzTwinGroups()` byte for byte as delivered; `methods` in Imports;
-`kinshipReference()` deleted, `reportGVReference()` calls `kinship()`; `test_spec.R` reads B's old code from git at `22b1967d2`.
-**Verify:** full read 0 failed, 0 errors (18,726); acceptance vs `R/` 208 blocks 0 failed; `check()` 0/0/0; lint 0; ratchet 12/12
-at `01acee882` (`reportGV` 0.18 s, kinship 456.3 MB); E2E genetic-value (7 blocks) and twin cross-tab (1) in Chrome, 0 failed.
-**Handoff evaluation of S1135: 8/10.** Helped: the "For Phase 8" note (case-name prefixes, keep `mzTwinIdsAbsentMessage`, C13's help
-page); "drop the test's builders"; the stray-session move (B's evidence held one transcript). Missing: `reportGVReference()` also calls
-`kinshipReference()`; `test_spec.R`'s "catch without C11" block reads `R/`; two help-text tests read `kinship()`'s roxygen. Wrong: none.
-**Self: 8/10.** + measured before every question (Mac re-check, C4 stretches, gates; a full run on a swapped copy found the unplanned
-breaks); 3 questions and 3 gates first try; C8's no-email rule applied to the transcript. - zsh slips (`path`, `echo ===`); one
-`shasum -c` run from the wrong folder.
-**Key files:** `cleanroom/ledger/B-implementation.md`, `B-cleared.tsv`; `R/kinship.R`, `R/mzTwinGroups.R`;
-`tests/testthat/test_kinshipMemoryEquivalence.R` (C11 and saved-result blocks), `test_kinship.R` (C13), `test_cleanroomProvenance.R`
-(`swaps`); `tools/cleanroom/test_spec.R` (`todaysCodeB`); plan Phase 8 "Done S1136".
-**Gotchas:** in zsh never `while read ... path` (it is `PATH`); C11 and C13 owe a NEWS line at Phase 15; `kinship()`'s twinRelations
-help says it has no `sex` argument (it has one; not fixed, not asked); `runCalibration.R` reads `R/` (stale since batch A).
-**Next:** Phase 9, spec C (`shrinkPedigree()`), as S1133 and S1135 did A and B; ask Mark whether to merge C and D. Or the roxygen2 decision.
-
-### Sessions 947-1135 (condensed S950 to S1136; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1136 (condensed S950 to S1137; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1136 (plan Phase 8: batch B integrated, Mark cleared two C4 stretches; Learning 1101; hashes in `CHANGELOG.md`). **Gotchas kept:** in
+zsh never `while read ... path` (it is `PATH`); `kinship()`'s twinRelations help says it has no `sex` argument (it has one; not asked).
 S1135 (plan Phase 6: spec B approved and exported, Mark's C11-C13; Learning 1100; hashes in `CHANGELOG.md`). **Gotchas kept:** the
 `match.arg()` message has curly quotes in a UTF-8 session; another batch's Docker blocks collide with a same-named container (`docker ps`).
 S1134 (plan Phase 5: batch A integrated, Mark cleared one C4 stretch; Learning 1099; hashes in `CHANGELOG.md`). **Gotchas kept:** never re-run
