@@ -99,38 +99,38 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1138 Did
-**Deliverable:** clean-room plan Phase 12, spec D (`.solveJointQP()`) into `cleanroom/spec/C/` (IN PROGRESS; Mark's pick, option 1).
-**Ledger:** `CHANGELOG: pending`.
+**Deliverable: clean-room plan Phase 12 DONE** (Mark's pick, option 1): spec D (`.solveJointQP()`) written into batch C's bundle,
+approved by Mark with spec C and exported as batch C (C14). Claim `bc7644d41`; C18-C20 `10085eb54`; RED `a59341871`; GREEN `cd7976899`
+`e2f71129b` `8c8dbde92` `9976b190b`; REFACTOR `eb0d63812`; approval, export `996c9f5c0`; image `9186f25e5`; plan, BACKLOG `2bffbbde3`.
+Learning 1103. **Mark (all first try, each the recommended option):** C18 positions within 1e-4, every order fixed; C19 only
+`R/penaltyCrossprod.R` supplied, SPEC.md states the solve and the other parent's node; C20 inputs the diagram never makes left out;
+C21 the helper keeps `pmat` (also `alignped4()`'s name); no change to the text; all 3 TDD gates the full option; "Claude rebuilds it now".
+**Result:** `cleanroom/spec/C/` (SPEC.md for both, budget.md, set `solveJointQP` 46 cases, `test-solveJointQP.R` 53 blocks,
+`helper-cases.R`); `spec/common/helpers/penaltyCrossprod.R`; bundle `b55e54d7...` (20 files) in `~/cleanroom-work/C`;
+`cleanroom/ledger/C-approval.md`, `C-export.sha256`, `C-image.md`; Mark's image `nprc-cleanroom` is now `d6af93ca33e5`.
+**Verify:** `test_spec.R` with Docker 42 blocks, 0 failed, 0 skipped (120 acceptance blocks fail with no code, pass with today's code,
+Mac and container; moved 5e-5 passes, 2e-4 caught); export check clean (raw 0, run 25 of 40); acceptanceData 30, bundle 34, 0 failed;
+self-check 5 PASS with the rebuilt image; lint 0, `lint_package()` 0; ratchet 12/12 at `2bffbbde3` (backfill 0.88 s). No package code.
+**Handoff evaluation of S1137: 8/10.** Helped: "check spec C's seven hashes first" (all matched), the "For Phase 12" note, the image and
+approval-record gotchas. Missing: the solver also calls `.nonAnchorNodeResolver()` (the `isFounder()` lesson again); the plan's two
+helpers fail C4 against the cache's whole-file copy (S1130's design, labeled "not run"). Wrong: none.
+**Self: 8/10.** + measured before every question (today's code in the container, order effects, C4 on the helpers, the 17 unusual inputs,
+input facts, timing); 4 decisions and 3 gates first try; the example's "six rows" caught before Mark saw it. - a RED wrapper with `...`
+broke the arguments block; my own test's defaults list failed the export check; a diagnostic started in `tools/cleanroom` (no renv) gave
+a false "0 failing"; SPEC.md edited during a Docker run (the two affected blocks rerun).
+**Key files:** `cleanroom/spec/C/SPEC.md` (from `## .solveJointQP()`: terms, separation rules, objective, solve),
+`tests/testthat/test-solveJointQP.R`, `helper-cases.R`; `tools/cleanroom/makeAcceptanceData.R` (`solveJointQPCasesD()`, `orphanUnitPedD()`);
+`tools/cleanroom/test_spec.R` (`todaysCodeC()`, `batchDCodeCommit` `499280c15`, `movedPositions()`, `committedLines()`); plan Phase 12.
+**Gotchas:** start diagnostic R at the project root (renv); the container (OpenBLAS) moves positions up to 1.55e-6 from the Mac's;
+`penaltyMatrixOf()` reads `solveJointQPReference()`'s body, so Phase 14 needs another source for the penalty tables first; leave
+`~/cleanroom-work/C` untouched until Mark's session (self-check a copy).
+**Next:** Mark runs `cleanroom/container/run.sh C` (Phases 10 and 13, one session; the plan's "For Phases 10 and 13" note); then
+Phases 11 and 14 here. Or the roxygen2 decision, the CRAN check page, the arm64 read-fix tests.
 
-### What Session 1137 Did
-**Deliverable: clean-room plan Phase 9 DONE** (Mark's pick, option 1): spec C (`shrinkPedigree()`) approved, not exported (C14).
-Claim `58e282892`; C14 `a986e541c`; C15-C17 `733734410` `3ed9f1990`; RED `0a5644afd`; GREEN `e49c6cfff` `1d993cc23` `dbb7313c3`
-`100537962`; REFACTOR `7cd92299c`; plan, BACKLOG `6ec77f55c`. Learning 1102. **Mark (all first try, all the recommended option):**
-C14 merge C and D after their specs (one bundle, one container and one integration session); C15 clear errors for bad input, the
-sire-and-dam case added at PRE-RED; C16 ties in byte order; C17 `bitSize` off the fingerprint list. Accepted SPEC.md, all ten checks'
-wording, check 4's kept text, no source cited. All 3 TDD gates, full option.
-**Result:** `cleanroom/spec/C/` (SPEC.md, budget.md, 45 + 13 cases, `test-shrinkPedigree.R`, 67 blocks); `fingerprints.txt` 74 in
-list A, `name-hashes.txt` 77; `test_spec.R` batch C blocks and shared helpers; test image `nprc-cleanroom:test` rebuilt (`6f2eeac47d85`).
-**Verify:** acceptance: no code 67/67 fail, today's code plus the C15/C16 reference 0, unchanged code 8 (the new blocks), Mac and
-container; `test_spec.R` with Docker 40 blocks 0 failed 0 skipped; nameScan 12, acceptanceData 30, bundle 34, container 22, 0 failed;
-lint 0 on changed files, `lint_package()` 0; ratchet 11/12 at `6ec77f55c` (`perf_backfill_jmac_seconds` 3.18 s of 1.3 at load 136-154,
-another project's vitest; `R/` unchanged since S1136's 12/12, so load is the likely cause, unconfirmed). No package code.
-**Handoff evaluation of S1136: 8/10.** Helped: "Next" named the exact steps (probe before RED, state the tie rule, cases in
-`makeAcceptanceData.R`, ask about C and D); B's "read today's code from git at the data commit" pattern, reused for C; `runCalibration.R`
-reads `R/` (mattered for C17). Missing: `shrinkPedigree()` calls `isFounder()`, which the reference must carry. Wrong: none.
-**Self: 7/10.** + measured before every question (C15 probe, 310 ties, the container's sort run in the image, the datasets); 5 questions
-and 3 gates first try. - told Mark "76 s" from a probe that ran every trial twice (36.4 s); "84 hashes" before counting (77, amended);
-a `modifyList()` test-helper bug and a C15-breaking cycle case, both caught by runs, not by reading.
-**Key files:** `cleanroom/spec/C/SPEC.md` (checks 1-10, the removal pass, the three trims), `tests/testthat/test-shrinkPedigree.R`;
-`tools/cleanroom/makeAcceptanceData.R` (`batchC()`, `prefixed()`); `tools/cleanroom/test_spec.R` (`referenceChecksC`, `todaysCodeC`,
-`batchCCodeCommit` `ff8f3c941`, `expectAllFail()` etc.); `tools/cleanroom/results/fingerprints.txt`; plan Phase 9 "Done S1137".
-**Gotchas:** rerun `quality_ratchet.py --run` on an idle machine first (11/12 under load, above); Mark's image `nprc-cleanroom` (`529e1491fe17`) has the old hash file: rebuild before the container session or line 3
-fails on `bitSize`; no `ledger/C-approval.md` until spec D is in (export needs the final digest); C15 and C16 owe a NEWS line at
-Phase 15; `utils::modifyList()` merges lists recursively (a data frame replaced by a list is merged back).
-**Next:** Phase 12, spec D (`.solveJointQP()`) into `cleanroom/spec/C/`, per the plan's "For Phase 12" note; check spec C's seven
-hashes first. Or the roxygen2 decision.
-
-### Sessions 947-1136 (condensed S950 to S1137; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1137 (condensed S950 to S1138; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1137 (plan Phase 9: spec C, `shrinkPedigree()`, approved and exported with D under C14; Mark's C14-C17; Learning 1102; hashes in
+`CHANGELOG.md`). **Gotchas kept:** `utils::modifyList()` merges lists recursively (a data frame replaced by a list is merged back);
+C15 and C16 owe a NEWS line at Phase 15.
 S1136 (plan Phase 8: batch B integrated, Mark cleared two C4 stretches; Learning 1101; hashes in `CHANGELOG.md`). **Gotchas kept:** in
 zsh never `while read ... path` (it is `PATH`); `kinship()`'s twinRelations help says it has no `sex` argument (it has one; not asked).
 S1135 (plan Phase 6: spec B approved and exported, Mark's C11-C13; Learning 1100; hashes in `CHANGELOG.md`). **Gotchas kept:** the
@@ -148,21 +148,11 @@ S1130 (clean-room rewrite plan, Mark's rulings C1-C3; Learning 1095; hashes in `
 at its own `}` (roxygen sits between); `git grep -E` ignores `\b` (use `-P`); macOS `grep` has no `-P`.
 S1129 (license scoping, Mark's ruling L1 clean-room rewrite, keep MIT; Learning 1094; hashes in `CHANGELOG.md`). **Gotchas kept:** zsh expands
 a word starting with `=`; quote it. CRAN tarballs: `src/contrib/kinship2_1.9.6.2.tar.gz` and `Archive/kinship/kinship_1.1.3.tar.gz`.
-S1128 (plan Phase 4: pedkindraw API contract, rulings R10-R13; Learning 1093; hashes in `CHANGELOG.md`). **Gotchas kept:** zsh does not split
-an unquoted `$list` (run loops in `bash -c`); a `formals()` entry with no default is an empty symbol (test `deparse() == ""`).
-S1126 (plan Phase 3: input-style prototypes, Mark's ruling R7; Learning 1091; hashes in `CHANGELOG.md`). **Gotchas kept:** Pedixplorer renames
-`status`, `birth`, `affected` by default; its `fix_parents()` data-frame method errors (the vector form adds an all-NA `famid`; drop it);
-kinship2's `fixParents()` needs `pedigree(missid = "0")`.
-S1125 (plan Phase 2 second session: drawing time, memory, capacity, readability, closing answer; Learning 1090; hashes in `CHANGELOG.md`).
-**Gotchas kept:** `runDrawingTiming.R --append <ids>` keeps other rows; chromote `screenshot(selector = "html")` re-fits visNetwork, use `Page$captureScreenshot()`.
-S1124 (plan Phase 2 first session: pictures, feature table, line checks; Learning 1089; hashes in `CHANGELOG.md`). **Gotchas kept:** `drawPedixplorer()`
-maps "_" to "."; ggpedigree unknown sex is `NA` (no symbol); nprcgenekeepr's fitted view hides labels under 5 px; `runDrawing.R` remakes its pictures.
-S1123 (plan Phase 1 timing, memory, capacity; Learning 1088; hashes in `CHANGELOG.md`). **Gotchas kept:** timing children need `NPG_LIB` (nprcgenekeepr from `git archive HEAD`)
-and `CMP_LIB`; gate runs on `top`'s idle share, not `uptime`; `results/timingMachine.txt` is git-ignored.
-S1122 (plan Phase 1 first session: function table, input checks, agreement; Learning 1087; hashes in `CHANGELOG.md`). **Gotchas kept:** under renv the comparators
-need `R.home("library")` after the scratch library; `test_file()` sources `setup*.R` in a test's folder; BGmisc `ped2add()` is sparse by default and gives twice kinship.
-S1121 (plan for the kinship2-like package, `docs/planning/standalone-pedigree-package-plan.md`; Learning 1086; hashes in `CHANGELOG.md`). **Gotchas kept:**
-`BACKLOG.md`'s #138 cap cite is `R/modPedigree.R:454,466`, not `:453,465`; kinship2 is GPL and nprcgenekeepr MIT (plan section 1.3, Mark at Phase 4).
+S1121-S1126, S1128 (the kinship2-like package pedkindraw: plan `docs/planning/standalone-pedigree-package-plan.md`, its Phases 1-4,
+rulings R7 and R10-R13; Learnings 1086-1093; scripts in `tools/pedigreeComparison/`; hashes in `CHANGELOG.md`). **Gotchas kept:** the
+comparators need `R.home("library")` after the scratch library under renv, and timing children `NPG_LIB` and `CMP_LIB`; time on `top`'s
+idle share, not `uptime`; zsh does not split an unquoted `$list` (`bash -c`); a `formals()` entry with no default is an empty symbol;
+kinship2 is GPL and nprcgenekeepr MIT (plan section 1.3); #138's cap cite is `R/modPedigree.R:454,466`.
 S1119-S1120, S1127 (CRAN's check page; Learnings 1084-1085, 1092). **Gotchas kept:** compare the "Last updated" stamp first;
 `curl -L` (303); values sit in the next `<td>`; linux-arm64-checks keeps only flagged packages.
 S1118 (the SR3 block pinning open `BACKLOG.md` titles retired, with the tutorial pin item; Learning 1083; hashes in `CHANGELOG.md`). **Gotchas kept:**
