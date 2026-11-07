@@ -11,7 +11,9 @@
 ## Batch B, kinship() and mzTwinGroups() (plan Phase 6), takes today's code
 ## plus Mark's ruling C11's input checks, which today's code lacks.
 ## Batch C, shrinkPedigree() (plan Phase 9), takes today's code plus Mark's
-## rulings C15 (input checks) and C16 (ties in byte order).
+## rulings C15 (input checks) and C16 (ties in byte order). Spec D,
+## .solveJointQP() (plan Phase 12), joins batch C under Mark's ruling C14 and
+## takes today's code as it is: C18 to C20 change no result inside spec D.
 ## The Docker block needs NPRC_RUN_DOCKER=true and Docker running.
 ## Run from the project root:
 ##   Rscript -e 'testthat::test_file("tools/cleanroom/test_spec.R")'
@@ -71,8 +73,18 @@ test_that("spec/common holds the brief, its companions, loader and helper", {
   expect_identical(
     allFiles(commonDir),
     c(".lintr", "ALLOWED.md", "CLAUDE.md", "STYLE.md", "TDD.md",
-      "helpers/sexCodes.R", "helpers/valuesDigest.R",
-      "tests/testthat/helper-delivered.R")
+      "helpers/penaltyCrossprod.R", "helpers/sexCodes.R",
+      "helpers/valuesDigest.R", "tests/testthat/helper-delivered.R")
+  )
+})
+
+## Mark's ruling C19: the one helper spec D supplies is the package's own
+## R/penaltyCrossprod.R, unchanged.
+test_that("helpers/penaltyCrossprod.R is the package's own, byte for byte", {
+  supplied <- file.path(commonDir, "helpers", "penaltyCrossprod.R")
+  expect_identical(
+    unname(tools::md5sum(supplied)),
+    unname(tools::md5sum(file.path(repoRoot, "R", "penaltyCrossprod.R")))
   )
 })
 
@@ -503,11 +515,12 @@ test_that("batch B passes the export check against the originals cache", {
 batchDirC <- file.path(cleanroomDir, "spec", "C")
 
 ## Batch C's case sets, each with the function it tests and how its saved
-## results were made from today's code (as for batch B).
+## results were made from today's code (as for batch B); solveJointQP is
+## spec D's.
 setsC <- data.frame(
-  set = c("shrinkPedigree", "shrinkPedigreeError"),
-  fn = c("shrinkPedigree", "shrinkPedigree"),
-  made = c("plain", "error")
+  set = c("shrinkPedigree", "shrinkPedigreeError", "solveJointQP"),
+  fn = c("shrinkPedigree", "shrinkPedigree", ".solveJointQP"),
+  made = c("plain", "error", "plain")
 )
 
 ## Mark's ruling C16 (plan section 2): a tie goes to the first id in byte
@@ -563,17 +576,20 @@ referenceChecksC <- c(
 
 ## Today's code for batch C: R/shrinkPedigree.R whole and R/isFounder.R's
 ## isFounder(), which it calls, read from git at the last commit that changed
-## R/shrinkPedigree.R (R/isFounder.R last changed before it), so that they stay
-## the old code after the integration swaps the clean-room code into R/;
-## named as the brief names the delivered file. With changes = TRUE, the C16
-## line replaces today's and the C15 reference follows. It never crosses the
-## wall.
+## R/shrinkPedigree.R (R/isFounder.R last changed before it), and for spec D
+## .solveJointQP() with the two functions of R/makePedigreeDiagramData.R it
+## calls (C19: SPEC.md states their rules), read at the last commit that
+## changed that file, so that they stay the old code after the integration
+## swaps the clean-room code into R/; named as the brief names the delivered
+## files. With changes = TRUE, the C16 line replaces today's and the C15
+## reference follows. It never crosses the wall.
 batchCCodeCommit <- "ff8f3c941"
+batchDCodeCommit <- "499280c15"
 todaysCodeC <- function(changes = TRUE) {
-  lines <- function(file) {
+  lines <- function(file, commit = batchCCodeCommit) {
     # nolint next: object_usage_linter. runCommand() is in helper-cleanroom.R.
     shown <- runCommand("git", c(
-      "-C", repoRoot, "show", sprintf("%s:R/%s", batchCCodeCommit, file)
+      "-C", repoRoot, "show", sprintf("%s:R/%s", commit, file)
     ))
     stopifnot(shown$status == 0L)
     shown$output
@@ -589,7 +605,27 @@ todaysCodeC <- function(changes = TRUE) {
     code[[at]] <- sub(c16Today, c16Rule, code[[at]], fixed = TRUE)
     code <- c(code, referenceChecksC)
   }
-  list(shrinkPedigree.R = code)
+  diagram <- lines("makePedigreeDiagramData.R", batchDCodeCommit)
+  solver <- unlist(lapply(
+    c(".solveJointQP", ".solveSeparationQP", ".nonAnchorNodeResolver"),
+    # nolint next: object_usage_linter. similarity.R is sourced first.
+    function(name) extractFunctionCode(diagram, name)
+  ))
+  list(shrinkPedigree.R = code, solveJointQP.R = solver)
+}
+
+## Mark's ruling C18: spec D's positions within 1e-4 raw units of the saved
+## ones. These lines move every x today's solver gives by the same amount,
+## which keeps every floor and the order, so that only the tolerance decides.
+movedPositions <- function(by) {
+  c(
+    "solveJointQPToday <- .solveJointQP",
+    ".solveJointQP <- function(...) {",
+    "  result <- solveJointQPToday(...)",
+    sprintf("  result$x <- result$x + %s", format(by)),
+    "  result",
+    "}"
+  )
 }
 
 dataFilesC <- dataFilesOf(setsC)
@@ -599,21 +635,33 @@ test_that("spec/C holds batch C's files", {
     allFiles(batchDirC),
     sort(c(
       "SPEC.md", "budget.md", dataFilesC,
-      "tests/testthat/test-shrinkPedigree.R"
+      "tests/testthat/test-shrinkPedigree.R",
+      "tests/testthat/test-solveJointQP.R"
     ), method = "radix")
   )
 })
 
+## Spec C alone has 67 acceptance blocks; spec D adds its own.
 test_that("C's acceptance tests all fail when no code is delivered", {
-  expectAllFail("C", 30L)
+  expectAllFail("C", 67L)
 })
 
 test_that("C's acceptance tests pass with today's code plus C15 and C16", {
-  expectAllPass("C", todaysCodeC(), 30L)
+  expectAllPass("C", todaysCodeC(), 67L)
 })
 
 test_that("C's acceptance tests catch today's code without C15 and C16", {
   expectCaught("C", todaysCodeC(changes = FALSE))
+})
+
+test_that("C's acceptance tests hold D's positions to within 1e-4 (C18)", {
+  code <- todaysCodeC()
+  near <- code
+  near$solveJointQP.R <- c(near$solveJointQP.R, movedPositions(5e-5))
+  expectAllPass("C", near, 67L)
+  far <- code
+  far$solveJointQP.R <- c(far$solveJointQP.R, movedPositions(2e-4))
+  expect_gt(acceptance(batchWorkCopy("C", far))[["failing"]], 0L)
 })
 
 test_that("C's saved results are today's results on its cases", {
@@ -706,7 +754,7 @@ test_that("C's bundle passes all five self-check lines in the container", {
 })
 
 test_that("in the container C's tests fail with no code, pass with today's", {
-  expectInContainer("C", todaysCodeC(), 30L)
+  expectInContainer("C", todaysCodeC(), 67L)
 })
 
 # nolint end
