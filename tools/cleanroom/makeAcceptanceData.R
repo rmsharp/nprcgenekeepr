@@ -1034,6 +1034,13 @@ seededDiagramPedD <- function(n, seed) {
   })
 }
 
+## A child whose sire and dam both have no row: its mating has no anchor
+## (issue #154), in both test files.
+orphanUnitPedD <- function() {
+  data.frame(id = "CHILD", sire = "DANGLING_SIRE", dam = "DANGLING_DAM",
+             sex = "F", gen = 0L, stringsAsFactors = FALSE)
+}
+
 ## The pedigrees of the grid (test_diagramSolverEquivalence.R's
 ## diagramGridPeds()).
 diagramGridPedsD <- function() {
@@ -1050,10 +1057,7 @@ diagramGridPedsD <- function() {
                   package = "nprcgenekeepr"),
       stringsAsFactors = FALSE
     ),
-    `an orphan mating unit` = data.frame(
-      id = "CHILD", sire = "DANGLING_SIRE", dam = "DANGLING_DAM", sex = "F",
-      gen = 0L, stringsAsFactors = FALSE
-    )
+    `an orphan mating unit` = orphanUnitPedD()
   )
   for (seed in c(1L, 7L, 2026L)) {
     peds[[sprintf("seeded, 40 animals, seed %d", seed)]] <-
@@ -1179,10 +1183,7 @@ fixturePedsD <- function() {
       c(NA, NA, "A2", NA, NA, "B2", "B5", NA),
       c("M", "F", "F", "M", "F", "M", "F", "F")
     ),
-    orphanUnit = data.frame(
-      id = "CHILD", sire = "DANGLING_SIRE", dam = "DANGLING_DAM", sex = "F",
-      gen = 0L, stringsAsFactors = FALSE
-    ),
+    orphanUnit = orphanUnitPedD(),
     danglingNonAnchor = data.frame(
       id = c("REAL_SIRE", "CHILD"), sire = c(NA, "REAL_SIRE"),
       dam = c(NA, "DANGLING_DAM"), sex = c("M", "F"), gen = c(0L, 1L),

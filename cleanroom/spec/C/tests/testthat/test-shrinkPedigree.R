@@ -5,23 +5,7 @@
 ## input stops with. The inputs SPEC.md's checks 2 and 6 to 10 stop, with
 ## their messages, and two cases of the tie rule are written out below.
 
-readSet <- function(set) {
-  cases <- readRDS(file.path("..", "..", "cases", paste0(set, ".rds")))
-  expected <- readRDS(file.path("..", "..", "expected", paste0(set, ".rds")))
-  stopifnot(identical(names(expected), names(cases)))
-  list(cases = cases, expected = expected)
-}
-
-## The result of one call, and what it wrote, warned and said on the way.
-quietly <- function(args) {
-  # nolint next: object_usage_linter. The delivered code defines it.
-  run <- testthat::evaluate_promise(do.call(shrinkPedigree, args))
-  run$silent <- identical(
-    run[c("output", "warnings", "messages")],
-    list(output = "", warnings = character(0L), messages = character(0L))
-  )
-  run
-}
+## readSet() and quietly() are in helper-cases.R.
 
 ## The error message and the warnings of one call that should stop.
 stoppedWith <- function(args) {
@@ -55,7 +39,8 @@ test_that("the arguments and their defaults are as SPEC.md states", {
 
 for (name in names(whole$cases)) {
   test_that(sprintf("case %s gives its expected result, quietly", name), {
-    run <- quietly(whole$cases[[name]])
+    # nolint next: object_usage_linter. The delivered code defines it.
+    run <- quietly(shrinkPedigree, whole$cases[[name]])
     expect_true(run$silent)
     expect_identical(run$result, whole$expected[[name]])
   })

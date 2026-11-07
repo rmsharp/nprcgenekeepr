@@ -12,25 +12,8 @@
 positionTolerance <- 1e-4
 gapTolerance <- 1e-6
 
-readSolverSet <- function(set) {
-  cases <- readRDS(file.path("..", "..", "cases", paste0(set, ".rds")))
-  expected <- readRDS(file.path("..", "..", "expected", paste0(set, ".rds")))
-  stopifnot(identical(names(expected), names(cases)))
-  list(cases = cases, expected = expected)
-}
-
-solver <- readSolverSet("solveJointQP")
-
-## The result of one call, and what it wrote, warned and said on the way.
-quietSolve <- function(args) {
-  # nolint next: object_usage_linter. The delivered code defines it.
-  run <- testthat::evaluate_promise(do.call(.solveJointQP, args))
-  run$silent <- identical(
-    run[c("output", "warnings", "messages")],
-    list(output = "", warnings = character(0L), messages = character(0L))
-  )
-  run
-}
+## readSet() and quietly() are in helper-cases.R.
+solver <- readSet("solveJointQP")
 
 ## The result of one call.
 solved <- function(args) {
@@ -86,7 +69,8 @@ for (name in names(solver$cases)) {
   test_that(sprintf("case %s gives its expected positions, quietly", name), {
     args <- solver$cases[[name]]
     expected <- solver$expected[[name]]
-    run <- quietSolve(args)
+    # nolint next: object_usage_linter. The delivered code defines it.
+    run <- quietly(.solveJointQP, args)
     expect_true(run$silent)
     result <- run$result
     expect_named(result, c("id", "x", "gen"))

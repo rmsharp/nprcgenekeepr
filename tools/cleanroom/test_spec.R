@@ -452,6 +452,16 @@ referenceChecksB <- c(
   "}"
 )
 
+## The lines of R/<file> as they were at commit, read from git.
+committedLines <- function(commit, file) {
+  # nolint next: object_usage_linter. runCommand() is in helper-cleanroom.R.
+  shown <- runCommand("git", c(
+    "-C", repoRoot, "show", sprintf("%s:R/%s", commit, file)
+  ))
+  stopifnot(shown$status == 0L)
+  shown$output
+}
+
 ## Today's code for batch B: R/kinship.R and R/mzTwinGroups.R whole, as they
 ## were at the commit B's saved results were made from (B-approval.md), read
 ## from git so that they stay the old code after plan Phase 8 swaps the
@@ -460,17 +470,10 @@ referenceChecksB <- c(
 ## crosses the wall.
 batchBDataCommit <- "22b1967d2"
 todaysCodeB <- function(checks = TRUE) {
-  lines <- function(file) {
-    # nolint next: object_usage_linter. runCommand() is in helper-cleanroom.R.
-    shown <- runCommand("git", c(
-      "-C", repoRoot, "show", sprintf("%s:R/%s", batchBDataCommit, file)
-    ))
-    stopifnot(shown$status == 0L)
-    shown$output
-  }
   list(
-    kinship.R = c(lines("kinship.R"), if (checks) referenceChecksB),
-    mzTwinGroups.R = lines("mzTwinGroups.R")
+    kinship.R = c(committedLines(batchBDataCommit, "kinship.R"),
+                  if (checks) referenceChecksB),
+    mzTwinGroups.R = committedLines(batchBDataCommit, "mzTwinGroups.R")
   )
 }
 
@@ -586,18 +589,11 @@ referenceChecksC <- c(
 batchCCodeCommit <- "ff8f3c941"
 batchDCodeCommit <- "499280c15"
 todaysCodeC <- function(changes = TRUE) {
-  lines <- function(file, commit = batchCCodeCommit) {
-    # nolint next: object_usage_linter. runCommand() is in helper-cleanroom.R.
-    shown <- runCommand("git", c(
-      "-C", repoRoot, "show", sprintf("%s:R/%s", commit, file)
-    ))
-    stopifnot(shown$status == 0L)
-    shown$output
-  }
   code <- c(
-    lines("shrinkPedigree.R"),
+    committedLines(batchCCodeCommit, "shrinkPedigree.R"),
     # nolint next: object_usage_linter. similarity.R is sourced first.
-    extractFunctionCode(lines("isFounder.R"), "isFounder")
+    extractFunctionCode(committedLines(batchCCodeCommit, "isFounder.R"),
+                        "isFounder")
   )
   if (changes) {
     at <- which(trimws(code) == c16Today)
@@ -605,7 +601,7 @@ todaysCodeC <- function(changes = TRUE) {
     code[[at]] <- sub(c16Today, c16Rule, code[[at]], fixed = TRUE)
     code <- c(code, referenceChecksC)
   }
-  diagram <- lines("makePedigreeDiagramData.R", batchDCodeCommit)
+  diagram <- committedLines(batchDCodeCommit, "makePedigreeDiagramData.R")
   solver <- unlist(lapply(
     c(".solveJointQP", ".solveSeparationQP", ".nonAnchorNodeResolver"),
     # nolint next: object_usage_linter. similarity.R is sourced first.
@@ -637,6 +633,7 @@ test_that("spec/C holds batch C's files", {
     allFiles(batchDirC),
     sort(c(
       "SPEC.md", "budget.md", dataFilesC,
+      "tests/testthat/helper-cases.R",
       "tests/testthat/test-shrinkPedigree.R",
       "tests/testthat/test-solveJointQP.R"
     ), method = "radix")
