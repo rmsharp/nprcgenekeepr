@@ -616,15 +616,17 @@ todaysCodeC <- function(changes = TRUE) {
 
 ## Mark's ruling C18: spec D's positions within 1e-4 raw units of the saved
 ## ones. These lines move every x today's solver gives by the same amount,
-## which keeps every floor and the order, so that only the tolerance decides.
+## which keeps every floor and the order, so that only the tolerance decides;
+## the moved solver keeps today's arguments and defaults.
 movedPositions <- function(by) {
   c(
     "solveJointQPToday <- .solveJointQP",
-    ".solveJointQP <- function(...) {",
-    "  result <- solveJointQPToday(...)",
+    ".solveJointQP <- function() {",
+    "  result <- do.call(solveJointQPToday, as.list(environment()))",
     sprintf("  result$x <- result$x + %s", format(by)),
     "  result",
-    "}"
+    "}",
+    "formals(.solveJointQP) <- formals(solveJointQPToday)"
   )
 }
 

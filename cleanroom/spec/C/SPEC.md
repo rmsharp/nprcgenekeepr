@@ -1,11 +1,13 @@
-# Batch C: shrinking a pedigree
+# Batch C: shrinking a pedigree, and placing a pedigree diagram's nodes
 
-This batch has one function of an R package for managing the genetics of
+This batch has two functions of an R package for managing the genetics of
 animal colonies. `shrinkPedigree()` trims a pedigree down to the animals
 that keep it informative for a genetic analysis within a budget, given which
-animals are genotyped and, optionally, which are affected by a trait. Your
-code must give exactly the results described, because the package's own
-tests, its documentation and its users depend on them.
+animals are genotyped and, optionally, which are affected by a trait.
+`.solveJointQP()` gives the nodes of the package's pedigree diagram their
+horizontal positions, row by row, by solving one quadratic program. Your
+code must give the results described, because the package's own tests, its
+documentation and its users depend on them.
 
 ## How the acceptance tests check your code
 
@@ -19,13 +21,24 @@ input:
 - `shrinkPedigreeError`: the call must stop, with no warning, and the
   error's message (`conditionMessage()`) must be the expected text exactly.
   The call recorded with the error is not compared.
+- `solveJointQP`: the call must give no warning, no message and nothing
+  printed; the result's columns `id` and `gen`, with its class and row
+  names, must be `identical()` to the expected ones, and each value of `x`
+  must be within 1e-4 of the expected one. Every result must also keep the
+  order and the gaps of "The separation rules" below, to within 1e-6.
 
 `test-shrinkPedigree.R` also writes out the inputs that checks 2 and 6 to 10
 below stop, with their messages, and two cases of the tie rule of the third
-trim.
+trim. `test-solveJointQP.R` also writes out the arguments, a check that the
+narrowest gaps are reached, two checks of the duplicate rows, the call to
+the solver, and the gaps when the solver is given the unknowns in another
+order.
 
 The expected results were made in R 4.6.2 with its default options, in an
-English UTF-8 session.
+English UTF-8 session, on a Mac whose R uses R's own math library (BLAS).
+With another math library, such as this container's, the positions differ
+in their last digits, by up to about 2e-6 on these cases; the tolerance of
+1e-4 allows for that.
 
 ## `shrinkPedigree()`
 
@@ -256,3 +269,195 @@ It does not check sexes, the order of the rows, or generations; it does not
 reorder or rename anything; it uses no column but `id`, `sire`, `dam` and
 `affected`. A data frame of a further class (such as a tibble) is outside
 this specification.
+
+## `.solveJointQP()`
+
+### Purpose
+
+The package draws a pedigree as a diagram in rows, one row per generation.
+Each animal is drawn as a node. Each mating, a sire and a dam with offspring
+together, gets a small node of its own between the two parents, its **union
+node**, from which lines run down to its offspring. An animal that has to
+appear in more than one place is drawn again at each extra place, as a
+**duplicate node**. Before this function runs, another part of the package
+gives every node a first position, which fixes the left-to-right order of
+the nodes in each row. This function gives every node its final horizontal
+position: it keeps each row's order and a minimum gap between neighbours,
+and among the positions that do, it takes those that best keep two mates
+next to each other, each union node halfway between its parents, each
+offspring under its parents, and a duplicate node near its animal's own
+node. "Best" is the minimum of one quadratic function under linear
+constraints, a quadratic program, which the package `quadprog` solves. The
+exact rules are those of the sections below, which decide every result.
+
+### Signature
+
+`.solveJointQP(provisionalPos, matingUnits, duplicates, childEdges,
+wSpouse = 2.0, alignChild = 1.5, wUnion = 2.0, wDup = 1.0, minSep = 1.0)`,
+with exactly these nine arguments in this order: the first four have no
+default and the other five default to the doubles shown. The name starts
+with a dot, but the code goes in `out/R/solveJointQP.R`, without the dot,
+because the tests' loader and `lintr` skip files whose names start with a
+dot.
+
+### Input
+
+The four data frames describe the nodes of one diagram, or of part of one,
+as the package builds them. Their id columns hold text, never factors.
+
+- `provisionalPos`: one row per node, with the columns `id` (the node's id;
+  all different), `x` (a number: the node's first position) and `gen` (a
+  whole number, integer or double: the node's row). Let `n`, at least 1, be
+  its number of rows.
+- `matingUnits`: one row per mating, with at least the columns `id` (the id
+  of its union node), `anchor` and `nonAnchor`. `anchor` is the id of the
+  node of one of the two parents, or `NA` when the mating has none;
+  `nonAnchor` is the id of the other parent, who may have no node of its
+  own at this mating (see "Terms"). Its other columns are not used.
+- `duplicates`: one row per duplicate node, with the columns `id` (the id of
+  the duplicate node), `realId` (the id of the animal it stands for) and
+  `matingUnitId` (the id of the union node of the mating at which it is
+  drawn). It may have no rows.
+- `childEdges`: one row per line down to an offspring, with the columns
+  `from` (the id of a union node, or of an animal drawn as the single known
+  parent of an offspring) and `to` (the offspring's id). It may have no rows.
+- `wSpouse`, `wUnion` and `wDup`: weights, each one number, 0 or more;
+  `alignChild`: one number, the power of "The objective"'s offspring rows;
+  `minSep`: one positive number, integer or double, the gap of "The
+  separation rules".
+
+Every `id` of `matingUnits` and of `duplicates`, and every `anchor` that is
+not `NA`, is the id of a node. Inputs outside these rules (for example a
+missing or infinite number, a weight or a gap given as text, no rows in
+`provisionalPos`, or a repeated id) are outside this specification: no case
+has one, and no test calls one.
+
+### Terms
+
+- A node is a **union node** when its id is one of the `id`s of
+  `matingUnits`, and an **animal node** otherwise; duplicate nodes are
+  animal nodes.
+- The unknowns are the final positions `x[1]`, ..., `x[n]`, numbered in the
+  row order of `provisionalPos`: `x[i]` is the position of the node of row
+  `i`. This numbering is part of the specification, because it decides the
+  last digits of the result.
+- At a mating whose `anchor` is not `NA`, the node of its **other parent**
+  is the `id` of the first row of `duplicates` whose `realId` is the
+  mating's `nonAnchor` and whose `matingUnitId` is the mating's `id`, when
+  there is such a row, and otherwise the `nonAnchor` itself. The mating is
+  **placed** when that is the id of a node. A mating whose `anchor` is `NA`
+  is not placed.
+- The **offspring** of a placed mating are the `to` values, in the row order
+  of `childEdges`, of the rows whose `from` is the mating's `id` and whose
+  `to` is the id of a node; `k` is how many there are (a `to` listed twice
+  counts twice).
+- A row of `duplicates` is **pulled** when its `realId` is the id of a node
+  and is neither a `to` value of `childEdges` nor one of its `from` values
+  that is not the id of a union node. So the duplicate node of an animal
+  that is drawn with its own parents, or as the single known parent of an
+  offspring, is not pulled toward the animal's node.
+
+### The separation rules
+
+Take the rows in increasing order of `gen`. In each row, put its nodes in
+order of their first position `x`, nodes with the same `x` in the byte order
+of their `id` (as `order(x, id, method = "radix")` orders them). For each
+two neighbours in that order, `a` on the left and `b` on the right, there is
+one constraint
+
+    x[b] - x[a] >= g
+
+where the gap `g` is `minSep` when both are animal nodes, `minSep / 2` when
+one of them is a union node, and `minSep / 4` when both are. A row with one
+node has none. The constraints are numbered in this order: row by row in
+increasing `gen`, and within a row from left to right.
+
+### The objective
+
+The result is the `x` that minimises `x'Dx` subject to the constraints,
+where `D = P'P + 1e-8 I`, `I` is the identity matrix of size `n`, and `P` is
+a matrix with `n` columns, column `i` for the unknown `x[i]`, and the rows
+below, in this order (every entry not named is 0):
+
+1. For each placed mating, in the row order of `matingUnits`, with `u` the
+   column of its union node, `a` the column of its `anchor` and `s` the
+   column of its other parent's node:
+   - a **mates row**: `sqrt(wSpouse)` in column `a` and `-sqrt(wSpouse)` in
+     column `s`;
+   - a **union row**: `sqrt(wUnion)` in column `u`, and `-sqrt(wUnion) / 2`
+     in columns `a` and `s`;
+   - then, for each of its `k` offspring in order, an **offspring row**: `w`
+     in the offspring's column, and `-w / 2` in columns `a` and `s`, where
+     `w = sqrt(k^(-alignChild))`, the square root of `k` to the power
+     `-alignChild`.
+2. For each pulled row of `duplicates`, in their order, a **duplicate row**:
+   `sqrt(wDup)` in the column of its `id` and `-sqrt(wDup)` in the column of
+   its `realId`.
+3. Last, one **anchoring row**: `1e-5` in the column of the reference node.
+   The reference node is the leftmost node, in the order of "The separation
+   rules", of the row with the most nodes (of the one with the smallest
+   `gen` when several rows have the most).
+
+So the mates rows pull two mates together, the union rows keep a union node
+halfway between its parents, the offspring rows pull a sibship under its
+parents (less hard for each offspring of a large sibship), and the duplicate
+rows pull a duplicate node toward its animal's node. Moving every node by
+the same amount would change none of those rows' values; the anchoring row
+and the `1e-8` make the result unique.
+
+Compute `P'P` with the supplied `.penaltyCrossprod(P)` (`ALLOWED.md`), which
+gives `t(P) %*% P` to the last bit, and quickly; then add `1e-8` to each of
+its diagonal entries.
+
+### The solve
+
+Call `quadprog::solve.QP.compact()` once, with exactly the arguments `Dmat`,
+`dvec`, `Amat`, `Aind`, `bvec` and `meq` of its help page: `Dmat` is `D`;
+`dvec` is `n` zeros; `meq` is 0; and for the constraint numbered `j`,
+`x[b] - x[a] >= g`, `bvec[j]` is `g`, and column `j` of `Aind` and of `Amat`
+holds its two entries, in increasing order of their unknowns' numbers:
+`Aind[, j]` is the integer 2 followed by the two numbers, and `Amat[, j]`
+holds `-1` for `x[a]` and `1` for `x[b]`, in that same order. With no
+constraint, `Aind` is an integer matrix with 3 rows and no column, `Amat` a
+matrix with 2 rows and no column, and `bvec` has length 0. The solver's
+`solution` is the result's `x`.
+
+### Output
+
+A data frame with exactly the columns `id`, `x` and `gen`, in this order,
+and `n` rows in the row order of `provisionalPos`, with automatic row names
+(`1` to `n`): `id` and `gen` are those of `provisionalPos`, unchanged (so
+`gen` keeps its type), and `x` is the solution, a double vector.
+
+### Example
+
+One mating, with union node `U`, of the parents `A` (its `anchor`) and `B`
+(its `nonAnchor`), both in row 0, with two offspring `C` and `D` in row 1,
+and no duplicates: `provisionalPos` lists `A`, `U`, `B`, `C` and `D` with
+the first positions 0, 0.5, 1, 0 and 1 and the rows 0, 0, 0, 1 and 1, and
+`childEdges` has the rows `U` to `C` and `U` to `D`. The constraints are
+`x[U] - x[A] >= 0.5`, `x[B] - x[U] >= 0.5` and `x[D] - x[C] >= 1`. `P` has
+five rows: the mates row, the union row, two offspring rows with
+`w = 2^(-0.75)`, and the anchoring row, on `A`, since row 0 has the most
+nodes. The result's `x` is about -0.4990, 0.0010, 0.5010, -0.4990 and
+0.5010: the mates as close as the gaps allow, `U` halfway between them, and
+the offspring centred under them. With the first positions of `C` and `D`
+swapped, `D` comes first in its row, and the two offspring swap places.
+
+### Edge cases the cases pin
+
+- One node (no constraint, and no row but the anchoring row: its `x` is 0),
+  and every node in its own row (no constraint).
+- A mating whose `anchor` is `NA`, a mating whose other parent has no node,
+  and a duplicate whose `realId` has no node: none of them adds a row.
+- Duplicates that are pulled and duplicates that are not; nodes with the
+  same first position in a row; rows tied for the most nodes; several
+  families in one call.
+- Weights from 0.01 to 100, `wDup = 0`, and other weights with `minSep = 2`;
+  `minSep` given as the integer `1L`; `gen` as integers or as doubles.
+
+### What it does not do
+
+It adds and removes no node, moves no node to another row, and lets no node
+pass its neighbour; it uses no column but those named; it does not check its
+input.
