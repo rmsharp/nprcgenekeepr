@@ -126,6 +126,11 @@ a false "0 failing"; SPEC.md edited during a Docker run (the two affected blocks
 `~/cleanroom-work/C` untouched until Mark's session (self-check a copy).
 **Next:** Mark runs `cleanroom/container/run.sh C` (Phases 10 and 13, one session; the plan's "For Phases 10 and 13" note); then
 Phases 11 and 14 here. Or the roxygen2 decision, the CRAN check page, the arm64 read-fix tests.
+**After close-out (2026-11-07), Mark's container session for batch C (Phases 10 and 13):** container `cleanroom-C`, image
+`d6af93ca33e5`; implementer commits `b18d643` (bundle) `6b8272e` (RED) `42d2556` (GREEN) `c06488a` (REFACTOR), author
+`implementer@cleanroom.invalid`; no `questions.md`; bundle 20 OK; login volume empty after collection. `evidence/` holds two
+self-checks (5 PASS each) and two transcripts: Mark started the batch a second time at 15:25 after rereading the instructions
+(his account); that session committed nothing, and `out/` is identical to `c06488a` (read from this side, S1138).
 
 ### Sessions 947-1137 (condensed S950 to S1138; full record in `CHANGELOG.md` and `HANDOFFS.md`)
 S1137 (plan Phase 9: spec C, `shrinkPedigree()`, approved and exported with D under C14; Mark's C14-C17; Learning 1102; hashes in
