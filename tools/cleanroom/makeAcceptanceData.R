@@ -993,17 +993,311 @@ shrinkErrorCasesC <- function() {
   )
 }
 
-## Batch C: today's function and its two case sets.
+## ---- spec D: .solveJointQP(), in batch C (Mark's ruling C14) ----
+## The inputs: every .solveJointQP() call the diagrams of
+## tests/testthat/test_diagramSolverEquivalence.R's grid make, the call of the
+## example as the app trims it (the input of the diagram's time gate, read
+## through tools/perf/harness.R), the fixtures of
+## tests/testthat/test_solveJointQP.R with their weight settings, and the two
+## shapes Mark's ruling C20 keeps (one node; every node in its own row), plus
+## other weights and spacing. Each case is a list of named arguments. The
+## builders are copied from those two test files, so that the inputs stay as
+## they were made when the tests change at plan Phase 14.
+
+## A seeded pedigree of n animals in birth order for the diagram, with pinned
+## random-number kinds (test_diagramSolverEquivalence.R's seededDiagramPed()).
+seededDiagramPedD <- function(n, seed) {
+  withr::with_seed(seed, .rng_kind = "Mersenne-Twister",
+                   .rng_normal_kind = "Inversion",
+                   .rng_sample_kind = "Rejection", code = {
+    founders <- max(2L, n %/% 5L)
+    id <- sprintf("A%03d", seq_len(n))
+    sex <- rep_len(c("M", "F"), n)
+    sex[sample.int(n, max(1L, n %/% 20L))] <- "U"
+    sex[1L:2L] <- c("M", "F")
+    sire <- rep(NA_character_, n)
+    dam <- rep(NA_character_, n)
+    for (i in seq.int(founders + 1L, n)) {
+      males <- which(sex[seq_len(i - 1L)] == "M")
+      females <- which(sex[seq_len(i - 1L)] == "F")
+      if (stats::runif(1L) >= 0.1) {
+        sire[i] <- id[males[sample.int(length(males), 1L)]]
+      }
+      if (stats::runif(1L) >= 0.1) {
+        dam[i] <- id[females[sample.int(length(females), 1L)]]
+      }
+    }
+    ped <- data.frame(id = id, sire = sire, dam = dam, sex = sex,
+                      stringsAsFactors = FALSE)
+    ped$gen <- nprcgenekeepr::findGeneration(ped$id, ped$sire, ped$dam)
+    ped
+  })
+}
+
+## The pedigrees of the grid (test_diagramSolverEquivalence.R's
+## diagramGridPeds()).
+diagramGridPedsD <- function() {
+  lacy <- nprcgenekeepr::lacy1989Ped
+  lacy$sex <- "U"
+  lacy$sex[lacy$id %in% lacy$dam] <- "F"
+  lacy$sex[lacy$id %in% lacy$sire] <- "M"
+  peds <- list(
+    `lacy1989Ped, sexes added` = lacy,
+    qcPed = nprcgenekeepr::qcPed,
+    pedWithGenotype = nprcgenekeepr::pedWithGenotype,
+    `the rhesus fixture` = utils::read.csv(
+      system.file("extdata", "examples", "obfuscated_rhesus_mhc_ped.csv",
+                  package = "nprcgenekeepr"),
+      stringsAsFactors = FALSE
+    ),
+    `an orphan mating unit` = data.frame(
+      id = "CHILD", sire = "DANGLING_SIRE", dam = "DANGLING_DAM", sex = "F",
+      gen = 0L, stringsAsFactors = FALSE
+    )
+  )
+  for (seed in c(1L, 7L, 2026L)) {
+    peds[[sprintf("seeded, 40 animals, seed %d", seed)]] <-
+      seededDiagramPedD(40L, seed)
+  }
+  peds[["seeded, 12 animals, seed 1"]] <- seededDiagramPedD(12L, 1L)
+  peds[["seeded, 150 animals, seed 7"]] <- seededDiagramPedD(150L, 7L)
+  peds
+}
+
+## The .solveJointQP() calls makePedigreeMatingLayout() makes for ped, each a
+## list of named arguments, named "call <i>"; today's function answers each.
+diagramSolverCallsD <- function(ped) {
+  ns <- asNamespace("nprcgenekeepr")
+  today <- ns$.solveJointQP
+  store <- new.env()
+  store$calls <- list()
+  answer <- function(provisionalPos, matingUnits, duplicates, childEdges,
+                     ...) {
+    args <- list(provisionalPos = provisionalPos, matingUnits = matingUnits,
+                 duplicates = duplicates, childEdges = childEdges, ...)
+    store$calls[[length(store$calls) + 1L]] <- args
+    do.call(today, args)
+  }
+  testthat::with_mocked_bindings(
+    suppressMessages(suppressWarnings(
+      ns$makePedigreeMatingLayout(ped, edgeStyle = "direct")
+    )),
+    .solveJointQP = answer, .package = "nprcgenekeepr"
+  )
+  stats::setNames(store$calls, sprintf("call %d", seq_along(store$calls)))
+}
+
+## The grid's calls, named "<pedigree>, call <i>" as the equivalence test
+## names them.
+gridCasesD <- function() {
+  peds <- diagramGridPedsD()
+  cases <- lapply(names(peds), function(name) {
+    calls <- diagramSolverCallsD(peds[[name]])
+    stats::setNames(calls, paste0(name, ", ", names(calls)))
+  })
+  do.call(c, cases)
+}
+
+## The example as the app trims it (708 animals), read as the diagram's time
+## gate reads it.
+exampleCasesD <- function() {
+  harness <- new.env(parent = asNamespace("nprcgenekeepr"))
+  sys.source(file.path("tools", "perf", "harness.R"), envir = harness)
+  calls <- diagramSolverCallsD(harness$exampleTrim(FALSE)$ped)
+  stats::setNames(calls, paste0("the app's trimmed example, ", names(calls)))
+}
+
+## A fixture pedigree with its generations (test_solveJointQP.R's builders).
+pedD <- function(id, sire, dam, sex) {
+  ped <- data.frame(id = id, sire = sire, dam = dam, sex = sex,
+                    stringsAsFactors = FALSE)
+  ped$gen <- nprcgenekeepr::findGeneration(ped$id, ped$sire, ped$dam)
+  ped
+}
+
+## The solver's arguments for a fixture pedigree, as test_solveJointQP.R
+## builds them: the forest, and the layout's positions as provisionalPos.
+fixtureArgsD <- function(ped, ...) {
+  ns <- asNamespace("nprcgenekeepr")
+  forest <- ns$.buildMatingUnitForest(ped)
+  list(provisionalPos = ns$.positionMatingUnitForest(ped, forest),
+       matingUnits = forest$matingUnits, duplicates = forest$duplicates,
+       childEdges = forest$childEdges, ...)
+}
+
+## test_solveJointQP.R's fixture pedigrees, by the names its tests use.
+fixturePedsD <- function() {
+  trackBFull <- pedD(
+    c("P1", "P2", "P3", "P4", "P5", "P6", "C1", "C2", "C3", "C4", "C4a", "G3",
+      "M1", "L1", "L2", "L3"),
+    c(NA, NA, NA, NA, NA, NA, "P1", "P1", "P1", "P3", "C4", NA, "P1", "M1",
+      "M1", "M1"),
+    c(NA, NA, NA, NA, NA, NA, "P2", "P2", "P2", "P4", "P6", NA, "P2", "G3",
+      "G3", "G3"),
+    c("M", "F", "M", "F", "F", "F", "F", "M", "F", "M", "F", "F", "M", "F",
+      "M", "M")
+  )
+  genotyped <- c(P1 = TRUE, P2 = TRUE, P3 = FALSE, P4 = FALSE, P5 = TRUE,
+                 P6 = TRUE, C1 = TRUE, C2 = FALSE, C3 = TRUE, C4 = TRUE,
+                 C4a = TRUE, G3 = FALSE, M1 = TRUE, L1 = TRUE, L2 = TRUE,
+                 L3 = TRUE)[trackBFull$id]
+  affected <- c(P1 = NA, P2 = NA, P3 = NA, P4 = NA, P5 = NA, P6 = NA,
+                C1 = FALSE, C2 = NA, C3 = TRUE, C4 = TRUE, C4a = TRUE,
+                G3 = NA, M1 = TRUE, L1 = NA, L2 = FALSE,
+                L3 = TRUE)[trackBFull$id]
+  trackBShrunk <- nprcgenekeepr::shrinkPedigree(
+    trackBFull, genotyped, affected = affected, maxBits = 1L
+  )$ped
+  trackBShrunk$gen <- nprcgenekeepr::findGeneration(
+    trackBShrunk$id, trackBShrunk$sire, trackBShrunk$dam
+  )
+  list(
+    trackBFull = trackBFull,
+    trackBShrunk = trackBShrunk,
+    trackC = data.frame(
+      id = c("F1", "F2", "F3", "A", "B", "C"),
+      sire = c(NA, NA, NA, "F1", "F1", "A"),
+      dam = c(NA, NA, NA, "F2", "F3", "B"),
+      sex = c("M", "F", "F", "M", "F", "M"),
+      gen = c(0L, 0L, 0L, 1L, 1L, 2L), stringsAsFactors = FALSE
+    ),
+    d1 = pedD(
+      c("F1", "M1", "A1", "S1", "K1", "K2", "K3", "K4", "F2", "M2", "B1"),
+      c(NA, NA, "F1", NA, "S1", "S1", "S1", "S1", NA, NA, "F2"),
+      c(NA, NA, "M1", NA, "A1", "A1", "A1", "A1", NA, NA, "M2"),
+      c("M", "F", "F", "M", "M", "F", "M", "F", "M", "F", "M")
+    ),
+    d2 = pedD(
+      c("A1", "A2", "A3", "B1", "B2", "B3", "C1", "C2", "C3"),
+      c(NA, NA, "A1", NA, NA, "B1", NA, NA, "C1"),
+      c(NA, NA, "A2", NA, NA, "B2", NA, NA, "C2"),
+      c("M", "F", "F", "M", "F", "M", "M", "F", "F")
+    ),
+    d3 = pedD(
+      c("A1", "A2", "A3", "B1", "B2", "B3", "B4", "B5"),
+      c(NA, NA, "A1", NA, NA, "B1", "B3", NA),
+      c(NA, NA, "A2", NA, NA, "B2", "B5", NA),
+      c("M", "F", "F", "M", "F", "M", "F", "F")
+    ),
+    orphanUnit = data.frame(
+      id = "CHILD", sire = "DANGLING_SIRE", dam = "DANGLING_DAM", sex = "F",
+      gen = 0L, stringsAsFactors = FALSE
+    ),
+    danglingNonAnchor = data.frame(
+      id = c("REAL_SIRE", "CHILD"), sire = c(NA, "REAL_SIRE"),
+      dam = c(NA, "DANGLING_DAM"), sex = c("M", "F"), gen = c(0L, 1L),
+      stringsAsFactors = FALSE
+    ),
+    danglingDuplicateRealId = data.frame(
+      id = c("SIRE1", "SIRE2", "CHILD1", "CHILD2"),
+      sire = c(NA, NA, "SIRE1", "SIRE2"),
+      dam = c(NA, NA, "DANGLING_DAM", "DANGLING_DAM"),
+      sex = c("M", "M", "F", "M"), gen = c(0L, 0L, 1L, 1L),
+      stringsAsFactors = FALSE
+    ),
+    spouseDupMarryIn = pedD(
+      c("G1", "G2", "M", "A1", "A2", "A", "C"),
+      c(NA, NA, "G1", NA, NA, "A1", "A"),
+      c(NA, NA, "G2", NA, NA, "A2", "M"),
+      c("M", "F", "F", "M", "F", "M", "F")
+    ),
+    polygamyWideB1 = pedD(
+      c("F", "D1a", "D1b", "D2a", "D2b", "W1", "W2", "K1a", "K1b", "K1c",
+        "K2a", "K2b", "K2c"),
+      c(NA, NA, NA, NA, NA, "D1a", "D2a", "F", "F", "F", "F", "F", "F"),
+      c(NA, NA, NA, NA, NA, "D1b", "D2b", "W1", "W1", "W1", "W2", "W2",
+        "W2"),
+      c("M", "M", "F", "M", "F", "F", "F", "M", "F", "M", "F", "M", "F")
+    )
+  )
+}
+
+## The legacy shape test_solveJointQP.R hand-builds: a duplicate whose
+## realId is a dangling parent with no node of its own, its node placed one
+## unit right of the second mating unit's.
+legacyDuplicateArgsD <- function(ped) {
+  args <- fixtureArgsD(ped)
+  unit <- args$matingUnits$id[2L]
+  args$duplicates <- data.frame(id = "__dup_DANGLING_DAM_1",
+                                realId = "DANGLING_DAM", matingUnitId = unit,
+                                stringsAsFactors = FALSE)
+  node <- args$provisionalPos[args$provisionalPos$id == unit, , drop = FALSE]
+  node$id <- args$duplicates$id
+  node$x <- node$x + 1.0
+  args$provisionalPos <- rbind(args$provisionalPos, node)
+  args
+}
+
+## test_solveJointQP.R's fixtures with the settings its tests use.
+fixtureCasesD <- function() {
+  peds <- fixturePedsD()
+  plain <- c("trackBFull", "trackBShrunk", "trackC", "d1", "d2", "d3",
+             "orphanUnit", "danglingNonAnchor")
+  cases <- stats::setNames(lapply(plain, function(name) {
+    fixtureArgsD(peds[[name]])
+  }), plain)
+  cases[["danglingDuplicateRealId, a legacy duplicate"]] <-
+    legacyDuplicateArgsD(peds$danglingDuplicateRealId)
+  for (name in c("spouseDupMarryIn", "polygamyWideB1")) {
+    for (w in c(1.0, 0.0)) {
+      cases[[sprintf("%s, wDup %s", name, format(w))]] <-
+        fixtureArgsD(peds[[name]], wDup = w)
+    }
+  }
+  for (name in c("trackC", "trackBFull")) {
+    for (w in c(0.01, 0.1, 1.0, 2.0, 10.0, 100.0)) {
+      cases[[sprintf("%s, wUnion and wDup %s", name, format(w))]] <-
+        fixtureArgsD(peds[[name]], wUnion = w, wDup = w)
+    }
+  }
+  cases
+}
+
+## The shapes C20 keeps, built on the 87-node grid call the equivalence
+## test's unusual inputs start from, and other weights and spacing.
+edgeCasesD <- function(grid) {
+  base <- grid[["seeded, 40 animals, seed 7, call 1"]]
+  oneNode <- base
+  oneNode$provisionalPos <- base$provisionalPos[1L, , drop = FALSE]
+  for (frame in c("matingUnits", "duplicates", "childEdges")) {
+    oneNode[[frame]] <- base[[frame]][0L, , drop = FALSE]
+  }
+  ownRows <- base
+  ownRows$provisionalPos$gen <- seq_len(nrow(base$provisionalPos))
+  list(
+    `one node` = oneNode,
+    `every node in its own row` = ownRows,
+    `other weights and spacing` = fixtureArgsD(
+      fixturePedsD()$polygamyWideB1, wSpouse = 5.0, alignChild = 0.5,
+      wUnion = 0.5, wDup = 3.0, minSep = 2.0
+    )
+  )
+}
+
+## The cases of the solveJointQP set: every one gives a result, quietly.
+solveJointQPCasesD <- function() {
+  grid <- gridCasesD()
+  c(
+    prefixed("grid", grid),
+    prefixed("example", exampleCasesD()),
+    prefixed("tests", fixtureCasesD()),
+    prefixed("edge", edgeCasesD(grid))
+  )
+}
+
+## Batch C: today's two functions and their three case sets.
 batchC <- function() {
   ns <- asNamespace("nprcgenekeepr")
   list(
     functions = list(
       shrinkPedigree = ns$shrinkPedigree,
-      shrinkPedigreeError = errorOf(ns$shrinkPedigree)
+      shrinkPedigreeError = errorOf(ns$shrinkPedigree),
+      solveJointQP = ns$.solveJointQP
     ),
     cases = list(
       shrinkPedigree = shrinkCasesC(),
-      shrinkPedigreeError = shrinkErrorCasesC()
+      shrinkPedigreeError = shrinkErrorCasesC(),
+      solveJointQP = solveJointQPCasesD()
     )
   )
 }
