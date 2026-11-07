@@ -212,6 +212,13 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-10-30.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1138
+date: 2026-11-06
+status: pending
+active_task: Clean-room rewrite plan Phase 12, spec D (docs/planning/cleanroom-rewrite-plan.md section 5, Phases 12-14), into cleanroom/spec/C/ under Mark's C14, strict TDD for the tools: check spec C's seven SHA-256 hashes first; state .solveJointQP()'s objective (four terms and the anti-degeneracy row), weights, defaults, separation constraints and input columns as formulas; read .solveSeparationQP() and .penaltyCrossprod() for derived origin and supply them in common/helpers/; saved positions (C3) for test_diagramSolverEquivalence.R's grid and the example's diagram; extend SPEC.md, test_spec.R and makeAcceptanceData.R; Mark's approval, cleanroom/ledger/C-approval.md and the export of batch C; no package code.
+```
+
+```handoff
 session: S1137
 date: 2026-11-06
 status: complete

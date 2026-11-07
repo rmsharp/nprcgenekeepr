@@ -98,6 +98,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1138 Did
+**Deliverable:** clean-room plan Phase 12, spec D (`.solveJointQP()`) into `cleanroom/spec/C/` (IN PROGRESS; Mark's pick, option 1).
+**Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1137 Did
 **Deliverable: clean-room plan Phase 9 DONE** (Mark's pick, option 1): spec C (`shrinkPedigree()`) approved, not exported (C14).
 Claim `58e282892`; C14 `a986e541c`; C15-C17 `733734410` `3ed9f1990`; RED `0a5644afd`; GREEN `e49c6cfff` `1d993cc23` `dbb7313c3`
