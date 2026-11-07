@@ -5,20 +5,23 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 ## Up Next
 
-- [ ] **Clean-room rewrite of nprcgenekeepr's GPL (>= 2)-derived code, keep MIT** (Mark's ruling L1, S1129; READY --
-      Phase 12, spec D, for Claude, Effort M; 15 phases, about 13 sessions with C14, an estimate) -- scoping DONE S1129
-      (`docs/planning/nprcgenekeepr-license-scoping.md`); plan DONE S1130: `docs/planning/cleanroom-rewrite-plan.md`,
-      Mark's rulings C1-C17 in its section 2. Batches A and B DONE (Phases 1-8, S1131-S1136 and Mark's two container
+- [ ] **Clean-room rewrite of nprcgenekeepr's GPL (>= 2)-derived code, keep MIT** (Mark's ruling L1, S1129; BLOCKED --
+      on Mark's container session for batch C, plan Phases 10 and 13 together (C14); then Phases 11 and 14, one
+      integration session, READY for Claude, Effort M; then Phase 15; about 3 sessions left, an estimate) -- scoping DONE
+      S1129 (`docs/planning/nprcgenekeepr-license-scoping.md`); plan DONE S1130: `docs/planning/cleanroom-rewrite-plan.md`,
+      Mark's rulings C1-C21 in its section 2. Batches A and B DONE (Phases 1-8, S1131-S1136 and Mark's two container
       sessions): `dataframe2string()`, `.extractKinship2Structure()`, `kinship()` and `mzTwinGroups()` are the clean-room
       code, guard `tests/testthat/test_cleanroomProvenance.R`. Batch B changed `kinship()` for users: C11's clear errors
       for malformed input and C13's `fatherId`/`motherId` (help page done S1136; the NEWS line waits for Phase 15).
-      Spec C (`shrinkPedigree()`) DONE S1137, approved, not exported: Mark's C14 merges C and D after their
-      specifications, so spec D joins `cleanroom/spec/C/` and one bundle goes out. C15 (clear errors for bad input)
-      and C16 (ties in byte order) change `shrinkPedigree()` for users at integration; their NEWS line waits for Phase
-      15. **Next:** Phase 12, spec D (`.solveJointQP()`, `R/makePedigreeDiagramData.R:1414`), into `cleanroom/spec/C/`;
-      see the plan's "For Phase 12" note (rebuild Mark's image for C17 before the container session). The check caught only 3 of today's 7 derived parts, so a pass means "not
-      copied as text", not "independent". Until batch D lands, releases still carry the derived code under MIT (timing
-      is Mark's). That Claude's training saw the originals cannot be ruled out. Claude gives no legal opinion.
+      Specs C (`shrinkPedigree()`, S1137) and D (`.solveJointQP()`, S1138) DONE, approved by Mark as one bundle and
+      exported to `~/cleanroom-work/C` (bundle `b55e54d7...`, `cleanroom/ledger/C-approval.md`); Mark's image
+      `nprc-cleanroom` rebuilt for C17 (`d6af93ca33e5`, `cleanroom/ledger/C-image.md`). C15 (clear errors for bad input)
+      and C16 (ties in byte order) change `shrinkPedigree()` for users at integration, their NEWS line at Phase 15;
+      C18-C20 change no result. **Next:** Mark runs `cleanroom/container/run.sh C` the way he ran A and B; then the
+      integration session here (the plan's Phase 12 "For Phases 11 and 14" note). The check caught only 3 of today's
+      7 derived parts, so a pass means "not copied as text", not "independent". Until batch C lands, releases still
+      carry the derived code under MIT (timing is Mark's). That Claude's training saw the originals cannot be ruled
+      out. Claude gives no legal opinion.
 
 - [ ] **roxygen2 8.1.1 in the renv library re-lays out generated files** (found S1134; DECISION NEEDED -- adopt 8.1.1
       in a commit of its own, or keep 8.0.0's output; Effort S) -- `DESCRIPTION` records `Config/roxygen2/version: 8.0.0`,

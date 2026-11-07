@@ -17,7 +17,9 @@ cleared under C4); Phase 6 DONE S1135 (the specification of batch B, approved by
 rulings C11-C13); Phase 7 DONE 2026-11-06 (Mark's container session on batch B); Phase 8 DONE S1136 (batch B
 integrated: `kinship()` and `mzTwinGroups()` are the clean-room code, with two stretches Mark cleared under C4);
 Phase 9 DONE S1137 (the specification of batch C, approved by Mark and kept for export with spec D, his rulings
-C14-C17); Phases 10-15 not started. Mark's rulings C1-C3 (section 2) were made in S1130.
+C14-C17); Phase 12 DONE S1138 (the specification of batch D, written into batch C's bundle under C14 and approved
+by Mark with spec C, his rulings C18-C21; batch C exported; his image rebuilt for C17); Phases 10, 11 and 13-15 not
+started. Mark's rulings C1-C3 (section 2) were made in S1130.
 
 ---
 
@@ -70,6 +72,7 @@ and keep MIT. This plan turns L1 into phases.
 | C18 | **The layout solver's positions are accepted within 1e-4 raw units of the saved positions** (0.012 px), replacing C3's 1e-7 for positions only, and spec D fixes the order of the nodes (the solver's variables), of the separation constraints and of the penalty rows. Measured S1138 on the grid's 17 solves and the example's (1,489 nodes): today's code itself, run in the test container (OpenBLAS; the Mac uses R's own BLAS), missed the Mac's positions by up to 1.55e-6 (4 of 18 over 1e-7); another order of the penalty rows moved them up to 3.5e-6, of the constraints 4.1e-6, of both 2.25e-5 (8 orderings), of the variables 4.4e-4. The same `id` set, an identical `gen` and `test_solveJointQP.R`'s structural checks stay. Picked over 1e-5 with every order fixed and over 1e-4 with only the node order fixed | S1138 | Mark |
 | C19 | **Spec D supplies only `R/penaltyCrossprod.R`** (in `common/helpers/`, unchanged); `SPEC.md` states the solve with quadprog's compact routine and the rule for the node drawn for a unit's non-anchor parent, and the implementer writes both. As helper files, `.solveSeparationQP()` (S1060) and `.nonAnchorNodeResolver()` (S673) each fail C4 at raw containment 1.00 against the cache's copy of this package's own `R/makePedigreeDiagramData.R`; `R/penaltyCrossprod.R` (S1073) passes. All three were read: no kinship2 origin. `.solveSeparationQP()` has no caller left after Phase 14; `.nonAnchorNodeResolver()` stays (two other callers). Picked over exempting supplied helpers from the cache's copies of this package's files | S1138 | Mark |
 | C20 | **Inputs the diagram never makes are outside spec D**, among them the 17 hand-made inputs of `test_diagramSolverEquivalence.R` (missing, infinite, zero, negative or huge weights or spacing, spacing as text, no nodes, a repeated id, a missing position), which today give 8 values, 6 quadprog errors naming an argument by its position, 3 R internal errors and one warning; no exported function can pass them (`.positionMatingUnitForest()` fixes `minSep` at `1L`, the weights are the defaults). Spec D covers what the layout makes, plus one node and every node in its own row. Phase 14 retires the blocks that compare those inputs with the frozen copy and check which quadprog routine they reach. Picked over pinning today's outcomes and over clear new errors | S1138 | Mark |
+| C21 | **The supplied helper keeps its argument name `pmat`**, word for word as C19 supplies it, although `pmat` is also kinship2 `alignped4()`'s name for its penalty matrix, inherited through this package's old solver: the fingerprint list holds function names only, the file passes C4 against every original, and a 15-token match at integration goes to Mark under C4 as before. Picked over renaming it to `x` in the supplied copy and at Phase 14 | S1138 | Mark |
 | C8 | **A batch's transcript is committed as a cleaned copy** in `cleanroom/ledger/` (the conversation records only, reasoning signatures removed; no email or account ID); the original stays on Mark's Mac in `~/cleanroom-evidence/<batch>/`, its SHA-256 in the import record. Mark's screenshots of the session are committed | S1132 | Mark |
 
 **Still open (each is asked at the phase named):**
@@ -603,6 +606,42 @@ surfaces. Below are only what differs per batch.
   - `.solveSeparationQP()` and `.penaltyCrossprod()` supplied in `common/helpers/` after each is read and confirmed
     to have no derived origin.
   - Saved positions (C3) for the grid in `test_diagramSolverEquivalence.R` and the example's diagram.
+  - **Done S1138:** claim `bc7644d41`; rulings C18-C20 `10085eb54`; RED `a59341871`; GREEN `cd7976899` (the
+    helper) `e2f71129b` (cases) `8c8dbde92` (data) `9976b190b` (`SPEC.md`, `budget.md`, `test-solveJointQP.R`);
+    REFACTOR `eb0d63812`; approval and export `996c9f5c0` (bundle `b55e54d7...`, 20 files, `shasum -c` 20 OK); Mark's
+    image `9186f25e5`. Set `solveJointQP`, 46 cases: the grid's 17 solver calls, the example's (1,489 nodes, read
+    through `tools/perf/harness.R`), `test_solveJointQP.R`'s 25 fixture settings, one node, every node in its own row,
+    other weights and spacing. 53 acceptance blocks, 120 for the bundle, all failing with no code and passing with
+    today's code plus the C15/C16 reference, on this Mac and in the container (self-check 5 PASS); today's positions
+    moved by 5e-5 pass and by 2e-4 are caught (C18). Measured before the rulings: today's code itself in the test
+    container (OpenBLAS) missed the Mac's positions by up to 1.55e-6, 4 of 18 solves over C3's 1e-7; other orders of
+    the rows and constraints moved them up to 2.25e-5, of the variables 4.4e-4; as helper files `.solveSeparationQP()`
+    and `.nonAnchorNodeResolver()` fail C4 at raw 1.00; today's outcomes on the 17 unusual inputs. Measured for the
+    text: every union-node id, `anchor` and duplicate id is a node in all 46 cases; tied first positions in 6 cases,
+    tied widest rows in 9; today's worst gap shortfall 1.65e-7 on the Mac, 1.71e-7 in the container; the example's
+    solve 3.21 s on the Mac. Mark reviewed `SPEC.md`'s new parts in full and asked for no changes; C21 at the review.
+    Approval of these files at export (SHA-256, first 8): `SPEC.md` `f929c5c2`, `budget.md` `e83562f9`,
+    `helper-cases.R` `abdcefff`, `test-shrinkPedigree.R` `390e9b6b`, `test-solveJointQP.R` `6c2ef294`,
+    `cases/solveJointQP.rds` `6ff0f8e3`, `expected/solveJointQP.rds` `87c133a1`; spec C's four `.rds` files unchanged
+    since Phase 9; all 20 in `cleanroom/ledger/C-export.sha256`. Departures: the other parent's node is stated by
+    pair, where today's code matches one joined text key (`paste0()`), the same on all 1,308 matings with an anchor in
+    the cases; the acceptance file checks the defaults one by one, since a list in the signature's order matched the
+    old signature for 15 tokens and failed the export check; RED's C18 wrapper took `...` and so failed the arguments
+    block, fixed at GREEN to keep today's arguments; spec C's accepted test file changed at REFACTOR (`readSet()` and
+    `quietly()` moved to `helper-cases.R`) and was approved again in the bundle; Mark's image was rebuilt from the
+    cache (11 of 11 steps), `cleanroom/ledger/C-image.md`. Build-ignored files only; no package code.
+  - **For Phases 10 and 13, one container session (C14; derived from the files, not run):** Mark starts
+    `run.sh C` with his image `nprc-cleanroom` (`d6af93ca33e5`); the implementer delivers `out/R/shrinkPedigree.R`
+    and `out/R/solveJointQP.R`; the session is recorded as A's and B's were (`cleanroom/ledger/C-implementation.md`,
+    the original transcript to `~/cleanroom-evidence/C/`, C8).
+  - **For Phases 11 and 14, one integration session (derived from the files, not run):** swap
+    `R/shrinkPedigree.R:98-368` and `.solveJointQP()` (`R/makePedigreeDiagramData.R:1414-1583`); delete
+    `.solveSeparationQP()` (`:1607`), which has no caller left (C19), and keep `.nonAnchorNodeResolver()` (two other
+    callers); repoint the tests to the saved positions in `cleanroom/spec/C/` with C18's 1e-4 (case names
+    `grid: <pedigree>, call <i>` and `example: the app's trimmed example, call 1`) and retire the unusual-input and
+    solver-route blocks (C20). `penaltyMatrixOf()` (`tests/testthat/helper-perfCampaign.R:214`) builds its tables
+    from `solveJointQPReference()`'s body, so the penalty-product blocks of `test_diagramSolverEquivalence.R` and
+    `test_perfBudget_diagramSolver.R` need another source before the frozen copy goes.
   - **Stop.**
 - **Phase 13:** implementation D (container). **Stop.**
 - **Phase 14, integration D:**
