@@ -80,7 +80,7 @@ test_that("the solve inside the example's diagram takes under 9 s", {
 ## helper-perfCampaign.R's savedSolver()).
 test_that("the example's solver positions are the saved ones", {
   skipUnlessDiagramBudget()
-  skipUnlessSavedSolver()
+  skipUnlessSavedCleanroom("C")
   expect_length(diagramSolverCalls(diagramBudgetPed()), 1L)
   expectSavedPositions(savedSolver("example: "))
 })

@@ -231,28 +231,12 @@ penaltyMatrixOf <- function(args) {
 }
 
 ## The layout solver's results saved by tools/cleanroom/makeAcceptanceData.R
-## (today's code at 499280c15, S1138) in cleanroom/spec/C/cases/ and
-## expected/solveJointQP.rds: the grid of test_diagramSolverEquivalence.R
-## ("grid: <pedigree>, call <i>") and the example as the app trims it
-## ("example: the app's trimmed example, call 1"). cleanroom/ is not in the
-## built package, so the tests reading them skip without it.
-savedSolverDir <- file.path(testthat::test_path("..", ".."), "cleanroom",
-                            "spec", "C")
-
-skipUnlessSavedSolver <- function() {
-  skip_on_cran()
-  skip_if_not(dir.exists(savedSolverDir), "no cleanroom/: not the source tree")
-}
-
-## The saved solver cases whose names start with prefix, and their results.
+## (today's code at 499280c15, S1138) in batch C's set "solveJointQP": the
+## grid of test_diagramSolverEquivalence.R ("grid: <pedigree>, call <i>") and
+## the example as the app trims it ("example: the app's trimmed example,
+## call 1"), read with helper-cleanroomSaved.R's savedCleanroomSet().
 savedSolver <- function(prefix) {
-  read <- function(folder) {
-    readRDS(file.path(savedSolverDir, folder, "solveJointQP.rds"))
-  }
-  cases <- read("cases")
-  expected <- read("expected")
-  keep <- startsWith(names(cases), prefix)
-  list(cases = cases[keep], expected = expected[keep])
+  savedCleanroomSet("C", "solveJointQP", prefix)
 }
 
 ## Expects .solveJointQP() to give each saved case its saved positions, as

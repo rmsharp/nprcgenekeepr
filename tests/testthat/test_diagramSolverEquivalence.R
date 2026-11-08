@@ -135,14 +135,14 @@ solversReached <- function(args) {
 }
 
 test_that(".solveJointQP() gives the saved positions on the grid", {
-  skipUnlessSavedSolver()
+  skipUnlessSavedCleanroom("C")
   saved <- savedSolver("grid: ")
   expect_length(saved$cases, length(diagramSolverGrid))
   expectSavedPositions(saved)
 })
 
 test_that("on the grid .solveJointQP() never runs the dense solve", {
-  skipUnlessSavedSolver()
+  skipUnlessSavedCleanroom("C")
   local_mocked_bindings(
     solve.QP = function(...) {
       stop("the dense quadprog::solve.QP() ran on an ordinary input")

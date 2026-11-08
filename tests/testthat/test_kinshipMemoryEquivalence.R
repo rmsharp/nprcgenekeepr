@@ -216,25 +216,9 @@ test_that("malformed kinship() inputs stop with Mark's C11 messages", {
 ## file's grid, sparse cases and checked inputs (copied there) and saved them
 ## in cleanroom/spec/B/cases/ and expected/, named "grid: ", "sparse: " and
 ## "checked: " (the example's three grid cases as digests). cleanroom/ is not
-## in the built package, so these blocks skip without it.
-savedKinshipDir <- file.path(testthat::test_path("..", ".."), "cleanroom",
-                             "spec", "B")
-
-skipUnlessSavedKinship <- function() {
-  skip_on_cran()
-  skip_if_not(dir.exists(savedKinshipDir), "no cleanroom/: not the source tree")
-}
-
-## The cases of a saved set whose names start with prefix, and their results.
-savedKinship <- function(set, prefix) {
-  read <- function(folder) {
-    readRDS(file.path(savedKinshipDir, folder, paste0(set, ".rds")))
-  }
-  cases <- read("cases")
-  expected <- read("expected")
-  keep <- startsWith(names(cases), prefix)
-  list(cases = cases[keep], expected = expected[keep])
-}
+## in the built package, so these blocks skip without it
+## (skipUnlessSavedCleanroom() and savedCleanroomSet() are in
+## helper-cleanroomSaved.R).
 
 ## Expects each saved case to give its saved result, as summary() gives it
 ## (the result itself by default), and no warning.
@@ -249,22 +233,22 @@ expectSavedKinship <- function(saved, summary = identity) {
 }
 
 test_that("kinship() gives the saved matrix on the grid", {
-  skipUnlessSavedKinship()
-  grid <- savedKinship("kinship", "grid: ")
+  skipUnlessSavedCleanroom("B")
+  grid <- savedCleanroomSet("B", "kinship", "grid: ")
   expect_length(grid$cases, 65L)
   expectSavedKinship(grid)
   helpers <- new.env()
-  sys.source(file.path(savedKinshipDir, "..", "common", "helpers",
+  sys.source(file.path(savedCleanroomDir("B"), "..", "common", "helpers",
                        "valuesDigest.R"), envir = helpers)
-  example <- savedKinship("kinshipDigest", "grid: ")
+  example <- savedCleanroomSet("B", "kinshipDigest", "grid: ")
   expect_length(example$cases, 3L)
   expectSavedKinship(example, helpers$valuesDigest)
 })
 
 test_that("checked kinship() inputs give the saved message or matrix", {
-  skipUnlessSavedKinship()
-  expectSavedKinship(savedKinship("kinship", "checked: "))
-  stops <- savedKinship("kinshipError", "checked: ")
+  skipUnlessSavedCleanroom("B")
+  expectSavedKinship(savedCleanroomSet("B", "kinship", "checked: "))
+  stops <- savedCleanroomSet("B", "kinshipError", "checked: ")
   expect_length(stops$cases, 5L)
   for (name in names(stops$cases)) {
     expect_identical(outcome(kinship, stops$cases[[name]]),
@@ -277,8 +261,8 @@ test_that("checked kinship() inputs give the saved message or matrix", {
 ## kinship(sparse = TRUE): a ddiMatrix when no two animals have a kinship,
 ## otherwise a dgCMatrix, as before the rewrite (owner ruling S1083).
 test_that("kinship(sparse = TRUE) gives the saved sparse matrix", {
-  skipUnlessSavedKinship()
-  sparse <- savedKinship("kinship", "sparse: ")
+  skipUnlessSavedCleanroom("B")
+  sparse <- savedCleanroomSet("B", "kinship", "sparse: ")
   expect_length(sparse$cases, 70L)
   expectSavedKinship(sparse)
 })
