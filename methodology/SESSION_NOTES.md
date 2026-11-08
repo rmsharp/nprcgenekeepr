@@ -98,6 +98,13 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1139 Did
+**Deliverable:** clean-room plan Phases 11 and 14, batch C integrated (Mark's pick, picker option 1) (IN PROGRESS)
+**Started:** 2026-11-07
+**Status:** Session claimed. Work beginning: import Mark's batch C session, swap in `shrinkPedigree()` and
+`.solveJointQP()`, delete `.solveSeparationQP()`, repoint the diagram tests (C18's 1e-4); strict TDD.
+**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+
 ### What Session 1138 Did
 **Deliverable: clean-room plan Phase 12 DONE** (Mark's pick, option 1): spec D (`.solveJointQP()`) written into batch C's bundle,
 approved by Mark with spec C and exported as batch C (C14). Claim `bc7644d41`; C18-C20 `10085eb54`; RED `a59341871`; GREEN `cd7976899`

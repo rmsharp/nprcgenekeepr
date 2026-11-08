@@ -212,6 +212,15 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-10-30.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1139
+date: 2026-11-07
+status: pending
+active_task: The clean-room rewrite of nprcgenekeepr's GPL (>= 2)-derived code, license kept MIT (L1): plan Phases 11 and 14, batch C integrated (Mark's pick, picker option 1): import Mark's container session for batch C, swap in the clean-room shrinkPedigree() and .solveJointQP(), delete .solveSeparationQP(), repoint the diagram tests to the saved positions with C18's 1e-4.
+what_was_done: pending
+commit: pending
+```
+
+```handoff
 session: S1138
 date: 2026-11-07
 status: complete
