@@ -74,15 +74,15 @@ test_that("the solve inside the example's diagram takes under 9 s", {
   ))
 })
 
-test_that("the example's solver positions are today's", {
+## The clean-room rewrite (docs/planning/cleanroom-rewrite-plan.md Phase 14)
+## replaced the solver; its positions on the example are compared with
+## today's results saved as data (Mark's rulings C3 and C18, within 1e-4;
+## helper-perfCampaign.R's savedSolver()).
+test_that("the example's solver positions are the saved ones", {
   skipUnlessDiagramBudget()
-  calls <- diagramSolverCalls(diagramBudgetPed())
-  expect_length(calls, 1L)
-  for (i in seq_along(calls)) {
-    expect_identical(outcome(.solveJointQP, calls[[i]]),
-                     outcome(solveJointQPReference, calls[[i]]),
-                     info = paste("call", i))
-  }
+  skipUnlessSavedSolver()
+  expect_length(diagramSolverCalls(diagramBudgetPed()), 1L)
+  expectSavedPositions(savedSolver("example: "))
 })
 
 ## BACKLOG.md "Pedigree Diagram: about 1.7 s of the 708-animal layout is

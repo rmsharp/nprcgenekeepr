@@ -13,7 +13,7 @@
 ##     against every file of the originals cache: no raw 15-token match and
 ##     no normalized run over 40 tokens, apart from the stretches Mark
 ##     cleared, which cleanroom/ledger/<batch>-cleared.tsv lists token for
-##     token.
+##     token (a run is measured with the cleared stretches masked out).
 ## cleanroom/ and tools/ are not in the built package and the originals
 ## cache is git-ignored, so these tests skip without them.
 
@@ -24,11 +24,13 @@ rDir <- file.path(pkgRoot, "R")
 ## The delivered R files swapped into the package: the batch, the file under
 ## cleanroom/delivered/<batch>/, and the package file holding its functions.
 swaps <- data.frame(
-  batch = c("A", "A", "B", "B"),
+  batch = c("A", "A", "B", "B", "C", "C"),
   delivered = c("R/dataframe2string.R", "R/extractKinship2Structure.R",
-                "R/kinship.R", "R/mzTwinGroups.R"),
+                "R/kinship.R", "R/mzTwinGroups.R",
+                "R/shrinkPedigree.R", "R/solveJointQP.R"),
   shipped = c("R/dataframe2string.R", "R/comparePedigreeStructure.R",
-              "R/kinship.R", "R/mzTwinGroups.R")
+              "R/kinship.R", "R/mzTwinGroups.R",
+              "R/shrinkPedigree.R", "R/makePedigreeDiagramData.R")
 )
 
 skipUnlessSourceTree <- function() {
@@ -81,6 +83,39 @@ unclearedMatches <- function(sim, newCode, originalCode, stretches,
               fixed = TRUE))
   }, NA)
   shared[!inStretch]
+}
+
+## The positions of every run of raw tokens that, joined by single spaces,
+## is exactly stretch.
+stretchSpans <- function(tokens, stretch) {
+  spans <- list()
+  for (i in seq_along(tokens)) {
+    text <- tokens[[i]]
+    j <- i
+    while (nchar(text) < nchar(stretch) && j < length(tokens) &&
+             startsWith(stretch, text)) {
+      j <- j + 1L
+      text <- paste(text, tokens[[j]])
+    }
+    if (identical(text, stretch)) {
+      spans[[length(spans) + 1L]] <- i:j
+    }
+  }
+  spans
+}
+
+## The longest run of normalized tokens new code shares with original code
+## once every token inside a cleared stretch is replaced by a marker no
+## original holds, so that only a run outside the cleared stretches counts.
+unclearedRun <- function(sim, newCode, originalCode, stretches) {
+  new <- sim$tokenizeCode(newCode)
+  masked <- new$normalized
+  for (stretch in stretches) {
+    for (span in stretchSpans(new$raw, stretch)) {
+      masked[span] <- "<cleared>"
+    }
+  }
+  sim$longestCommonRun(masked, sim$tokenizeCode(originalCode)$normalized)
 }
 
 test_that("every delivered file of a swapped batch is as imported", {
@@ -161,15 +196,18 @@ test_that("the shipped functions meet C4, apart from cleared stretches", {
     }))
     for (j in seq_along(originals)) {
       result <- sim$compareCode(code, originalCode[[j]])
+      stretches <- cleared$tokens[cleared$original == originals[[j]]]
       if (result$longestRun > 40L) {
-        problems <- c(problems, sprintf(
-          "run of %d tokens against %s", result$longestRun, originals[[j]]
-        ))
+        run <- unclearedRun(sim, code, originalCode[[j]], stretches)
+        if (run > 40L) {
+          problems <- c(problems, sprintf(
+            "run of %d tokens against %s", run, originals[[j]]
+          ))
+        }
       }
       if (result$containmentRaw > 0.0) {
         uncleared <- unclearedMatches(
-          sim, code, originalCode[[j]],
-          cleared$tokens[cleared$original == originals[[j]]]
+          sim, code, originalCode[[j]], stretches
         )
         if (length(uncleared)) {
           problems <- c(problems, sprintf(

@@ -187,16 +187,19 @@ loadAverage <- function() {
 }
 
 ## The .solveJointQP() calls makePedigreeMatingLayout() makes for `ped`, as
-## lists of their arguments. The frozen copy answers each call, so the calls
-## after the first do not depend on the code under test.
+## lists of their arguments, each answered by the package's own solver. The
+## tests that compare positions read their inputs and results from the
+## results saved in cleanroom/spec/C instead (savedSolver(), below; Mark's
+## rulings C3 and C18), so these calls feed only the tests that need a
+## realistic input built from the package's data.
 diagramSolverCalls <- function(ped) {
   calls <- list()
+  solve <- .solveJointQP
   answer <- function(provisionalPos, matingUnits, duplicates, childEdges,
                      ...) {
     calls[[length(calls) + 1L]] <<- list(provisionalPos, matingUnits,
                                          duplicates, childEdges, ...)
-    solveJointQPReference(provisionalPos, matingUnits, duplicates,
-                          childEdges, ...)
+    solve(provisionalPos, matingUnits, duplicates, childEdges, ...)
   }
   testthat::with_mocked_bindings(
     suppressMessages(suppressWarnings(
@@ -208,15 +211,62 @@ diagramSolverCalls <- function(ped) {
 }
 
 ## The penalty table one .solveJointQP() call multiplies by itself (pmat, one
-## row per penalty term), read from the frozen copy: its statements up to the
-## one that stacks the rows, so the table does not depend on the code under
-## test (S1073).
+## row per penalty term): the table it hands to .penaltyCrossprod(). args is
+## forced first, so that a call building it (diagramSolverCalls()) does not
+## run inside the stand-in.
 penaltyMatrixOf <- function(args) {
-  f <- solveJointQPReference
-  steps <- as.list(body(f))
-  last <- which(vapply(steps, identical, logical(1L),
-                       quote(pmat <- do.call(rbind, pmatRows))))
-  stopifnot(length(last) == 1L)
-  body(f) <- as.call(c(steps[seq_len(last)], quote(pmat)))
-  do.call(f, args)
+  force(args)
+  handed <- list()
+  multiply <- .penaltyCrossprod
+  testthat::with_mocked_bindings(
+    do.call(.solveJointQP, args),
+    .penaltyCrossprod = function(pmat, ...) {
+      handed[[length(handed) + 1L]] <<- pmat
+      multiply(pmat, ...)
+    },
+    .package = "nprcgenekeepr"
+  )
+  stopifnot(length(handed) == 1L)
+  handed[[1L]]
+}
+
+## The layout solver's results saved by tools/cleanroom/makeAcceptanceData.R
+## (today's code at 499280c15, S1138) in cleanroom/spec/C/cases/ and
+## expected/solveJointQP.rds: the grid of test_diagramSolverEquivalence.R
+## ("grid: <pedigree>, call <i>") and the example as the app trims it
+## ("example: the app's trimmed example, call 1"). cleanroom/ is not in the
+## built package, so the tests reading them skip without it.
+savedSolverDir <- file.path(testthat::test_path("..", ".."), "cleanroom",
+                            "spec", "C")
+
+skipUnlessSavedSolver <- function() {
+  skip_on_cran()
+  skip_if_not(dir.exists(savedSolverDir), "no cleanroom/: not the source tree")
+}
+
+## The saved solver cases whose names start with prefix, and their results.
+savedSolver <- function(prefix) {
+  read <- function(folder) {
+    readRDS(file.path(savedSolverDir, folder, "solveJointQP.rds"))
+  }
+  cases <- read("cases")
+  expected <- read("expected")
+  keep <- startsWith(names(cases), prefix)
+  list(cases = cases[keep], expected = expected[keep])
+}
+
+## Expects .solveJointQP() to give each saved case its saved positions, as
+## Mark's ruling C18 accepts them: id and gen identical, each x within 1e-4
+## raw units, and no warning.
+expectSavedPositions <- function(saved) {
+  expect_gt(length(saved$cases), 0L)
+  for (name in names(saved$cases)) {
+    run <- outcome(.solveJointQP, saved$cases[[name]])
+    expected <- saved$expected[[name]]
+    expect_named(run, c("value", "warnings"), info = name)
+    expect_identical(run$warnings, character(0L), info = name)
+    expect_identical(run$value[c("id", "gen")], expected[c("id", "gen")],
+                     info = name)
+    expect_lte(max(abs(run$value$x - expected$x)), 1e-4, label = name)
+  }
 }

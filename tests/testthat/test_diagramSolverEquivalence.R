@@ -20,8 +20,19 @@
 ## that names the argument by its position ("arg 1", "arg 9"), and the compact
 ## routine numbers its arguments differently. The owner also kept today's
 ## t(pmat) %*% pmat (S1060): crossprod() was slower on this Mac and would run
-## a different BLAS routine on CI's Ubuntu runners. So each block compares the
+## a different BLAS routine on CI's Ubuntu runners. So each block compared the
 ## new code with the frozen copy (helper-perfReference.R) using identical().
+##
+## The clean-room rewrite (docs/planning/cleanroom-rewrite-plan.md Phase 14)
+## replaced .solveJointQP() with code written from a specification, and the
+## frozen copy goes. Mark's ruling C3: the positions are compared with today's
+## results saved as data instead (cleanroom/spec/C, the grid's 17 solves),
+## and C18: within 1e-4 raw units, with id and gen identical. cleanroom/ is
+## not in the built package, so those blocks skip without it. C20: inputs the
+## diagram never makes (spec D leaves them out) are no longer compared. The
+## grid below is still built from the package's data, with the package's own
+## solver, so that the blocks on the solver route and the penalty product run
+## on CI too.
 
 ## A seeded pedigree of n animals in birth order for the diagram: a fifth are
 ## founders, each later animal draws a sire from the males and a dam from the
@@ -91,7 +102,7 @@ diagramGridPeds <- function() {
 }
 
 ## Every .solveJointQP() call the grid's diagrams make (17, from 2 to 733
-## nodes, S1060), and today's outcome of each. Built once.
+## nodes, S1060), each answered by the package's own solver. Built once.
 diagramSolverGrid <- local({
   peds <- diagramGridPeds()
   grid <- list()
@@ -103,62 +114,10 @@ diagramSolverGrid <- local({
   }
   grid
 })
-diagramSolverToday <- lapply(diagramSolverGrid, function(args) {
-  outcome(solveJointQPReference, args)
-})
-
-## Unusual inputs, built on the 87-node call of the 40-animal seed-7 pedigree
-## (22 duplicate nodes), each with today's solver route as S1060 measured it.
-## "dense": a missing or infinite number reaches the solver, or a node listed
-## twice at one position gives a constraint whose two variables are the same,
-## so the new code must run today's solve.QP(); "compact": the new code's own
-## solve;
-## "neither": today's code stops before any solve. The duplicated id is given
-## to the node an anchored mating unit names, so that unit's anchor has no
-## node and today's code stops while building the objective.
-unusualSolverCases <- function() {
-  grid <- diagramSolverGrid[grepl("^seeded, 40 animals, seed 7, ",
-                                  names(diagramSolverGrid))]
-  base <- grid[[which.max(vapply(grid, function(args) nrow(args[[1L]]),
-                                 integer(1L)))]][1L:4L]
-  pos <- base[[1L]]
-  none <- lapply(base[2L:4L], function(d) d[0L, , drop = FALSE])
-  withPos <- function(newPos) c(list(newPos), base[2L:4L])
-  anchor <- base[[2L]]$anchor[!is.na(base[[2L]]$anchor)][[1L]]
-  other <- pos$id[pos$id != anchor][[1L]]
-  list(
-    `a missing spousal weight` = list(c(base, list(wSpouse = NaN)), "dense"),
-    `a negative union weight` = list(c(base, list(wUnion = -1.0)), "dense"),
-    `an infinite duplicate weight` = list(c(base, list(wDup = Inf)), "dense"),
-    `an infinite spacing` = list(c(base, list(minSep = Inf)), "dense"),
-    `a missing spacing` = list(c(base, list(minSep = NA_real_)), "dense"),
-    `a NaN spacing` = list(c(base, list(minSep = NaN)), "dense"),
-    `an infinite child exponent` = list(c(base, list(alignChild = Inf)),
-                                        "compact"),
-    `a zero spacing` = list(c(base, list(minSep = 0.0)), "compact"),
-    `a negative spacing` = list(c(base, list(minSep = -1.0)), "compact"),
-    `a huge spacing` = list(c(base, list(minSep = 1e300)), "compact"),
-    `one node` = list(c(list(pos[1L, , drop = FALSE]), none), "compact"),
-    `every node in its own row` = list(
-      withPos(transform(pos, gen = seq_len(nrow(pos)))), "compact"
-    ),
-    `a missing x` = list(withPos(transform(pos, x = replace(x, 3L, NA))),
-                         "compact"),
-    `a node listed twice in one row` = list(
-      withPos(rbind(pos, pos[5L, , drop = FALSE])), "dense"
-    ),
-    `a spacing as text` = list(c(base, list(minSep = "1")), "neither"),
-    `no nodes` = list(c(list(pos[0L, , drop = FALSE]), none), "neither"),
-    `a duplicated id` = list(
-      withPos(transform(pos, id = replace(id, id == anchor, other))),
-      "neither"
-    )
-  )
-}
 
 ## Which of quadprog's two solvers .solveJointQP() reached for `args`: each is
 ## replaced by a stub that records its name and stops. Warnings are muted
-## here; the outcome tests compare them with today's.
+## here; the position tests check that there are none.
 solversReached <- function(args) {
   reached <- character(0L)
   stopAt <- function(name) {
@@ -175,49 +134,27 @@ solversReached <- function(args) {
   reached
 }
 
-test_that(".solveJointQP() gives today's positions on the grid", {
-  for (name in names(diagramSolverGrid)) {
-    expect_identical(outcome(.solveJointQP, diagramSolverGrid[[name]]),
-                     diagramSolverToday[[name]], info = name)
-  }
+test_that(".solveJointQP() gives the saved positions on the grid", {
+  skipUnlessSavedSolver()
+  saved <- savedSolver("grid: ")
+  expect_length(saved$cases, length(diagramSolverGrid))
+  expectSavedPositions(saved)
 })
 
-test_that("on the grid .solveJointQP() never runs today's dense solve", {
+test_that("on the grid .solveJointQP() never runs the dense solve", {
+  skipUnlessSavedSolver()
   local_mocked_bindings(
     solve.QP = function(...) {
-      stop("today's dense quadprog::solve.QP() ran on an ordinary input")
+      stop("the dense quadprog::solve.QP() ran on an ordinary input")
     },
     .package = "quadprog"
   )
-  for (name in names(diagramSolverGrid)) {
-    expect_identical(outcome(.solveJointQP, diagramSolverGrid[[name]]),
-                     diagramSolverToday[[name]], info = name)
-  }
+  expectSavedPositions(savedSolver("grid: "))
 })
 
 test_that("on the grid .solveJointQP() solves once, with the compact solver", {
   for (name in names(diagramSolverGrid)) {
     expect_identical(solversReached(diagramSolverGrid[[name]]), "compact",
-                     info = name)
-  }
-})
-
-test_that("unusual .solveJointQP() inputs give today's value, error and warnings", {
-  cases <- unusualSolverCases()
-  for (name in names(cases)) {
-    args <- cases[[name]][[1L]]
-    expect_identical(outcome(.solveJointQP, args),
-                     outcome(solveJointQPReference, args), info = name)
-  }
-})
-
-test_that("only a missing or infinite number, or a node listed twice, runs today's dense solve", {
-  cases <- unusualSolverCases()
-  for (name in names(cases)) {
-    expected <- switch(cases[[name]][[2L]],
-                       dense = "dense", compact = "compact",
-                       neither = character(0L))
-    expect_identical(solversReached(cases[[name]][[1L]]), expected,
                      info = name)
   }
 })
@@ -238,7 +175,8 @@ test_that("only a missing or infinite number, or a node listed twice, runs today
 ## (.blockProductIsExact()) multiplies a probe table whole and by blocks, and
 ## wherever the two differ the table is multiplied whole, as today.
 
-## The penalty table of every grid solve, read from the frozen copy.
+## The penalty table of every grid solve, as the solver hands it to
+## .penaltyCrossprod().
 gridPenaltyMatrices <- lapply(diagramSolverGrid, penaltyMatrixOf)
 
 ## A stand-in for a math library that adds a long product in chunks of

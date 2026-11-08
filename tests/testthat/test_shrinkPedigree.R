@@ -48,6 +48,85 @@ test_that("shrinkPedigree() rejects NA values in genotyped, matching
   )
 })
 
+## Mark's ruling C15 (S1137, docs/planning/cleanroom-rewrite-plan.md section
+## 2): bad input stops with one plain message each, in this order after the
+## four checks above, instead of R's internal messages or an odd result.
+
+## The message shrinkPedigree() stops with, or NA when it returns.
+shrinkError <- function(...) {
+  tryCatch({
+    shrinkPedigree(...)
+    NA_character_
+  }, error = conditionMessage)
+}
+
+smallShrinkPed <- data.frame(id = c("S", "D", "K"), sire = c(NA, NA, "S"),
+                             dam = c(NA, NA, "D"), stringsAsFactors = FALSE)
+
+test_that("shrinkPedigree() stops a pedigree that is not a data frame (C15)", {
+  ped <- as.list(smallShrinkPed)
+  expect_identical(shrinkError(ped, rep(TRUE, 3L)),
+                   "ped must be a data frame")
+})
+
+test_that("shrinkPedigree() stops a maxBits that is not one number (C15)", {
+  for (maxBits in list("16", TRUE, c(1L, 2L), NA_real_, NULL, factor(16L))) {
+    expect_identical(
+      shrinkError(smallShrinkPed, rep(TRUE, 3L), maxBits = maxBits),
+      "maxBits must be one number", info = deparse(maxBits)
+    )
+  }
+})
+
+test_that("shrinkPedigree() stops a missing or empty id (C15)", {
+  for (bad in list(NA_character_, "")) {
+    ped <- smallShrinkPed
+    ped$id[2L] <- bad
+    ped$dam[3L] <- NA
+    expect_identical(shrinkError(ped, rep(TRUE, 3L)),
+                     "No id may be missing or empty", info = deparse(bad))
+  }
+})
+
+test_that("shrinkPedigree() stops a repeated id (C15)", {
+  ped <- smallShrinkPed
+  ped$id[3L] <- "S"
+  expect_identical(shrinkError(ped, rep(TRUE, 3L)), "No id may appear twice")
+})
+
+test_that("shrinkPedigree() stops a sire or dam that is not an id (C15)", {
+  for (bad in c("NOT_AN_ID", "")) {
+    ped <- smallShrinkPed
+    ped$sire[3L] <- bad
+    expect_identical(shrinkError(ped, rep(TRUE, 3L)),
+                     "Every sire and dam must be NA or an id in ped",
+                     info = bad)
+  }
+})
+
+test_that("shrinkPedigree() stops an id that is both a sire and a dam (C15)", {
+  ped <- data.frame(id = c("S", "D", "K", "L"), sire = c(NA, NA, "S", "D"),
+                    dam = c(NA, NA, "D", "S"), stringsAsFactors = FALSE)
+  expect_identical(shrinkError(ped, rep(TRUE, 4L)),
+                   "An animal cannot be both a sire and a dam")
+  selfMated <- data.frame(id = c("S", "K"), sire = c(NA, "S"),
+                          dam = c(NA, "S"), stringsAsFactors = FALSE)
+  expect_identical(shrinkError(selfMated, rep(TRUE, 2L)),
+                   "An animal cannot be both a sire and a dam")
+})
+
+test_that("shrinkPedigree()'s C15 checks come after today's, in order", {
+  notFrame <- as.list(smallShrinkPed)
+  expect_identical(shrinkError(notFrame, TRUE),
+                   "ped must be a data frame")
+  ped <- smallShrinkPed
+  ped$id[3L] <- "S"
+  expect_identical(shrinkError(ped, TRUE),
+                   "genotyped must be the same length as nrow(ped) (3)")
+  expect_identical(shrinkError(ped, rep(TRUE, 3L), maxBits = "16"),
+                   "maxBits must be one number")
+})
+
 ## ---- Phase 1: unavailable-terminal trim (findUnavailable, no cascade) --
 
 test_that("shrinkPedigree() removes an ungenotyped terminal leaf while
@@ -239,6 +318,35 @@ test_that("shrinkPedigree() breaks a genuine bitSize tie deterministically
     expect_setequal(result$ped$id, c("F1", "F2", "9"))
     expect_identical(result$idList$affected, "10")
   }
+})
+
+## Mark's ruling C16 (S1137): the tie goes to the first id in byte order, as
+## sort(method = "radix") orders text, so "B" comes before "a" whatever the
+## computer's language setting (an English setting sorts "a" first). The
+## English setting is tried where this computer has one.
+test_that("shrinkPedigree() breaks a tie by byte order, capitals first (C16)", {
+  ped <- data.frame(
+    id   = c("F1", "F2", "a", "B"),
+    sire = c(NA, NA, "F1", "F1"),
+    dam  = c(NA, NA, "F2", "F2"),
+    stringsAsFactors = FALSE
+  )
+  genotyped <- c(TRUE, FALSE, TRUE, TRUE)
+  affected <- c(NA, NA, FALSE, FALSE)
+  tried <- 0L
+  for (collation in c("C", "en_US.UTF-8")) {
+    local({
+      suppressWarnings(withr::local_collate(collation))
+      if (identical(Sys.getlocale("LC_COLLATE"), collation)) {
+        tried <<- tried + 1L
+        result <- shrinkPedigree(ped, genotyped, affected = affected,
+                                 maxBits = 1)
+        expect_setequal(result$ped$id, c("F1", "F2", "a"))
+        expect_identical(result$idList$affected, "B", info = collation)
+      }
+    })
+  }
+  expect_gte(tried, 1L)
 })
 
 ## ---- Absent affected data ----------------------------------------------
