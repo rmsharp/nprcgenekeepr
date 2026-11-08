@@ -99,47 +99,37 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1139 Did
-**Deliverable:** clean-room plan Phases 11 and 14, batch C integrated (Mark's pick, picker option 1) (IN PROGRESS)
-**Started:** 2026-11-07
-**Status:** Session claimed. Work beginning: import Mark's batch C session, swap in `shrinkPedigree()` and
-`.solveJointQP()`, delete `.solveSeparationQP()`, repoint the diagram tests (C18's 1e-4); strict TDD.
-**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+**Deliverable: clean-room plan Phases 11 and 14 DONE** (Mark's pick, option 1): batch C integrated, `shrinkPedigree()` and
+`.solveJointQP()` are the clean-room code. Claim `0a34ea796`; import `5744384df` `61c72c198` `024a553b8` `d30424174` `53261b383`;
+RED `4e49b19ff`; GREEN `e2bba9fb2` (C1 shrink) `1cf8ce19d` (C2 solver); REFACTOR `f33bc122f` `7e41b0a62` `0ab98c64c`. Learning 1104.
+**Mark (all first try, each the recommended option):** cleared all nine C4 stretches (all against this package's own old code);
+all three TDD gates the full option (REFACTOR: wording, frozen copy deleted, one shared saved-results reader).
+**Result:** `cleanroom/delivered/C/` (2 R files, the implementer's 3 test files, evidence); `cleanroom/ledger/C-import.sha256`,
+`C-implementation.md`, `C-cleared.tsv` (9 rows), `C-transcript-cleaned.jsonl`, `C-transcript-restart-cleaned.jsonl`; originals in
+`~/cleanroom-evidence/C/`. `.solveSeparationQP()` and `solveJointQPReference()` gone; `tests/testthat/helper-cleanroomSaved.R` new.
+**Verify:** clean regression read 4,562 blocks, 18,845 expectations, 0 failed, 0 errors; acceptance against `R/` 120 blocks, 0 failed;
+`check()` 0/0/0; `lint_package()` 0; ratchet 12/12 at `0ab98c64c` (diagram 3.87 s of 4.6, load 9); clean-room tool tests 0 failed (8 Docker skips); two C4 probes caught.
+**Handoff evaluation of S1138: 9/10.** Helped: the "For Phases 11 and 14" note (line ranges exact, case names, keep the resolver,
+`penaltyMatrixOf()`'s source), "start R at the project root", "self-check a copy". Missing: `diagramSolverCalls()` also answered with
+the frozen copy (found by grep). Wrong: none.
+**Self: 8/10.** + the swap on a scratch copy and its full suite before RED (15 failures, all in C20's blocks), the gate timed, C4
+stretches and the test collation measured, so one ruling and three gates went first try; the cleaner proved on A and B; two mutation
+probes. - my RED helper's lazy argument counted two tables (caught by the run, `force()`); a first NAMESPACE comparison normalized
+wrongly (redone pair by pair); one probe wrote a stray file to `/tmp`, outside the scratchpad (deleted).
+**Key files:** `R/shrinkPedigree.R` (delivered helpers, then the help block, then `shrinkPedigree()`); `R/makePedigreeDiagramData.R`
+(`## Written from the specification` comment, five helpers, the help block, `.solveJointQP()`); `tests/testthat/test_cleanroomProvenance.R`
+(`stretchSpans()`, `unclearedRun()`); `helper-perfCampaign.R` (`diagramSolverCalls()`, `penaltyMatrixOf()`, `expectSavedPositions()`);
+`helper-cleanroomSaved.R`; plan Phase 14 (Done S1139, "For Phase 15").
+**Gotchas:** both delivered files open with helpers, so a help block must be moved to sit above its function (roxygen attaches to
+the next one); the solver's position tests skip without `cleanroom/` (CI, `check()`), the route and penalty blocks do not; never
+start R inside a scratch copy of the repository (its `.Rprofile` would bootstrap renv; delete it).
+**Next:** plan Phase 15 (the closing session; the plan's "For Phase 15" note): the sweep, Mark's attribution ruling, the NEWS lines
+for C11, C13, C15 and C16. Or the roxygen2 decision, the CRAN check page, the arm64 read-fix tests.
 
-### What Session 1138 Did
-**Deliverable: clean-room plan Phase 12 DONE** (Mark's pick, option 1): spec D (`.solveJointQP()`) written into batch C's bundle,
-approved by Mark with spec C and exported as batch C (C14). Claim `bc7644d41`; C18-C20 `10085eb54`; RED `a59341871`; GREEN `cd7976899`
-`e2f71129b` `8c8dbde92` `9976b190b`; REFACTOR `eb0d63812`; approval, export `996c9f5c0`; image `9186f25e5`; plan, BACKLOG `2bffbbde3`.
-Learning 1103. **Mark (all first try, each the recommended option):** C18 positions within 1e-4, every order fixed; C19 only
-`R/penaltyCrossprod.R` supplied, SPEC.md states the solve and the other parent's node; C20 inputs the diagram never makes left out;
-C21 the helper keeps `pmat` (also `alignped4()`'s name); no change to the text; all 3 TDD gates the full option; "Claude rebuilds it now".
-**Result:** `cleanroom/spec/C/` (SPEC.md for both, budget.md, set `solveJointQP` 46 cases, `test-solveJointQP.R` 53 blocks,
-`helper-cases.R`); `spec/common/helpers/penaltyCrossprod.R`; bundle `b55e54d7...` (20 files) in `~/cleanroom-work/C`;
-`cleanroom/ledger/C-approval.md`, `C-export.sha256`, `C-image.md`; Mark's image `nprc-cleanroom` is now `d6af93ca33e5`.
-**Verify:** `test_spec.R` with Docker 42 blocks, 0 failed, 0 skipped (120 acceptance blocks fail with no code, pass with today's code,
-Mac and container; moved 5e-5 passes, 2e-4 caught); export check clean (raw 0, run 25 of 40); acceptanceData 30, bundle 34, 0 failed;
-self-check 5 PASS with the rebuilt image; lint 0, `lint_package()` 0; ratchet 12/12 at `2bffbbde3` (backfill 0.88 s). No package code.
-**Handoff evaluation of S1137: 8/10.** Helped: "check spec C's seven hashes first" (all matched), the "For Phase 12" note, the image and
-approval-record gotchas. Missing: the solver also calls `.nonAnchorNodeResolver()` (the `isFounder()` lesson again); the plan's two
-helpers fail C4 against the cache's whole-file copy (S1130's design, labeled "not run"). Wrong: none.
-**Self: 8/10.** + measured before every question (today's code in the container, order effects, C4 on the helpers, the 17 unusual inputs,
-input facts, timing); 4 decisions and 3 gates first try; the example's "six rows" caught before Mark saw it. - a RED wrapper with `...`
-broke the arguments block; my own test's defaults list failed the export check; a diagnostic started in `tools/cleanroom` (no renv) gave
-a false "0 failing"; SPEC.md edited during a Docker run (the two affected blocks rerun).
-**Key files:** `cleanroom/spec/C/SPEC.md` (from `## .solveJointQP()`: terms, separation rules, objective, solve),
-`tests/testthat/test-solveJointQP.R`, `helper-cases.R`; `tools/cleanroom/makeAcceptanceData.R` (`solveJointQPCasesD()`, `orphanUnitPedD()`);
-`tools/cleanroom/test_spec.R` (`todaysCodeC()`, `batchDCodeCommit` `499280c15`, `movedPositions()`, `committedLines()`); plan Phase 12.
-**Gotchas:** start diagnostic R at the project root (renv); the container (OpenBLAS) moves positions up to 1.55e-6 from the Mac's;
-`penaltyMatrixOf()` reads `solveJointQPReference()`'s body, so Phase 14 needs another source for the penalty tables first; leave
-`~/cleanroom-work/C` untouched until Mark's session (self-check a copy).
-**Next:** Mark runs `cleanroom/container/run.sh C` (Phases 10 and 13, one session; the plan's "For Phases 10 and 13" note); then
-Phases 11 and 14 here. Or the roxygen2 decision, the CRAN check page, the arm64 read-fix tests.
-**After close-out (2026-11-07), Mark's container session for batch C (Phases 10 and 13):** container `cleanroom-C`, image
-`d6af93ca33e5`; implementer commits `b18d643` (bundle) `6b8272e` (RED) `42d2556` (GREEN) `c06488a` (REFACTOR), author
-`implementer@cleanroom.invalid`; no `questions.md`; bundle 20 OK; login volume empty after collection. `evidence/` holds two
-self-checks (5 PASS each) and two transcripts: Mark started the batch a second time at 15:25 after rereading the instructions
-(his account); that session committed nothing, and `out/` is identical to `c06488a` (read from this side, S1138).
-
-### Sessions 947-1137 (condensed S950 to S1138; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1138 (condensed S950 to S1139; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1138 (plan Phase 12: spec D, `.solveJointQP()`, approved with spec C and exported as batch C; Mark's C18-C21; Learning 1103; hashes
+in `CHANGELOG.md`; Mark's container session for C followed, imported S1139). **Gotchas kept:** start diagnostic R at the project
+root (renv); the container (OpenBLAS) moves positions up to 1.55e-6 from the Mac's, so cross-machine position checks use C18's 1e-4.
 S1137 (plan Phase 9: spec C, `shrinkPedigree()`, approved and exported with D under C14; Mark's C14-C17; Learning 1102; hashes in
 `CHANGELOG.md`). **Gotchas kept:** `utils::modifyList()` merges lists recursively (a data frame replaced by a list is merged back);
 C15 and C16 owe a NEWS line at Phase 15.
