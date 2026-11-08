@@ -300,7 +300,7 @@ test_that(".solveJointQP() does not error on an orphan mating unit (both
 ## own dangling-parent fixture, reused verbatim below). anchoredUnits$anchor
 ## is always a real, rendered id (.buildMatingUnitForest() only ever assigns
 ## a real party as anchor), but nonAnchor can be a dangling id with no
-## rendered node at all -- .nonAnchorNodeResolver() then returns that
+## rendered node at all -- the solver's own rule then gives that
 ## unresolved dangling id itself, outside the QP's own variable set. ------
 
 ## A single unit, anchor real, non-anchor a dangling parent's FREE (only)

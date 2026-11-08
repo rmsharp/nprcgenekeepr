@@ -1,6 +1,9 @@
 ## Copyright(c) 2017-2026 R. Mark Sharp
 ## This file is part of nprcgenekeepr
 
+## Written from the specification cleanroom/spec/C/SPEC.md (the clean-room
+## rewrite); "SPEC.md" below is that file.
+
 ## The bit size of the present rows: 2 per non-founder less 1 per founder,
 ## an integer. sireIdx and damIdx are the parents' row positions (NA when
 ## unknown) and present marks the rows still in the pedigree.
@@ -114,8 +117,8 @@
 #' Trims a pedigree down to the individuals needed to keep it genetically
 #' informative within a genotyping-cost budget (\code{maxBits}), given which
 #' individuals are genotyped (\code{genotyped}) and, optionally, which are
-#' affected by a trait of interest (\code{affected}). It is equivalent to
-#' \code{kinship2::pedigree.shrink()}, working on this package's
+#' affected by a trait of interest (\code{affected}). It follows the method
+#' of \code{kinship2::pedigree.shrink()}, working on this package's
 #' \code{id}/\code{sire}/\code{dam} data-frame pedigree. Three tiers are
 #' applied in order:
 #' \enumerate{
@@ -140,16 +143,23 @@
 #'   removes one genotyped, non-parent individual at a time -- trying
 #'   \code{NA}-affected candidates first, then unaffected, then affected --
 #'   choosing whichever single candidate's removal (including any cascade
-#'   through tiers 1-2 above) minimizes the resulting bit size. Ties are
-#'   broken deterministically by lowest \code{id}, compared as a string, so
-#'   the same input always gives the same answer (kinship2 breaks ties at
-#'   random). \code{idTrimmed} and \code{idList$affected} record every id
+#'   through tiers 1-2 above) minimizes the resulting bit size. Ties go to
+#'   the first \code{id} in byte order (capitals before lower case, as
+#'   \code{sort(method = "radix")} orders text), whatever the computer's
+#'   language setting, so the same input always gives the same answer
+#'   (kinship2 breaks ties at random). \code{idTrimmed} and
+#'   \code{idList$affected} record every id
 #'   actually removed each round, including those removed by a cascade, so
 #'   \code{pedSizeOriginal - pedSizeFinal} always equals
 #'   \code{length(idTrimmed)}.
 #' }
 #'
 #' A fully genotyped pedigree can shrink to zero rows (see the example).
+#'
+#' It stops with a plain message when \code{ped} is not a data frame, when
+#' an \code{id} is missing, empty or repeated, when a \code{sire} or
+#' \code{dam} is not an \code{id} of \code{ped}, when an animal is both a
+#' sire and a dam, or when \code{maxBits} is not one number.
 #'
 #' @param ped a pedigree \code{data.frame}. The fields \code{id},
 #' \code{sire} and \code{dam} are required; an optional \code{affected}

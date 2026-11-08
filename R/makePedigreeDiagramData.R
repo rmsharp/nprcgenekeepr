@@ -748,11 +748,11 @@ makePedigreeDiagramData <- function(ped, twinRelations = NULL) {
 #' A mating unit's non-anchor party (\code{matingUnits$nonAnchor}) may be
 #' rendered either as her own real id, or -- if this occurrence is her
 #' duplicated occurrence (\code{forest$duplicates}) -- as the
-#' \code{__dup_*} placeholder node standing in for her at this unit. Both
-#' \code{.addRectilinearWaypoints()}'s D2 dogleg block and
-#' \code{.solveJointQP()} (QP joint-solver plan, Decision 4) need this same
-#' resolution; factored out here (Migration Path Phase 1) so neither
-#' duplicates the lookup. \code{dupKey} is built once, matching the
+#' \code{__dup_*} placeholder node standing in for her at this unit.
+#' \code{.addRectilinearWaypoints()}'s D2 dogleg block uses it (factored out
+#' at Migration Path Phase 1); \code{.solveJointQP()} applies the same rule
+#' in its own code since the clean-room rewrite. \code{dupKey} is built
+#' once, matching the
 #' pre-extraction code's own performance characteristic (computed outside
 #' any per-unit loop).
 #'
@@ -1325,6 +1325,9 @@ makePedigreeDiagramData <- function(ped, twinRelations = NULL) {
                 minSep = minSep)
 }
 
+## Written from the specification cleanroom/spec/C/SPEC.md (the clean-room
+## rewrite); "SPEC.md" below is that file.
+
 ## The nodes' row positions in the order of SPEC.md's separation rules: by
 ## gen, then by first position x, then by id in byte order.
 .separationOrder <- function(id, x, gen) {
@@ -1412,7 +1415,7 @@ makePedigreeDiagramData <- function(ped, twinRelations = NULL) {
 #'
 #' Migration Path Phase 1 of \code{docs/planning/
 #' pedigree-diagram-joint-qp-solver-plan.md} -- one \code{quadprog} solve
-#' (\code{solve.QP.compact()} since S1060, via \code{.solveSeparationQP()})
+#' (one \code{quadprog::solve.QP.compact()} call)
 #' positioning every node of one component simultaneously,
 #' replacing \code{.positionMatingUnitForest()}'s five former collision-
 #' avoidance passes (deleted at Migration Path Phase 2, S674, when this
@@ -1442,14 +1445,16 @@ makePedigreeDiagramData <- function(ped, twinRelations = NULL) {
 #' repurposed: under those, the objective compressed 684 of the real
 #' 375-fixture's 705 adjacent pairs to exactly the floor (symbols
 #' touching, labels overlapping). \strong{Decision 4 (objective):} spousal
-#' pull + child centering (kinship2's own two terms, ported) plus two terms
+#' pull + child centering (the two terms of kinship2's \code{alignped4}
+#' method) plus two terms
 #' kinship2 has no analogue for -- union centering (targets census Finding
 #' #1) and duplicate proximity (targets class (d)) -- plus one
 #' anti-degeneracy row breaking translation invariance, matching kinship2's
-#' own fix. \code{Nnode()} resolution (a unit's non-anchor party's actually
-#' -rendered node, real or duplicate) is shared with
-#' \code{.addRectilinearWaypoints()}'s D2 block via
-#' \code{\link{.nonAnchorNodeResolver}}.
+#' own fix. A unit's non-anchor party is drawn at its actually-rendered
+#' node, real or duplicate, by the rule \code{.addRectilinearWaypoints()}'s
+#' D2 block takes from \code{\link{.nonAnchorNodeResolver}};
+#' \code{.solveJointQP()} applies the same rule in its own code since the
+#' clean-room rewrite (\code{.matingTerms()}).
 #'
 #' An orphan mating unit (\code{matingUnits$anchor} is \code{NA} -- issue
 #' #154, both sire and dam dangling) still gets a QP variable and adjacency
@@ -1475,8 +1480,8 @@ makePedigreeDiagramData <- function(ped, twinRelations = NULL) {
 #'   (default \code{1}, \code{.positionMatingUnitForest()}'s Tier-1
 #'   spacing); the three adjacent-pair floors are derived from it (S675
 #'   amendment to Decision 3, above).
-#' @param wSpouse spousal-pull weight (default \code{2}, kinship2's own
-#'   default, ported directly).
+#' @param wSpouse spousal-pull weight (default \code{2}, kinship2's
+#'   default).
 #' @param alignChild child-centering weight exponent (default \code{1.5},
 #'   kinship2's own default; a unit with \code{k} real children weights its
 #'   own child-centering rows by \code{k^-alignChild}).
@@ -2263,9 +2268,10 @@ makePedigreeMatingLayout <- function(ped, edgeStyle = c("rectilinear",
   projWidth <- numeric()
   if (nrow(matingUnits) > 0L) {
     ## Migration Path Phase 1 (QP joint-solver plan, Decision 4): the
-    ## dupKey/dupIdx/Nnode lookup this block used to inline is now shared
-    ## with .solveJointQP() via .nonAnchorNodeResolver() -- no behavior
-    ## change, same dupKey-computed-once-outside-the-loop shape as before.
+    ## dupKey/dupIdx/Nnode lookup this block used to inline is
+    ## .nonAnchorNodeResolver()'s (.solveJointQP() applies the same rule in
+    ## its own code since the clean-room rewrite) -- no behavior change,
+    ## same dupKey-computed-once-outside-the-loop shape as before.
     resolveNnode <- .nonAnchorNodeResolver(duplicates)
     for (i in seq_len(nrow(matingUnits))) {
       U <- matingUnits$id[i]
