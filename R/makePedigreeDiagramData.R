@@ -1325,6 +1325,89 @@ makePedigreeDiagramData <- function(ped, twinRelations = NULL) {
                 minSep = minSep)
 }
 
+## The nodes' row positions in the order of SPEC.md's separation rules: by
+## gen, then by first position x, then by id in byte order.
+.separationOrder <- function(id, x, gen) {
+  order(gen, x, id, method = "radix")
+}
+
+## The separation constraints x[right] - x[left] >= gap, as a data frame of
+## the row positions left and right and the gap, in SPEC.md's numbering.
+.separationConstraints <- function(id, x, gen, isUnion, minSep) {
+  ord <- .separationOrder(id, x, gen)
+  left <- ord[-length(ord)]
+  right <- ord[-1L]
+  same <- gen[left] == gen[right]
+  left <- left[same]
+  right <- right[same]
+  gap <- minSep / c(1.0, 2.0, 4.0)[1L + isUnion[left] + isUnion[right]]
+  data.frame(left = left, right = right, gap = as.double(gap))
+}
+
+## The row position of the reference node: the leftmost node of the row with
+## the most nodes, the first such row by gen.
+.referenceNode <- function(id, x, gen) {
+  ord <- .separationOrder(id, x, gen)
+  rowsGen <- sort(unique(gen))
+  counts <- tabulate(match(gen, rowsGen), length(rowsGen))
+  widest <- rowsGen[which.max(counts)]
+  ord[gen[ord] == widest][1L]
+}
+
+## The rows of P for one placed mating (mates, union, offspring), each a
+## list of its columns and values; NULL when the mating is not placed.
+.matingTerms <- function(m, id, matingUnits, duplicates, childEdges,
+                         wSpouse, alignChild, wUnion) {
+  anchor <- matingUnits$anchor[m]
+  if (is.na(anchor)) return(NULL)
+  unionId <- matingUnits$id[m]
+  nonAnchor <- matingUnits$nonAnchor[m]
+  dupRow <- which(duplicates$realId %in% nonAnchor &
+                    duplicates$matingUnitId %in% unionId)
+  other <- if (length(dupRow) > 0L) duplicates$id[dupRow[1L]] else nonAnchor
+  s <- match(other, id)
+  if (is.na(s)) return(NULL)
+  a <- match(anchor, id)
+  u <- match(unionId, id)
+  offspring <- match(childEdges$to[childEdges$from %in% unionId], id)
+  offspring <- offspring[!is.na(offspring)]
+  w <- sqrt(length(offspring)^(-alignChild))
+  c(
+    list(list(cols = c(a, s), vals = c(sqrt(wSpouse), -sqrt(wSpouse))),
+         list(cols = c(u, a, s),
+              vals = c(sqrt(wUnion), -sqrt(wUnion) / 2.0,
+                       -sqrt(wUnion) / 2.0))),
+    lapply(offspring, function(o) {
+      list(cols = c(o, a, s), vals = c(w, -w / 2.0, -w / 2.0))
+    })
+  )
+}
+
+## The penalty table P of SPEC.md's objective: one row per term, one column
+## per node, in the nodes' row order.
+.penaltyMatrix <- function(id, matingUnits, duplicates, childEdges,
+                           reference, wSpouse, alignChild, wUnion, wDup) {
+  matingTerms <- lapply(seq_len(nrow(matingUnits)), .matingTerms, id = id,
+                        matingUnits = matingUnits, duplicates = duplicates,
+                        childEdges = childEdges, wSpouse = wSpouse,
+                        alignChild = alignChild, wUnion = wUnion)
+  singleParents <- setdiff(childEdges$from, matingUnits$id)
+  pulled <- duplicates$realId %in% id &
+    !(duplicates$realId %in% childEdges$to) &
+    !(duplicates$realId %in% singleParents)
+  dupTerms <- lapply(which(pulled), function(r) {
+    list(cols = match(c(duplicates$id[r], duplicates$realId[r]), id),
+         vals = c(sqrt(wDup), -sqrt(wDup)))
+  })
+  terms <- c(unlist(matingTerms, recursive = FALSE), dupTerms,
+             list(list(cols = reference, vals = 1e-5)))
+  cols <- lapply(terms, `[[`, "cols")
+  pmat <- matrix(0.0, length(terms), length(id))
+  pmat[cbind(rep(seq_along(terms), lengths(cols)), unlist(cols))] <-
+    unlist(lapply(terms, `[[`, "vals"))
+  pmat
+}
+
 #' Joint QP solve for one weakly-connected pedigree component (Option C)
 #'
 #' Migration Path Phase 1 of \code{docs/planning/
@@ -1411,221 +1494,33 @@ makePedigreeDiagramData <- function(ped, twinRelations = NULL) {
 #'   unchanged from \code{provisionalPos} (Decision 5), \code{x} the QP's
 #'   own solution.
 #' @noRd
+## The nodes' final horizontal positions: a data frame of id, x and gen in
+## the row order of provisionalPos, from one quadratic program (SPEC.md).
 .solveJointQP <- function(provisionalPos, matingUnits, duplicates,
-                           childEdges, wSpouse = 2.0, alignChild = 1.5,
-                           wUnion = 2.0, wDup = 1.0, minSep = 1.0) {
-  ids <- provisionalPos$id
-  n <- length(ids)
-  varIndex <- stats::setNames(seq_len(n), ids)
-  isUnion <- ids %in% matingUnits$id
-  kind <- stats::setNames(ifelse(isUnion, "union", "individual"), ids)
-
-  ## Decision 3 as AMENDED S675 (Migration Path Phase 3, owner-ratified via
-  ## AskUserQuestion after seeing the real 375-fixture render): the floors
-  ## are SPACING values keyed to the engine's own minSep (1 raw unit = 120
-  ## px -- .positionMatingUnitForest()'s Tier-1 spacing and kinship2's own
-  ## uniform alignped4 floor), NOT the render-layer symbol-tangent
-  ## clearances the design originally repurposed ((25+25)/120, (25+6)/120,
-  ## (6+6)/120 -- still what .resolveEdgeNodeCollisions() uses, for what
-  ## they are: collision thresholds). Under the tangent floors the
-  ## objective compressed 684 of the real fixture's 705 adjacent pairs to
-  ## exactly the floor -- symbols touching, labels overlapping into a band
-  ## -- and the census's class (a) read 90 sub-microscopic (<= 1.3e-6 px)
-  ## solver shortfalls at its 1e-9 px epsilon. Individual-individual =
-  ## minSep; individual-union = minSep / 2 (the S666 qualifying-pair
-  ## geometry: mates 1.0 apart, dot centred); union-union = minSep / 4.
-  floorIndividualIndividual <- minSep
-  floorIndividualUnion <- minSep / 2.0
-  floorUnionUnion <- minSep / 4.0
-  minSepFor <- function(k1, k2) {
-    if (k1 == "union" && k2 == "union") return(floorUnionUnion)
-    if (k1 == "union" || k2 == "union") return(floorIndividualUnion)
-    floorIndividualIndividual
-  }
-
-  ## Each constraint is x[b] - x[a] >= its floor, kept as the two
-  ## variables' numbers (S1060, Phase 7 of the performance and memory
-  ## campaign: it was an n-long column with two nonzero entries).
-  lowerIdx <- integer(0L)
-  upperIdx <- integer(0L)
-  bvec <- numeric(0L)
-  for (g in sort(unique(provisionalPos$gen))) {
-    rowIds <- ids[provisionalPos$gen == g]
-    if (length(rowIds) < 2L) next
-    rowX <- provisionalPos$x[match(rowIds, ids)]
-    rowIds <- rowIds[order(rowX, rowIds, method = "radix")]
-    for (i in seq_len(length(rowIds) - 1L)) {
-      a <- rowIds[i]
-      b <- rowIds[i + 1L]
-      lowerIdx <- c(lowerIdx, varIndex[[a]])
-      upperIdx <- c(upperIdx, varIndex[[b]])
-      bvec <- c(bvec, minSepFor(kind[[a]], kind[[b]]))
-    }
-  }
-
-  ## Decision 4: objective. e(id) is the unit basis vector at id's own
-  ## column; pmatRows accumulates one row per penalty term, squared later
-  ## via t(pmat) %*% pmat (kinship2's alignped4 builds its own pmat the
-  ## same way), worked out by .penaltyCrossprod() (S1073: by blocks where
-  ## that gives the same bits).
-  e <- function(id) {
-    v <- numeric(n)
-    v[[varIndex[[id]]]] <- 1.0
-    v
-  }
-  resolveNnode <- .nonAnchorNodeResolver(duplicates)
-  anchoredUnits <- matingUnits[!is.na(matingUnits$anchor), , drop = FALSE]
-  pmatRows <- list()
-  for (i in seq_len(nrow(anchoredUnits))) {
-    u <- anchoredUnits$id[i]
-    anchor <- anchoredUnits$anchor[i]
-    Nnode <- resolveNnode(anchoredUnits$nonAnchor[i], u)
-    ## Migration Path Phase 2 fix (found live wiring this function into
-    ## production): a dangling non-anchor's FREE (non-duplicated)
-    ## occurrence has no rendered node at all (.buildMatingUnitForest()'s
-    ## own contract) -- resolveNnode() then returns the dangling id
-    ## itself, unresolved, outside this QP's own variable set. Generalizes
-    ## the already-established orphan-unit exclusion (anchoredUnits itself
-    ## already excludes anchor == NA) to "anchor OR Nnode has no rendered
-    ## node": skip terms 1-3 for this unit entirely -- its children get no
-    ## centering pull from this unit, matching the orphan-unit treatment.
-    if (!(Nnode %in% ids)) next
-
-    ## Term 1: spousal pull (kinship2's own align[2] term).
-    pmatRows[[length(pmatRows) + 1L]] <-
-      sqrt(wSpouse) * (e(anchor) - e(Nnode))
-
-    ## Term 3 (NEW): union centering -- targets census Finding #1.
-    pmatRows[[length(pmatRows) + 1L]] <-
-      sqrt(wUnion) * (e(u) - 0.5 * e(anchor) - 0.5 * e(Nnode))
-
-    ## Term 2: child centering (kinship2's own align[1] term) -- one row
-    ## per real child, weighted by sibship size k^-alignChild.
-    kids <- childEdges$to[childEdges$from == u]
-    kids <- kids[kids %in% ids]
-    k <- length(kids)
-    if (k > 0L) {
-      childWeight <- sqrt(k^(-alignChild))
-      for (child in kids) {
-        pmatRows[[length(pmatRows) + 1L]] <-
-          childWeight * (e(child) - 0.5 * e(anchor) - 0.5 * e(Nnode))
-      }
-    }
-  }
-
-  ## Term 4 (NEW): duplicate proximity -- polygamy (B1) duplicates ONLY.
-  ## kinship2 has no analogue (S670 report Sec. 3). S683 (the
-  ## owner-ratified amendment to the S675 no-weight-tuning mandate; the
-  ## wDup-on-spouse-duplicates BACKLOG item, design Open Question 2):
-  ## a spouse (B2) duplicate -- one whose realId has its own place in
-  ## the tree (an own parent edge, or an own single-parent direct
-  ## child) -- contributes NO proximity row. Measured on the real 375
-  ## fixture, the pull dragged each marry-in mate's __dup_* node (and
-  ## its whole anchor--dot--mate triple) toward the mate's distant real
-  ## occurrence, beating term 2's child centering (the owner-flagged
-  ## ~950/1190 px P49ZD1 drop jogs), and CAUSED the census's one class-
-  ## (d) dup-adjacent-to-real case rather than preventing it (d 1 -> 0,
-  ## jogs 165 -> 95, c2 105 -> 29 under the skip). The curved duplicate
-  ## connector, not proximity, links a spouse duplicate to its real
-  ## occurrence -- exactly kinship2's own convention. The pull stays
-  ## for polygamy (B1) duplicates, keeping one individual's occurrences
-  ## near each other (test_solveJointQP.R's S683 boundary guard).
-  ##
-  ## B2-shape is derived from this component's own childEdges -- realId
-  ## has an own parent edge (a childEdges$to entry) or is itself a
-  ## single parent with a direct child edge (a non-union
-  ## childEdges$from) -- the same structural test
-  ## .buildMatingUnitForest()'s Decision-2 spouse duplication applies
-  ## to 'ped' at mint time, re-expressed over the arguments this
-  ## function actually receives (asserted identical over every dup
-  ## realId of the real fixture, S683); deriving it here keeps the
-  ## 'duplicates' argument contract unchanged for direct callers
-  ## handing hand-built legacy shapes (Learning 736).
-  if (nrow(duplicates) > 0L) {
-    singleParents <- setdiff(childEdges$from, matingUnits$id)
-    b2Set <- unique(c(childEdges$to, singleParents))
-    for (i in seq_len(nrow(duplicates))) {
-      dupId <- duplicates$id[i]
-      realId <- duplicates$realId[i]
-      ## Migration Path Phase 2 fix (companion to the dangling-non-anchor
-      ## fix above): a duplicate whose own realId is a dangling parent's
-      ## FREE occurrence has no rendered node to pull toward either --
-      ## skip this duplicate's proximity term.
-      if (!(realId %in% ids)) next
-      ## S683: spouse (B2) duplicate -- no proximity row (see above).
-      if (realId %in% b2Set) next
-      pmatRows[[length(pmatRows) + 1L]] <-
-        sqrt(wDup) * (e(dupId) - e(realId))
-    }
-  }
-
-  ## Term 5: anti-degeneracy, breaking translation invariance (pmat alone
-  ## has a 0 unconstrained minimum at "shift everything by the same
-  ## constant") -- matches kinship2's own identical fix. Reference
-  ## variable: the widest row's first node in provisional order (radix
-  ## tie-break), an arbitrary but deterministic choice.
-  genCounts <- table(provisionalPos$gen)
-  widestGen <- as.numeric(names(genCounts))[which.max(genCounts)]
-  widestRowIds <- ids[provisionalPos$gen == widestGen]
-  widestRowX <- provisionalPos$x[match(widestRowIds, ids)]
-  refId <- widestRowIds[order(widestRowX, widestRowIds, method = "radix")][1L]
-  antiDeg <- numeric(n)
-  antiDeg[[varIndex[[refId]]]] <- 1e-5
-  pmatRows[[length(pmatRows) + 1L]] <- antiDeg
-
-  pmat <- do.call(rbind, pmatRows)
-  Dmat <- .penaltyCrossprod(pmat) + 1e-8 * diag(n)
-
-  fit <- .solveSeparationQP(Dmat, bvec, lowerIdx, upperIdx)
-
-  data.frame(id = ids, x = fit$solution, gen = provisionalPos$gen,
-             stringsAsFactors = FALSE)
-}
-
-#' Solve the layout's quadratic program, one entry pair per constraint
-#'
-#' Phase 7 of the performance and memory campaign (S1060,
-#' \code{docs/planning/performance-memory-campaign-plan.md}): each of
-#' \code{.solveJointQP()}'s separation constraints, \code{x[upperIdx] -
-#' x[lowerIdx] >= bvec}, reaches \code{quadprog::solve.QP.compact()} as its
-#' two entries instead of an n-long column with two nonzero entries, so the
-#' solver's sums over a constraint read two numbers, not n. The entries are
-#' listed in row order, the order \code{quadprog::solve.QP()} adds a dense
-#' column's nonzero entries in, so the solution is identical to the dense
-#' solve's. Inputs it was not built for get today's dense matrix and
-#' \code{quadprog::solve.QP()}: a \code{Dmat} or \code{bvec} holding a
-#' missing or infinite number (\code{solve.QP()}'s error names the argument
-#' by its position, and the compact routine numbers its arguments
-#' differently), or a constraint whose two variables are the same.
-#'
-#' @param Dmat the quadratic term, n x n.
-#' @param bvec the constraints' floors.
-#' @param lowerIdx,upperIdx each constraint's two variable numbers:
-#'   \code{x[upperIdx[i]] - x[lowerIdx[i]] >= bvec[i]}.
-#' @return \code{quadprog}'s fit list.
-#' @noRd
-.solveSeparationQP <- function(Dmat, bvec, lowerIdx, upperIdx) {
-  n <- nrow(Dmat)
-  m <- length(bvec)
-  if (all(is.finite(Dmat)) && all(is.finite(bvec)) &&
-        all(lowerIdx != upperIdx)) {
-    ## The dense column held -1 at lowerIdx and 1 at upperIdx.
-    lowerFirst <- lowerIdx < upperIdx
-    Aind <- matrix(c(rbind(rep(2L, m), pmin(lowerIdx, upperIdx),
-                           pmax(lowerIdx, upperIdx))),
-                   nrow = 3L, ncol = m)
-    Amat <- matrix(c(rbind(ifelse(lowerFirst, -1.0, 1.0),
-                           ifelse(lowerFirst, 1.0, -1.0))),
-                   nrow = 2L, ncol = m)
-    return(quadprog::solve.QP.compact(Dmat = Dmat, dvec = rep(0.0, n),
-                                      Amat = Amat, Aind = Aind, bvec = bvec,
-                                      meq = 0L))
-  }
-  Amat <- matrix(0.0, nrow = n, ncol = m)
-  Amat[cbind(upperIdx, seq_len(m))] <- 1.0
-  Amat[cbind(lowerIdx, seq_len(m))] <- -1.0
-  quadprog::solve.QP(Dmat = Dmat, dvec = rep(0.0, n), Amat = Amat,
-                     bvec = bvec, meq = 0L)
+                          childEdges, wSpouse = 2.0, alignChild = 1.5,
+                          wUnion = 2.0, wDup = 1.0, minSep = 1.0) {
+  id <- provisionalPos$id
+  x <- provisionalPos$x
+  gen <- provisionalPos$gen
+  n <- length(id)
+  isUnion <- id %in% matingUnits$id
+  cons <- .separationConstraints(id, x, gen, isUnion, minSep)
+  pmat <- .penaltyMatrix(id, matingUnits, duplicates, childEdges,
+                         .referenceNode(id, x, gen), wSpouse, alignChild,
+                         wUnion, wDup)
+  # nolint next: object_usage_linter. Supplied in helpers/penaltyCrossprod.R.
+  dmat <- .penaltyCrossprod(pmat)
+  diag(dmat) <- diag(dmat) + 1e-8
+  low <- pmin(cons$left, cons$right)
+  high <- pmax(cons$left, cons$right)
+  leftFirst <- cons$left < cons$right
+  aind <- matrix(c(rep(2L, nrow(cons)), low, high), nrow = 3L, byrow = TRUE)
+  amat <- matrix(c(ifelse(leftFirst, -1.0, 1.0), ifelse(leftFirst, 1.0, -1.0)),
+                 nrow = 2L, byrow = TRUE)
+  fit <- quadprog::solve.QP.compact(Dmat = dmat, dvec = numeric(n),
+                                    Amat = amat, Aind = aind,
+                                    bvec = cons$gap, meq = 0L)
+  data.frame(id = id, x = fit$solution, gen = gen)
 }
 
 #' Combine the mating-unit forest into visNetwork-ready diagram data
