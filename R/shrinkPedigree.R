@@ -1,6 +1,114 @@
 ## Copyright(c) 2017-2026 R. Mark Sharp
 ## This file is part of nprcgenekeepr
 
+## The bit size of the present rows: 2 per non-founder less 1 per founder,
+## an integer. sireIdx and damIdx are the parents' row positions (NA when
+## unknown) and present marks the rows still in the pedigree.
+.bitSize <- function(sireIdx, damIdx, present) {
+  founder <- is.na(sireIdx[present]) & is.na(damIdx[present])
+  as.integer(2L * sum(!founder) - sum(founder))
+}
+
+## Which rows are parents of a present row: a logical vector over all rows.
+.isParent <- function(sireIdx, damIdx, present) {
+  parent <- logical(length(present))
+  parents <- c(sireIdx[present], damIdx[present])
+  parent[parents[!is.na(parents)]] <- TRUE
+  parent & present
+}
+
+## The removal pass of SPEC.md on rows given by their parents' positions:
+## returns a list of present, sireIdx and damIdx after the pass (promoted
+## offspring with both parents NA) and removed, the positions of the rows
+## removed, in the order removed.
+.removalPass <- function(sireIdx, damIdx, present, avail) {
+  removed <- integer(0L)
+  ## 1. unavailable leaves, until there is none
+  repeat {
+    leaves <- which(present & !avail &
+                      !.isParent(sireIdx, damIdx, present))
+    if (length(leaves) == 0L) break
+    present[leaves] <- FALSE
+    removed <- c(removed, leaves)
+  }
+  ## 2. couples, listed and qualified once
+  both <- which(present & !is.na(sireIdx) & !is.na(damIdx))
+  if (length(both) > 0L) {
+    key <- paste(sireIdx[both], damIdx[both])
+    first <- !duplicated(key)
+    coupleSire <- sireIdx[both][first]
+    coupleDam <- damIdx[both][first]
+    nChildren <- tabulate(match(key, key[first]), sum(first))
+    sireCount <- tabulate(match(coupleSire, coupleSire), length(coupleSire))
+    damCount <- tabulate(match(coupleDam, coupleDam), length(coupleDam))
+    qualify <- which(nChildren == 1L &
+                       sireCount[match(coupleSire, coupleSire)] == 1L &
+                       damCount[match(coupleDam, coupleDam)] == 1L)
+    child <- both[first]
+    for (j in qualify) {
+      s <- coupleSire[j]
+      d <- coupleDam[j]
+      founders <- is.na(sireIdx[c(s, d)]) & is.na(damIdx[c(s, d)])
+      if (all(founders) && !avail[s] && !avail[d]) {
+        sireIdx[child[j]] <- NA_integer_
+        damIdx[child[j]] <- NA_integer_
+        present[c(s, d)] <- FALSE
+        removed <- c(removed, s, d)
+      }
+    }
+  }
+  ## 3. childless founders, once
+  childless <- which(present & is.na(sireIdx) & is.na(damIdx) &
+                       !.isParent(sireIdx, damIdx, present))
+  present[childless] <- FALSE
+  list(present = present, sireIdx = sireIdx, damIdx = damIdx,
+       removed = c(removed, childless))
+}
+
+## Stops with SPEC.md's message for the first check the input fails;
+## returns list(genotyped, affected) read as logical vectors.
+.checkShrinkInput <- function(ped, genotyped, affected, maxBits) {
+  missingCols <- setdiff(c("id", "sire", "dam"), names(ped))
+  if (length(missingCols) > 0L) {
+    stop("Pedigree is missing ", toString(missingCols), call. = FALSE)
+  }
+  if (!is.data.frame(ped)) stop("ped must be a data frame", call. = FALSE)
+  n <- nrow(ped)
+  if (length(genotyped) != n) {
+    stop("genotyped must be the same length as nrow(ped) (", n, ")",
+         call. = FALSE)
+  }
+  genotyped <- as.logical(genotyped)
+  if (anyNA(genotyped)) {
+    stop("NA values not allowed in genotyped vector.", call. = FALSE)
+  }
+  if (is.null(affected)) affected <- ped[["affected"]]
+  if (is.null(affected)) affected <- rep(FALSE, n)
+  if (length(affected) != n) {
+    stop("affected must be the same length as nrow(ped) (", n, ")",
+         call. = FALSE)
+  }
+  affected <- suppressWarnings(as.logical(affected))
+  if (!is.numeric(maxBits) || length(maxBits) != 1L || is.na(maxBits)) {
+    stop("maxBits must be one number", call. = FALSE)
+  }
+  id <- as.character(ped$id)
+  sire <- as.character(ped$sire)
+  dam <- as.character(ped$dam)
+  if (anyNA(id) || !all(nzchar(id))) {
+    stop("No id may be missing or empty", call. = FALSE)
+  }
+  if (anyDuplicated(id) > 0L) stop("No id may appear twice", call. = FALSE)
+  parents <- c(sire, dam)
+  if (!all(parents[!is.na(parents)] %in% id)) {
+    stop("Every sire and dam must be NA or an id in ped", call. = FALSE)
+  }
+  if (length(intersect(sire[!is.na(sire)], dam[!is.na(dam)])) > 0L) {
+    stop("An animal cannot be both a sire and a dam", call. = FALSE)
+  }
+  list(genotyped = genotyped, affected = affected)
+}
+
 #' Shrink a pedigree to fit within a bit-size budget
 #'
 #' Trims a pedigree down to the individuals needed to keep it genetically
@@ -95,274 +203,91 @@
 #' nrow(ped)
 #' ## With every individual genotyped, the whole pedigree can be trimmed away.
 #' nrow(result$ped)
+## The pedigree trimmed to the animals that keep it informative, with the
+## ids removed by each trim, the bit sizes and the pedigree sizes (SPEC.md).
 shrinkPedigree <- function(ped, genotyped, affected = NULL, maxBits = 16L) {
-  required <- c("id", "sire", "dam")
-  missingCols <- setdiff(required, names(ped))
-  if (length(missingCols) > 0L) {
-    stop("Pedigree is missing ", toString(missingCols))
-  }
-  n <- nrow(ped)
-  if (length(genotyped) != n) {
-    stop("genotyped must be the same length as nrow(ped) (", n, ")")
-  }
-  genotyped <- as.logical(genotyped)
-  if (anyNA(genotyped)) {
-    stop("NA values not allowed in genotyped vector.")
-  }
-  if (is.null(affected)) {
-    affected <- if ("affected" %in% names(ped)) ped$affected else rep(FALSE, n)
-  }
-  affected <- as.logical(affected)
-  if (length(affected) != n) {
-    stop("affected must be the same length as nrow(ped) (", n, ")")
-  }
+  read <- .checkShrinkInput(ped, genotyped, affected, maxBits)
+  genotyped <- read$genotyped
+  affected <- read$affected
+  p <- ped
+  p$id <- as.character(p$id)
+  p$sire <- as.character(p$sire)
+  p$dam <- as.character(p$dam)
+  id <- p$id
+  n <- length(id)
+  state <- list(present = rep(TRUE, n), sireIdx = match(p$sire, id),
+                damIdx = match(p$dam, id), removed = integer(0L))
+  bitSize <- .bitSize(state$sireIdx, state$damIdx, state$present)
 
-  ped$id <- as.character(ped$id)
-  ped$sire <- as.character(ped$sire)
-  ped$dam <- as.character(ped$dam)
-  names(genotyped) <- ped$id
-  names(affected) <- ped$id
+  ## first trim
+  state <- .removalPass(state$sireIdx, state$damIdx, state$present,
+                        genotyped)
+  unavail <- state$removed
 
-  pedSizeOriginal <- n
-  bitSizeOriginal <- .bitSizeOf(ped)
-
-  idTrimmed <- character(0L)
-  idList <- list(
-    unavail = character(0L), noninform = character(0L),
-    affected = character(0L)
-  )
-
-  step <- .findUnavailable(ped, genotyped)
-  ped <- step$ped
-  genotyped <- genotyped[ped$id]
-  if (length(step$removed) > 0L) {
-    idTrimmed <- c(idTrimmed, step$removed)
-    idList$unavail <- step$removed
+  ## second trim
+  noninform <- integer(0L)
+  while (any(state$present)) {
+    leaf <- state$present &
+      !.isParent(state$sireIdx, state$damIdx, state$present)
+    parentsAvail <- !is.na(state$sireIdx) & !is.na(state$damIdx) &
+      genotyped[state$sireIdx] & genotyped[state$damIdx]
+    parentsAvail[is.na(parentsAvail)] <- FALSE
+    hide <- leaf & genotyped & (is.na(affected) | !affected) & parentsAvail
+    state <- .removalPass(state$sireIdx, state$damIdx, state$present,
+                          genotyped & !hide)
+    if (length(state$removed) == 0L) break
+    noninform <- c(noninform, state$removed)
   }
+  pedSizeIntermed <- sum(state$present)
+  bitSize <- c(bitSize, .bitSize(state$sireIdx, state$damIdx, state$present))
 
-  nChange <- 1L
-  nNew <- nrow(ped)
-  while (nChange > 0L && nNew > 0L) {
-    nOld <- nrow(ped)
-    step <- .findAvailNonInform(ped, genotyped, affected)
-    if (length(step$removed) > 0L) {
-      idTrimmed <- c(idTrimmed, step$removed)
-      idList$noninform <- c(idList$noninform, step$removed)
-      ped <- step$ped
-      genotyped <- genotyped[ped$id]
+  ## third trim
+  third <- integer(0L)
+  while (bitSize[length(bitSize)] > maxBits && any(state$present)) {
+    candidate <- state$present & genotyped &
+      !.isParent(state$sireIdx, state$damIdx, state$present)
+    known <- !is.na(affected)
+    tiers <- list(!known, known & !affected, known & affected)
+    pool <- integer(0L)
+    for (tier in tiers) {
+      pool <- which(candidate & tier)
+      if (length(pool) > 0L) break
     }
-    nNew <- nrow(ped)
-    nChange <- nOld - nNew
-  }
-  pedSizeIntermed <- nrow(ped)
-  bitSizeVal <- .bitSizeOf(ped)
-  bitSizeTrajectory <- c(bitSizeOriginal, bitSizeVal)
-
-  isTrimmed <- TRUE
-  while (isTrimmed && bitSizeVal > maxBits && nrow(ped) > 0L) {
-    save <- .findAvailAffected(ped, genotyped, affected, affstatus = NA)
-    isTrimmed <- save$isTrimmed
-    if (!isTrimmed) {
-      save <- .findAvailAffected(ped, genotyped, affected, affstatus = FALSE)
-      isTrimmed <- save$isTrimmed
+    if (length(pool) == 0L) break
+    pool <- pool[order(id[pool], method = "radix")]
+    best <- NULL
+    bestSize <- NA_integer_
+    for (k in pool) {
+      avail <- genotyped
+      avail[k] <- FALSE
+      trial <- .removalPass(state$sireIdx, state$damIdx, state$present,
+                            avail)
+      size <- .bitSize(trial$sireIdx, trial$damIdx, trial$present)
+      if (is.null(best) || size < bestSize) {
+        best <- trial
+        bestSize <- size
+      }
     }
-    if (!isTrimmed) {
-      save <- .findAvailAffected(ped, genotyped, affected, affstatus = TRUE)
-      isTrimmed <- save$isTrimmed
-    }
-    if (isTrimmed) {
-      ped <- save$ped
-      genotyped <- genotyped[ped$id]
-      bitSizeVal <- save$bitSize
-      bitSizeTrajectory <- c(bitSizeTrajectory, bitSizeVal)
-      idTrimmed <- c(idTrimmed, save$removed)
-      idList$affected <- c(idList$affected, save$removed)
-    }
+    state <- best
+    third <- c(third, best$removed)
+    bitSize <- c(bitSize, bestSize)
   }
 
+  keep <- which(state$present)
+  promoted <- is.na(state$sireIdx) & is.na(state$damIdx)
+  p$sire[promoted] <- NA_character_
+  p$dam[promoted] <- NA_character_
+  keptGenotyped <- genotyped[keep]
+  names(keptGenotyped) <- id[keep]
   list(
-    ped = ped,
-    idTrimmed = idTrimmed,
-    idList = idList,
-    bitSize = bitSizeTrajectory,
-    genotyped = genotyped,
-    pedSizeOriginal = as.integer(pedSizeOriginal),
-    pedSizeIntermed = as.integer(pedSizeIntermed),
-    pedSizeFinal = as.integer(nrow(ped))
-  )
-}
-
-#' Compute a pedigree's bit size (internal)
-#'
-#' \code{2 * nNonFounder - nFounder}, kinship2's own genotyping-cost proxy.
-#'
-#' @param ped a pedigree \code{data.frame} with \code{sire}/\code{dam}
-#' columns.
-#' @return A single numeric value.
-#' @noRd
-.bitSizeOf <- function(ped) {
-  nFounder <- sum(isFounder(ped))
-  nNonFounder <- nrow(ped) - nFounder
-  2L * nNonFounder - nFounder
-}
-
-#' Is each row of \code{ped} a parent of some other row? (internal)
-#' @param ped a pedigree \code{data.frame}.
-#' @return A logical vector, one element per row.
-#' @noRd
-.isParentOf <- function(ped) {
-  ped$id %in% c(ped$sire[!is.na(ped$sire)], ped$dam[!is.na(ped$dam)])
-}
-
-#' Remove ungenotyped terminal individuals, unavailable founder couples,
-#' and stray marry-ins (internal port of kinship2's \code{findUnavailable}
-#' + \code{excludeUnavailFounders} + \code{excludeStrayMarryin}).
-#'
-#' @param ped a pedigree \code{data.frame}.
-#' @param genotyped a logical vector named by \code{ped$id}.
-#' @return A list with \code{ped} (the reduced pedigree) and \code{removed}
-#' (character vector of removed ids, in removal order).
-#' @noRd
-.findUnavailable <- function(ped, genotyped) {
-  removed <- character(0L)
-  repeat {
-    isTerminal <- !.isParentOf(ped)
-    drop <- isTerminal & !genotyped[ped$id]
-    if (!any(drop)) {
-      break
-    }
-    removed <- c(removed, ped$id[drop])
-    ped <- ped[!drop, , drop = FALSE]
-  }
-
-  excl <- .excludeUnavailFounders(ped, genotyped)
-  ped <- excl$ped
-  removed <- c(removed, excl$removed)
-
-  strayIds <- .strayMarryinIds(ped)
-  if (length(strayIds) > 0L) {
-    removed <- c(removed, strayIds)
-    ped <- ped[!(ped$id %in% strayIds), , drop = FALSE]
-  }
-
-  list(ped = ped, removed = removed)
-}
-
-#' Remove an unavailable founder couple with exactly one shared child and
-#' no other mate, promoting the child to founder status (internal port of
-#' kinship2's \code{excludeUnavailFounders}).
-#' @inheritParams .findUnavailable
-#' @return A list with \code{ped} and \code{removed} (character vector).
-#' @noRd
-.excludeUnavailFounders <- function(ped, genotyped) {
-  nonFounderRows <- !is.na(ped$sire) & !is.na(ped$dam)
-  if (!any(nonFounderRows)) {
-    return(list(ped = ped, removed = character(0L)))
-  }
-  marriages <- unique(data.frame(
-    sire = ped$sire[nonFounderRows], dam = ped$dam[nonFounderRows],
-    stringsAsFactors = FALSE
-  ))
-  marriageKey <- paste(ped$sire[nonFounderRows], ped$dam[nonFounderRows],
-    sep = "\r")
-  sibshipSize <- table(marriageKey)[paste(marriages$sire, marriages$dam,
-    sep = "\r")]
-  nMarrSire <- table(marriages$sire)[marriages$sire]
-  nMarrDam <- table(marriages$dam)[marriages$dam]
-  eligible <- marriages[sibshipSize == 1L & nMarrSire == 1L & nMarrDam == 1L, ,
-    drop = FALSE]
-
-  removed <- character(0L)
-  for (i in seq_len(nrow(eligible))) {
-    sireId <- eligible$sire[i]
-    damId <- eligible$dam[i]
-    sireRow <- ped[ped$id == sireId, ]
-    damRow <- ped[ped$id == damId, ]
-    sireIsFounder <- is.na(sireRow$sire) && is.na(sireRow$dam)
-    damIsFounder <- is.na(damRow$sire) && is.na(damRow$dam)
-    if (sireIsFounder && damIsFounder &&
-        !genotyped[sireId] && !genotyped[damId]) {
-      childId <- ped$id[!is.na(ped$sire) & !is.na(ped$dam) &
-        ped$sire == sireId & ped$dam == damId]
-      ped$sire[ped$id == childId] <- NA
-      ped$dam[ped$id == childId] <- NA
-      ped <- ped[!(ped$id %in% c(sireId, damId)), , drop = FALSE]
-      removed <- c(removed, sireId, damId)
-    }
-  }
-  list(ped = ped, removed = removed)
-}
-
-#' Ids of childless founders ("stray marry-ins") -- removed unconditionally,
-#' regardless of genotyped status (internal port of kinship2's
-#' \code{excludeStrayMarryin}).
-#' @param ped a pedigree \code{data.frame}.
-#' @return Character vector of ids.
-#' @noRd
-.strayMarryinIds <- function(ped) {
-  ped$id[isFounder(ped) & !.isParentOf(ped)]
-}
-
-#' Remove a genotyped, unaffected (or NA-affected), non-parent individual
-#' whose own sire and dam are both known and both genotyped (internal port
-#' of kinship2's \code{findAvailNonInform}).
-#' @inheritParams .findUnavailable
-#' @param affected a logical vector named by \code{ped$id}.
-#' @return A list with \code{ped} and \code{removed}.
-#' @noRd
-.findAvailNonInform <- function(ped, genotyped, affected) {
-  isParent <- .isParentOf(ped)
-  isUnaffected <- !(!is.na(affected[ped$id]) & affected[ped$id])
-  eligible <- !isParent & genotyped[ped$id] & isUnaffected
-  candidateGenotyped <- genotyped
-  for (thisId in ped$id[eligible]) {
-    sireId <- ped$sire[ped$id == thisId]
-    damId <- ped$dam[ped$id == thisId]
-    if (!is.na(sireId) && !is.na(damId) &&
-        genotyped[sireId] && genotyped[damId]) {
-      candidateGenotyped[thisId] <- FALSE
-    }
-  }
-  .findUnavailable(ped, candidateGenotyped)
-}
-
-#' Trial-remove each eligible candidate for one affected-status priority
-#' tier, choosing whichever single removal (cascade included) minimizes
-#' the resulting bit size; ties broken by lowest id, string-sorted (D-B2)
-#' (internal port of kinship2's \code{findAvailAffected}).
-#' @inheritParams .findAvailNonInform
-#' @param affstatus \code{NA}, \code{FALSE} or \code{TRUE} -- the affected
-#' status this tier targets.
-#' @return A list with \code{isTrimmed} and, when \code{TRUE}, also
-#' \code{ped}, \code{removed} and \code{bitSize}.
-#' @noRd
-.findAvailAffected <- function(ped, genotyped, affected, affstatus) {
-  isParent <- .isParentOf(ped)
-  ownAffected <- affected[ped$id]
-  if (is.na(affstatus)) {
-    candidates <- ped$id[!isParent & genotyped[ped$id] & is.na(ownAffected)]
-  } else {
-    candidates <- ped$id[!isParent & genotyped[ped$id] &
-      !is.na(ownAffected) & ownAffected == affstatus]
-  }
-  if (length(candidates) == 0L) {
-    return(list(isTrimmed = FALSE))
-  }
-
-  trial <- lapply(candidates, function(cid) {
-    trialGenotyped <- genotyped
-    trialGenotyped[cid] <- FALSE
-    .findUnavailable(ped, trialGenotyped)
-  })
-  trialBitSize <- vapply(trial, function(x) .bitSizeOf(x$ped), numeric(1L))
-  best <- which(trialBitSize == min(trialBitSize))
-  chosen <- sort(candidates[best])[1L]
-  chosenTrial <- trial[[which(candidates == chosen)]]
-
-  list(
-    isTrimmed = TRUE,
-    ped = chosenTrial$ped,
-    removed = chosenTrial$removed,
-    bitSize = .bitSizeOf(chosenTrial$ped)
+    ped = p[keep, , drop = FALSE],
+    idTrimmed = id[c(unavail, noninform, third)],
+    idList = list(unavail = id[unavail], noninform = id[noninform],
+                  affected = id[third]),
+    bitSize = bitSize,
+    genotyped = keptGenotyped,
+    pedSizeOriginal = n,
+    pedSizeIntermed = pedSizeIntermed,
+    pedSizeFinal = length(keep)
   )
 }
