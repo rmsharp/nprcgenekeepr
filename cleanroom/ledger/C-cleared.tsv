@@ -1,0 +1,10 @@
+file	original	tokens	clearedBy	session
+R/shrinkPedigree.R	nprcgenekeepr-6652419a7/makePedigreeDiagramData.R	, names ( ped ) ) if ( length ( missingCols ) > 0L ) { stop (	Mark	S1139
+R/shrinkPedigree.R	nprcgenekeepr-6652419a7/makePedigreeDiagramData.R	<- as.character ( ped $ id ) sire <- as.character ( ped $ sire ) dam <- as.character ( ped $ dam )	Mark	S1139
+R/shrinkPedigree.R	nprcgenekeepr-6652419a7/shrinkPedigree.R	, names ( ped ) ) if ( length ( missingCols ) > 0L ) { stop ( "Pedigree is missing " , toString ( missingCols )	Mark	S1139
+R/shrinkPedigree.R	nprcgenekeepr-6652419a7/shrinkPedigree.R	n <- nrow ( ped ) if ( length ( genotyped ) != n ) { stop ( "genotyped must be the same length as nrow(ped) (" , n , ")"	Mark	S1139
+R/shrinkPedigree.R	nprcgenekeepr-6652419a7/shrinkPedigree.R	) } genotyped <- as.logical ( genotyped ) if ( anyNA ( genotyped ) ) { stop ( "NA values not allowed in genotyped vector."	Mark	S1139
+R/shrinkPedigree.R	nprcgenekeepr-6652419a7/shrinkPedigree.R	) if ( length ( affected ) != n ) { stop ( "affected must be the same length as nrow(ped) (" , n , ")"	Mark	S1139
+R/shrinkPedigree.R	nprcgenekeepr-6652419a7/shrinkPedigree.R	shrinkPedigree <- function ( ped , genotyped , affected = NULL , maxBits = 16L ) {	Mark	S1139
+R/solveJointQP.R	nprcgenekeepr-6652419a7/helper-perfReference.R	) pmat } .solveJointQP <- function ( provisionalPos , matingUnits , duplicates , childEdges , wSpouse = 2.0 , alignChild = 1.5 , wUnion = 2.0 , wDup = 1.0 , minSep = 1.0 ) { id <- provisionalPos $ id x <- provisionalPos	Mark	S1139
+R/solveJointQP.R	nprcgenekeepr-6652419a7/makePedigreeDiagramData.R	} .solveJointQP <- function ( provisionalPos , matingUnits , duplicates , childEdges , wSpouse = 2.0 , alignChild = 1.5 , wUnion = 2.0 , wDup = 1.0 , minSep = 1.0 ) { id <- provisionalPos $ id x <- provisionalPos	Mark	S1139
