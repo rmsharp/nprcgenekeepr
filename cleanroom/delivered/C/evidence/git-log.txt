@@ -1,0 +1,81 @@
+commit c06488a9a46616fa7f714dc45ad1752acaa0886f
+Author: clean-room implementer <implementer@cleanroom.invalid>
+Date:   Sat Nov 7 20:19:30 2026 +0000
+
+    REFACTOR: lint-clean, build P without <<-
+    
+    nzchar and vector NA-safe affected tests in shrinkPedigree(); P's rows
+    built per term by .matingTerms() and bound once; .referenceNode() without
+    table(). No behaviour change: all acceptance and own tests pass, lintr
+    reports nothing, timings unchanged.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ out/R/shrinkPedigree.R |  7 ++--
+ out/R/solveJointQP.R   | 89 +++++++++++++++++++++++++++-----------------------
+ 2 files changed, 52 insertions(+), 44 deletions(-)
+
+commit 42d2556177f80d0708814b5780c95a935f5df1f5
+Author: clean-room implementer <implementer@cleanroom.invalid>
+Date:   Sat Nov 7 20:17:54 2026 +0000
+
+    GREEN: shrinkPedigree() and .solveJointQP()
+    
+    All acceptance tests pass (534 expectations) and all own tests pass.
+    Fixes three RED expectations of .removalPass() that missed SPEC's rule
+    that a promoted, childless offspring is then a childless founder.
+    Lint findings left for REFACTOR.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ out/R/shrinkPedigree.R                  | 195 ++++++++++++++++++++++++++++++++
+ out/R/solveJointQP.R                    | 104 +++++++++++++++++
+ out/tests/testthat/test-shrinkHelpers.R |  17 +--
+ 3 files changed, 309 insertions(+), 7 deletions(-)
+
+commit 6b8272e172dc8af88d06081a297997956c976e51
+Author: clean-room implementer <implementer@cleanroom.invalid>
+Date:   Sat Nov 7 19:25:38 2026 +0000
+
+    RED: tests for shrinkPedigree and solveJointQP helpers
+    
+    All 22 helper tests and all 120 acceptance tests fail; no code yet.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ out/tests/testthat/helper-load.R        |   8 +++
+ out/tests/testthat/test-shrinkHelpers.R | 104 ++++++++++++++++++++++++++++
+ out/tests/testthat/test-solveHelpers.R  | 117 ++++++++++++++++++++++++++++++++
+ 3 files changed, 229 insertions(+)
+
+commit b18d643a49a1d5a345bf50fea1bb26c0f6b00532
+Author: clean-room implementer <implementer@cleanroom.invalid>
+Date:   Sat Nov 7 19:12:17 2026 +0000
+
+    Add batch C bundle as received
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ .gitignore                           |   1 +
+ .lintr                               |  20 ++
+ ALLOWED.md                           |  25 ++
+ CLAUDE.md                            |  61 +++++
+ MANIFEST.sha256                      |  20 ++
+ SPEC.md                              | 463 +++++++++++++++++++++++++++++++++++
+ STYLE.md                             |  17 ++
+ TDD.md                               |  80 ++++++
+ budget.md                            |  44 ++++
+ cases/shrinkPedigree.rds             | Bin 0 -> 44639 bytes
+ cases/shrinkPedigreeError.rds        | Bin 0 -> 530 bytes
+ cases/solveJointQP.rds               | Bin 0 -> 55549 bytes
+ expected/shrinkPedigree.rds          | Bin 0 -> 47171 bytes
+ expected/shrinkPedigreeError.rds     | Bin 0 -> 357 bytes
+ expected/solveJointQP.rds            | Bin 0 -> 41963 bytes
+ helpers/penaltyCrossprod.R           | 128 ++++++++++
+ helpers/sexCodes.R                   |   4 +
+ helpers/valuesDigest.R               |  30 +++
+ tests/testthat/helper-cases.R        |  22 ++
+ tests/testthat/helper-delivered.R    |  14 ++
+ tests/testthat/test-shrinkPedigree.R | 217 ++++++++++++++++
+ tests/testthat/test-solveJointQP.R   | 218 +++++++++++++++++
+ 22 files changed, 1364 insertions(+)
