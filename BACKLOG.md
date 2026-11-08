@@ -5,23 +5,20 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 ## Up Next
 
-- [ ] **Clean-room rewrite of nprcgenekeepr's GPL (>= 2)-derived code, keep MIT** (Mark's ruling L1, S1129; BLOCKED --
-      on Mark's container session for batch C, plan Phases 10 and 13 together (C14); then Phases 11 and 14, one
-      integration session, READY for Claude, Effort M; then Phase 15; about 3 sessions left, an estimate) -- scoping DONE
-      S1129 (`docs/planning/nprcgenekeepr-license-scoping.md`); plan DONE S1130: `docs/planning/cleanroom-rewrite-plan.md`,
-      Mark's rulings C1-C21 in its section 2. Batches A and B DONE (Phases 1-8, S1131-S1136 and Mark's two container
-      sessions): `dataframe2string()`, `.extractKinship2Structure()`, `kinship()` and `mzTwinGroups()` are the clean-room
-      code, guard `tests/testthat/test_cleanroomProvenance.R`. Batch B changed `kinship()` for users: C11's clear errors
-      for malformed input and C13's `fatherId`/`motherId` (help page done S1136; the NEWS line waits for Phase 15).
-      Specs C (`shrinkPedigree()`, S1137) and D (`.solveJointQP()`, S1138) DONE, approved by Mark as one bundle and
-      exported to `~/cleanroom-work/C` (bundle `b55e54d7...`, `cleanroom/ledger/C-approval.md`); Mark's image
-      `nprc-cleanroom` rebuilt for C17 (`d6af93ca33e5`, `cleanroom/ledger/C-image.md`). C15 (clear errors for bad input)
-      and C16 (ties in byte order) change `shrinkPedigree()` for users at integration, their NEWS line at Phase 15;
-      C18-C20 change no result. **Next:** Mark runs `cleanroom/container/run.sh C` the way he ran A and B; then the
-      integration session here (the plan's Phase 12 "For Phases 11 and 14" note). The check caught only 3 of today's
-      7 derived parts, so a pass means "not copied as text", not "independent". Until batch C lands, releases still
-      carry the derived code under MIT (timing is Mark's). That Claude's training saw the originals cannot be ruled
-      out. Claude gives no legal opinion.
+- [ ] **Clean-room rewrite of nprcgenekeepr's GPL (>= 2)-derived code, keep MIT** (Mark's ruling L1, S1129; READY --
+      plan Phase 15, the closing session: a whole-package similarity sweep, Mark's attribution ruling and the NEWS
+      lines, Effort M; one session left, an estimate) -- scoping DONE S1129
+      (`docs/planning/nprcgenekeepr-license-scoping.md`); plan DONE S1130: `docs/planning/cleanroom-rewrite-plan.md`,
+      Mark's rulings C1-C21 in its section 2. Batches A, B and C DONE (Phases 1-14, S1131-S1139 and Mark's three
+      container sessions; batch C held specs C and D, C14): `dataframe2string()`, `.extractKinship2Structure()`,
+      `kinship()`, `mzTwinGroups()`, `shrinkPedigree()` and `.solveJointQP()` are the clean-room code, guard
+      `tests/testthat/test_cleanroomProvenance.R` (the stretches Mark cleared under C4: `cleanroom/ledger/*-cleared.tsv`).
+      Changes users see, help pages done, NEWS lines waiting for Phase 15: `kinship()`'s clear errors for malformed
+      input (C11) and `fatherId`/`motherId` (C13); `shrinkPedigree()`'s clear errors for bad input (C15) and ties in
+      byte order (C16). **Next:** Phase 15 (the plan's Phase 14 "For Phase 15" note). The check caught only 3 of the
+      7 derived parts before the rewrite, so a pass means "not copied as text", not "independent". The first release
+      after Phase 14 is the first with none of the derived code (timing is Mark's). That Claude's training saw the
+      originals cannot be ruled out. Claude gives no legal opinion.
 
 - [ ] **roxygen2 8.1.1 in the renv library re-lays out generated files** (found S1134; DECISION NEEDED -- adopt 8.1.1
       in a commit of its own, or keep 8.0.0's output; Effort S) -- `DESCRIPTION` records `Config/roxygen2/version: 8.0.0`,
@@ -106,7 +103,8 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       (R7); no file readers (R13). Phases 1-4 ran in this repository, Phase 5 on run in the new one. Pedixplorer (Bioconductor, kinship2's authors listed) was unknown before S1121.
       S1129-S1130: nprcgenekeepr's own derived code gets a clean-room rewrite (L1, top item); Mark's C2 (S1130): pedkindraw
       copies that rewrite instead of writing its own, so its Phases 7, 8 and 10 wait on that plan's batches B, A+D and C
-      (`docs/planning/cleanroom-rewrite-plan.md` section 4.8); Phases 5-6 can go ahead, and batch B landed S1136.
+      (`docs/planning/cleanroom-rewrite-plan.md` section 4.8); Phases 5-6 can go ahead, batch B landed S1136, and
+      batch C (C and D) S1139.
 
 - [ ] **`BACKLOG.md`'s own ledger-size housekeeping -- editorial compression, not a
       `methodology_trim.py` config** (found S518, 2026-08-11, READY, Effort L; RECURRING --

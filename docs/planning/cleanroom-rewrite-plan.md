@@ -18,8 +18,10 @@ rulings C11-C13); Phase 7 DONE 2026-11-06 (Mark's container session on batch B);
 integrated: `kinship()` and `mzTwinGroups()` are the clean-room code, with two stretches Mark cleared under C4);
 Phase 9 DONE S1137 (the specification of batch C, approved by Mark and kept for export with spec D, his rulings
 C14-C17); Phase 12 DONE S1138 (the specification of batch D, written into batch C's bundle under C14 and approved
-by Mark with spec C, his rulings C18-C21; batch C exported; his image rebuilt for C17); Phases 10, 11 and 13-15 not
-started. Mark's rulings C1-C3 (section 2) were made in S1130.
+by Mark with spec C, his rulings C18-C21; batch C exported; his image rebuilt for C17); Phases 10 and 13 DONE
+2026-11-07 (Mark's container session on batch C, C14); Phases 11 and 14 DONE S1139 (batch C integrated:
+`shrinkPedigree()` and `.solveJointQP()` are the clean-room code, with nine stretches Mark cleared under C4); Phase
+15 not started. Mark's rulings C1-C3 (section 2) were made in S1130.
 
 ---
 
@@ -596,7 +598,13 @@ surfaces. Below are only what differs per batch.
     rebuild it (`docker build -t nprc-cleanroom cleanroom/container`) before the container session, or self-check
     line 3 fails on `bitSize`.
 - **Phase 10:** implementation C (container). **Stop.**
+  - **Done 2026-11-07 (Mark), with Phase 13 in one session (C14):** container `cleanroom-C`, image
+    `sha256:d6af93ca33e5...` (rebuilt for C17, `cleanroom/ledger/C-image.md`), 19:11-20:22 UTC; self-check 5 PASS;
+    the implementer's RED `6b8272e` (22 blocks of its own), GREEN `42d2556` and REFACTOR `c06488a`; Mark answered yes
+    at all three gates. Mark started the batch a second time at 21:25 UTC; that session changed nothing. Record:
+    `cleanroom/ledger/C-implementation.md`.
 - **Phase 11:** integration C: swap `R/shrinkPedigree.R:98-368` and its help text. **Stop.**
+  - **Done S1139, with Phase 14 in one session (C14):** see Phase 14's record.
 
 ### Phases 12-14: batch D (`.solveJointQP()`)
 
@@ -644,7 +652,41 @@ surfaces. Below are only what differs per batch.
     `test_perfBudget_diagramSolver.R` need another source before the frozen copy goes.
   - **Stop.**
 - **Phase 13:** implementation D (container). **Stop.**
+  - **Done 2026-11-07 (Mark), with Phase 10:** see Phase 10's record.
 - **Phase 14, integration D:**
+  - **Done S1139, with Phase 11 (C14):** claim `0a34ea796`; import `5744384df` (code) `61c72c198` (the implementer's
+    tests) `024a553b8` (evidence) `d30424174` (cleaned transcripts) `53261b383` (record, cleared stretches); RED
+    `4e49b19ff`; GREEN `e2bba9fb2` (swap C1, `shrinkPedigree()`) `1cf8ce19d` (swap C2, `.solveJointQP()`);
+    REFACTOR `f33bc122f` (help text and comments) `7e41b0a62` (`solveJointQPReference()` deleted) `0ab98c64c` (one
+    saved-results reader). The Mac re-check: acceptance 120 blocks (534 expectations) and the implementer's 22, 0
+    failed; `out/R` and `out/tests` 0 lints. C4: `shrinkPedigree.R` raw 0.022 (run 31), `solveJointQP.R` raw 0.016
+    (run 44): nine stretches, all against the cache's copies of this package's own old code (none against kinship2,
+    kinship, Therneau or base R): the signatures, C15's four kept checks, the text reading of `id`, `sire` and
+    `dam`, and the solver's signature with its neighbouring tokens; Mark cleared all nine
+    (`cleanroom/ledger/C-cleared.tsv`). Departures: the import ran before RED, as records, as for A and B; Mark's
+    second start left a second transcript, so there are two cleaned copies (`C-transcript-cleaned.jsonl` and
+    `C-transcript-restart-cleaned.jsonl`), made by a script that reproduces A's and B's cleaned copies byte for byte;
+    the solver's runs of 44 and 42 are the first over 40, so the provenance test measures a run with the cleared
+    stretches masked (two probes, each cleared stretch removed in turn, were caught); each help block was moved to
+    sit directly above its function, since both delivered files open with helpers; the grid for the solver-route and
+    penalty-product blocks is still built from the package's data, with the package's own solver (`penaltyMatrixOf()`
+    reads the table the solver hands to `.penaltyCrossprod()`), so those blocks run on CI, and only the position
+    blocks read `cleanroom/` and skip on CI and in `check()`, as Mark ruled for batch B; C15 and C16 got package
+    tests in `test_shrinkPedigree.R` (18 expectations failing before the swap); one shared reader,
+    `tests/testthat/helper-cleanroomSaved.R`, replaced B's and this session's copies (Mark's pick); the delivered
+    comments' "SPEC.md" is pointed at `cleanroom/spec/C/SPEC.md`; `tools/cleanroom/test_spec.R` needed no change
+    (it reads today's code from git at `ff8f3c941` and `499280c15`). On this Mac the new solver gives the grid's
+    positions to the last bit, though C18 accepts 1e-4. Verify: the clean regression read 0 failed, 0 errors
+    (18,845 expectations); the acceptance tests against `R/` 120 blocks, 0 failed; `devtools::check()` 0 errors, 0
+    warnings, 0 notes; `lint_package()` 0;
+    the ratchet 12/12 at `0ab98c64c` (results `5243dd4a9705`, load average about 9; the diagram gate 3.87 s
+    of 4.6); the clean-room tool tests 0 failed (8 Docker blocks skipped).
+  - **For Phase 15 (derived from the files, not run):** batch C's NEWS lines go with batch B's: C15's clear errors
+    and C16's byte-order ties for `shrinkPedigree()`, C11 and C13 for `kinship()` (Mark's call on the wording, the
+    NEWS checklist's release-state form). pedkindraw's Phases 8 and 10 no longer wait on this plan (section 4.8).
+    `R/makePedigreeDiagramData.R` and `R/shrinkPedigree.R` still name kinship2 as the method's source in many
+    comments ("matching kinship2's own ..."); the sweep reads each. Never re-run `fetchOriginals.R` at `HEAD` (Phase 6
+    note): the cache would gain the clean-room files.
   - Swap the function.
   - Repoint `test_diagramSolverEquivalence.R`, `test_perfBudget_diagramSolver.R:77` and `helper-perfCampaign.R` to
     the saved positions with C3's tolerance.
