@@ -98,6 +98,14 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1141 Did
+**Deliverable:** compare nprcgenekeepr 3.0.0 with today's clean-room code: speed, memory and numeric output (Mark's
+request at the picker, in place of the listed options) (IN PROGRESS)
+**Started:** 2026-11-09
+**Status:** Session claimed. Work beginning: scope question, then both versions installed in scratch libraries and
+measured with `tools/pedigreeComparison/`'s fresh-process harness; a report in `docs/research/`.
+**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+
 ### What Session 1140 Did
 **Deliverable: clean-room plan Phase 15 DONE, the plan complete** (Mark's pick, option 1). Claim `0053f8b7d`; Mark's
 rulings C22-C25 `771b34086`; RED `c72cdbb7a`; GREEN `aa76bca28`; REFACTOR `15f7a4501`; REUSE and NEWS `076ce2c47`;

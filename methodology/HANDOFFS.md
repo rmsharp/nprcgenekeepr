@@ -212,6 +212,15 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-10-30.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1141
+date: 2026-11-09
+status: pending
+active_task: Compare nprcgenekeepr 3.0.0 with today's clean-room code (no kinship2-derived code): speed, memory footprint and numeric output (Mark's request at the Phase 0 picker, in place of the listed options).
+what_was_done: pending
+commit: pending
+```
+
+```handoff
 session: S1140
 date: 2026-11-09
 status: complete
