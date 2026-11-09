@@ -74,6 +74,100 @@ test_that("the 1-minute load is read from macOS uptime's line", {
   expect_identical(parseLoadAverage(line), 3.01)
 })
 
+## ---- the quiet rule ---------------------------------------------------------
+
+## macOS's `memory_pressure -Q`.
+memoryPressureText <- c(
+  "The system has 103079215104 (6291456 pages with a page size of 16384).",
+  "System-wide memory free percentage: 53%"
+)
+
+test_that("the free memory share is read from memory_pressure's report", {
+  expect_identical(parseMemoryFree(memoryPressureText), 53.0)
+})
+
+test_that("a report without the free share is an error naming it", {
+  expect_error(
+    parseMemoryFree(memoryPressureText[1L]),
+    "memory free percentage"
+  )
+})
+
+## A reader that gives the next value of `values` at each call, then the last.
+sequenceOf <- function(values) {
+  i <- 0L
+  function() {
+    i <<- min(i + 1L, length(values))
+    values[[i]]
+  }
+}
+## A pause that only counts how often it was called.
+countingPause <- function() {
+  n <- 0L
+  list(pause = function() n <<- n + 1L, count = function() n)
+}
+noPause <- function() stop("no pause expected")
+
+test_that("a quiet machine is taken at once, with idle, memory and load", {
+  q <- waitForQuiet(80.0, Inf,
+    memFloor = 50.0, idleOf = function() 90.0,
+    memOf = function() 60.0, loadOf = function() 1.5, pause = noPause
+  )
+  expect_true(q$quiet)
+  expect_identical(q$idle, 90.0)
+  expect_identical(q$memFree, 60.0)
+  expect_identical(q$load, 1.5)
+})
+
+test_that("it waits while memory is short, though the CPU is idle", {
+  p <- countingPause()
+  q <- waitForQuiet(80.0, Inf,
+    memFloor = 50.0, idleOf = function() 95.0,
+    memOf = sequenceOf(c(40.0, 45.0, 55.0)), loadOf = function() 1.0,
+    pause = p$pause
+  )
+  expect_identical(p$count(), 2L)
+  expect_true(q$quiet)
+  expect_identical(q$memFree, 55.0)
+})
+
+test_that("it waits while the CPU is busy, though memory is free", {
+  p <- countingPause()
+  q <- waitForQuiet(80.0, Inf,
+    memFloor = 50.0, idleOf = sequenceOf(c(60.0, 70.0, 85.0)),
+    memOf = function() 60.0, loadOf = function() 1.0, pause = p$pause
+  )
+  expect_identical(p$count(), 2L)
+  expect_true(q$quiet)
+  expect_identical(q$idle, 85.0)
+})
+
+test_that("past maxWait it stops waiting and says the machine was not quiet", {
+  q <- waitForQuiet(80.0, -1.0,
+    memFloor = 50.0, idleOf = function() 20.0,
+    memOf = function() 60.0, loadOf = function() 9.0, pause = noPause
+  )
+  expect_false(q$quiet)
+  expect_identical(q$idle, 20.0)
+})
+
+test_that("with no memory floor the memory is not read (S1123's rule)", {
+  q <- waitForQuiet(50.0, Inf,
+    idleOf = function() 60.0,
+    memOf = function() stop("memory read"), loadOf = function() 1.0,
+    pause = noPause
+  )
+  expect_true(q$quiet)
+  expect_true(is.na(q$memFree))
+})
+
+test_that("S1123's defaults stay: half the CPU idle, at most 10 minutes", {
+  f <- formals(waitForQuiet)
+  expect_identical(f$idleFloor, 50.0)
+  expect_identical(f$maxWait, 600.0)
+  expect_identical(f$memFloor, 0.0)
+})
+
 ## ---- one cell: three runs, and the size ladder ----------------------------
 
 okRun <- function(seconds, heap, rss, pre = 60.0) {
