@@ -335,3 +335,181 @@ test_that("too few candidates for the targets is an error", {
     "candidates"
   )
 })
+
+## The whole-package sweep (docs/planning/cleanroom-rewrite-plan.md Phase 15,
+## Mark's ruling C25): each file against each original under C4's two rules,
+## raw containment above 0 and a normalized run over 40 tokens.
+
+test_that("the sweep names the originals each file hits under each rule", {
+  result <- sweepCode(
+    list(copy = codeA, renamed = renamedA, unrelated = codeB),
+    list(beta = codeA, alpha = codeA)
+  )
+  expect_identical(result$file, c("copy", "renamed", "unrelated"))
+  expect_identical(result$tokens, c(
+    length(tokenizeCode(codeA)$raw),
+    length(tokenizeCode(renamedA)$raw),
+    length(tokenizeCode(codeB)$raw)
+  ))
+  expect_identical(result$rawHits, c("alpha;beta", "", ""))
+  expect_identical(result$runHits, c("alpha;beta", "alpha;beta", ""))
+})
+
+test_that("the sweep agrees with compareCode() on C4's two measures", {
+  codes <- list(
+    a = codeA, renamed = renamedA, b = codeB, commented = commentedA,
+    both = c(codeB, codeA), s = sCode
+  )
+  originals <- list(oa = codeA, ob = codeB, orenamed = renamedA, os = sCode)
+  result <- sweepCode(codes, originals)
+  for (i in seq_along(codes)) {
+    rawHit <- character(0L)
+    runHit <- character(0L)
+    for (name in names(originals)) {
+      scores <- compareCode(codes[[i]], originals[[name]])
+      if (isTRUE(scores$containmentRaw > 0.0)) rawHit <- c(rawHit, name)
+      if (scores$longestRun > 40L) runHit <- c(runHit, name)
+    }
+    expect_identical(
+      result$rawHits[[i]],
+      paste(sort(rawHit, method = "radix"), collapse = ";"),
+      info = names(codes)[[i]]
+    )
+    expect_identical(
+      result$runHits[[i]],
+      paste(sort(runHit, method = "radix"), collapse = ";"),
+      info = names(codes)[[i]]
+    )
+  }
+})
+
+test_that("a shared run counts only when longer than the limit", {
+  run <- compareCode(renamedA, codeA)$longestRun
+  below <- sweepCode(list(n = renamedA), list(o = codeA), runLimit = run - 1L)
+  at <- sweepCode(list(n = renamedA), list(o = codeA), runLimit = run)
+  expect_identical(below$runHits, "o")
+  expect_identical(at$runHits, "")
+})
+
+test_that("short, empty and unparsable code is swept without error", {
+  result <- sweepCode(
+    list(short = "x <- 1", empty = character(0L), s = sCode),
+    list(s = sCode, a = codeA)
+  )
+  expect_identical(result$tokens, c(3L, 0L, length(tokenizeCode(sCode)$raw)))
+  expect_identical(result$parsed, c(TRUE, TRUE, FALSE))
+  expect_identical(result$rawHits, c("", "", "s"))
+  expect_identical(result$runHits, c("", "", ""))
+  expect_identical(sweepCode(list(a = codeA), list())$rawHits, "")
+})
+
+test_that("the sweep needs named lists of code", {
+  expect_error(sweepCode(list(codeA), list(o = codeA)), "named")
+  expect_error(sweepCode(list(a = codeA), list(codeA)), "named")
+})
+
+test_that("a copied block is one stretch, with its first and last line", {
+  stretches <- sharedStretches(c(codeB, codeA), codeA)
+  n <- length(tokenizeCode(codeA)$raw)
+  first <- length(codeB) + 1L
+  last <- length(codeB) + length(codeA)
+  expect_identical(stretches$kind, c("raw", "normalized"))
+  expect_identical(stretches$tokens, c(n, n))
+  expect_identical(stretches$firstLine, c(first, first))
+  expect_identical(stretches$lastLine, c(last, last))
+  expect_true(all(startsWith(stretches$text, "scaleColumns <- function (")))
+})
+
+test_that("two copied blocks are two stretches", {
+  stretches <- sharedStretches(c(codeA, codeB, codeA), codeA)
+  raw <- stretches[stretches$kind == "raw", ]
+  second <- length(codeA) + length(codeB) + 1L
+  expect_identical(raw$firstLine, c(1L, second))
+  expect_identical(raw$lastLine, c(length(codeA), second + length(codeA) - 1L))
+})
+
+test_that("code that shares nothing gives no stretch", {
+  stretches <- sharedStretches(codeB, codeA)
+  expect_identical(nrow(stretches), 0L)
+  expect_named(stretches, c("kind", "tokens", "firstLine", "lastLine", "text"))
+})
+
+test_that("a stretch of code R cannot parse has no line numbers", {
+  stretches <- sharedStretches(sCode, sCode)
+  expect_identical(stretches$kind, "raw")
+  expect_identical(stretches$tokens, length(tokenizeCode(sCode)$raw))
+  expect_identical(stretches$firstLine, NA_integer_)
+  expect_identical(stretches$lastLine, NA_integer_)
+})
+
+test_that("a line is placed in its function, its test or the top level", {
+  code <- c(
+    "f <- function(x) {",
+    "  x + 1",
+    "}",
+    "",
+    "test_that(\"adds one\", {",
+    "  expect_identical(f(1), 2)",
+    "})",
+    "y <- c(1,",
+    "       2)",
+    "# a comment",
+    "z <- 3"
+  )
+  expect_identical(enclosingDefinition(code, 2L), "f()")
+  expect_identical(enclosingDefinition(code, 6L), "test_that(\"adds one\")")
+  expect_identical(enclosingDefinition(code, 9L), "top level, lines 8-9")
+  expect_identical(enclosingDefinition(code, 11L), "top level, line 11")
+  expect_identical(enclosingDefinition(code, 4L), NA_character_)
+  expect_identical(enclosingDefinition(code, 10L), NA_character_)
+})
+
+test_that("a long test description is put on one line and shortened", {
+  code <- c(
+    "test_that(\"a description that runs on",
+    "           over two lines and well past sixty characters\", {",
+    "  expect_true(TRUE)",
+    "})"
+  )
+  expect_identical(
+    enclosingDefinition(code, 3L),
+    paste0(
+      "test_that(\"a description that runs on over two lines and well ",
+      "past s...\")"
+    )
+  )
+})
+
+test_that("only R code chunks and r blocks are read from R Markdown", {
+  lines <- c(
+    "---", "title: \"x\"", "---",
+    "Text with `r 1 + 1` inline.",
+    "```{r setup, include=FALSE}", "a <- 1", "```",
+    "More text.",
+    "```{r, eval=FALSE}", "b <- 2", "```",
+    "```{python}", "c = 3", "```",
+    "  ```{r}", "  #| echo: false", "  d <- 4", "  ```",
+    "```r", "e <- 5", "```",
+    "```", "not code", "```"
+  )
+  expect_identical(
+    rmdCode(lines),
+    c("a <- 1", "b <- 2", "  #| echo: false", "  d <- 4", "e <- 5")
+  )
+  expect_identical(rmdCode(c("Only text.", "```", "x", "```")), character(0L))
+})
+
+test_that("a help page's examples are read, dontrun code included", {
+  rd <- withr::local_tempfile(fileext = ".Rd", lines = c(
+    "\\name{f}", "\\alias{f}", "\\title{F}", "\\description{D.}",
+    "\\examples{", "x <- 1", "\\dontrun{", "y <- 2", "}", "}"
+  ))
+  expect_identical(
+    tokenizeCode(rdExampleCode(rd))$raw,
+    c("x", "<-", "1", "y", "<-", "2")
+  )
+  noExamples <- withr::local_tempfile(fileext = ".Rd", lines = c(
+    "\\name{g}", "\\alias{g}", "\\title{G}", "\\description{D.}"
+  ))
+  expect_identical(rdExampleCode(noExamples), character(0L))
+})
