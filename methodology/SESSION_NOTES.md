@@ -98,6 +98,13 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1140 Did
+**Deliverable:** clean-room plan Phase 15, the closing session (Mark's pick, picker option 1) (IN PROGRESS)
+**Started:** 2026-11-09
+**Status:** Session claimed. Work beginning: the similarity sweep, Mark's attribution ruling, the NEWS lines (C11, C13,
+C15, C16), the scoping doc's status line, the BACKLOG item off, pedkindraw's item updated.
+**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+
 ### What Session 1139 Did
 **Deliverable: clean-room plan Phases 11 and 14 DONE** (Mark's pick, option 1): batch C integrated, `shrinkPedigree()` and
 `.solveJointQP()` are the clean-room code. Claim `0a34ea796`; import `5744384df` `61c72c198` `024a553b8` `d30424174` `53261b383`;
