@@ -99,41 +99,39 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1140 Did
-**Deliverable:** clean-room plan Phase 15, the closing session (Mark's pick, picker option 1) (IN PROGRESS)
-**Started:** 2026-11-09
-**Status:** Session claimed. Work beginning: the similarity sweep, Mark's attribution ruling, the NEWS lines (C11, C13,
-C15, C16), the scoping doc's status line, the BACKLOG item off, pedkindraw's item updated.
-**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+**Deliverable: clean-room plan Phase 15 DONE, the plan complete** (Mark's pick, option 1). Claim `0053f8b7d`; Mark's
+rulings C22-C25 `771b34086`; RED `c72cdbb7a`; GREEN `aa76bca28`; REFACTOR `15f7a4501`; REUSE and NEWS `076ce2c47`;
+plan, scoping doc and BACKLOG `4869bc363`. Learning 1105.
+**Sweep (`tools/cleanroom/runSweep.R`):** 1,235 swept (995 `.R` files, 25 R Markdown files' R code, 215 help pages'
+examples), 828,981 tokens; **0 files match kinship2, kinship 1.1.3, Therneau 2003 or base R**; 18 share text with this
+package's own old derived functions (75 stretches, each read, none needing a change). Tables in `tools/cleanroom/results/`.
+**Mark:** C22 Therneau stays `aut` for 3.x.x ("Since we released 3.0.0 with his code..."; he clarified instead of
+picking, against my `ctb` recommendation); C23 REUSE history note, C24 NEWS rewrite line, C25 keep the sweep (each the
+recommended option); RED, GREEN, REFACTOR gates the full option, first try.
+**Verify:** suite 4,562 blocks, 18,845 expectations, 0 failed, 0 errors; `check()` 0/0/0; `lint_package()` 0; ratchet
+12/12 at `4869bc363` (results `1a6a0d0bdb67`, diagram 3.71 s of 4.6, load about 20); clean-room tool tests 0 failed (8 Docker skips).
+**Handoff evaluation of S1139: 9/10.** Helped: the exact "Next" list (sweep, attribution, the four NEWS lines), "never re-run
+`fetchOriginals.R` at `HEAD`", and the note that the two files' kinship2 comments need reading. Missing: the cache holds this
+package's old files whole, so a sweep must use only their derived functions (worked out from the plan's section 3.1); and
+`runCalibration.R` had stopped since S1136. Wrong: none.
+**Self: 8/10.** + measured before each question (the scratch sweep, `citation()` with `ctb`, the fixture facts before RED), an
+equivalence proof on 1,080 files for REFACTOR. - the REFACTOR gate promised a calibration byte-check that passed only because
+the script stopped first (caught in the log, replaced); GREEN's table missed `runSweep.R` itself; the RED gate said 26 old
+blocks (25); one `sed` edit missed its line.
+**Key files:** `tools/cleanroom/similarity.R:311` `sweepCode()`, `:378` `sharedStretches()`, `:413` `enclosingDefinition()`,
+`:440` `rmdCode()`, `:464` `rdExampleCode()`, `:61` `parserTokens()`, `:285` `tokenRunHashes()`; `tools/cleanroom/runSweep.R:28`
+(`ownParts`, the old derived functions); `tools/cleanroom/test_similarity.R:339` (13 blocks); plan section 2 C22-C25 and Phase 15's
+record (`:712`); `NEWS.Rmd:16`; `REUSE.toml:6`.
+**Gotchas:** `runSweep.R` sweeps `git ls-files`, so commit a new `.R` file before sweeping, and re-run it after editing
+`tools/cleanroom/` (its own files are rows); `runCalibration.R` stops at `kinshipGeneral` (BACKLOG, repoint or retire);
+never re-run `fetchOriginals.R` at `HEAD`; do not offer `ctb` for Therneau in a 3.x.x release (C22).
+**Next:** the plan is complete. From BACKLOG: the roxygen2 decision, CRAN's check page, the arm64 read-fix tests, pedkindraw
+Phase 5 (its License line no longer waits on the rewrite), `runCalibration.R`. Release timing is Mark's; nothing since S1114 is pushed.
 
-### What Session 1139 Did
-**Deliverable: clean-room plan Phases 11 and 14 DONE** (Mark's pick, option 1): batch C integrated, `shrinkPedigree()` and
-`.solveJointQP()` are the clean-room code. Claim `0a34ea796`; import `5744384df` `61c72c198` `024a553b8` `d30424174` `53261b383`;
-RED `4e49b19ff`; GREEN `e2bba9fb2` (C1 shrink) `1cf8ce19d` (C2 solver); REFACTOR `f33bc122f` `7e41b0a62` `0ab98c64c`. Learning 1104.
-**Mark (all first try, each the recommended option):** cleared all nine C4 stretches (all against this package's own old code);
-all three TDD gates the full option (REFACTOR: wording, frozen copy deleted, one shared saved-results reader).
-**Result:** `cleanroom/delivered/C/` (2 R files, the implementer's 3 test files, evidence); `cleanroom/ledger/C-import.sha256`,
-`C-implementation.md`, `C-cleared.tsv` (9 rows), `C-transcript-cleaned.jsonl`, `C-transcript-restart-cleaned.jsonl`; originals in
-`~/cleanroom-evidence/C/`. `.solveSeparationQP()` and `solveJointQPReference()` gone; `tests/testthat/helper-cleanroomSaved.R` new.
-**Verify:** clean regression read 4,562 blocks, 18,845 expectations, 0 failed, 0 errors; acceptance against `R/` 120 blocks, 0 failed;
-`check()` 0/0/0; `lint_package()` 0; ratchet 12/12 at `0ab98c64c` (diagram 3.87 s of 4.6, load 9); clean-room tool tests 0 failed (8 Docker skips); two C4 probes caught.
-**Handoff evaluation of S1138: 9/10.** Helped: the "For Phases 11 and 14" note (line ranges exact, case names, keep the resolver,
-`penaltyMatrixOf()`'s source), "start R at the project root", "self-check a copy". Missing: `diagramSolverCalls()` also answered with
-the frozen copy (found by grep). Wrong: none.
-**Self: 8/10.** + the swap on a scratch copy and its full suite before RED (15 failures, all in C20's blocks), the gate timed, C4
-stretches and the test collation measured, so one ruling and three gates went first try; the cleaner proved on A and B; two mutation
-probes. - my RED helper's lazy argument counted two tables (caught by the run, `force()`); a first NAMESPACE comparison normalized
-wrongly (redone pair by pair); one probe wrote a stray file to `/tmp`, outside the scratchpad (deleted).
-**Key files:** `R/shrinkPedigree.R` (delivered helpers, then the help block, then `shrinkPedigree()`); `R/makePedigreeDiagramData.R`
-(`## Written from the specification` comment, five helpers, the help block, `.solveJointQP()`); `tests/testthat/test_cleanroomProvenance.R`
-(`stretchSpans()`, `unclearedRun()`); `helper-perfCampaign.R` (`diagramSolverCalls()`, `penaltyMatrixOf()`, `expectSavedPositions()`);
-`helper-cleanroomSaved.R`; plan Phase 14 (Done S1139, "For Phase 15").
-**Gotchas:** both delivered files open with helpers, so a help block must be moved to sit above its function (roxygen attaches to
-the next one); the solver's position tests skip without `cleanroom/` (CI, `check()`), the route and penalty blocks do not; never
-start R inside a scratch copy of the repository (its `.Rprofile` would bootstrap renv; delete it).
-**Next:** plan Phase 15 (the closing session; the plan's "For Phase 15" note): the sweep, Mark's attribution ruling, the NEWS lines
-for C11, C13, C15 and C16. Or the roxygen2 decision, the CRAN check page, the arm64 read-fix tests.
-
-### Sessions 947-1138 (condensed S950 to S1139; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1139 (condensed S950 to S1140; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1139 (plan Phases 11 and 14: batch C integrated, `shrinkPedigree()` and `.solveJointQP()` clean-room, Mark cleared nine C4
+stretches; Learning 1104; hashes in `CHANGELOG.md`). **Gotchas kept:** a roxygen block sits directly above its function in the
+delivered files; never start R inside a scratch copy of the repository (its `.Rprofile` bootstraps renv).
 S1138 (plan Phase 12: spec D, `.solveJointQP()`, approved with spec C and exported as batch C; Mark's C18-C21; Learning 1103; hashes
 in `CHANGELOG.md`; Mark's container session for C followed, imported S1139). **Gotchas kept:** start diagnostic R at the project
 root (renv); the container (OpenBLAS) moves positions up to 1.55e-6 from the Mac's, so cross-machine position checks use C18's 1e-4.

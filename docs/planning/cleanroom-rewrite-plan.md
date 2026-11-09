@@ -727,6 +727,9 @@ surfaces. Below are only what differs per batch.
   85 lines naming kinship2 in `R/` describe behaviour the package matches or cite the method; `DESCRIPTION` and
   `CITATION.cff` unchanged (C22); `runCalibration.R` has stopped since S1136 (`kinshipGeneral()` left `R/kinship.R`
   at `234f20fd3`), found and left for `BACKLOG.md`, its committed results the S1131 record.
+  Verify: the clean regression read 0 failed, 0 errors (4,562 blocks, 18,845 expectations); `devtools::check()` 0
+  errors, 0 warnings, 0 notes; `lint_package()` 0; the ratchet 12/12 at `4869bc363` (results `1a6a0d0bdb67`, load
+  average about 20; the diagram gate 3.71 s of 4.6); the clean-room tool tests 0 failed (8 Docker blocks skipped).
 
 **Session count (estimate, not measured):** 15, or 16 if Phase 7 needs two sessions; 12-13 if C and D are merged.
 That is above the scoping doc's 7-10 estimate, which counted neither the tooling (Phases 1-2) nor a separate

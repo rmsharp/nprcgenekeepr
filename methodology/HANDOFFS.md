@@ -214,11 +214,20 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S1140
 date: 2026-11-09
-status: pending
-active_task: The clean-room rewrite of nprcgenekeepr's GPL (>= 2)-derived code, license kept MIT (L1): plan Phase 15, the closing session (Mark's pick, picker option 1): the whole-package similarity sweep, Mark's attribution ruling (DESCRIPTION roles, REUSE.toml, help-page credits), the NEWS lines for C11, C13, C15 and C16, the scoping doc's status line, the BACKLOG item removed, pedkindraw's item updated.
-what_was_done: pending
-commit: pending
+status: complete
+self_score: 8
+predecessor_score: 9
+active_task: The clean-room rewrite of nprcgenekeepr's GPL (>= 2)-derived code, license kept MIT (L1): plan Phase 15, the closing session, DONE; the plan is complete (Mark's pick, picker option 1).
+what_was_done: Claim 0053f8b7d. Measured first in scratch scripts: a whole-package sweep (no file matching a third-party original; 18 files sharing text with this package's own old derived functions), the 85 kinship2 lines and the verify grep's 17 lines in R/ read, citation() with Therneau as ctb (he drops out). Mark's rulings 771b34086: C22 Terry Therneau stays aut for 3.x.x (Mark clarified rather than picking: 'Since we released 3.0.0 with his code, he will stay as an author for 3.x.x. We will revisit authorship if we remove his code from a release version.'), C23 REUSE.toml history note, C24 the NEWS rewrite line with the C11, C13, C15 and C16 lines, C25 keep the sweep. RED c72cdbb7a (13 blocks in tools/cleanroom/test_similarity.R); GREEN aa76bca28 (sweepCode(), sharedStretches(), enclosingDefinition(), rmdCode(), rdExampleCode() in similarity.R; runSweep.R; results/sweep.tsv and sweep-stretches.tsv); REFACTOR 15f7a4501 (tokenRunHashes() shared with winnowFingerprints(), parserTokens(), readCode() moved; proved identical on 1,080 files); REUSE.toml and NEWS.Rmd/NEWS.md 076ce2c47; plan Phase 15 record, scoping doc status, BACKLOG (item removed, pedkindraw told, runCalibration.R item added) 4869bc363. Sweep: 1,235 swept (995 .R files, 25 R Markdown files' R code, 215 help pages' examples), 828,981 tokens, 0 third-party hits, 18 own-code files in 75 stretches, each read, none needing a change.
+next_steps: The plan is complete; no clean-room phase is left. From BACKLOG.md: the roxygen2 8.1.1 decision (DECISION NEEDED), CRAN's check page for 3.0.0 (READY), the arm64 read-fix tests (READY), pedkindraw Phase 5 (its License line no longer waits on the rewrite), runCalibration.R (repoint at the cache's copies or retire). The first release after Phase 14 carries none of the derived code; its timing is Mark's, and nothing since S1114 is pushed, so CI has not seen batches A-C.
+key_files: tools/cleanroom/similarity.R:311 sweepCode(), :378 sharedStretches(), :413 enclosingDefinition(), :440 rmdCode(), :464 rdExampleCode(), :61 parserTokens(), :285 tokenRunHashes(); tools/cleanroom/runSweep.R:28 (ownParts: the old derived functions of the cache's own copies); tools/cleanroom/test_similarity.R:339 (the 13 sweep blocks); tools/cleanroom/results/sweep.tsv and sweep-stretches.tsv; docs/planning/cleanroom-rewrite-plan.md section 2 C22-C25 and Phase 15's record (:712); NEWS.Rmd:16; REUSE.toml:6.
+gotchas: runSweep.R sweeps git ls-files, so commit a new .R file before sweeping, and re-run it after editing tools/cleanroom/ (its own files are rows of sweep.tsv). runCalibration.R stops at 'kinshipGeneral is not defined' since 234f20fd3 (S1136); a byte-identical check of its output passes vacuously, so read its exit status. Never re-run fetchOriginals.R at HEAD (the cache would gain the clean-room files). Do not offer ctb for Therneau in a 3.x.x release (C22). NEWS wording gets no tests (S1115).
+runtime_smoke: No package code changed this session (tools/, which is .Rbuildignore'd, docs, NEWS, REUSE.toml). runSweep.R ran end to end three times (tables byte-identical across GREEN's two runs); the full suite (4,562 blocks, 18,845 expectations, 0 failed, 0 errors), check() 0/0/0 and lint_package() 0 at 4869bc363.
+changelog_ref: 4869bc363
+commit: 4869bc363
+quality_ratchet: 12/12 pass · 0 fail · 0 unmeasured · results 1a6a0d0bdb67 · manifest d26a8cecc699 (run at 4869bc363, the last work commit; load average 20.76 before and 17.65 after; perf_diagram_example_direct_seconds 3.71 s of 4.6)
 ```
+S1140 self-assessment (8/10): + measured before each question (the scratch sweep, citation() with ctb, fixture facts before RED), so C23-C25 and all three TDD gates went first try; a direct equivalence proof on 1,080 files for REFACTOR. - Mark had to clarify the Therneau question (my ctb recommendation went against his release-line view); the REFACTOR gate named a calibration byte-check that passed only because the script stopped first (caught in the log, replaced); GREEN's table missed runSweep.R itself; the RED gate said 26 old blocks (25).
 
 ```handoff
 session: S1139
