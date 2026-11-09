@@ -3,6 +3,12 @@ SPDX-PackageName = "nprcgenekeepr"
 SPDX-PackageSupplier = "R. Mark Sharp <rmsharp@me.com>"
 SPDX-PackageDownloadLocation = "https://github.com/rmsharp/nprcgenekeepr"
 
+# History: releases up to 3.0.0 included code derived from the GPL (>= 2)
+# packages kinship and kinship2. That code was rewritten in 2026 from written
+# specifications, as recorded in cleanroom/ (see
+# docs/planning/cleanroom-rewrite-plan.md); tools/cleanroom/runSweep.R checks
+# every tracked file against those packages' code.
+#
 # Default: everything in this repository is original project content,
 # MIT-licensed (DESCRIPTION's License: MIT + file LICENSE).
 [[annotations]]
