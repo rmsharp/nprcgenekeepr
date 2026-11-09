@@ -1,0 +1,1235 @@
+file	kind	tokens	parsed	rawHits	runHits
+R/addAnimalsWithNoRelative.R	R	34	TRUE		
+R/addBackSecondParents.R	R	156	TRUE		
+R/addErrTxt.R	R	116	TRUE		
+R/addGenotype.R	R	196	TRUE		
+R/addGroupOfUnusedAnimals.R	R	81	TRUE		
+R/addIdRecords.R	R	79	TRUE		
+R/addKinshipValueCount.R	R	84	TRUE		
+R/addParents.R	R	213	TRUE		
+R/addSexAndAgeToGroup.R	R	69	TRUE		
+R/addUIds.R	R	252	TRUE		
+R/affectedConditions.R	R	450	TRUE		
+R/allTrueNoNA.R	R	25	TRUE		
+R/alleleFreq.R	R	87	TRUE		
+R/ancestryOverrides.R	R	1458	TRUE		
+R/appServer.R	R	1341	TRUE		
+R/appUI.R	R	923	TRUE		
+R/appendColonySnapshot.R	R	204	TRUE		
+R/applyKinshipOverrides.R	R	197	TRUE		
+R/applyKinshipOverridesToMatrix.R	R	145	TRUE		
+R/assertFileType.R	R	61	TRUE		
+R/assertPopulationSize.R	R	40	TRUE		
+R/assertRequiredColsPresent.R	R	54	TRUE		
+R/assignAlleles.R	R	140	TRUE		
+R/autoIdFormat.R	R	423	TRUE		
+R/backfillColonyFacts.R	R	441	TRUE		
+R/backfillColonySnapshots.R	R	1878	TRUE		
+R/breedingGroupLabels.R	R	43	TRUE		
+R/buildMarkerGenotypeMatrix.R	R	131	TRUE		
+R/calcA.R	R	24	TRUE		
+R/calcAge.R	R	51	TRUE		
+R/calcFE.R	R	23	TRUE		
+R/calcFEFG.R	R	114	TRUE		
+R/calcFG.R	R	38	TRUE		
+R/calcFGSE.R	R	201	TRUE		
+R/calcFounderContributions.R	R	748	TRUE		
+R/calcGU.R	R	100	TRUE		
+R/calcGUSE.R	R	107	TRUE		
+R/calcGeneDiversity.R	R	17	TRUE		
+R/calcKurtosis.R	R	142	TRUE		
+R/calcNeSexRatio.R	R	88	TRUE		
+R/calcNeVariance.R	R	71	TRUE		
+R/calcRetention.R	R	556	TRUE		
+R/calcSkewness.R	R	127	TRUE		
+R/calcSnapshotDeltas.R	R	611	TRUE		
+R/calculateSexRatio.R	R	168	TRUE		
+R/checkAncestryRules.R	R	388	TRUE		nprcgenekeepr-6652419a7/shrinkPedigree.R
+R/checkChangedColAndErrorLst.R	R	29	TRUE		
+R/checkChangedColsLst.R	R	17	TRUE		
+R/checkCrossCenterMapping.R	R	99	TRUE		
+R/checkErrorLst.R	R	120	TRUE		
+R/checkFgDegeneracy.R	R	59	TRUE		
+R/checkGenotypeFile.R	R	202	TRUE		
+R/checkKinshipOverrides.R	R	248	TRUE		nprcgenekeepr-6652419a7/shrinkPedigree.R
+R/checkLinkageMarkerGenotypeFile.R	R	129	TRUE		
+R/checkLocusMetadata.R	R	230	TRUE		
+R/checkMarkerGenotypeFile.R	R	209	TRUE		
+R/checkMhcHaplotypeFile.R	R	107	TRUE		
+R/checkParentAge.R	R	701	TRUE		
+R/checkRequiredCols.R	R	96	TRUE		
+R/checkSequenceGenotypeFile.R	R	339	TRUE		
+R/checkSnapshotHistory.R	R	315	TRUE		
+R/checkTwinRelations.R	R	401	TRUE		nprcgenekeepr-6652419a7/shrinkPedigree.R
+R/chooseAlleles.R	R	46	TRUE		
+R/chooseAllelesChar.R	R	41	TRUE		
+R/chooseDate.R	R	68	TRUE		
+R/classifyParentage.R	R	73	TRUE		
+R/colChange.R	R	53	TRUE		
+R/columnSchema.R	R	101	TRUE		
+R/comparePedigreeStructure.R	R	1320	TRUE	nprcgenekeepr-6652419a7/comparePedigreeStructure.R::.extractKinship2Structure	
+R/computeGenomicROH.R	R	543	TRUE		
+R/convertAncestry.R	R	193	TRUE		
+R/convertDate.R	R	476	TRUE		
+R/convertExcelNumericColumns.R	R	86	TRUE		
+R/convertFromCenter.R	R	111	TRUE		
+R/convertRelationships.R	R	1680	TRUE		
+R/convertSexCodes.R	R	143	TRUE		
+R/convertStatusCodes.R	R	113	TRUE		
+R/correctParentSex.R	R	272	TRUE		
+R/correctUnknownParentMeanKinship.R	R	604	TRUE		
+R/countFirstOrder.R	R	257	TRUE		
+R/countKinshipValues.R	R	366	TRUE		
+R/countLoops.R	R	61	TRUE		
+R/createColonySnapshot.R	R	708	TRUE		
+R/createExampleFiles.R	R	163	TRUE		
+R/createPedOne.R	R	221	TRUE		
+R/createPedSix.R	R	455	TRUE		
+R/createPedTree.R	R	92	TRUE		
+R/createSimKinships.R	R	88	TRUE		
+R/create_wkbk.R	R	176	TRUE		
+R/cumulateSimKinships.R	R	219	TRUE		
+R/data.R	R	25	TRUE		
+R/dataframe2string.R	R	294	TRUE		
+R/deceasedSlash.R	R	198	TRUE		
+R/defaultSiteParams.R	R	67	TRUE		
+R/drawPedigreeDiagram.R	R	526	TRUE		
+R/enumerateMaximalIndependentSets.R	R	276	TRUE		
+R/fillBins.R	R	192	TRUE		
+R/fillGroupMembers.R	R	712	TRUE		
+R/fillGroupMembersWithSexRatio.R	R	1118	TRUE		
+R/filterAge.R	R	170	TRUE		
+R/filterKinMatrix.R	R	34	TRUE		
+R/filterPairs.R	R	263	TRUE		
+R/filterReport.R	R	19	TRUE		
+R/filterThreshold.R	R	47	TRUE		
+R/findGeneration.R	R	193	TRUE		
+R/findLoops.R	R	68	TRUE		
+R/findOffspring.R	R	97	TRUE		
+R/findPedigreeNumber.R	R	161	TRUE		
+R/fixColumnNames.R	R	486	TRUE		
+R/flagOverriddenRelationships.R	R	104	TRUE		
+R/founderStatistics.R	R	64	TRUE		
+R/fromCenterNotice.R	R	22	TRUE		
+R/geneDrop.R	R	1262	TRUE		
+R/getAncestors.R	R	247	TRUE		
+R/getAnimalsWithHighKinship.R	R	214	TRUE		
+R/getBoxWhiskerDescription.R	R	29	TRUE		
+R/getChangedColsTab.R	R	27	TRUE		
+R/getConfigApiKey.R	R	14	TRUE		
+R/getConfigFileName.R	R	64	TRUE		
+R/getCurrentAge.R	R	34	TRUE		
+R/getDateColNames.R	R	17	TRUE		
+R/getDateErrorsAndConvertDatesInPed.R	R	214	TRUE		
+R/getDatedFileName.R	R	38	TRUE		
+R/getDemographics.R	R	80	TRUE		
+R/getDescendantPedigree.R	R	35	TRUE		
+R/getEmptyErrorLst.R	R	191	TRUE		
+R/getEmptyWarningsTable.R	R	34	TRUE		
+R/getErrorTab.R	R	27	TRUE		
+R/getExitBeforeBirthWarning.R	R	155	TRUE		
+R/getFileDirectRelatives.R	R	50	TRUE		
+R/getFocalAnimalPed.R	R	174	TRUE		
+R/getFocalAnimalPedFromFile.R	R	265	TRUE		
+R/getFounders.R	R	17	TRUE		
+R/getGVGenotype.R	R	38	TRUE		
+R/getGVPopulation.R	R	57	TRUE		
+R/getGeneticDiversityStats.R	R	540	TRUE		
+R/getGenoDefinedParentGenotypes.R	R	143	TRUE		
+R/getGenotypes.R	R	93	TRUE		
+R/getIdsWithOneParent.R	R	46	TRUE		
+R/getIncludeColumns.R	R	10	TRUE		
+R/getIndianOriginStatus.R	R	194	TRUE		
+R/getKinshipWithMaleStatus.R	R	304	TRUE		
+R/getLivingBreeders.R	R	96	TRUE		
+R/getLkDirectAncestors.R	R	190	TRUE		
+R/getLkDirectRelatives.R	R	47	TRUE		
+R/getMaxAx.R	R	31	TRUE		
+R/getNoBirthDateWarning.R	R	81	TRUE		
+R/getOffspring.R	R	63	TRUE		
+R/getParamDef.R	R	80	TRUE		
+R/getParents.R	R	63	TRUE		
+R/getPedDirectRelatives.R	R	180	TRUE		
+R/getPedMaxAge.R	R	42	TRUE		
+R/getPedigree.R	R	93	TRUE		
+R/getPedigreeSource.R	R	336	TRUE		
+R/getPossibleCols.R	R	10	TRUE		
+R/getPotentialParents.R	R	397	TRUE		
+R/getPotentialParentsHelpers.R	R	446	TRUE		
+R/getPotentialSires.R	R	64	TRUE		
+R/getProbandPedigree.R	R	35	TRUE		
+R/getProductionStatus.R	R	460	TRUE		
+R/getProportionLow.R	R	108	TRUE		
+R/getPyramidAgeDist.R	R	439	TRUE		
+R/getPyramidPlot.R	R	426	TRUE		
+R/getRecordStatusIndex.R	R	38	TRUE		
+R/getRequiredCols.R	R	10	TRUE		
+R/getSexRatioWithAdditions.R	R	65	TRUE		
+R/getSiteInfo.R	R	399	TRUE		
+R/getSpeciesGestation.R	R	110	TRUE		
+R/getSpeciesMinBreedingAge.R	R	234	TRUE		
+R/getSpeciesOverridesPath.R	R	110	TRUE		
+R/getTokenList.R	R	413	TRUE		
+R/getVersion.R	R	63	TRUE		
+R/get_and_or_list.R	R	121	TRUE		
+R/get_elapsed_time_str.R	R	116	TRUE		
+R/groupAddAssign.R	R	1100	TRUE		
+R/groupMembersMissingFromPedigree.R	R	65	TRUE		
+R/groupMembersReturn.R	R	185	TRUE		
+R/groupsWithoutSire.R	R	91	TRUE		
+R/gvaConvergence.R	R	929	TRUE		
+R/hasBothParents.R	R	39	TRUE		
+R/hasGenotype.R	R	118	TRUE		
+R/hasInvalidIdChar.R	R	24	TRUE		
+R/hasNetrc.R	R	81	TRUE		
+R/headerDisplayNames.R	R	171	TRUE		
+R/helpBoxStyle.R	R	10	TRUE		
+R/initializeHaremGroups.R	R	33	TRUE		
+R/insertChangedColsTab.R	R	85	TRUE		
+R/insertErrorTab.R	R	153	TRUE		
+R/insertSeparators.R	R	130	TRUE		
+R/isAddedRecord.R	R	42	TRUE		
+R/isBreedingAgeFemale.R	R	43	TRUE		
+R/isCountedMotherWithoutBirthDate.R	R	27	TRUE		
+R/isEmpty.R	R	24	TRUE		
+R/isFounder.R	R	21	TRUE		
+R/isLivingAnimal.R	R	67	TRUE		
+R/is_valid_date_str.R	R	95	TRUE		
+R/kinMatrix2LongForm.R	R	513	TRUE		
+R/kinship.R	R	1071	TRUE	nprcgenekeepr-6652419a7/helper-perfReference.R::kinshipReference;nprcgenekeepr-6652419a7/kinship.R	
+R/kinshipForAnimals.R	R	443	TRUE		
+R/kinshipFromSources.R	R	76	TRUE		
+R/kinshipMatricesToKValues.R	R	98	TRUE		
+R/kinshipMatrixToKValues.R	R	108	TRUE		
+R/loadSiteConfig.R	R	74	TRUE		
+R/loadSpeciesOverrides.R	R	470	TRUE		
+R/logModuleEvent.R	R	150	TRUE		
+R/makeAvailable.R	R	33	TRUE		
+R/makeCEPH.R	R	184	TRUE		
+R/makeExamplePedigreeFile.R	R	140	TRUE		
+R/makeFounderStatsTable.R	R	279	TRUE		
+R/makeGeneticDiversityHeatmap.R	R	354	TRUE		
+R/makeGeneticSummaryTable.R	R	407	TRUE		
+R/makeGroupMembers.R	R	92	TRUE		
+R/makeGroupNum.R	R	44	TRUE		
+R/makeHaremSetUp.R	R	305	TRUE		
+R/makePedigreeDiagramData.R	R	12885	TRUE	nprcgenekeepr-6652419a7/helper-perfReference.R::solveJointQPReference;nprcgenekeepr-6652419a7/makePedigreeDiagramData.R::.solveJointQP;nprcgenekeepr-6652419a7/shrinkPedigree.R	nprcgenekeepr-6652419a7/helper-perfReference.R::solveJointQPReference;nprcgenekeepr-6652419a7/makePedigreeDiagramData.R::.solveJointQP
+R/makeRelationClassesTable.R	R	114	TRUE		
+R/makeRoundUp.R	R	17	TRUE		
+R/makeSimPed.R	R	267	TRUE		
+R/makesLoop.R	R	62	TRUE		
+R/mapIdsToObfuscated.R	R	60	TRUE		
+R/markerAlleleFrequency.R	R	67	TRUE		
+R/markerFst.R	R	404	TRUE		
+R/markerHeterozygosity.R	R	279	TRUE		
+R/markerKinship.R	R	573	TRUE		
+R/markerLdBlock.R	R	1556	TRUE		
+R/markerParentageExclusion.R	R	429	TRUE		
+R/markerParentageLikelihood.R	R	1273	TRUE		
+R/markerRealizedRelatednessVariance.R	R	747	TRUE		
+R/matePairLeftOutIds.R	R	127	TRUE		
+R/meanKinship.R	R	40	TRUE		
+R/mhcHaplotypeCarriers.R	R	182	TRUE		
+R/mhcHaplotypeFrequency.R	R	323	TRUE		
+R/modBreedingGroups.R	R	4644	TRUE		
+R/modCrossCenterIdentity.R	R	1643	TRUE		
+R/modDeidentifiedExport.R	R	1029	TRUE		
+R/modGeneticDiversity.R	R	594	TRUE		
+R/modGeneticValue.R	R	2198	TRUE		
+R/modGvAndBgDesc.R	R	69	TRUE		
+R/modInput.R	R	2727	TRUE		
+R/modMarkerGenetics.R	R	4673	TRUE		
+R/modMatePair.R	R	1828	TRUE		
+R/modORIPReporting.R	R	1485	TRUE		
+R/modPedigree.R	R	2110	TRUE		
+R/modPotentialParents.R	R	1036	TRUE		
+R/modPyramid.R	R	657	TRUE		
+R/modSnapshotTrends.R	R	1962	TRUE		
+R/modSummaryStats.R	R	3739	TRUE		
+R/muffleIncompleteFinalLine.R	R	43	TRUE		
+R/mzTwinGroups.R	R	138	TRUE		
+R/nameBreedingGroups.R	R	65	TRUE		
+R/normalizeGvReport.R	R	92	TRUE		
+R/notifyProgress.R	R	28	TRUE		
+R/nprcgenekeepr-package.R	R	2	TRUE		
+R/obfuscateDate.R	R	263	TRUE		
+R/obfuscateGenomicROH.R	R	60	TRUE		
+R/obfuscateGenotypeMatrix.R	R	62	TRUE		
+R/obfuscateId.R	R	404	TRUE		
+R/obfuscateLdBlocks.R	R	112	TRUE		
+R/obfuscateMhcHaplotypes.R	R	62	TRUE		
+R/obfuscatePed.R	R	330	TRUE		
+R/obfuscateTwinRelations.R	R	85	TRUE		
+R/offspringCounts.R	R	68	TRUE		
+R/orderReport.R	R	577	TRUE		
+R/orderRootSubtrees.R	R	1019	TRUE		
+R/parseIdList.R	R	59	TRUE		
+R/parseIsoDate.R	R	52	TRUE		
+R/parseMhcHaplotypeCalls.R	R	109	TRUE		
+R/penaltyCrossprod.R	R	463	TRUE		
+R/plotSnapshotTrends.R	R	985	TRUE		
+R/positionTreeApportion.R	R	1467	TRUE		
+R/prepareKinshipOverrides.R	R	160	TRUE		
+R/previewBackfillSupport.R	R	74	TRUE		
+R/print.summary.nprcgenekeeprErr.R	R	101	TRUE		
+R/processQcStudbookResult.R	R	697	TRUE		
+R/qcStudbook.R	R	1236	TRUE		
+R/qcSummaryBox.R	R	64	TRUE		
+R/rankSubjects.R	R	182	TRUE		
+R/rareAlleleCounts.R	R	570	TRUE		
+R/rbindFill.R	R	152	TRUE		
+R/readAncestryRules.R	R	49	TRUE		
+R/readConfigLines.R	R	28	TRUE		
+R/readExcelPOSIXToCharacter.R	R	88	TRUE		
+R/readFocalAnimalIds.R	R	127	TRUE		
+R/readKinshipOverrides.R	R	54	TRUE		
+R/readOneFileGenotypes.R	R	971	TRUE		
+R/readSeparateGenotypeFile.R	R	145	TRUE		
+R/readSnapshotHistory.R	R	54	TRUE		
+R/readTwinRelations.R	R	49	TRUE		
+R/readWithFinalNewline.R	R	290	TRUE		
+R/relationClassNames.R	R	48	TRUE		
+R/removeAutoGenIds.R	R	77	TRUE		
+R/removeDuplicates.R	R	108	TRUE		
+R/removeEarlyDates.R	R	28	TRUE		
+R/removeGroupIfNoAvailableAnimals.R	R	43	TRUE		
+R/removePotentialSires.R	R	25	TRUE		
+R/removeSelectedAnimalFromAvailableAnimals.R	R	39	TRUE		
+R/removeUninformativeFounders.R	R	191	TRUE		
+R/removeUnknownAnimals.R	R	37	TRUE		
+R/reportAncestryViolations.R	R	1200	TRUE		
+R/reportGV.R	R	808	TRUE		
+R/reportMatePairs.R	R	1738	TRUE		
+R/resetGroup.R	R	28	TRUE		
+R/resolveBreedingAge.R	R	125	TRUE		
+R/resolveCrossCenterIds.R	R	1983	TRUE		
+R/runGenekeepr.R	R	44	TRUE		
+R/runModularApp.R	R	49	TRUE		
+R/runQcStudbook.R	R	637	TRUE		
+R/safeExecute.R	R	163	TRUE		
+R/saveDataframesAsFiles.R	R	201	TRUE		
+R/savePlotToFile.R	R	220	TRUE		
+R/setExit.R	R	186	TRUE		
+R/setLabKeyDefaults.R	R	132	TRUE		
+R/setPopulation.R	R	47	TRUE		
+R/set_seed.R	R	124	TRUE		
+R/sexCodes.R	R	20	TRUE		
+R/shouldShowChangedColsTab.R	R	95	TRUE		
+R/shouldShowOripTab.R	R	21	TRUE		
+R/shrinkPedigree.R	R	1536	TRUE	nprcgenekeepr-6652419a7/shrinkPedigree.R	
+R/sidecarLociMissingFromMatrix.R	R	86	TRUE		
+R/simulateKinship.R	R	52	TRUE		
+R/snapshotSchemaColumns.R	R	76	TRUE		
+R/str_detect_fixed_all.R	R	69	TRUE		
+R/summarizeKinshipValues.R	R	224	TRUE		
+R/summarizeMissingBirthDates.R	R	180	TRUE		
+R/summary.nprcgenekeeprErr.R	R	703	TRUE		
+R/toCharacter.R	R	129	TRUE		
+R/trendDefaultMetrics.R	R	40	TRUE		
+R/trendPlotLayout.R	R	102	TRUE		
+R/trimPedigree.R	R	59	TRUE		
+R/trimToAnalysisPopulation.R	R	62	TRUE		
+R/twinPairsWithin.R	R	63	TRUE		
+R/unknown2NA.R	R	86	TRUE		
+R/validateWholeCount.R	R	63	TRUE		
+R/valueLabels.R	R	16	TRUE		
+R/walkPedigree.R	R	146	TRUE		
+R/withinIntegerRange.R	R	128	TRUE		
+R/zzz.R	R	25	TRUE		
+cleanroom/container/nameScan.R	R	681	TRUE		
+cleanroom/container/packages.R	R	293	TRUE		
+cleanroom/delivered/A/R/dataframe2string.R	R	294	TRUE		
+cleanroom/delivered/A/R/extractKinship2Structure.R	R	213	TRUE	nprcgenekeepr-6652419a7/comparePedigreeStructure.R::.extractKinship2Structure	
+cleanroom/delivered/A/tests/testthat/helper-load.R	R	37	TRUE		
+cleanroom/delivered/A/tests/testthat/test-dataframe2string.R	R	616	TRUE		
+cleanroom/delivered/A/tests/testthat/test-extractKinship2Structure.R	R	1218	TRUE		
+cleanroom/delivered/A/tests/testthat/test-padCells.R	R	211	TRUE		
+cleanroom/delivered/B/R/kinship.R	R	1071	TRUE	nprcgenekeepr-6652419a7/helper-perfReference.R::kinshipReference;nprcgenekeepr-6652419a7/kinship.R	
+cleanroom/delivered/B/R/mzTwinGroups.R	R	138	TRUE		
+cleanroom/delivered/B/tests/testthat/helper-load.R	R	56	TRUE		
+cleanroom/delivered/B/tests/testthat/test-kinship.R	R	1376	TRUE		
+cleanroom/delivered/B/tests/testthat/test-mzTwinGroups.R	R	418	TRUE		
+cleanroom/delivered/C/R/shrinkPedigree.R	R	1536	TRUE	nprcgenekeepr-6652419a7/shrinkPedigree.R	
+cleanroom/delivered/C/R/solveJointQP.R	R	1010	TRUE	nprcgenekeepr-6652419a7/helper-perfReference.R::solveJointQPReference;nprcgenekeepr-6652419a7/makePedigreeDiagramData.R::.solveJointQP	nprcgenekeepr-6652419a7/helper-perfReference.R::solveJointQPReference;nprcgenekeepr-6652419a7/makePedigreeDiagramData.R::.solveJointQP
+cleanroom/delivered/C/tests/testthat/helper-load.R	R	56	TRUE		
+cleanroom/delivered/C/tests/testthat/test-shrinkHelpers.R	R	1032	TRUE		
+cleanroom/delivered/C/tests/testthat/test-solveHelpers.R	R	1253	TRUE		
+cleanroom/delivered/Z/R/clampValues.R	R	144	TRUE		
+cleanroom/delivered/Z/tests/testthat/helper-source.R	R	34	TRUE		
+cleanroom/delivered/Z/tests/testthat/test-clampValues-own.R	R	922	TRUE		
+cleanroom/spec/A/tests/testthat/test-dataframe2string.R	R	152	TRUE		
+cleanroom/spec/A/tests/testthat/test-extractKinship2Structure.R	R	147	TRUE		
+cleanroom/spec/B/tests/testthat/test-kinship.R	R	1186	TRUE		
+cleanroom/spec/B/tests/testthat/test-mzTwinGroups.R	R	199	TRUE		
+cleanroom/spec/C/tests/testthat/helper-cases.R	R	136	TRUE		
+cleanroom/spec/C/tests/testthat/test-shrinkPedigree.R	R	1435	TRUE		
+cleanroom/spec/C/tests/testthat/test-solveJointQP.R	R	1460	TRUE		
+cleanroom/spec/Z/tests/testthat/test-clampValues.R	R	383	TRUE		
+cleanroom/spec/common/helpers/penaltyCrossprod.R	R	463	TRUE		
+cleanroom/spec/common/helpers/sexCodes.R	R	20	TRUE		
+cleanroom/spec/common/helpers/valuesDigest.R	R	188	TRUE		
+cleanroom/spec/common/tests/testthat/helper-delivered.R	R	55	TRUE		
+data-raw/ExamplePedigree_txt.R	R	59	TRUE		
+data-raw/buildJmacExample.R	R	445	TRUE		
+data-raw/exampleNprcgenekeeprConfig.R	R	36	TRUE		
+data-raw/examplePedigree.R	R	53	TRUE		
+data-raw/example_pedigree_birth.R	R	248	TRUE		
+data-raw/fgSEValidation.R	R	521	TRUE		
+data-raw/generate_sequence_fixtures.R	R	460	TRUE		
+data-raw/generate_str_fixtures.R	R	497	TRUE		
+data-raw/generate_twin_fixtures.R	R	124	TRUE		
+data-raw/kinship2AlignPedigreeJointSolverProbe.R	R	1457	TRUE		
+data-raw/kinship2FidelityValidation.R	R	1943	TRUE		
+data-raw/obfuscated_rhesus_mhc_ped_affected.R	R	91	TRUE		
+data-raw/obfuscated_rhesus_mhc_ped_name.R	R	178	TRUE		
+data-raw/obfuscated_rhesus_mhc_ped_with_genotypes.R	R	125	TRUE		
+data-raw/pedigreeDrawingErrorCensus.R	R	8052	TRUE		
+data-raw/pedigreeDrawingSpikeTwoConstantFix.R	R	9651	TRUE	nprcgenekeepr-6652419a7/helper-perfReference.R::solveJointQPReference;nprcgenekeepr-6652419a7/makePedigreeDiagramData.R::.solveJointQP;nprcgenekeepr-6652419a7/shrinkPedigree.R	
+data-raw/rhesusGenotypes.R	R	56	TRUE		
+data-raw/rhesusPedigree.R	R	85	TRUE		
+data-raw/speciesGestation.R	R	157	TRUE		
+dev/extdata-scratch/code_under_development/combinerKinshipTriangles.R	R	0	TRUE		
+dev/extdata-scratch/create_nprcgenekeepr_hexbadge.R	R	56	TRUE		
+dev/extdata-scratch/example_usage.R	R	101	TRUE		
+dev/extdata-scratch/script_used_to_look_for_gdata_dependency.R	R	232	TRUE		
+dev/extdata-scratch/trulyUnknownParents.R	R	275	TRUE		
+inst/shinytest/app.R	R	20	TRUE		
+tests/spelling.R	R	29	TRUE		
+tests/testthat.R	R	38	TRUE		
+tests/testthat/helper-absentParentPed.R	R	135	TRUE		
+tests/testthat/helper-archivePointers.R	R	485	TRUE		
+tests/testthat/helper-backfillColony.R	R	772	TRUE		
+tests/testthat/helper-captureHarness.R	R	710	TRUE		
+tests/testthat/helper-cleanroomSaved.R	R	126	TRUE		
+tests/testthat/helper-comparePedigreeStructure.R	R	294	TRUE		
+tests/testthat/helper-datePedigree.R	R	144	TRUE		
+tests/testthat/helper-emptyCrossCenterInputs.R	R	76	TRUE		
+tests/testthat/helper-exactFile.R	R	30	TRUE		
+tests/testthat/helper-exampleConfig.R	R	19	TRUE		
+tests/testthat/helper-excelFixtures.R	R	59	TRUE		
+tests/testthat/helper-fgSEFixtures.R	R	898	TRUE		
+tests/testthat/helper-fgSEValidation.R	R	1230	TRUE		
+tests/testthat/helper-guideSections.R	R	227	TRUE		
+tests/testthat/helper-handoffsBox.R	R	70	TRUE		
+tests/testthat/helper-haremPedigree.R	R	204	TRUE		
+tests/testthat/helper-inputTabUpload.R	R	189	TRUE		
+tests/testthat/helper-jmacExample.R	R	19	TRUE		
+tests/testthat/helper-live-render-positions.R	R	378	TRUE		
+tests/testthat/helper-markerBlankAlleleFixtures.R	R	194	TRUE		
+tests/testthat/helper-markerPictureFixtures.R	R	796	TRUE		
+tests/testthat/helper-newsBlocks.R	R	301	TRUE		
+tests/testthat/helper-oneFileGenotypes.R	R	402	TRUE		
+tests/testthat/helper-packageCalls.R	R	451	TRUE		
+tests/testthat/helper-pageText.R	R	1165	TRUE		
+tests/testthat/helper-pedEarlyExits.R	R	74	TRUE		
+tests/testthat/helper-pedigreeOfSize.R	R	87	TRUE		
+tests/testthat/helper-perfCampaign.R	R	1116	TRUE		
+tests/testthat/helper-perfReference.R	R	6156	TRUE		
+tests/testthat/helper-qcdRhesusPed.R	R	52	TRUE		
+tests/testthat/helper-rSource.R	R	21	TRUE		
+tests/testthat/helper-rbuildignore.R	R	53	TRUE		
+tests/testthat/helper-renamedHeaderPedigree.R	R	92	TRUE		
+tests/testthat/helper-reorderedSolveQP.R	R	216	TRUE		
+tests/testthat/helper-roxygenBlocks.R	R	463	TRUE		
+tests/testthat/helper-shinytest2.R	R	1992	TRUE		
+tests/testthat/helper-shinytest2Workflow.R	R	21	TRUE		
+tests/testthat/helper-skipOutcome.R	R	26	TRUE		
+tests/testthat/helper-slowTestFiles.R	R	129	TRUE		
+tests/testthat/helper-snapshotHistory.R	R	29	TRUE		
+tests/testthat/helper-stopAsValue.R	R	28	TRUE		
+tests/testthat/helper-unrelatedLivingPed.R	R	68	TRUE		
+tests/testthat/helper-vignette-minParentAge-scan.R	R	102	TRUE		
+tests/testthat/helper-walkPedigree.R	R	367	TRUE		
+tests/testthat/setup.R	R	6	TRUE		
+tests/testthat/test-app-loading.R	R	181	TRUE		
+tests/testthat/test-app-navigation.R	R	209	TRUE		
+tests/testthat/test-e2e-boundary-conditions.R	R	1012	TRUE		
+tests/testthat/test-e2e-breeding-groups-1000-trials.R	R	291	TRUE		
+tests/testthat/test-e2e-breeding-groups-ancestry.R	R	599	TRUE		
+tests/testthat/test-e2e-breeding-groups-detailed.R	R	657	TRUE		
+tests/testthat/test-e2e-breeding-groups-module.R	R	543	TRUE		
+tests/testthat/test-e2e-breeding-groups-tutorial.R	R	923	TRUE		
+tests/testthat/test-e2e-changed-columns-tab.R	R	607	TRUE		
+tests/testthat/test-e2e-data-ready.R	R	556	TRUE		
+tests/testthat/test-e2e-error-states.R	R	1103	TRUE		
+tests/testthat/test-e2e-genetic-value-detailed.R	R	543	TRUE		
+tests/testthat/test-e2e-genetic-value-module.R	R	543	TRUE		
+tests/testthat/test-e2e-genetic-value-tutorial.R	R	770	TRUE		
+tests/testthat/test-e2e-home-navigation.R	R	732	TRUE		
+tests/testthat/test-e2e-input-detailed.R	R	452	TRUE		
+tests/testthat/test-e2e-input-incomplete-final-line.R	R	307	TRUE		
+tests/testthat/test-e2e-input-module.R	R	379	TRUE		
+tests/testthat/test-e2e-input-tutorial.R	R	604	TRUE		
+tests/testthat/test-e2e-marker-genetics-genomic-roh-module.R	R	889	TRUE		
+tests/testthat/test-e2e-marker-genetics-ld-block-module.R	R	589	TRUE		
+tests/testthat/test-e2e-marker-genetics-mhc-haplotype-module.R	R	539	TRUE		
+tests/testthat/test-e2e-mate-pair-analysis-module-ancestry.R	R	1626	TRUE		
+tests/testthat/test-e2e-mate-pair-analysis-module.R	R	687	TRUE		
+tests/testthat/test-e2e-orip-module.R	R	575	TRUE		
+tests/testthat/test-e2e-pedigree-canvas-drawing.R	R	320	TRUE		
+tests/testthat/test-e2e-pedigree-detailed.R	R	518	TRUE		
+tests/testthat/test-e2e-pedigree-module.R	R	6467	TRUE		
+tests/testthat/test-e2e-pedigree-tutorial.R	R	952	TRUE		
+tests/testthat/test-e2e-potential-parents-module.R	R	550	TRUE		
+tests/testthat/test-e2e-pyramid-detailed.R	R	466	TRUE		
+tests/testthat/test-e2e-pyramid-module.R	R	466	TRUE		
+tests/testthat/test-e2e-settings-about.R	R	304	TRUE		
+tests/testthat/test-e2e-snapshot-trends-module.R	R	1116	TRUE		
+tests/testthat/test-e2e-summary-statistics-module.R	R	604	TRUE		
+tests/testthat/test-e2e-summary-statistics-relationship-downloads.R	R	635	TRUE		
+tests/testthat/test-e2e-twin-relations-cross-tab.R	R	287	TRUE		
+tests/testthat/test-e2e-workflow-integration.R	R	684	TRUE		
+tests/testthat/test-set_seed.R	R	65	TRUE		
+tests/testthat/test-shinytest2-debug.R	R	273	TRUE		
+tests/testthat/test_addAnimalsWithNoRelative.R	R	192	TRUE		
+tests/testthat/test_addBackSecondParents.R	R	662	TRUE		
+tests/testthat/test_addErrTxt.R	R	87	TRUE		
+tests/testthat/test_addGenotype.R	R	469	TRUE		
+tests/testthat/test_addIdRecords.R	R	328	TRUE		
+tests/testthat/test_addParents.R	R	544	TRUE		
+tests/testthat/test_addRectilinearWaypoints.R	R	4373	TRUE		
+tests/testthat/test_addSecondParents.R	R	662	TRUE		
+tests/testthat/test_addSexAndAgeToGroup.R	R	210	TRUE		
+tests/testthat/test_addUIds.R	R	718	TRUE		
+tests/testthat/test_allTrueNoNA.R	R	81	TRUE		
+tests/testthat/test_alleleFreq.R	R	359	TRUE		
+tests/testthat/test_ancestryOverrides.R	R	3206	TRUE		
+tests/testthat/test_appServer_dynamicTabs.R	R	884	TRUE		
+tests/testthat/test_appServer_logging.R	R	1130	TRUE		
+tests/testthat/test_appServer_server.R	R	4971	TRUE		
+tests/testthat/test_appSnapshotTrendsWiring.R	R	238	TRUE		
+tests/testthat/test_appUI_siteinfo.R	R	148	TRUE		
+tests/testthat/test_appUI_version.R	R	106	TRUE		
+tests/testthat/test_appendColonySnapshot.R	R	509	TRUE		
+tests/testthat/test_applyKinshipOverrides.R	R	497	TRUE		
+tests/testthat/test_archivePointersResolve.R	R	791	TRUE		
+tests/testthat/test_assertPopulationSize.R	R	110	TRUE		
+tests/testthat/test_assertRequiredColsPresent.R	R	226	TRUE		
+tests/testthat/test_assignAlleles.R	R	299	TRUE		
+tests/testthat/test_autoIdFormat.R	R	1378	TRUE		
+tests/testthat/test_backfillColonySnapshots.R	R	4122	TRUE		
+tests/testthat/test_basic.R	R	0	TRUE		
+tests/testthat/test_blankChromosomeHelp.R	R	131	TRUE		
+tests/testthat/test_breedingGroupsSourceChoices.R	R	406	TRUE		
+tests/testthat/test_buildMarkerGenotypeMatrix.R	R	863	TRUE		
+tests/testthat/test_buildMatingUnitForest.R	R	2874	TRUE		
+tests/testthat/test_buildMhcExportManifest.R	R	397	TRUE		
+tests/testthat/test_calcA.R	R	268	TRUE		
+tests/testthat/test_calcAge.R	R	237	TRUE		
+tests/testthat/test_calcFE.R	R	314	TRUE		
+tests/testthat/test_calcFEFG.R	R	525	TRUE		
+tests/testthat/test_calcFG.R	R	532	TRUE		
+tests/testthat/test_calcFGSE.R	R	664	TRUE		
+tests/testthat/test_calcFounderContributions.R	R	587	TRUE		
+tests/testthat/test_calcFounderContributions_tableOnce.R	R	480	TRUE		
+tests/testthat/test_calcGU.R	R	394	TRUE		
+tests/testthat/test_calcGUSE.R	R	751	TRUE		
+tests/testthat/test_calcGeneDiversity.R	R	153	TRUE		
+tests/testthat/test_calcKurtosis.R	R	259	TRUE		
+tests/testthat/test_calcNeSexRatio.R	R	651	TRUE		
+tests/testthat/test_calcNeVariance.R	R	890	TRUE		
+tests/testthat/test_calcRetention.R	R	72	TRUE		
+tests/testthat/test_calcSkewness.R	R	223	TRUE		
+tests/testthat/test_calcSnapshotDeltas.R	R	1294	TRUE		
+tests/testthat/test_calculatetSexRatio.R	R	344	TRUE		
+tests/testthat/test_captureHarness.R	R	6678	TRUE		
+tests/testthat/test_checkAncestryRules.R	R	794	TRUE		
+tests/testthat/test_checkChangedColsLst.R	R	373	TRUE		
+tests/testthat/test_checkCrossCenterMapping.R	R	1469	TRUE		
+tests/testthat/test_checkErrorLst.R	R	294	TRUE		
+tests/testthat/test_checkGenotypeFile.R	R	864	TRUE		
+tests/testthat/test_checkKinshipOverrides.R	R	379	TRUE		
+tests/testthat/test_checkLinkageMarkerGenotypeFile.R	R	508	TRUE		
+tests/testthat/test_checkLocusMetadata.R	R	892	TRUE		
+tests/testthat/test_checkMarkerGenotypeFile.R	R	376	TRUE		
+tests/testthat/test_checkMhcHaplotypeFile.R	R	358	TRUE		
+tests/testthat/test_checkParentAge.R	R	789	TRUE		
+tests/testthat/test_checkRequiredCols.R	R	605	TRUE		
+tests/testthat/test_checkSequenceGenotypeFile.R	R	952	TRUE		
+tests/testthat/test_checkSnapshotHistory.R	R	448	TRUE		
+tests/testthat/test_checkTwinRelations.R	R	547	TRUE		
+tests/testthat/test_chooseAllelesChar.R	R	53	TRUE		
+tests/testthat/test_chooseDate.R	R	240	TRUE		
+tests/testthat/test_classifyParentage.R	R	266	TRUE		
+tests/testthat/test_cleanroomProvenance.R	R	1321	TRUE		
+tests/testthat/test_comparePedigreeStructure.R	R	6110	TRUE		
+tests/testthat/test_computeGenomicROH.R	R	2591	TRUE		
+tests/testthat/test_configFileNotes.R	R	410	TRUE		
+tests/testthat/test_contextBudgetLedgers.R	R	1036	TRUE		
+tests/testthat/test_contributingGuide.R	R	977	TRUE		
+tests/testthat/test_convertAncestry.R	R	96	TRUE		
+tests/testthat/test_convertDate.R	R	1159	TRUE		
+tests/testthat/test_convertFromCenter.R	R	641	TRUE		
+tests/testthat/test_convertFromCenterThroughQc.R	R	296	TRUE		
+tests/testthat/test_convertRelationships.R	R	825	TRUE		
+tests/testthat/test_convertRelationshipsEquivalence.R	R	2035	TRUE		
+tests/testthat/test_convertSexCodes.R	R	526	TRUE		
+tests/testthat/test_convertStatusCodes.R	R	320	TRUE		
+tests/testthat/test_correctParentSex.R	R	2661	TRUE		
+tests/testthat/test_correctUnknownParentMeanKinship.R	R	1730	TRUE		
+tests/testthat/test_countFirstOrder.R	R	183	TRUE		
+tests/testthat/test_countKinshipValues.R	R	921	TRUE		
+tests/testthat/test_countLoops.R	R	113	TRUE		
+tests/testthat/test_cranHygiene.R	R	449	TRUE		
+tests/testthat/test_createColonySnapshot.R	R	1859	TRUE		
+tests/testthat/test_createExampleFiles.R	R	29	TRUE		
+tests/testthat/test_createPedOne.R	R	72	TRUE		
+tests/testthat/test_createPedSix.R	R	76	TRUE		
+tests/testthat/test_createPedTree.R	R	76	TRUE		
+tests/testthat/test_createSimKinships.R	R	723	TRUE		
+tests/testthat/test_create_test_app.R	R	163	TRUE		
+tests/testthat/test_create_wkbk.R	R	318	TRUE		
+tests/testthat/test_cumulateSimKinships.R	R	762	TRUE		
+tests/testthat/test_dataframe2string.R	R	195	TRUE		
+tests/testthat/test_defaultPopulationWording.R	R	446	TRUE		
+tests/testthat/test_defaultSiteParams.R	R	252	TRUE		
+tests/testthat/test_descriptionCopies.R	R	589	TRUE		
+tests/testthat/test_diagramSolverEquivalence.R	R	1548	TRUE		
+tests/testthat/test_displayUnknownIdsDownstream.R	R	703	TRUE		
+tests/testthat/test_docsAuditHousekeepingWording.R	R	911	TRUE		
+tests/testthat/test_docsAuditLeftoverWording.R	R	992	TRUE		
+tests/testthat/test_docsAuditLooseEnds.R	R	922	TRUE		
+tests/testthat/test_docsAuditSixRulings.R	R	189	TRUE		
+tests/testthat/test_docsAuditSlice6eMinorFixes.R	R	2623	TRUE		
+tests/testthat/test_drawPedigreeDiagram.R	R	1891	TRUE		
+tests/testthat/test_drawPedigreeDiagramDocs.R	R	530	TRUE		
+tests/testthat/test_e2e_package_qualification.R	R	463	TRUE		
+tests/testthat/test_earlierSnapshotsDocs.R	R	664	TRUE		
+tests/testthat/test_effectivePopulationSizeDocs.R	R	422	TRUE		
+tests/testthat/test_enumerateMaximalIndependentSets.R	R	808	TRUE		
+tests/testthat/test_exampleAncestryPedigree.R	R	288	TRUE		
+tests/testthat/test_exampleData_columnNames.R	R	313	TRUE		
+tests/testthat/test_examplePedigree.R	R	145	TRUE		
+tests/testthat/test_examplePedigreeFixtures.R	R	3574	TRUE	nprcgenekeepr-6652419a7/shrinkPedigree.R	
+tests/testthat/test_examplePedigreeTxt.R	R	588	TRUE		
+tests/testthat/test_exampleSnapshotHistoryValues.R	R	164	TRUE		
+tests/testthat/test_examples_invoke_documented_fn.R	R	122	TRUE		
+tests/testthat/test_exitBeforeBirthWording.R	R	286	TRUE		
+tests/testthat/test_fgSEValidation.R	R	991	TRUE		
+tests/testthat/test_fillBins.R	R	527	TRUE		
+tests/testthat/test_fillGroupMembers.R	R	327	TRUE		
+tests/testthat/test_fillGroupMembersWithSexRatio.R	R	452	TRUE		
+tests/testthat/test_fillGroupMembersWithSexRatioMalePools.R	R	565	TRUE		
+tests/testthat/test_filterAge.R	R	177	TRUE		
+tests/testthat/test_filterKinMatrix.R	R	488	TRUE		
+tests/testthat/test_filterPairs.R	R	247	TRUE		
+tests/testthat/test_filterReport.R	R	81	TRUE		
+tests/testthat/test_filterThreshold.R	R	248	TRUE		
+tests/testthat/test_findGeneration.R	R	231	TRUE		
+tests/testthat/test_findIsolatedIds.R	R	449	TRUE		
+tests/testthat/test_findLoops.R	R	223	TRUE		
+tests/testthat/test_findPedigreeNumber.R	R	203	TRUE		
+tests/testthat/test_fixColumnNames.R	R	1030	TRUE		
+tests/testthat/test_flagOverriddenRelationships.R	R	385	TRUE		
+tests/testthat/test_founderStatsEquivalence.R	R	2998	TRUE		
+tests/testthat/test_fromCenterNotice.R	R	118	TRUE		
+tests/testthat/test_geneDrop.R	R	986	TRUE		
+tests/testthat/test_geneDropEquivalence.R	R	1873	TRUE		
+tests/testthat/test_geneticDiversityKinshipHelp.R	R	118	TRUE		
+tests/testthat/test_geneticValueOptionBoxes.R	R	126	TRUE		
+tests/testthat/test_genomicRohLocusDocs.R	R	276	TRUE		
+tests/testthat/test_genotypeTutorialsWording.R	R	1040	TRUE		
+tests/testthat/test_getAncestors.R	R	1057	TRUE		
+tests/testthat/test_getAncestorsEquivalence.R	R	504	TRUE		
+tests/testthat/test_getChangedColsTab.R	R	66	TRUE		
+tests/testthat/test_getConfigApiKey.R	R	421	TRUE		
+tests/testthat/test_getConfigFileName.R	R	156	TRUE		
+tests/testthat/test_getDateErrorsAndConvertDatesInPed.R	R	1133	TRUE		
+tests/testthat/test_getDateErrorsAndConvertDatesInPedHelp.R	R	126	TRUE		
+tests/testthat/test_getDatedFilename.R	R	98	TRUE		
+tests/testthat/test_getDemographics.R	R	329	TRUE		
+tests/testthat/test_getDescendantPedigree.R	R	613	TRUE		
+tests/testthat/test_getErrorTab.R	R	221	TRUE		
+tests/testthat/test_getExitBeforeBirthWarning.R	R	1088	TRUE		
+tests/testthat/test_getFileDirectRelatives.R	R	675	TRUE		
+tests/testthat/test_getFocalAnimalPed.R	R	2861	TRUE		
+tests/testthat/test_getFocalAnimalPedFromFile.R	R	1179	TRUE		
+tests/testthat/test_getFounders.R	R	345	TRUE		
+tests/testthat/test_getGVPopulation.R	R	89	TRUE		
+tests/testthat/test_getGeneticDiversityStats.R	R	2476	TRUE		
+tests/testthat/test_getGeneticDiversityStatsExample.R	R	76	TRUE		
+tests/testthat/test_getGenotypes.R	R	173	TRUE		
+tests/testthat/test_getIncludeColumns.R	R	43	TRUE		
+tests/testthat/test_getIndianOriginStatus.R	R	321	TRUE		
+tests/testthat/test_getKinshipWithMaleStatus.R	R	2257	TRUE		
+tests/testthat/test_getLivingBreeders.R	R	527	TRUE		
+tests/testthat/test_getLkDirectAncestors.R	R	741	TRUE		
+tests/testthat/test_getLkDirectRelatives.R	R	240	TRUE		
+tests/testthat/test_getMaxAx.R	R	152	TRUE		
+tests/testthat/test_getNoBirthDateWarning.R	R	613	TRUE		
+tests/testthat/test_getOffspring.R	R	76	TRUE		
+tests/testthat/test_getParamDef.R	R	434	TRUE		
+tests/testthat/test_getParents.R	R	107	TRUE		
+tests/testthat/test_getParentsOffspringHelp.R	R	532	TRUE		
+tests/testthat/test_getPedDirectRelatives.R	R	1606	TRUE		
+tests/testthat/test_getPedMaxAge.R	R	187	TRUE		
+tests/testthat/test_getPedigree.R	R	173	TRUE		
+tests/testthat/test_getPedigreeSource.R	R	1062	TRUE		
+tests/testthat/test_getPossibleCols.R	R	121	TRUE		
+tests/testthat/test_getPotentialParents.R	R	3454	TRUE		
+tests/testthat/test_getPotentialParentsHelpers.R	R	1250	TRUE		
+tests/testthat/test_getProbandPedigree.R	R	606	TRUE		
+tests/testthat/test_getProductionStatus.R	R	1611	TRUE		
+tests/testthat/test_getProportionLow.R	R	275	TRUE		
+tests/testthat/test_getPyramidAgeDist.R	R	617	TRUE		
+tests/testthat/test_getPyramidPlot.R	R	96	TRUE		
+tests/testthat/test_getRecordStatusIndex.R	R	236	TRUE		
+tests/testthat/test_getSexRatioWithAdditions.R	R	216	TRUE		
+tests/testthat/test_getSiteInfo.R	R	1125	TRUE		
+tests/testthat/test_getSpeciesGestation.R	R	453	TRUE		
+tests/testthat/test_getSpeciesMinBreedingAge.R	R	800	TRUE		
+tests/testthat/test_getTokenList.R	R	940	TRUE		
+tests/testthat/test_getVersion.R	R	130	TRUE		
+tests/testthat/test_get_elapsed_time_str.R	R	99	TRUE		
+tests/testthat/test_groupAddAssign.R	R	2406	TRUE		
+tests/testthat/test_groupAddAssignAncestry.R	R	1503	TRUE		
+tests/testthat/test_groupAddAssignEquivalence.R	R	3417	TRUE		
+tests/testthat/test_groupAddAssignHelp.R	R	802	TRUE		
+tests/testthat/test_groupAddAssignSexRatioMales.R	R	426	TRUE		
+tests/testthat/test_groupMembersReturn.R	R	131	TRUE		
+tests/testthat/test_guideBreedingGroupsWording.R	R	2090	TRUE		
+tests/testthat/test_guideExportTables.R	R	2329	TRUE		
+tests/testthat/test_guideGroupsOutsidePedigreeWording.R	R	449	TRUE		
+tests/testthat/test_gvaConvergence.R	R	1881	TRUE		
+tests/testthat/test_gvaConvergence_kinshipOverrides.R	R	984	TRUE		
+tests/testthat/test_handoffsReceiptPlacement.R	R	433	TRUE		
+tests/testthat/test_haremPartialSeeds.R	R	1742	TRUE		
+tests/testthat/test_haremPartialSeedsWording.R	R	411	TRUE		
+tests/testthat/test_haremSetUp.R	R	1089	TRUE		
+tests/testthat/test_haremSexRatioStop.R	R	1035	TRUE		
+tests/testthat/test_haremSexRatioStopWording.R	R	190	TRUE		
+tests/testthat/test_haremSireConflicts.R	R	2218	TRUE		
+tests/testthat/test_haremSireWording.R	R	328	TRUE		
+tests/testthat/test_hasGenotype.R	R	637	TRUE		
+tests/testthat/test_hasInvalidIdChar.R	R	114	TRUE		
+tests/testthat/test_hasNetrc.R	R	188	TRUE		
+tests/testthat/test_headerDisplayNames.R	R	61	TRUE		
+tests/testthat/test_helper_live_render_positions_noChrome.R	R	169	TRUE		
+tests/testthat/test_helper_live_render_positions_teardown.R	R	166	TRUE		
+tests/testthat/test_helper_live_render_positions_timeout.R	R	212	TRUE		
+tests/testthat/test_helper_shinytest2.R	R	1427	TRUE		
+tests/testthat/test_idsAsText.R	R	1861	TRUE		
+tests/testthat/test_inputTabUploadHelper.R	R	523	TRUE		
+tests/testthat/test_insertErrorTab.R	R	270	TRUE		
+tests/testthat/test_insertSeparators.R	R	71	TRUE		
+tests/testthat/test_inventoryTutorialSections.R	R	2833	TRUE		
+tests/testthat/test_isAddedRecord.R	R	1207	TRUE		
+tests/testthat/test_isBreedingAgeFemale.R	R	469	TRUE		
+tests/testthat/test_isFounder.R	R	375	TRUE		
+tests/testthat/test_is_valid_date_str.R	R	260	TRUE		
+tests/testthat/test_jmacExampleData.R	R	660	TRUE		
+tests/testthat/test_jmacExampleWording.R	R	280	TRUE		
+tests/testthat/test_kinMatrix2LongForm.R	R	169	TRUE		
+tests/testthat/test_kinship.R	R	1878	TRUE		
+tests/testthat/test_kinshipForAnimals.R	R	2397	TRUE	nprcgenekeepr-6652419a7/shrinkPedigree.R	
+tests/testthat/test_kinshipForConsumers.R	R	3641	TRUE		
+tests/testthat/test_kinshipHasBothParentsHelp.R	R	811	TRUE		
+tests/testthat/test_kinshipMatricesToKValues.R	R	562	TRUE		
+tests/testthat/test_kinshipMatrixToKValues.R	R	414	TRUE		
+tests/testthat/test_kinshipMemoryEquivalence.R	R	3467	TRUE		
+tests/testthat/test_kinshipOverrideDocs.R	R	359	TRUE		
+tests/testthat/test_lint_clean_baseline.R	R	46	TRUE		
+tests/testthat/test_loadSiteConfig.R	R	355	TRUE		
+tests/testthat/test_loadSpeciesOverrides.R	R	1185	TRUE		
+tests/testthat/test_makeExamplePedigreeFile.R	R	442	TRUE		
+tests/testthat/test_makeFounderStatsTable.R	R	160	TRUE		
+tests/testthat/test_makeGeneticDiversityHeatmap.R	R	1302	TRUE		
+tests/testthat/test_makeGeneticSummaryTable.R	R	512	TRUE		
+tests/testthat/test_makeGroupMembers.R	R	720	TRUE		
+tests/testthat/test_makeGroupNum.R	R	66	TRUE		
+tests/testthat/test_makePedigreeDiagramData.R	R	3185	TRUE		
+tests/testthat/test_makePedigreeMatingLayout.R	R	13910	TRUE		
+tests/testthat/test_makeRelationsClasses.R	R	614	TRUE		
+tests/testthat/test_makeRoundup.R	R	83	TRUE		
+tests/testthat/test_makeSimPed.R	R	1443	TRUE		
+tests/testthat/test_maleLeftDuplicateMate.R	R	618	TRUE		
+tests/testthat/test_maleLeftSweepSurvival.R	R	674	TRUE		
+tests/testthat/test_mapIdsToObfuscated.R	R	88	TRUE		
+tests/testthat/test_markerBlankAlleleHelp.R	R	227	TRUE		
+tests/testthat/test_markerFst.R	R	794	TRUE		
+tests/testthat/test_markerHeterozygosity.R	R	804	TRUE		
+tests/testthat/test_markerKinship.R	R	644	TRUE		
+tests/testthat/test_markerLdBlock.R	R	1083	TRUE		
+tests/testthat/test_markerParentageExclusion.R	R	923	TRUE		
+tests/testthat/test_markerParentageLikelihood.R	R	3274	TRUE		
+tests/testthat/test_markerPictureScreenshots.R	R	1754	TRUE		
+tests/testthat/test_markerRealizedRelatednessVariance.R	R	869	TRUE		
+tests/testthat/test_markerRealizedRelatednessVarianceKinds.R	R	953	TRUE		
+tests/testthat/test_matePairAncestryManifest.R	R	1325	TRUE		
+tests/testthat/test_meanKinship.R	R	180	TRUE		
+tests/testthat/test_mhcHaplotypeCarriers.R	R	712	TRUE		
+tests/testthat/test_mhcHaplotypeFrequency.R	R	1099	TRUE		
+tests/testthat/test_modBreedingGroups.R	R	7353	TRUE		
+tests/testthat/test_modBreedingGroups_ancestryRules.R	R	3441	TRUE		
+tests/testthat/test_modBreedingGroups_coverage.R	R	428	TRUE		
+tests/testthat/test_modBreedingGroups_groupAddAssign.R	R	4256	TRUE		
+tests/testthat/test_modBreedingGroups_groupLabels.R	R	714	TRUE		
+tests/testthat/test_modBreedingGroups_groupsOutsidePedigree.R	R	1945	TRUE		
+tests/testthat/test_modBreedingGroups_kinshipOverrides.R	R	500	TRUE		
+tests/testthat/test_modBreedingGroups_livingPool.R	R	1579	TRUE		
+tests/testthat/test_modBreedingGroups_ownList.R	R	1551	TRUE		
+tests/testthat/test_modBreedingGroups_sharedKinship.R	R	336	TRUE		
+tests/testthat/test_modBreedingGroups_twinRelations.R	R	371	TRUE		
+tests/testthat/test_modCrossCenterIdentity.R	R	2275	TRUE		
+tests/testthat/test_modDeidentifiedExport.R	R	1768	TRUE		
+tests/testthat/test_modErrorHandling.R	R	1043	TRUE		
+tests/testthat/test_modFounderStats.R	R	741	TRUE		
+tests/testthat/test_modGeneticDiversity.R	R	3231	TRUE		
+tests/testthat/test_modGeneticValue.R	R	7654	TRUE	nprcgenekeepr-6652419a7/shrinkPedigree.R	
+tests/testthat/test_modGeneticValue_coverage.R	R	910	TRUE		
+tests/testthat/test_modGeneticValue_kinshipOverrides.R	R	795	TRUE		
+tests/testthat/test_modGeneticValue_snapshotSource.R	R	1312	TRUE		
+tests/testthat/test_modGeneticValue_twinRelations.R	R	332	TRUE		
+tests/testthat/test_modGvAndBgDesc.R	R	264	TRUE		
+tests/testthat/test_modInput.R	R	3733	TRUE		
+tests/testthat/test_modInputOneFileGenotypes.R	R	2008	TRUE		
+tests/testthat/test_modInputQcSummaryCards.R	R	1032	TRUE		
+tests/testthat/test_modInputSeparateGenotypeNote.R	R	1262	TRUE		
+tests/testthat/test_modInput_blankCells.R	R	1177	TRUE		
+tests/testthat/test_modInput_coverage.R	R	1166	TRUE		
+tests/testthat/test_modInput_excelSireDam.R	R	276	TRUE		
+tests/testthat/test_modInput_incomplete_final_line.R	R	357	TRUE		
+tests/testthat/test_modInput_placeholder.R	R	297	TRUE		
+tests/testthat/test_modInput_qcStudbook.R	R	3914	TRUE		
+tests/testthat/test_modInput_sexSpecificAge.R	R	883	TRUE		
+tests/testthat/test_modMarkerGenetics.R	R	14476	TRUE		
+tests/testthat/test_modMarkerGeneticsIsReadyHelp.R	R	98	TRUE		
+tests/testthat/test_modMatePair.R	R	4222	TRUE		
+tests/testthat/test_modMatePair_ancestry.R	R	2556	TRUE		
+tests/testthat/test_modMatePair_ancestryOverrides.R	R	3528	TRUE		
+tests/testthat/test_modORIPReporting.R	R	200	TRUE		
+tests/testthat/test_modORIPReporting_server.R	R	1489	TRUE		
+tests/testthat/test_modPedigree.R	R	13166	TRUE		
+tests/testthat/test_modPedigree_coverage.R	R	303	TRUE		
+tests/testthat/test_modPedigree_defaultPopulation.R	R	927	TRUE		
+tests/testthat/test_modPedigree_diagramLayoutOnce.R	R	836	TRUE		
+tests/testthat/test_modPedigree_directReachable.R	R	686	TRUE		
+tests/testthat/test_modPedigree_processing.R	R	3304	TRUE		
+tests/testthat/test_modPedigree_twinRelations.R	R	845	TRUE		
+tests/testthat/test_modPedigree_twinRelationsTrimmed.R	R	1177	TRUE		
+tests/testthat/test_modPlotDownload.R	R	1097	TRUE		
+tests/testthat/test_modPotentialParents.R	R	3310	TRUE		
+tests/testthat/test_modPotentialParents_coverage.R	R	337	TRUE		
+tests/testthat/test_modPotentialParents_sexSpecificAge.R	R	552	TRUE		
+tests/testthat/test_modPyramid.R	R	995	TRUE		
+tests/testthat/test_modPyramid_coverage.R	R	725	TRUE		
+tests/testthat/test_modSiteConfig.R	R	568	TRUE		
+tests/testthat/test_modSnapshotTrends.R	R	5533	TRUE		
+tests/testthat/test_modSummaryStats.R	R	2383	TRUE		
+tests/testthat/test_modSummaryStats_coverage.R	R	1048	TRUE		
+tests/testthat/test_modSummaryStats_ggplots.R	R	2553	TRUE		
+tests/testthat/test_modSummaryStats_kinshipOverrides.R	R	675	TRUE		
+tests/testthat/test_modSummaryStats_parity.R	R	1016	TRUE		
+tests/testthat/test_modSummaryStats_popovers.R	R	967	TRUE		
+tests/testthat/test_modSummaryStats_relationships.R	R	3723	TRUE		
+tests/testthat/test_modSummaryStats_twinRelations.R	R	520	TRUE		
+tests/testthat/test_moduleContract.R	R	821	TRUE		
+tests/testthat/test_monolith_removed.R	R	20	TRUE		
+tests/testthat/test_muffleIncompleteFinalLine.R	R	372	TRUE		
+tests/testthat/test_nameBreedingGroups.R	R	331	TRUE		
+tests/testthat/test_name_first_class.R	R	393	TRUE		
+tests/testthat/test_newsReleaseState.R	R	1235	TRUE		
+tests/testthat/test_normalizeGvReport.R	R	202	TRUE		
+tests/testthat/test_notifyProgress.R	R	1351	TRUE		
+tests/testthat/test_obfuscateDate.R	R	396	TRUE		
+tests/testthat/test_obfuscateGenomicROH.R	R	308	TRUE		
+tests/testthat/test_obfuscateGenotypeMatrix.R	R	280	TRUE		
+tests/testthat/test_obfuscateId.R	R	526	TRUE		
+tests/testthat/test_obfuscateLdBlocks.R	R	381	TRUE		
+tests/testthat/test_obfuscateMhcHaplotypes.R	R	438	TRUE		
+tests/testthat/test_obfuscatePed.R	R	526	TRUE		
+tests/testthat/test_obfuscateTwinRelations.R	R	159	TRUE		
+tests/testthat/test_oneFileGenotypesWording.R	R	801	TRUE		
+tests/testthat/test_orderReport.R	R	1289	TRUE		
+tests/testthat/test_orderRootSubtrees.R	R	2769	TRUE	nprcgenekeepr-6652419a7/helper-perfReference.R::solveJointQPReference;nprcgenekeepr-6652419a7/makePedigreeDiagramData.R::.solveJointQP	
+tests/testthat/test_originFundingWording.R	R	1052	TRUE		
+tests/testthat/test_packageCallsDeclared.R	R	482	TRUE		
+tests/testthat/test_packageLoadLight.R	R	224	TRUE		
+tests/testthat/test_parseIdList.R	R	215	TRUE		
+tests/testthat/test_parseMhcHaplotypeCalls.R	R	668	TRUE		
+tests/testthat/test_pedigreeOnlyFounderGenomeWording.R	R	218	TRUE		
+tests/testthat/test_perfAppSession.R	R	181	TRUE		
+tests/testthat/test_perfBudget_convertRelationships.R	R	116	TRUE		
+tests/testthat/test_perfBudget_diagramSolver.R	R	419	TRUE		
+tests/testthat/test_perfBudget_founderStats.R	R	217	TRUE		
+tests/testthat/test_perfBudget_geneDrop.R	R	203	TRUE		
+tests/testthat/test_perfBudget_genomeUniqueness.R	R	250	TRUE		
+tests/testthat/test_perfBudget_groupAddAssign.R	R	276	TRUE		
+tests/testthat/test_perfBudget_kinshipMemory.R	R	354	TRUE		
+tests/testthat/test_perfBudget_loops.R	R	117	TRUE		
+tests/testthat/test_perfBudget_snapshotBackfill.R	R	321	TRUE		
+tests/testthat/test_perfHarness.R	R	2281	TRUE		
+tests/testthat/test_pixelTestsBothDrawings.R	R	504	TRUE		
+tests/testthat/test_pkgdown_reference_config.R	R	715	TRUE		
+tests/testthat/test_placeholderMarkDeidMerge.R	R	1573	TRUE		
+tests/testthat/test_placeholderMarkDisplay.R	R	996	TRUE		
+tests/testthat/test_placeholderMarkReaders.R	R	1206	TRUE		
+tests/testthat/test_plotSnapshotTrends.R	R	3138	TRUE		
+tests/testthat/test_positionMatingUnitForest.R	R	14351	TRUE		nprcgenekeepr-6652419a7/helper-perfReference.R::solveJointQPReference;nprcgenekeepr-6652419a7/makePedigreeDiagramData.R::.solveJointQP
+tests/testthat/test_positionTreeApportion.R	R	772	TRUE		
+tests/testthat/test_prepareKinshipOverrides.R	R	488	TRUE		
+tests/testthat/test_previewBackfillSupport.R	R	1447	TRUE		
+tests/testthat/test_print.summary.nprcgenekeeprErr.R	R	232	TRUE		
+tests/testthat/test_print.summary.nprcgenekeeprGV.R	R	91	TRUE		
+tests/testthat/test_qcStudbook.R	R	4251	TRUE		
+tests/testthat/test_rSourceAvailable.R	R	222	TRUE		
+tests/testthat/test_r_cmd_check_clean_baseline.R	R	107	TRUE		
+tests/testthat/test_r_cmd_check_workflow_chrome_setup.R	R	995	TRUE		
+tests/testthat/test_rankSubjects.R	R	234	TRUE		
+tests/testthat/test_rareAlleleCounts.R	R	2133	TRUE		
+tests/testthat/test_rbuildignore.R	R	137	TRUE		
+tests/testthat/test_readAncestryRules.R	R	420	TRUE		
+tests/testthat/test_readConfigLines.R	R	158	TRUE		
+tests/testthat/test_readKinshipOverrides.R	R	814	TRUE		
+tests/testthat/test_readOneFileGenotypes.R	R	2385	TRUE		
+tests/testthat/test_readSnapshotHistory.R	R	719	TRUE		
+tests/testthat/test_readTwinRelations.R	R	389	TRUE		
+tests/testthat/test_readWithFinalNewline.R	R	804	TRUE		
+tests/testthat/test_relationClassNames.R	R	337	TRUE		
+tests/testthat/test_removeAutoGenIds.R	R	959	TRUE		
+tests/testthat/test_removeDuplicates.R	R	1013	TRUE		
+tests/testthat/test_removeEarlyDates.R	R	89	TRUE		
+tests/testthat/test_removeUninformativeFounders.R	R	151	TRUE		
+tests/testthat/test_removeUnknownAnimals.R	R	579	TRUE		
+tests/testthat/test_reportAncestryViolations.R	R	1728	TRUE		
+tests/testthat/test_reportGV.R	R	5842	TRUE		
+tests/testthat/test_reportGVPedigreeOnlyFounderGenome.R	R	1311	TRUE		
+tests/testthat/test_reportMatePairs.R	R	1426	TRUE		
+tests/testthat/test_reportMatePairsAncestry.R	R	3343	TRUE		
+tests/testthat/test_reportMatePairsOppositeSexOnly.R	R	952	TRUE		
+tests/testthat/test_reportMatePairsUnknownSex.R	R	893	TRUE		
+tests/testthat/test_resetGroup.R	R	107	TRUE		
+tests/testthat/test_resetPopulation.R	R	106	TRUE		
+tests/testthat/test_resolveBreedingAge.R	R	402	TRUE		
+tests/testthat/test_resolveCrossCenterIds.R	R	2711	TRUE		
+tests/testthat/test_resolveEdgeNodeCollisions.R	R	6741	TRUE		
+tests/testthat/test_rhesusGenotypes.R	R	257	TRUE		
+tests/testthat/test_rhesusPedigree.R	R	422	TRUE		
+tests/testthat/test_roxygenInheritParams.R	R	454	TRUE		
+tests/testthat/test_runModularApp_alias.R	R	424	TRUE		
+tests/testthat/test_runQcStudbook.R	R	1818	TRUE		
+tests/testthat/test_saveDataframesAsFiles.R	R	474	TRUE		
+tests/testthat/test_setExit.R	R	541	TRUE		
+tests/testthat/test_setLabKeyDefaults.R	R	951	TRUE		
+tests/testthat/test_sexCodes.R	R	698	TRUE		
+tests/testthat/test_sexRatioMaleHelp.R	R	428	TRUE		
+tests/testthat/test_shinytest2_workflow_coverage.R	R	309	TRUE		
+tests/testthat/test_shinytest2_workflow_timeout.R	R	99	TRUE		
+tests/testthat/test_shouldShowChangedColsTab.R	R	243	TRUE		
+tests/testthat/test_shouldShowOripTab.R	R	80	TRUE		
+tests/testthat/test_shrinkPedigree.R	R	2857	TRUE		
+tests/testthat/test_simulateKinship.R	R	1013	TRUE		
+tests/testthat/test_slowTestFiles.R	R	628	TRUE		
+tests/testthat/test_snapshotTrendsGuidance.R	R	755	TRUE		
+tests/testthat/test_snapshotTutorialSection.R	R	1543	TRUE		
+tests/testthat/test_solveJointQP.R	R	2977	TRUE	nprcgenekeepr-6652419a7/helper-perfReference.R::solveJointQPReference;nprcgenekeepr-6652419a7/makePedigreeDiagramData.R::.solveJointQP	nprcgenekeepr-6652419a7/helper-perfReference.R::solveJointQPReference;nprcgenekeepr-6652419a7/makePedigreeDiagramData.R::.solveJointQP
+tests/testthat/test_species_first_class.R	R	403	TRUE		
+tests/testthat/test_summarizeKinshipValues.R	R	726	TRUE		
+tests/testthat/test_summarizeMissingBirthDates.R	R	423	TRUE		
+tests/testthat/test_summary.nprcgenekeeprErr.R	R	592	TRUE		
+tests/testthat/test_summary.nprcgenekeeprGV.R	R	297	TRUE		
+tests/testthat/test_summaryStatsPopoverTitles.R	R	361	TRUE		
+tests/testthat/test_trendPlotLayout.R	R	463	TRUE		
+tests/testthat/test_trimPedigree.R	R	288	TRUE		
+tests/testthat/test_unusedAnimalsHeatMapWording.R	R	271	TRUE		
+tests/testthat/test_valueLabels.R	R	1017	TRUE		
+tests/testthat/test_vignetteLightTemplate.R	R	701	TRUE		
+tests/testthat/test_vignettes_no_deprecated_minParentAge.R	R	247	TRUE		
+tests/testthat/test_walkPedigree.R	R	608	TRUE		
+tests/testthat/test_withinIntegerRange.R	R	289	TRUE		
+tests/testthat/test_wordlist_coverage.R	R	385	TRUE		
+tests/testthat/test_workflowPathsIgnore.R	R	1218	TRUE		
+tools/cleanroom/exportBatch.R	R	2310	TRUE		
+tools/cleanroom/fetchOriginals.R	R	1044	TRUE		
+tools/cleanroom/helper-cleanroom.R	R	224	TRUE		
+tools/cleanroom/importBatch.R	R	848	TRUE		
+tools/cleanroom/makeAcceptanceData.R	R	11406	TRUE		
+tools/cleanroom/runCalibration.R	R	1028	TRUE		
+tools/cleanroom/similarity.R	R	2851	TRUE		
+tools/cleanroom/test_acceptanceData.R	R	2166	TRUE		
+tools/cleanroom/test_bundle.R	R	3222	TRUE		
+tools/cleanroom/test_container.R	R	2184	TRUE		
+tools/cleanroom/test_fetchOriginals.R	R	1180	TRUE		
+tools/cleanroom/test_nameScan.R	R	1031	TRUE		
+tools/cleanroom/test_similarity.R	R	2822	TRUE		
+tools/cleanroom/test_spec.R	R	3345	TRUE		
+tools/helper-repoRoot.R	R	41	TRUE		
+tools/pedigreeComparison/comparisonFormats.R	R	673	TRUE		
+tools/pedigreeComparison/drawOne.R	R	286	TRUE		
+tools/pedigreeComparison/drawingCapture.R	R	2438	TRUE		
+tools/pedigreeComparison/drawingTiming.R	R	1189	TRUE		
+tools/pedigreeComparison/drawingTimingCases.R	R	1062	TRUE		
+tools/pedigreeComparison/drawingTrace.R	R	2104	TRUE		
+tools/pedigreeComparison/generateColonyPedigree.R	R	1138	TRUE		
+tools/pedigreeComparison/installComparators.R	R	156	TRUE		
+tools/pedigreeComparison/probeInputs.R	R	1924	TRUE		
+tools/pedigreeComparison/runAgreement.R	R	4110	TRUE		
+tools/pedigreeComparison/runDrawing.R	R	1269	TRUE		
+tools/pedigreeComparison/runDrawingTiming.R	R	1213	TRUE		
+tools/pedigreeComparison/runTiming.R	R	830	TRUE		
+tools/pedigreeComparison/savePedigrees.R	R	603	TRUE		
+tools/pedigreeComparison/setupComparison.R	R	180	TRUE		
+tools/pedigreeComparison/summarizeDrawingTiming.R	R	997	TRUE		
+tools/pedigreeComparison/summarizeTiming.R	R	803	TRUE		
+tools/pedigreeComparison/tests/helper-checks.R	R	109	TRUE		
+tools/pedigreeComparison/tests/helper-sourceScript.R	R	27	TRUE		
+tools/pedigreeComparison/tests/test_comparisonFormats.R	R	1169	TRUE		
+tools/pedigreeComparison/tests/test_drawingCapture.R	R	727	TRUE		
+tools/pedigreeComparison/tests/test_drawingTiming.R	R	2588	TRUE		
+tools/pedigreeComparison/tests/test_drawingTrace.R	R	3557	TRUE		
+tools/pedigreeComparison/tests/test_generateColonyPedigree.R	R	1188	TRUE		
+tools/pedigreeComparison/tests/test_timingHarness.R	R	1571	TRUE		
+tools/pedigreeComparison/timeOne.R	R	178	TRUE		
+tools/pedigreeComparison/timingCases.R	R	1627	TRUE		
+tools/pedigreeComparison/timingHarness.R	R	1716	TRUE		
+tools/perf/appSession.R	R	740	TRUE		
+tools/perf/appSession/app.R	R	233	TRUE		
+tools/perf/harness.R	R	2820	TRUE		
+tools/perf/run.R	R	110	TRUE		
+tools/perf/runAppSession.R	R	235	TRUE		
+tools/test_renvRestore.R	R	807	TRUE		
+vignettes/articles/colony-manager-guide-screenshots.R	R	2112	TRUE		
+vignettes/articles/data-raw/build-document1-evidence.R	R	1596	TRUE		
+vignettes/articles/marker-genetics-screenshots.R	R	1185	TRUE		
+vignettes/articles/pedigree-diagram-exemplar-renders.R	R	473	TRUE		
+vignettes/articles/pedigree-diagram-screenshots.R	R	558	TRUE		
+NEWS.Rmd	R Markdown code	10	TRUE		
+README.Rmd	R Markdown code	18	TRUE		
+dev/extdata-scratch/claude_code.qmd	R Markdown code	1377	TRUE		
+dev/extdata-scratch/meeting_notes.qmd	R Markdown code	820	TRUE		
+docs/planning/pedigree-diagram-kinship2-reference-comparison.qmd	R Markdown code	1232	TRUE		
+docs/planning/pedigree-diagram-layout-sugiyama-spike-evidence.qmd	R Markdown code	4881	TRUE		
+docs/planning/pedigree-diagram-nonrigid-layout-spike-evidence.qmd	R Markdown code	4836	TRUE		
+docs/planning/pedigree-diagram-sibling-subtree-width-evidence.qmd	R Markdown code	2824	TRUE		
+vignettes/a2interactive.Rmd	R Markdown code	5014	TRUE		
+vignettes/articles/age-sex-pyramid.qmd	R Markdown code	75	TRUE		
+vignettes/articles/breeding-group-formation.qmd	R Markdown code	248	TRUE		
+vignettes/articles/colony-manager-guide.qmd	R Markdown code	579	TRUE		
+vignettes/articles/contributing.qmd	R Markdown code	188	TRUE		
+vignettes/articles/engineering-the-2.0.0-release.qmd	R Markdown code	1027	TRUE		
+vignettes/articles/fg-se-validation.qmd	R Markdown code	14	TRUE		
+vignettes/articles/genetic-value-analysis.qmd	R Markdown code	236	TRUE		
+vignettes/articles/kinship2-fidelity-validation.qmd	R Markdown code	14	TRUE		
+vignettes/articles/offline-focal-animal-workflow.qmd	R Markdown code	252	TRUE		
+vignettes/articles/pedigree-diagram.qmd	R Markdown code	26	TRUE		
+vignettes/articles/studbook-quality-control.qmd	R Markdown code	207	TRUE		
+vignettes/gvaConvergence.Rmd	R Markdown code	532	TRUE		
+vignettes/manual_components/_installation.Rmd	R Markdown code	19	TRUE		
+vignettes/manual_components/_running_shiny_application.Rmd	R Markdown code	7	TRUE		
+vignettes/manual_components/_summary_of_major_functions.Rmd	R Markdown code	8	TRUE		
+vignettes/simulatedKValues.Rmd	R Markdown code	1086	TRUE		
+man/addAnimalsWithNoRelative.Rd	help-page examples	166	TRUE		
+man/addBackSecondParents.Rd	help-page examples	91	TRUE		
+man/addGenotype.Rd	help-page examples	26	TRUE		
+man/addIdRecords.Rd	help-page examples	221	TRUE		
+man/addParents.Rd	help-page examples	91	TRUE		
+man/addSexAndAgeToGroup.Rd	help-page examples	28	TRUE		
+man/addUIds.Rd	help-page examples	214	TRUE		
+man/alleleFreq.Rd	help-page examples	56	TRUE		
+man/appendColonySnapshot.Rd	help-page examples	41	TRUE		
+man/applyKinshipOverrides.Rd	help-page examples	63	TRUE		
+man/assignAlleles.Rd	help-page examples	60	TRUE		
+man/backfillColonySnapshots.Rd	help-page examples	91	TRUE		
+man/buildMarkerGenotypeMatrix.Rd	help-page examples	68	TRUE		
+man/calcA.Rd	help-page examples	20	TRUE		
+man/calcAge.Rd	help-page examples	26	TRUE		
+man/calcFE.Rd	help-page examples	204	TRUE		
+man/calcFEFG.Rd	help-page examples	111	TRUE		
+man/calcFG.Rd	help-page examples	272	TRUE		
+man/calcFGSE.Rd	help-page examples	18	TRUE		
+man/calcGU.Rd	help-page examples	70	TRUE		
+man/calcGUSE.Rd	help-page examples	27	TRUE		
+man/calcGeneDiversity.Rd	help-page examples	8	TRUE		
+man/calcKurtosis.Rd	help-page examples	30	TRUE		
+man/calcNeSexRatio.Rd	help-page examples	87	TRUE		
+man/calcNeVariance.Rd	help-page examples	87	TRUE		
+man/calcRetention.Rd	help-page examples	26	TRUE		
+man/calcSkewness.Rd	help-page examples	30	TRUE		
+man/calcSnapshotDeltas.Rd	help-page examples	38	TRUE		
+man/calculateSexRatio.Rd	help-page examples	208	TRUE		
+man/checkAncestryRules.Rd	help-page examples	39	TRUE		
+man/checkChangedColsLst.Rd	help-page examples	184	TRUE		
+man/checkCrossCenterMapping.Rd	help-page examples	104	TRUE		
+man/checkErrorLst.Rd	help-page examples	16	TRUE		
+man/checkGenotypeFile.Rd	help-page examples	108	TRUE		
+man/checkKinshipOverrides.Rd	help-page examples	39	TRUE		
+man/checkLinkageMarkerGenotypeFile.Rd	help-page examples	68	TRUE		
+man/checkLocusMetadata.Rd	help-page examples	49	TRUE		
+man/checkMarkerGenotypeFile.Rd	help-page examples	68	TRUE		
+man/checkMhcHaplotypeFile.Rd	help-page examples	14	TRUE		
+man/checkParentAge.Rd	help-page examples	72	TRUE		
+man/checkRequiredCols.Rd	help-page examples	49	TRUE		
+man/checkSequenceGenotypeFile.Rd	help-page examples	68	TRUE		
+man/checkSnapshotHistory.Rd	help-page examples	23	TRUE		
+man/checkTwinRelations.Rd	help-page examples	86	TRUE		
+man/chooseAlleles.Rd	help-page examples	10	TRUE		
+man/chooseDate.Rd	help-page examples	98	TRUE		
+man/computeGenomicROH.Rd	help-page examples	95	TRUE		
+man/convertAncestry.Rd	help-page examples	20	TRUE		
+man/convertDate.Rd	help-page examples	325	TRUE		
+man/convertFromCenter.Rd	help-page examples	48	TRUE		
+man/convertRelationships.Rd	help-page examples	136	TRUE		
+man/convertSexCodes.Rd	help-page examples	49	TRUE		
+man/convertStatusCodes.Rd	help-page examples	64	TRUE		
+man/correctParentSex.Rd	help-page examples	308	TRUE		
+man/countFirstOrder.Rd	help-page examples	41	TRUE		
+man/countKinshipValues.Rd	help-page examples	340	TRUE		
+man/countLoops.Rd	help-page examples	71	TRUE		
+man/createColonySnapshot.Rd	help-page examples	41	TRUE		
+man/createExampleFiles.Rd	help-page examples	9	TRUE		
+man/createPedTree.Rd	help-page examples	18	TRUE		
+man/createSimKinships.Rd	help-page examples	137	TRUE		
+man/create_wkbk.Rd	help-page examples	159	TRUE		
+man/cumulateSimKinships.Rd	help-page examples	133	TRUE		
+man/dataframe2string.Rd	help-page examples	10	TRUE		
+man/drawPedigreeDiagram.Rd	help-page examples	18	TRUE		
+man/exampleNprcgenekeeprConfig.Rd	help-page examples	12	TRUE		
+man/examplePedigree.Rd	help-page examples	20	TRUE		
+man/fillGroupMembersWithSexRatio.Rd	help-page examples	239	TRUE		
+man/filterKinMatrix.Rd	help-page examples	92	TRUE		
+man/filterPairs.Rd	help-page examples	141	TRUE		
+man/filterReport.Rd	help-page examples	24	TRUE		
+man/filterThreshold.Rd	help-page examples	77	TRUE		
+man/finalRpt.Rd	help-page examples	14	TRUE		
+man/findGeneration.Rd	help-page examples	39	TRUE		
+man/findLoops.Rd	help-page examples	16	TRUE		
+man/findOffspring.Rd	help-page examples	99	TRUE		
+man/findPedigreeNumber.Rd	help-page examples	138	TRUE		
+man/fixColumnNames.Rd	help-page examples	25	TRUE		
+man/focalAnimals.Rd	help-page examples	62	TRUE		
+man/geneDrop.Rd	help-page examples	139	TRUE		
+man/getAncestors.Rd	help-page examples	112	TRUE		
+man/getAnimalsWithHighKinship.Rd	help-page examples	123	TRUE		
+man/getAutoIdFormat.Rd	help-page examples	3	TRUE		
+man/getBoxWhiskerDescription.Rd	help-page examples	9	TRUE		
+man/getConfigFileName.Rd	help-page examples	15	TRUE		
+man/getCurrentAge.Rd	help-page examples	19	TRUE		
+man/getDateErrorsAndConvertDatesInPed.Rd	help-page examples	48	TRUE		
+man/getDatedFilename.Rd	help-page examples	8	TRUE		
+man/getDemographics.Rd	help-page examples	84	TRUE		
+man/getDescendantPedigree.Rd	help-page examples	21	TRUE		
+man/getEmptyErrorLst.Rd	help-page examples	7	TRUE		
+man/getFileDirectRelatives.Rd	help-page examples	77	TRUE		
+man/getFocalAnimalPed.Rd	help-page examples	72	TRUE		
+man/getFocalAnimalPedFromFile.Rd	help-page examples	101	TRUE		
+man/getFounders.Rd	help-page examples	73	TRUE		
+man/getGVGenotype.Rd	help-page examples	139	TRUE		
+man/getGVPopulation.Rd	help-page examples	98	TRUE		
+man/getGeneticDiversityStats.Rd	help-page examples	103	TRUE		
+man/getGenotypes.Rd	help-page examples	21	TRUE		
+man/getIdsWithOneParent.Rd	help-page examples	95	TRUE		
+man/getIncludeColumns.Rd	help-page examples	3	TRUE		
+man/getLkDirectAncestors.Rd	help-page examples	21	TRUE		
+man/getLkDirectRelatives.Rd	help-page examples	21	TRUE		
+man/getOffspring.Rd	help-page examples	37	TRUE		
+man/getParents.Rd	help-page examples	37	TRUE		
+man/getPedDirectRelatives.Rd	help-page examples	19	TRUE		
+man/getPedMaxAge.Rd	help-page examples	35	TRUE		
+man/getPedigree.Rd	help-page examples	21	TRUE		
+man/getPossibleCols.Rd	help-page examples	7	TRUE		
+man/getPotentialParents.Rd	help-page examples	39	TRUE		
+man/getPotentialSires.Rd	help-page examples	24	TRUE		
+man/getProbandPedigree.Rd	help-page examples	39	TRUE		
+man/getPyramidAgeDist.Rd	help-page examples	9	TRUE		
+man/getPyramidPlot.Rd	help-page examples	24	TRUE		
+man/getRequiredCols.Rd	help-page examples	7	TRUE		
+man/getSiteInfo.Rd	help-page examples	16	TRUE		
+man/getSpeciesGestation.Rd	help-page examples	15	TRUE		
+man/getSpeciesMinBreedingAge.Rd	help-page examples	28	TRUE		
+man/getTokenList.Rd	help-page examples	74	TRUE		
+man/getVersion.Rd	help-page examples	7	TRUE		
+man/get_and_or_list.Rd	help-page examples	35	TRUE		
+man/get_elapsed_time_str.Rd	help-page examples	11	TRUE		
+man/groupAddAssign.Rd	help-page examples	251	TRUE		
+man/gvaConvergence.Rd	help-page examples	26	TRUE		
+man/hasBothParents.Rd	help-page examples	50	TRUE		
+man/hasGenotype.Rd	help-page examples	30	TRUE		
+man/headerDisplayNames.Rd	help-page examples	23	TRUE		
+man/isFounder.Rd	help-page examples	73	TRUE		
+man/is_valid_date_str.Rd	help-page examples	21	TRUE		
+man/kinMatrix2LongForm.Rd	help-page examples	75	TRUE		
+man/kinship.Rd	help-page examples	49	TRUE		
+man/kinshipMatricesToKValues.Rd	help-page examples	281	TRUE		
+man/kinshipMatrixToKValues.Rd	help-page examples	235	TRUE		
+man/loadSiteConfig.Rd	help-page examples	10	TRUE		
+man/loadSpeciesOverrides.Rd	help-page examples	13	TRUE		
+man/logModuleEvent.Rd	help-page examples	28	TRUE		
+man/makeCEPH.Rd	help-page examples	35	TRUE		
+man/makeExamplePedigreeFile.Rd	help-page examples	9	TRUE		
+man/makeFounderStatsTable.Rd	help-page examples	30	TRUE		
+man/makeGeneticDiversityHeatmap.Rd	help-page examples	55	TRUE		
+man/makeGeneticSummaryTable.Rd	help-page examples	40	TRUE		
+man/makeGroupMembers.Rd	help-page examples	89	TRUE		
+man/makeGroupNum.Rd	help-page examples	13	TRUE		
+man/makePedigreeDiagramData.Rd	help-page examples	12	TRUE		
+man/makePedigreeMatingLayout.Rd	help-page examples	15	TRUE		
+man/makeRelationClassesTable.Rd	help-page examples	85	TRUE		
+man/makeSimPed.Rd	help-page examples	119	TRUE		
+man/mapIdsToObfuscated.Rd	help-page examples	42	TRUE		
+man/markerExpectedHeterozygosity.Rd	help-page examples	74	TRUE		
+man/markerFst.Rd	help-page examples	142	TRUE		
+man/markerKinship.Rd	help-page examples	74	TRUE		
+man/markerLdBlock.Rd	help-page examples	141	TRUE		
+man/markerObservedHeterozygosity.Rd	help-page examples	74	TRUE		
+man/markerParentageExclusion.Rd	help-page examples	96	TRUE		
+man/markerParentageLikelihood.Rd	help-page examples	149	TRUE		
+man/markerRealizedRelatednessVariance.Rd	help-page examples	47	TRUE		
+man/meanKinship.Rd	help-page examples	36	TRUE		
+man/mhcHaplotypeCarriers.Rd	help-page examples	24	TRUE		
+man/mhcHaplotypeFrequency.Rd	help-page examples	19	TRUE		
+man/obfuscateDate.Rd	help-page examples	47	TRUE		
+man/obfuscateGenomicROH.Rd	help-page examples	110	TRUE		
+man/obfuscateGenotypeMatrix.Rd	help-page examples	95	TRUE		
+man/obfuscateId.Rd	help-page examples	47	TRUE		
+man/obfuscateLdBlocks.Rd	help-page examples	122	TRUE		
+man/obfuscateMhcHaplotypes.Rd	help-page examples	123	TRUE		
+man/obfuscatePed.Rd	help-page examples	20	TRUE		
+man/obfuscateTwinRelations.Rd	help-page examples	98	TRUE		
+man/offspringCounts.Rd	help-page examples	99	TRUE		
+man/pedOne.Rd	help-page examples	12	TRUE		
+man/pedSix.Rd	help-page examples	12	TRUE		
+man/pedWithGenotypeReport.Rd	help-page examples	5	TRUE		
+man/plotSnapshotTrends.Rd	help-page examples	37	TRUE		
+man/previewBackfillSupport.Rd	help-page examples	43	TRUE		
+man/print.Rd	help-page examples	57	TRUE		
+man/processQcStudbookResult.Rd	help-page examples	28	TRUE		
+man/qcPedGvReport.Rd	help-page examples	5	TRUE		
+man/qcStudbook.Rd	help-page examples	31	TRUE		
+man/rankSubjects.Rd	help-page examples	77	TRUE		
+man/readAncestryRules.Rd	help-page examples	24	TRUE		
+man/readKinshipOverrides.Rd	help-page examples	40	TRUE		
+man/readSnapshotHistory.Rd	help-page examples	23	TRUE		
+man/readTwinRelations.Rd	help-page examples	100	TRUE		
+man/removeAutoGenIds.Rd	help-page examples	23	TRUE		
+man/removeDuplicates.Rd	help-page examples	65	TRUE		
+man/removeEarlyDates.Rd	help-page examples	44	TRUE		
+man/removePotentialSires.Rd	help-page examples	74	TRUE		
+man/removeUninformativeFounders.Rd	help-page examples	91	TRUE		
+man/removeUnknownAnimals.Rd	help-page examples	55	TRUE		
+man/reportAncestryViolations.Rd	help-page examples	96	TRUE		
+man/reportGV.Rd	help-page examples	214	TRUE		
+man/reportMatePairs.Rd	help-page examples	306	TRUE		
+man/resolveCrossCenterIds.Rd	help-page examples	104	TRUE		
+man/rhesusGenotypes.Rd	help-page examples	8	TRUE		
+man/rhesusPedigree.Rd	help-page examples	8	TRUE		
+man/runGeneKeepR.Rd	help-page examples	7	TRUE		
+man/runModularApp.Rd	help-page examples	7	TRUE		
+man/runQcStudbook.Rd	help-page examples	38	TRUE		
+man/safeExecute.Rd	help-page examples	44	TRUE		
+man/saveDataframesAsFiles.Rd	help-page examples	40	TRUE		
+man/savePlotToFile.Rd	help-page examples	82	TRUE		
+man/setAutoIdFormat.Rd	help-page examples	13	TRUE		
+man/setExit.Rd	help-page examples	238	TRUE		
+man/setLabKeyDefaults.Rd	help-page examples	29	TRUE		
+man/setPopulation.Rd	help-page examples	79	TRUE		
+man/set_seed.Rd	help-page examples	8	TRUE		
+man/shouldShowChangedColsTab.Rd	help-page examples	24	TRUE		
+man/shouldShowOripTab.Rd	help-page examples	22	TRUE		
+man/shrinkPedigree.Rd	help-page examples	53	TRUE		
+man/smallPedTree.Rd	help-page examples	8	TRUE		
+man/speciesGestation.Rd	help-page examples	9	TRUE		
+man/summarizeKinshipValues.Rd	help-page examples	289	TRUE		
+man/summary.Rd	help-page examples	183	TRUE		
+man/toCharacter.Rd	help-page examples	48	TRUE		
+man/trimPedigree.Rd	help-page examples	105	TRUE		
+man/withinIntegerRange.Rd	help-page examples	139	TRUE		

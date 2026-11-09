@@ -276,3 +276,195 @@ selectNegativeControls <- function(candidates, targets, perTarget = 2L) {
   rownames(result) <- NULL
   result
 }
+
+## The MD5 hash of each run of n consecutive tokens (none when there are fewer
+## than n tokens).
+tokenRunHashes <- function(tokens, n) {
+  count <- length(tokens) - n + 1L
+  if (count < 1L) {
+    return(character(0L))
+  }
+  starts <- seq_len(count)
+  runs <- do.call(paste, c(
+    lapply(seq_len(n) - 1L, function(offset) tokens[starts + offset]),
+    sep = "\x1f"
+  ))
+  cli::hash_md5(runs)
+}
+
+## The originals (index$original) holding any of keys (index$key), sorted and
+## joined by ";", or "" for none.
+hitNames <- function(keys, index) {
+  hits <- unique(index$original[index$key %in% keys])
+  paste(sort(hits, method = "radix"), collapse = ";")
+}
+
+## Every new code against every original by Mark's ruling C4
+## (docs/planning/cleanroom-rewrite-plan.md section 2): rawHits names the
+## originals sharing a winnowed raw fingerprint (raw containment above 0),
+## runHits those sharing a run of more than runLimit normalized tokens, found
+## as a shared run of runLimit + 1 tokens. codes and originals are named lists
+## of code; one row per code, in the order given.
+sweepCode <- function(codes, originals, k = 15L, w = 10L, runLimit = 40L) {
+  isNamed <- function(x) {
+    length(x) == 0L || (!is.null(names(x)) && all(nzchar(names(x))))
+  }
+  if (!isNamed(codes) || !isNamed(originals)) {
+    stop("codes and originals must be named lists of code", call. = FALSE)
+  }
+  originalTokens <- lapply(originals, tokenizeCode)
+  index <- function(keysOf) {
+    keys <- lapply(originalTokens, keysOf)
+    data.frame(
+      key = as.character(unlist(keys, use.names = FALSE)),
+      original = rep(as.character(names(originals)), lengths(keys))
+    )
+  }
+  rawIndex <- index(function(tokens) winnowFingerprints(tokens$raw, k, w))
+  runIndex <- index(function(tokens) {
+    unique(tokenRunHashes(tokens$normalized, runLimit + 1L))
+  })
+  swept <- lapply(codes, tokenizeCode)
+  data.frame(
+    file = as.character(names(codes)),
+    tokens = vapply(swept, function(tokens) length(tokens$raw), 0L,
+                    USE.NAMES = FALSE),
+    parsed = vapply(swept, function(tokens) tokens$parsed, NA,
+                    USE.NAMES = FALSE),
+    rawHits = vapply(swept, function(tokens) {
+      hitNames(winnowFingerprints(tokens$raw, k, w), rawIndex)
+    }, "", USE.NAMES = FALSE),
+    runHits = vapply(swept, function(tokens) {
+      hitNames(tokenRunHashes(tokens$normalized, runLimit + 1L), runIndex)
+    }, "", USE.NAMES = FALSE)
+  )
+}
+
+## The line of each token tokenizeCode() gives for code, or NA for each token
+## of code R cannot parse.
+tokenLines <- function(code) {
+  exprs <- parseOrNull(code, keepSource = TRUE)
+  if (is.null(exprs)) {
+    return(rep(NA_integer_, length(tokenizeRegex(code)$raw)))
+  }
+  table <- utils::getParseData(exprs)
+  if (is.null(table)) {
+    return(integer(0L))
+  }
+  data <- table[table$terminal & table$token != "COMMENT", ]
+  data$line1[order(data$line1, data$col1)]
+}
+
+## The stretches of tokens of new that runs of n tokens of original cover,
+## each a vector of token positions, as long as it can be.
+coveredSpans <- function(new, original, n) {
+  starts <- which(tokenRunHashes(new, n) %in% tokenRunHashes(original, n))
+  covered <- logical(length(new))
+  covered[unlist(lapply(starts, function(start) start:(start + n - 1L)))] <-
+    TRUE
+  runs <- rle(covered)
+  ends <- cumsum(runs$lengths)
+  begins <- ends - runs$lengths + 1L
+  lapply(which(runs$values), function(i) begins[[i]]:ends[[i]])
+}
+
+## Each stretch new code shares with original code: "raw" where runs of k
+## tokens as written match, "normalized" where runs of more than runLimit
+## tokens match with names and quoted text masked; its length in tokens, its
+## first and last line in new code (NA when R cannot parse it) and its tokens
+## as written.
+sharedStretches <- function(newCode, originalCode, k = 15L, runLimit = 40L) {
+  new <- tokenizeCode(newCode)
+  original <- tokenizeCode(originalCode)
+  lines <- tokenLines(newCode)
+  spans <- list(
+    raw = coveredSpans(new$raw, original$raw, k),
+    normalized = coveredSpans(
+      new$normalized, original$normalized, runLimit + 1L
+    )
+  )
+  kind <- rep(names(spans), lengths(spans))
+  spans <- unlist(spans, recursive = FALSE, use.names = FALSE)
+  data.frame(
+    kind = kind,
+    tokens = lengths(spans),
+    firstLine = vapply(spans, function(span) lines[[min(span)]], 0L),
+    lastLine = vapply(spans, function(span) lines[[max(span)]], 0L),
+    text = vapply(spans, function(span) {
+      paste(new$raw[span], collapse = " ")
+    }, "")
+  )
+}
+
+## Text on one line, cut to width characters with "..." when longer.
+shortLabel <- function(text, width = 60L) {
+  text <- gsub("[[:space:]]+", " ", text)
+  if (nchar(text) > width) {
+    return(paste0(substr(text, 1L, width - 3L), "..."))
+  }
+  text
+}
+
+## What holds a line of code: the top-level function it defines ("f()"), the
+## test_that() block ('test_that("description")') or the top-level expression
+## ("top level, lines 8-9"); NA for a line in no expression.
+enclosingDefinition <- function(code, line) {
+  exprs <- parse(text = asCodeText(code), keep.source = TRUE)
+  refs <- attr(exprs, "srcref")
+  for (i in seq_along(exprs)) {
+    first <- refs[[i]][[1L]]
+    last <- refs[[i]][[3L]]
+    if (first <= line && line <= last) {
+      expr <- exprs[[i]]
+      name <- assignedFunctionName(expr)
+      if (!is.na(name)) {
+        return(sprintf("%s()", name))
+      }
+      if (is.call(expr) && identical(expr[[1L]], as.name("test_that")) &&
+            is.character(expr[[2L]])) {
+        return(sprintf("test_that(\"%s\")", shortLabel(expr[[2L]])))
+      }
+      if (first == last) {
+        return(sprintf("top level, line %d", first))
+      }
+      return(sprintf("top level, lines %d-%d", first, last))
+    }
+  }
+  NA_character_
+}
+
+## The lines of R code in R Markdown or Quarto text: the code chunks
+## (```{r ...}) and the r code blocks (```r), eval=FALSE chunks included.
+rmdCode <- function(lines) {
+  opener <- "^[[:space:]]*```+[[:space:]]*(\\{[rR]([[:space:],}].*)?|[rR])$"
+  fence <- "^[[:space:]]*```"
+  closer <- "^[[:space:]]*```+[[:space:]]*$"
+  keep <- logical(length(lines))
+  block <- "none"
+  for (i in seq_along(lines)) {
+    if (block == "none") {
+      if (grepl(opener, lines[[i]])) {
+        block <- "r"
+      } else if (grepl(fence, lines[[i]])) {
+        block <- "other"
+      }
+    } else if (grepl(closer, lines[[i]])) {
+      block <- "none"
+    } else {
+      keep[[i]] <- block == "r"
+    }
+  }
+  lines[keep]
+}
+
+## The examples of a help page (.Rd file), \dontrun{} and \donttest{} code
+## included; none for a page with no examples.
+rdExampleCode <- function(path) {
+  out <- tempfile(fileext = ".R")
+  on.exit(unlink(out))
+  tools::Rd2ex(path, out, commentDontrun = FALSE, commentDonttest = FALSE)
+  if (!file.exists(out)) {
+    return(character(0L))
+  }
+  readLines(out, warn = FALSE)
+}
