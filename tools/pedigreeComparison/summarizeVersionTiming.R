@@ -4,17 +4,15 @@
 ## start, MiB), the ratios and the output verdict. Run from the project root:
 ##   Rscript tools/pedigreeComparison/summarizeVersionTiming.R [--out=<dir>]
 # nolint start: undesirable_function_linter.
+source(file.path("tools", "pedigreeComparison", "timingHarness.R"))
 source(file.path("tools", "pedigreeComparison", "versionTiming.R"))
 # nolint end
-## The helpers come from the file sourced above, which lintr cannot see.
+## The helpers come from the files sourced above, which lintr cannot see.
 # nolint start: object_usage_linter.
-args <- commandArgs(trailingOnly = TRUE)
-hit <- grep("^--out=", args, value = TRUE)
-outDir <- if (length(hit) > 0L) {
-  sub("^--out=", "", hit[1L])
-} else {
+outDir <- scriptOption(
+  commandArgs(trailingOnly = TRUE), "out",
   file.path("tools", "pedigreeComparison", "results", "version")
-}
+)
 cells <- utils::read.csv(file.path(outDir, "versionCells.csv"),
   stringsAsFactors = FALSE
 )

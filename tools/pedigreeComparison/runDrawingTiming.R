@@ -31,15 +31,12 @@ source(file.path("tools", "pedigreeComparison", "drawingTimingCases.R"))
 # nolint start: object_usage_linter.
 here <- file.path("tools", "pedigreeComparison")
 args <- commandArgs(trailingOnly = TRUE)
-option <- function(name, default) {
-  hit <- grep(paste0("^--", name, "="), args, value = TRUE)
-  if (length(hit) == 0L) default else sub("^[^=]*=", "", hit[1L])
-}
-sizes <- as.integer(strsplit(option("sizes", "300,1000,2000,3000"), ",",
+sizes <- as.integer(strsplit(
+  scriptOption(args, "sizes", "300,1000,2000,3000"), ",",
   fixed = TRUE
 )[[1L]])
-outDir <- option("out", file.path(here, "results"))
-imgDir <- option("pictures", file.path(
+outDir <- scriptOption(args, "out", file.path(here, "results"))
+imgDir <- scriptOption(args, "pictures", file.path(
   "docs", "research", "pedigree-package-comparison-2026-11", "timing"
 ))
 wanted <- grep("^--", args, value = TRUE, invert = TRUE)

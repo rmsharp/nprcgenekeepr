@@ -24,15 +24,11 @@ source(file.path("tools", "pedigreeComparison", "timingCases.R"))
 # nolint start: object_usage_linter.
 here <- file.path("tools", "pedigreeComparison")
 args <- commandArgs(trailingOnly = TRUE)
-option <- function(name, default) {
-  hit <- grep(paste0("^--", name, "="), args, value = TRUE)
-  if (length(hit) == 0L) default else sub("^[^=]*=", "", hit[1L])
-}
 sizes <- as.integer(strsplit(
-  option("sizes", "300,1000,3000,10000,30000,100000"), ",",
+  scriptOption(args, "sizes", "300,1000,3000,10000,30000,100000"), ",",
   fixed = TRUE
 )[[1L]])
-outDir <- option("out", file.path(here, "results"))
+outDir <- scriptOption(args, "out", file.path(here, "results"))
 wanted <- grep("^--", args, value = TRUE, invert = TRUE)
 timeLimit <- 120.0
 memLimit <- 32.0e9

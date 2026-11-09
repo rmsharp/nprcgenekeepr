@@ -32,10 +32,6 @@ source(file.path("tools", "pedigreeComparison", "versionTiming.R"))
 # nolint start: object_usage_linter.
 here <- file.path("tools", "pedigreeComparison")
 args <- commandArgs(trailingOnly = TRUE)
-option <- function(name, default) {
-  hit <- grep(paste0("^--", name, "="), args, value = TRUE)
-  if (length(hit) == 0L) default else sub("^[^=]*=", "", hit[1L])
-}
 libs <- c(`3.0.0` = Sys.getenv("OLD_LIB"), new = Sys.getenv("NEW_LIB"))
 valuesDir <- Sys.getenv("VALUES_DIR")
 if (!all(nzchar(libs)) || !all(dir.exists(libs))) {
@@ -43,7 +39,7 @@ if (!all(nzchar(libs)) || !all(dir.exists(libs))) {
 }
 if (!nzchar(valuesDir)) stop("Set VALUES_DIR to a scratch folder")
 dir.create(valuesDir, showWarnings = FALSE, recursive = TRUE)
-outDir <- option("out", file.path(here, "results", "version"))
+outDir <- scriptOption(args, "out", file.path(here, "results", "version"))
 dir.create(outDir, showWarnings = FALSE, recursive = TRUE)
 wanted <- grep("^--", args, value = TRUE, invert = TRUE)
 timeLimit <- 120.0

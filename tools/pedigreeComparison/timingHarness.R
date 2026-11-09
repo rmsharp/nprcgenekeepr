@@ -6,6 +6,15 @@
 ## large matrix at once) and by a watchdog on the process's resident memory.
 ## The tests are in tests/test_timingHarness.R.
 
+## ---- the scripts' arguments -------------------------------------------------
+
+## The value of a script's "--<name>=<value>" argument in `args`, or
+## `default` when there is none (the first one when repeated).
+scriptOption <- function(args, name, default) {
+  hit <- grep(paste0("^--", name, "="), args, value = TRUE)
+  if (length(hit) == 0L) default else sub("^[^=]*=", "", hit[1L])
+}
+
 ## ---- the timing child's library path --------------------------------------
 
 ## nprcgenekeepr installed from HEAD (npgLib) first, renv's library next, then
