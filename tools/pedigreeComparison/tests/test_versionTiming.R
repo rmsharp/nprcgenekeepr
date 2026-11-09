@@ -41,7 +41,8 @@ test_that("every case is nprcgenekeepr's, with two functions and inputs", {
     expect_true(nzchar(k$computation), info = k$id)
     expect_true(is.function(k$prepare), info = k$id)
     expect_true(is.function(k$call), info = k$id)
-    expect_true(is.character(k$inputs) && length(k$inputs) > 0L, info = k$id)
+    expect_true(is.character(k$inputs), info = k$id)
+    expect_gt(length(k$inputs), 0L)
   }
 })
 
@@ -78,7 +79,7 @@ test_that("each case's code names only nprcgenekeepr", {
   }
   for (k in versionCases()) {
     used <- union(named(k$prepare), named(k$call))
-    expect_true(all(used %in% "nprcgenekeepr"),
+    expect_true(all(used == "nprcgenekeepr"),
       info = paste(k$id, "names", toString(used))
     )
   }
@@ -118,13 +119,13 @@ test_that("a run plan needs at least one version and one measured run", {
   expect_error(versionRunPlan("new", 0L), "at least one measured run")
 })
 
-## ---- the kept results ---------------------------------------------------------
+## ---- the kept results -------------------------------------------------------
 
 test_that("a digest is the same for equal values and differs for any change", {
   a <- matrix(c(0.5, 0.25, 0.25, 0.5), 2L)
   expect_identical(valueDigest(a), valueDigest(a + 0.0))
   b <- a
-  b[2L, 1L] <- 0.25 + 2^-40
+  b[2L, 1L] <- 0.25 + 2.0^-40.0
   expect_false(identical(valueDigest(a), valueDigest(b)))
   expect_match(valueDigest(a), "^[0-9a-f]{16}$")
 })
@@ -148,10 +149,10 @@ test_that("a value over the size limit keeps only its digest", {
   expect_false(file.exists(paste0(stem, ".rds")))
 })
 
-## ---- comparing two results ------------------------------------------------------
+## ---- comparing two results --------------------------------------------------
 
 test_that("identical values are identical with no difference", {
-  a <- matrix(c(0.5, 0.25, 0.25, 0.5), 2L, dimnames = list(1:2, 1:2))
+  a <- matrix(c(0.5, 0.25, 0.25, 0.5), 2L, dimnames = list(1L:2L, 1L:2L))
   d <- outputDifference(a, a)
   expect_true(d$identical)
   expect_identical(d$maxAbsDiff, 0.0)
@@ -161,16 +162,16 @@ test_that("identical values are identical with no difference", {
 test_that("a numeric difference gives the largest absolute difference", {
   a <- matrix(c(0.5, 0.25, 0.25, 0.5), 2L)
   b <- a
-  b[1L, 2L] <- 0.25 + 2^-30
-  b[2L, 2L] <- 0.5 - 2^-35
+  b[1L, 2L] <- 0.25 + 2.0^-30.0
+  b[2L, 2L] <- 0.5 - 2.0^-35.0
   d <- outputDifference(a, b)
   expect_false(d$identical)
-  expect_identical(d$maxAbsDiff, 2^-30)
+  expect_identical(d$maxAbsDiff, 2.0^-30.0)
   expect_identical(d$differs, character())
 })
 
 test_that("data frame columns are compared by name, numbers by value", {
-  a <- data.frame(id = c("A", "B"), x = c(1.0, 2.5), gen = 0:1)
+  a <- data.frame(id = c("A", "B"), x = c(1.0, 2.5), gen = 0L:1L)
   b <- a
   b$x[2L] <- 2.5 + 1e-6
   d <- outputDifference(a, b)
@@ -226,13 +227,13 @@ test_that("the same numbers in another type are not identical, 0 apart", {
 test_that("sparse matrices are compared by value", {
   a <- Matrix::Matrix(c(0.5, 0.0, 0.0, 0.5), 2L, 2L, sparse = TRUE)
   b <- a
-  b[2L, 2L] <- 0.5 + 2^-30
+  b[2L, 2L] <- 0.5 + 2.0^-30.0
   d <- outputDifference(a, b)
   expect_false(d$identical)
-  expect_identical(d$maxAbsDiff, 2^-30)
+  expect_identical(d$maxAbsDiff, 2.0^-30.0)
 })
 
-## ---- the verdict for one case and input ------------------------------------------
+## ---- the verdict for one case and input -------------------------------------
 
 test_that("equal digests are 'identical' without loading the values", {
   expect_identical(outputVerdict("abc", "abc", NULL), "identical")
@@ -246,10 +247,10 @@ test_that("different digests of values not kept say so", {
 })
 
 test_that("a numeric-only difference gives the largest difference", {
-  d <- list(identical = FALSE, maxAbsDiff = 2^-30, differs = character())
+  d <- list(identical = FALSE, maxAbsDiff = 2.0^-30.0, differs = character())
   expect_identical(
     outputVerdict("abc", "abd", d),
-    sprintf("largest difference %.3g", 2^-30)
+    sprintf("largest difference %.3g", 2.0^-30.0)
   )
 })
 
@@ -279,7 +280,7 @@ test_that("a version with no result gives no verdict", {
   expect_identical(outputVerdict(NA_character_, "abc", NULL), "no result")
 })
 
-## ---- the side-by-side table ------------------------------------------------------
+## ---- the side-by-side table -------------------------------------------------
 
 cellRow <- function(case, input, version, status = "ok", seconds = NA_real_,
                     heap = NA_real_, pre = NA_real_, maxRss = NA_real_) {
@@ -314,7 +315,9 @@ test_that("one row per case and input: both versions' figures and ratios", {
 test_that("a failed version keeps its status and gives no ratio", {
   cells <- rbind(
     cellRow("npg_shrink", "synthetic_3000", "3.0.0", "time"),
-    cellRow("npg_shrink", "synthetic_3000", "new", "ok", 30.0, 9.0, 255.0, 600.0)
+    cellRow(
+      "npg_shrink", "synthetic_3000", "new", "ok", 30.0, 9.0, 255.0, 600.0
+    )
   )
   t <- versionComparisonTable(cells, NULL)
   expect_identical(t$oldStatus, "time")
@@ -346,7 +349,7 @@ test_that("rows keep the case order, then the order inputs first appear", {
   expect_identical(t$input, c("synthetic_1000", "synthetic_300", "exampleTrim"))
 })
 
-## ---- with an installed nprcgenekeepr (NPG_LIB) ----------------------------------
+## ---- with an installed nprcgenekeepr (NPG_LIB) ------------------------------
 
 npgLibReady <- function() {
   lib <- Sys.getenv("NPG_LIB")

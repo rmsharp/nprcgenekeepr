@@ -95,16 +95,21 @@ test_that("a report without the free share is an error naming it", {
 
 ## A reader that gives the next value of `values` at each call, then the last.
 sequenceOf <- function(values) {
-  i <- 0L
+  state <- new.env()
+  state$i <- 0L
   function() {
-    i <<- min(i + 1L, length(values))
-    values[[i]]
+    state$i <- min(state$i + 1L, length(values))
+    values[[state$i]]
   }
 }
 ## A pause that only counts how often it was called.
 countingPause <- function() {
-  n <- 0L
-  list(pause = function() n <<- n + 1L, count = function() n)
+  state <- new.env()
+  state$n <- 0L
+  list(
+    pause = function() state$n <- state$n + 1L,
+    count = function() state$n
+  )
 }
 noPause <- function() stop("no pause expected")
 

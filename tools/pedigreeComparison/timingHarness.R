@@ -85,16 +85,41 @@ currentIdle <- function() {
   as.numeric(sub("^.* ([0-9.]+)% idle.*$", "\\1", line))
 }
 
-## Wait until at least idleFloor % of the CPU is idle (Mark's ruling, S1123),
-## at most maxWait seconds; the idle share and load it started at.
-waitForQuiet <- function(idleFloor = 50.0, maxWait = 600.0) {
+## The free share of memory (%) from macOS's `memory_pressure -Q` report.
+parseMemoryFree <- function(lines) {
+  line <- grep("memory free percentage", lines, fixed = TRUE, value = TRUE)
+  if (length(line) == 0L) {
+    stop("no 'memory free percentage' line in memory_pressure's report",
+      call. = FALSE
+    )
+  }
+  as.numeric(sub("^.*: *([0-9.]+)%.*$", "\\1", line[1L]))
+}
+
+currentMemoryFree <- function() {
+  parseMemoryFree(system("memory_pressure -Q", intern = TRUE))
+}
+
+## Wait until at least idleFloor % of the CPU is idle (Mark's ruling, S1123)
+## and, when memFloor is above 0, at least memFloor % of memory is free
+## (S1141), at most maxWait seconds. Returns whether the machine was quiet and
+## the idle share, free memory (NA when not read) and load it started at. The
+## readers and the pause are arguments so that the tests can stand them in.
+waitForQuiet <- function(idleFloor = 50.0, maxWait = 600.0, memFloor = 0.0,
+                         idleOf = currentIdle, memOf = currentMemoryFree,
+                         loadOf = currentLoad,
+                         pause = function() Sys.sleep(15.0)) {
   t0 <- proc.time()[["elapsed"]]
   repeat {
-    idle <- currentIdle()
-    if (idle >= idleFloor || proc.time()[["elapsed"]] - t0 > maxWait) {
-      return(list(idle = idle, load = currentLoad()))
+    idle <- idleOf()
+    memFree <- if (memFloor > 0.0) memOf() else NA_real_
+    quiet <- idle >= idleFloor && (memFloor <= 0.0 || memFree >= memFloor)
+    if (quiet || proc.time()[["elapsed"]] - t0 > maxWait) {
+      return(list(
+        quiet = quiet, idle = idle, memFree = memFree, load = loadOf()
+      ))
     }
-    Sys.sleep(15.0)
+    pause()
   }
 }
 
