@@ -25,8 +25,6 @@ originalsDir <- file.path("cleanroom", "originals")
 resultsDir <- file.path("tools", "cleanroom", "results")
 dir.create(resultsDir, showWarnings = FALSE)
 
-readCode <- function(path) readLines(path, warn = FALSE)
-
 ## The GPL originals; nprcgenekeepr's own derived files are left out, since
 ## they are the positive controls.
 originalFiles <- list.files(
@@ -38,9 +36,10 @@ originalFiles <- originalFiles[
 ]
 originalCode <- lapply(file.path(originalsDir, originalFiles), readCode)
 
-## similarity.R, sourced above, defines extractFunctionCode() and
+## similarity.R, sourced above, defines readCode(), extractFunctionCode() and
 ## tokenizeCode().
 functionsCode <- function(file, functions) {
+  # nolint next: object_usage_linter.
   code <- readCode(file)
   # nolint next: object_usage_linter.
   unlist(lapply(functions, function(name) extractFunctionCode(code, name)))

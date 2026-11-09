@@ -944,8 +944,9 @@ tools/cleanroom/fetchOriginals.R	R	1044	TRUE
 tools/cleanroom/helper-cleanroom.R	R	224	TRUE		
 tools/cleanroom/importBatch.R	R	848	TRUE		
 tools/cleanroom/makeAcceptanceData.R	R	11406	TRUE		
-tools/cleanroom/runCalibration.R	R	1028	TRUE		
-tools/cleanroom/similarity.R	R	2851	TRUE		
+tools/cleanroom/runCalibration.R	R	1014	TRUE		
+tools/cleanroom/runSweep.R	R	918	TRUE		
+tools/cleanroom/similarity.R	R	2809	TRUE		
 tools/cleanroom/test_acceptanceData.R	R	2166	TRUE		
 tools/cleanroom/test_bundle.R	R	3222	TRUE		
 tools/cleanroom/test_container.R	R	2184	TRUE		

@@ -21,8 +21,6 @@ originalsDir <- file.path("cleanroom", "originals")
 resultsDir <- file.path("tools", "cleanroom", "results")
 dir.create(resultsDir, showWarnings = FALSE)
 
-readCode <- function(path) readLines(path, warn = FALSE)
-
 ## This package's old derived parts: a whole file (character(0L)) or the named
 ## functions of a file whose other functions are this package's own
 ## (docs/planning/cleanroom-rewrite-plan.md section 3.1).

@@ -26,6 +26,9 @@ reservedWords <- c(
 
 asCodeText <- function(code) paste(code, collapse = "\n")
 
+## The lines of a file.
+readCode <- function(path) readLines(path, warn = FALSE)
+
 ## The parsed expressions of code, or NULL when R cannot parse it.
 parseOrNull <- function(code, keepSource) {
   tryCatch(
@@ -54,6 +57,12 @@ tokenStreams <- function(raw, isName, isString, parsed) {
   )
 }
 
+## The parser's tokens that are not comments, in the order they appear.
+parserTokens <- function(table) {
+  data <- table[table$terminal & table$token != "COMMENT", ]
+  data[order(data$line1, data$col1), ]
+}
+
 ## Tokens of R code (a vector of lines or one string), from R's parser.
 tokenizeCode <- function(code) {
   exprs <- parseOrNull(code, keepSource = TRUE)
@@ -64,8 +73,7 @@ tokenizeCode <- function(code) {
   if (is.null(table)) {
     return(tokenStreams(character(0L), logical(0L), logical(0L), TRUE))
   }
-  data <- table[table$terminal & table$token != "COMMENT", ]
-  data <- data[order(data$line1, data$col1), ]
+  data <- parserTokens(table)
   isString <- data$token == "STR_CONST"
   ## The parser shortens long quoted text in its table; take it from source
   ## (getParseText() needs the whole table, which carries the source file).
@@ -113,16 +121,11 @@ tokenizeRegex <- function(code) {
 ## rightmost on a tie). Any run of w + k - 1 tokens two streams share gives
 ## both the same fingerprint.
 winnowFingerprints <- function(tokens, k = 15L, w = 10L) {
-  n <- length(tokens) - k + 1L
+  hashes <- tokenRunHashes(tokens, k)
+  n <- length(hashes)
   if (n < 1L) {
     return(character(0L))
   }
-  starts <- seq_len(n)
-  kgrams <- do.call(paste, c(
-    lapply(seq_len(k) - 1L, function(offset) tokens[starts + offset]),
-    sep = "\x1f"
-  ))
-  hashes <- cli::hash_md5(kgrams)
   ranks <- match(hashes, sort(unique(hashes), method = "radix"))
   if (n <= w) {
     picked <- max(which(ranks == min(ranks)))
@@ -351,8 +354,7 @@ tokenLines <- function(code) {
   if (is.null(table)) {
     return(integer(0L))
   }
-  data <- table[table$terminal & table$token != "COMMENT", ]
-  data$line1[order(data$line1, data$col1)]
+  parserTokens(table)$line1
 }
 
 ## The stretches of tokens of new that runs of n tokens of original cover,
