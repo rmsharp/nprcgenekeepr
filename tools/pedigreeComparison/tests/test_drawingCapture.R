@@ -16,7 +16,6 @@ sourceComparisonScript("drawingTrace.R")
 sourceComparisonScript("drawingCapture.R")
 sourceComparisonScript("timingHarness.R")
 
-projectRoot <- normalizePath(file.path("..", "..", ".."))
 cmpReady <- function() {
   lib <- Sys.getenv("CMP_LIB")
   nzchar(lib) && dir.exists(lib)

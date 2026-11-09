@@ -70,15 +70,8 @@ test_that("the four ladder cases are the S1123 timing cases unchanged", {
 })
 
 test_that("each case's code names only nprcgenekeepr", {
-  named <- function(f) {
-    code <- deparse1(f, collapse = "\n")
-    m <- regmatches(code, gregexpr("[A-Za-z][A-Za-z0-9.]*(?=::)", code,
-      perl = TRUE
-    ))[[1L]]
-    unique(m)
-  }
   for (k in versionCases()) {
-    used <- union(named(k$prepare), named(k$call))
+    used <- union(packagesNamed(k$prepare), packagesNamed(k$call))
     expect_true(all(used == "nprcgenekeepr"),
       info = paste(k$id, "names", toString(used))
     )
@@ -351,11 +344,6 @@ test_that("rows keep the case order, then the order inputs first appear", {
 
 ## ---- with an installed nprcgenekeepr (NPG_LIB) ------------------------------
 
-npgLibReady <- function() {
-  lib <- Sys.getenv("NPG_LIB")
-  nzchar(lib) && dir.exists(lib)
-}
-projectRoot <- normalizePath(file.path("..", "..", ".."))
 
 test_that("the example input is the app's trim of examplePedigree", {
   skip_if_not(npgLibReady(), "NPG_LIB not set")

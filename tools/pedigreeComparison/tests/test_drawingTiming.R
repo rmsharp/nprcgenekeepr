@@ -25,7 +25,6 @@ sourceComparisonScript("drawingTiming.R")
 ## The helpers come from the files sourced above, which lintr cannot see.
 # nolint start: object_usage_linter.
 
-projectRoot <- normalizePath(file.path("..", "..", ".."))
 readPed <- function(name) {
   readComparisonPedigree(file.path("..", "data", paste0(name, ".csv")))
 }
@@ -171,15 +170,8 @@ test_that("there are eight cases, each with its fields", {
 })
 
 test_that("every package a case's code names is loaded before the clock", {
-  named <- function(f) {
-    code <- deparse1(f, collapse = "\n")
-    m <- regmatches(code, gregexpr("[A-Za-z][A-Za-z0-9.]*(?=::)", code,
-      perl = TRUE
-    ))[[1L]]
-    unique(m)
-  }
   for (k in drawingCases()) {
-    used <- union(named(k$prepare), named(k$call))
+    used <- union(packagesNamed(k$prepare), packagesNamed(k$call))
     allowed <- c(k$package, k$loads, "grDevices", "graphics")
     expect_true(all(used %in% allowed),
       info = paste(k$id, "names", toString(setdiff(used, allowed)))

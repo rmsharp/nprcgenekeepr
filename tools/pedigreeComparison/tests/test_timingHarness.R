@@ -341,22 +341,13 @@ test_that("each case has a unique id, computation, package and two functions", {
 })
 
 test_that("each case's code names only its own package", {
-  named <- function(f) {
-    code <- deparse1(f, collapse = "\n")
-    m <- regmatches(code, gregexpr("[A-Za-z][A-Za-z0-9.]*(?=::)", code,
-      perl = TRUE
-    ))[[1L]]
-    unique(m)
-  }
   for (k in timingCases()) {
-    used <- union(named(k$prepare), named(k$call))
+    used <- union(packagesNamed(k$prepare), packagesNamed(k$call))
     expect_true(all(used %in% k$package),
       info = paste(k$id, "names", toString(used))
     )
   }
 })
-
-projectRoot <- normalizePath(file.path("..", "..", ".."))
 
 ## samplePed, not lacy1989Ped: Pedixplorer's shrink() refuses ("Invalid values
 ## for 'sex'") when an animal marked available has unknown sex, and in
@@ -372,11 +363,13 @@ test_that("every case runs on samplePed and returns a value", {
   }
 })
 
+## runLimited() and projectRoot come from files lintr cannot see.
 timeOne <- function(case, ped) {
-  # nolint next: object_usage_linter.
+  # nolint start: object_usage_linter.
   runLimited(normalizePath(file.path("..", "timeOne.R")), c(case, ped),
     timeLimit = 60.0, memLimit = 8e9, wd = projectRoot
   )
+  # nolint end
 }
 
 test_that("timeOne.R runs an nprcgenekeepr case and reports its figures", {
