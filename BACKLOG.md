@@ -5,21 +5,6 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 ## Up Next
 
-- [ ] **Clean-room rewrite of nprcgenekeepr's GPL (>= 2)-derived code, keep MIT** (Mark's ruling L1, S1129; READY --
-      plan Phase 15, the closing session: a whole-package similarity sweep, Mark's attribution ruling and the NEWS
-      lines, Effort M; one session left, an estimate) -- scoping DONE S1129
-      (`docs/planning/nprcgenekeepr-license-scoping.md`); plan DONE S1130: `docs/planning/cleanroom-rewrite-plan.md`,
-      Mark's rulings C1-C21 in its section 2. Batches A, B and C DONE (Phases 1-14, S1131-S1139 and Mark's three
-      container sessions; batch C held specs C and D, C14): `dataframe2string()`, `.extractKinship2Structure()`,
-      `kinship()`, `mzTwinGroups()`, `shrinkPedigree()` and `.solveJointQP()` are the clean-room code, guard
-      `tests/testthat/test_cleanroomProvenance.R` (the stretches Mark cleared under C4: `cleanroom/ledger/*-cleared.tsv`).
-      Changes users see, help pages done, NEWS lines waiting for Phase 15: `kinship()`'s clear errors for malformed
-      input (C11) and `fatherId`/`motherId` (C13); `shrinkPedigree()`'s clear errors for bad input (C15) and ties in
-      byte order (C16). **Next:** Phase 15 (the plan's Phase 14 "For Phase 15" note). The check caught only 3 of the
-      7 derived parts before the rewrite, so a pass means "not copied as text", not "independent". The first release
-      after Phase 14 is the first with none of the derived code (timing is Mark's). That Claude's training saw the
-      originals cannot be ruled out. Claude gives no legal opinion.
-
 - [ ] **roxygen2 8.1.1 in the renv library re-lays out generated files** (found S1134; DECISION NEEDED -- adopt 8.1.1
       in a commit of its own, or keep 8.0.0's output; Effort S) -- `DESCRIPTION` records `Config/roxygen2/version: 8.0.0`,
       but the renv library holds 8.1.1, linked 2026-10-31 17:10, likely during S1111's renv work (roxygen2 is in no lock
@@ -104,7 +89,8 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       S1129-S1130: nprcgenekeepr's own derived code gets a clean-room rewrite (L1, top item); Mark's C2 (S1130): pedkindraw
       copies that rewrite instead of writing its own, so its Phases 7, 8 and 10 wait on that plan's batches B, A+D and C
       (`docs/planning/cleanroom-rewrite-plan.md` section 4.8); Phases 5-6 can go ahead, batch B landed S1136, and
-      batch C (C and D) S1139.
+      batch C (C and D) S1139. The rewrite finished S1140 (its Phase 15), so no pedkindraw phase waits on it now: Phases
+      7, 8 and 10 can copy the clean-room code, and the Phase 5 License line no longer waits on the rewrite (R11).
 
 - [ ] **`BACKLOG.md`'s own ledger-size housekeeping -- editorial compression, not a
       `methodology_trim.py` config** (found S518, 2026-08-11, READY, Effort L; RECURRING --
@@ -142,6 +128,13 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       (`docs/audits/ISSUE_129_KINSHIP2_FEATURE_COMPARISON_2026-07-30.md`, Finding #7) advised no
       action; the issue says a real need warrants a design session (for example a colony summary
       view), not a higher cap.
+
+- [ ] **`tools/cleanroom/runCalibration.R` stops since S1136** (found S1140; DECISION NEEDED -- repoint or retire,
+      Effort S) -- it reads its positive controls, the derived functions, from today's `R/kinship.R`, where
+      `kinshipGeneral()` has been gone since batch B's swap (`234f20fd3`), so it stops at "'kinshipGeneral' is not
+      defined". Its committed results (`tools/cleanroom/results/calibration.tsv`, `fingerprints.txt`) are the S1131
+      record behind Mark's C4. Repoint it at the cache's copies (`cleanroom/originals/nprcgenekeepr-6652419a7/`, as
+      `runSweep.R` reads them), or mark it retired with the plan complete.
 
 ## Outreach
 - [ ] **NPRC outreach & announcement plan** (DECISION NEEDED -- CRAN listed 3.0.0 on 2026-11-01;

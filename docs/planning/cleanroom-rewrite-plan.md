@@ -21,7 +21,8 @@ C14-C17); Phase 12 DONE S1138 (the specification of batch D, written into batch 
 by Mark with spec C, his rulings C18-C21; batch C exported; his image rebuilt for C17); Phases 10 and 13 DONE
 2026-11-07 (Mark's container session on batch C, C14); Phases 11 and 14 DONE S1139 (batch C integrated:
 `shrinkPedigree()` and `.solveJointQP()` are the clean-room code, with nine stretches Mark cleared under C4); Phase
-15 not started. Mark's rulings C1-C3 (section 2) were made in S1130.
+15 DONE S1140 (the whole-package sweep: no tracked file matches a third-party original; Mark's rulings C22-C25):
+the plan is complete. Mark's rulings C1-C3 (section 2) were made in S1130.
 
 ---
 
@@ -708,6 +709,24 @@ surfaces. Below are only what differs per batch.
 - **Verify:** the build-equivalent; the sweep's table; `git grep -n "verbatim\|ported from kinship2\|written by Terry
   Therneau" -- R` returns only lines Mark ruled to keep.
 - **Stop.**
+- **Done S1140:** claim `0053f8b7d`; rulings C22-C25 `771b34086`; RED `c72cdbb7a`; GREEN `aa76bca28`; REFACTOR
+  `15f7a4501`; `REUSE.toml` and NEWS `076ce2c47`. The sweep (`tools/cleanroom/runSweep.R`, C25; its tables
+  `tools/cleanroom/results/sweep.tsv` and `sweep-stretches.tsv`): 1,235 swept (995 `.R` files, the R code of 25 R
+  Markdown or Quarto files, the examples of 215 help pages), 828,981 tokens, none unparsed, against 85 originals (the
+  77 third-party files whole; this package's seven old derived files as their derived functions only). **No file
+  matches kinship2, kinship 1.1.3, Therneau's 2003 code or base R under C4.** 18 files share text with this
+  package's own old derived functions, in 75 stretches, each read, none needing a change: the delivered clean-room
+  code in `R/` and `cleanroom/delivered/` (only the stretches Mark cleared under C4; the provenance test passes); the
+  package's own column check (`missingCols <- setdiff(required, names(x))`) in three input checks, the layout code
+  and its `data-raw/` spike copy; two lines over the package's own mating-unit table; and, in six test files,
+  one-line `!is.na(ped$sire)` checks and helpers that re-check the gaps around union dots, which kinship2 does not
+  draw. Departures: the sweep went beyond the five folders above (the other tracked `.R` files, R Markdown code,
+  help-page examples), since `REUSE.toml` speaks for the whole repository; it was measured first from scratch
+  scripts (the same 18 files), then kept under C25 with tests first; the verify grep below returns 17 lines, all
+  "verbatim" about warning text shown word for word or values copied from `reportGV()`, none a code credit, and the
+  85 lines naming kinship2 in `R/` describe behaviour the package matches or cite the method; `DESCRIPTION` and
+  `CITATION.cff` unchanged (C22); `runCalibration.R` has stopped since S1136 (`kinshipGeneral()` left `R/kinship.R`
+  at `234f20fd3`), found and left for `BACKLOG.md`, its committed results the S1131 record.
 
 **Session count (estimate, not measured):** 15, or 16 if Phase 7 needs two sessions; 12-13 if C and D are merged.
 That is above the scoping doc's 7-10 estimate, which counted neither the tooling (Phases 1-2) nor a separate

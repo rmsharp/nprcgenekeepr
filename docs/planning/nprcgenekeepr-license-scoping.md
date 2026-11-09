@@ -9,6 +9,8 @@ tarballs `kinship2_1.9.6.2.tar.gz` and `Archive/kinship/kinship_1.1.3.tar.gz`.
 **Claude gives no legal opinion.** This document lists what the code and the records show, what CRAN's policy says
 and what each remedy would change and cost. Whether any of it is a license problem, and which remedy, is Mark's call.
 **Status:** scoping DONE; Mark's ruling L1 (section 9): a clean-room rewrite of the derived code, the license stays MIT.
+The rewrite is DONE (S1140, plan Phase 15): no tracked file matches the GPL originals; open item 4 (attribution)
+was ruled at Phase 15 (C22, C23).
 The plan is `docs/planning/cleanroom-rewrite-plan.md` (S1130), with Mark's rulings C1-C3; open items 2 and 3 below are
 settled there (C3, C2).
 
