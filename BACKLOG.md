@@ -47,11 +47,12 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       `runDrawingTiming.R`); Phase 3 DONE S1126: Mark's R7, data frames plus converters from
       kinship2 and Pedixplorer objects (doc section 11); Phase 4 DONE S1128: name **pedkindraw**, the
       contract `docs/planning/pedkindraw-api-contract.md`, R10-R13, https://github.com/rmsharp/pedkindraw
-      created empty; next: Phase 5, the skeleton, the first session run from a clone of that repository
-      (License line ruled S1149, plan R14: MIT, as nprcgenekeepr); Effort L overall, about 17 phases)
+      created empty; next: Phase 5, the skeleton, two sessions Mark starts in the clone at
+      `/Users/rmsharp/Development/pedkindraw` (S1150, plan R15: 5a set-up, 5b the R skeleton and one push;
+      License line R14: MIT, as nprcgenekeepr); Effort L overall, about 17 phases)
       -- purpose (Mark, S742): a standalone near-equivalent of kinship2 carrying this package's
       drawing, annotation and interactivity; nprcgenekeepr may use it later, not the primary goal.
-      Rulings R1-R14 (S742, S1121, S1126, S1128, S1149) are in the plan's section 2: copy the code, except
+      Rulings R1-R15 (S742, S1121, S1126, S1128, S1149, S1150) are in the plan's section 2: copy the code, except
       the kinship2-derived parts, which are rewritten (R11); nprcgenekeepr unchanged until Mark decides
       otherwise; `qcStudbook()` and `groupAddAssign()` stay here; input: data frames plus converters
       (R7); no file readers (R13). Phases 1-4 ran in this repository, Phase 5 on run in the new one. Pedixplorer (Bioconductor, kinship2's authors listed) was unknown before S1121.

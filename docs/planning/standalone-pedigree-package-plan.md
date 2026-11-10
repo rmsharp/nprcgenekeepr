@@ -6,7 +6,7 @@ changed. **Status:** plan approved in scope by Mark's rulings below; Phase 1 DON
 `docs/research/pedigree-package-comparison-2026-11.md`); Phase 2 DONE (S1124-S1125, the same doc's sections 8-10);
 Phase 3 DONE (S1126, the same doc's section 11: R7 ruled); Phase 4 DONE (S1128: `docs/planning/pedkindraw-api-contract.md`,
 rulings R10-R13, repository `rmsharp/pedkindraw`); License line ruled S1149 (R14: MIT, as nprcgenekeepr); Phase 5
-(skeleton) is the next pickup, from a clone of that repository.
+(skeleton) is the next pickup, two sessions in the clone at `/Users/rmsharp/Development/pedkindraw` (R15, S1150).
 **Measured at:** `03591fa1d` (the S1121 claim; `R/` and `tests/` identical to `8c2926388`).
 
 ---
@@ -81,6 +81,7 @@ Since then:
 | R13 | The file readers stay out (32 outside packages instead of 47) | S1128 | Mark |
 | C2 | R11's rewrite is done once, in nprcgenekeepr, by the clean-room process of `docs/planning/cleanroom-rewrite-plan.md`; pedkindraw copies the results like any other nprcgenekeepr code: Phase 7 after that plan's Phase 8, Phase 8 after its Phases 5 and 14, Phase 10 after its Phase 11 (its section 4.8) | S1130 | Mark |
 | R14 | License: **MIT**, as nprcgenekeepr: `License: MIT + file LICENSE`, the `LICENSE` file naming R. Mark Sharp as copyright holder. Basis: all of pedkindraw's code is copied from nprcgenekeepr (C2), whose S1140 sweep found no file matching kinship2, kinship or Therneau's 2003 code, so R11's condition (the rewrite exists) is met. Consequence: Phase 12 writes `familyCheck()` and `ibdMatrix()` from kinship2's documentation, never its source (as R11 says). The `YEAR` line was not asked (nprcgenekeepr's reads 2017-2026). Picked over GPL (>= 2) and over holding for an outside check; Claude's recommendation | S1149 | Mark |
+| R15 | Phase 5 runs in a local clone, `/Users/rmsharp/Development/pedkindraw` (Claude cloned the empty repository S1150), as **two sessions** Mark starts there: 5a the methodology files and `CLAUDE.md`, then 5b the R skeleton, test-first. 5b may **push once** to `rmsharp/pedkindraw` after a clean local `R CMD check --as-cran`, then reads the GitHub checks. Reason for the split: Claude Code reads `CLAUDE.md` only when a session starts (methodology `BOOTSTRAP.md`, First Session Checklist) | S1150 | Mark |
 
 The license, open under R11 until the rewrite existed, is ruled: R14 (S1149); `docs/planning/pedkindraw-api-contract.md`
 section 10 item 1 records it.
@@ -285,7 +286,7 @@ approves; creating it is outward-facing).
 **Done S1128:** `docs/planning/pedkindraw-api-contract.md`; R10-R13; https://github.com/rmsharp/pedkindraw created
 empty. The license is open (R11).
 
-### Phase 5 -- Skeleton (new repository; first session there)
+### Phase 5 -- Skeleton (new repository; two sessions there, R15)
 
 **License line:** ruled S1149 (R14): `License: MIT + file LICENSE`, `LICENSE` naming R. Mark Sharp as copyright holder
 (the `YEAR` line was not asked; nprcgenekeepr's reads 2017-2026).
@@ -295,6 +296,12 @@ on a dated repository (this project's `CLAUDE.md` S1111 ruling); `lintr` setting
 `R-CMD-check` on Linux, macOS and Windows.
 **DONE:** `R CMD check --as-cran` 0 errors, 0 warnings, 0 notes locally and on CI for the empty package.
 **Surface:** this Mac and GitHub Actions. CRAN's own machines are not reached until Phase 17.
+**Split (R15, S1150):** **5a**, set-up only: from the clone, `/Users/rmsharp/Development/methodology/bin/sync
+/Users/rmsharp/Development/pedkindraw --layout new` (S1150's dry run: 31 files, all under `methodology/`), committed
+as one commit; then `CLAUDE.md` from `methodology/CLAUDE_TEMPLATE.md` plus the contract and table above; commit, stop.
+**5b**, a new session: the R skeleton test-first, one push, the GitHub checks. Mark decides `LICENSE`'s `YEAR` line
+and the `Authors@R` list (neither asked yet). The clone's branch is `master`, git's default (no commits yet).
+**Session boundary:** two sessions (R15).
 
 ### Phases 6-10 -- Copy slices (new repository; one slice per session)
 
