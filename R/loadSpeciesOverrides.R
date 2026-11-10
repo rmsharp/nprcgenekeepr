@@ -145,5 +145,3 @@ mergeSpeciesOverrides <- function(userTbl) {
   }
   merged
 }
-
-utils::globalVariables("speciesGestation")

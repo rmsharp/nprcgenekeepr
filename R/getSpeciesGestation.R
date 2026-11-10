@@ -39,5 +39,3 @@ getSpeciesGestation <- function(species, gestationTable = NULL,
   out[is.na(out)] <- default
   out
 }
-
-utils::globalVariables("speciesGestation")

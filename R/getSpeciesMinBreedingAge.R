@@ -60,5 +60,3 @@ getSpeciesMinBreedingAge <- function(species, sex, breedingTable = NULL,
   out[isF] <- femaleAge[isF]
   out
 }
-
-utils::globalVariables("speciesGestation")
