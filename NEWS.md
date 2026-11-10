@@ -29,6 +29,16 @@ R. Mark Sharp, Ph.D.
   digits, like the package's example data, get the same choice as
   before. Script only.
 
+## General Fixes
+
+- A script that uses the package's functions without first running
+  `library(nprcgenekeepr)`, for example by calling
+  `nprcgenekeepr::qcStudbook()`, no longer stops with "object
+  'speciesGestation' not found". In 3.0.0 this happened in every
+  function that looks up a species' gestation length or minimum breeding
+  ages: `qcStudbook()`, `checkParentAge()`, `getPotentialParents()`,
+  `getSpeciesGestation()` and `getSpeciesMinBreedingAge()`.
+
 # nprcgenekeepr 3.0.0 (20261030)
 
 This release expands `nprcgenekeepr` beyond pedigree management and
