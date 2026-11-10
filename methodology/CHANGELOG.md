@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-10 · [ad hoc] S1150 claim (in progress): pedkindraw Phase 5 set-up (BACKLOG item, READY; Mark's pick, picker option 1). Mark's rulings: Claude clones the empty `rmsharp/pedkindraw` to `/Users/rmsharp/Development/pedkindraw`; Mark starts a new session there for the skeleton, which may push once after a clean local check. `SESSION_NOTES.md` shortened 630 B (duplicate gotchas, Sessions 873-946) to fit the Read limit. Phase 0 reconcile: nothing to backfill.
+
 ### 2026-11-10 · [ad hoc] S1149 DONE: pedkindraw's License line ruled, R14 (`1adaf9457`; Mark's pick "MIT, as nprcgenekeepr", Claude's recommendation): `License: MIT + file LICENSE`, the `LICENSE` file naming R. Mark Sharp as copyright holder. Basis: all of pedkindraw's code is copied from nprcgenekeepr (C2), whose S1140 sweep found no kinship2, kinship or Therneau code; `Matrix` and `quadprog` are GPL (>= 2), which nprcgenekeepr already imports under MIT (measured). Recorded in the plan (R14 row, Phase 5's License line), the API contract (section 10 item 1) and `BACKLOG.md` (DECISION NEEDED to READY; the item stays open for the build). Decision only, no code, no TDD gates; the two `BACKLOG.md` readers 0 failed. Learning 1114. Not pushed.
 
 ### 2026-11-10 · [ad hoc] S1149 claim (in progress): pedkindraw's License line, Mark's ruling, the "First:" step of `docs/planning/standalone-pedigree-package-plan.md` Phase 5 (BACKLOG item, DECISION NEEDED; Mark's pick, picker option 1). Decision only; the skeleton build runs later from a clone of `rmsharp/pedkindraw`. Phase 0 reconcile: nothing to backfill.

@@ -98,6 +98,12 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1150 Did
+**Deliverable:** pedkindraw Phase 5 set-up, Mark's rulings (IN PROGRESS; picker option 1). Claude clones the empty
+`rmsharp/pedkindraw` to `/Users/rmsharp/Development/pedkindraw`; Mark starts a new session there for the skeleton,
+which may push once after a clean local check. **Started:** 2026-11-10 16:56 CST.
+**Ledger:** `CHANGELOG: pending`. Notes shortened 630 B first (duplicate gotchas, Sessions 873-946).
+
 ### What Session 1149 Did
 **Deliverable: pedkindraw's License line ruled, DONE** (Mark's pick, option 1, then "MIT, as nprcgenekeepr", Claude's
 recommendation; plan ruling R14). Claim `7f7b74b40`; work `1adaf9457`. Decision only, no code, no TDD gates. Learning 1114.
@@ -381,20 +387,16 @@ its Production twin S931), a hand check in real Chrome (S929), guide screenshot 
 (S932-S933), the Genetic Diversity heat map's 22 pt names (S934), `isBreedingAgeFemale()` (`R/isBreedingAgeFemale.R:25`, S935), the QC Summary's colored boxes (`R/qcSummaryBox.R:18`,
 S936), Breeding Groups draws its pool from living animals only (`isLivingAnimal()`, S939), guide pictures retaken (S940-S942), export tables and Marker Genetics pictures scripted
 (S943-S945), the Genetic Value results table without row names (S946).
-**Gotchas kept:** after writing a claim receipt run `test_handoffsReceiptPlacement.R`; a new receipt goes directly above the newest one, below the archive pointers; take `wc -c` after
-the last edit; preview a fix by patching the loaded namespace (`unlockBinding` + `assign` on `asNamespace(...)`); `devtools::document()` rewrites `man/nprcgenekeepr-package.Rd` (restore
-it); do not change `kinship()`'s `1L:max(pdepth)` loop to `seq_len()` (founders-only input runs at depth 0); probe with `qcPed` or `examplePedigree`, never `smallPed`; a
-wrap-and-compare check can say "identical" when both runs failed the same way; the full suite and `devtools::check()` run one at a time; check `uptime` before reading a benchmark
-failure and rerun the two wall-clock benchmarks alone first; a legend row cannot just be appended (the legend rescales and the Export button covers the last row); tests here match
-serialized JSON text, never jsonlite; `vignettes/a3manual.md` is a stale copy (edit the components); `expect_error(f(...))` with no message passes while `f` does not exist;
-`mockery::stub()` replaces a function only in the scope of the test that calls it; the `test-e2e-*` files are opt-in; wrap a never-stops probe in `setTimeLimit(elapsed = 5, transient =
-TRUE)`; never `git stash pop` without `git stash list`; `list_connected_browsers` before offering a browser option; one Chrome session at a time; `testServer()` closes on an observer
-error, not an output error, and an undefined output errors; kill by PID (`pkill -f` takes a regex); read `ps`, `sample <pid> 3` and `app$get_logs()` before tuning waits; a scratch
-`app.R` outside the repo shows the app's real arguments; show a picture with `open <png>` (an image I `Read` does not reach the owner); a window picture needs `selector = "viewport"`;
-run the capture scripts as `NPRC_SHOT_DIR=<scratch> NOT_CRAN=true Rscript vignettes/articles/<script>.R` and restore the 900 px window after a taller shot; put R code with `\s` in a
-script file; put animal IDs in code backticks in `.qmd` text; the `status` column is optional (Learning 905); `isBreedingAgeFemale()` gives `NA`, not `FALSE`, for an uncounted female
-with no age; `makeExamplePedigreeFile()` and `ExamplePedigree.csv` differ (column case); under `testServer()` a DT output is widget JSON with no rows; `rmarkdown::render("NEWS.Rmd")`
-re-knits `NEWS.md`.
+**Gotchas kept:** after writing a claim receipt run `test_handoffsReceiptPlacement.R`; take `wc -c` after the last edit; preview a fix by patching the loaded namespace (`unlockBinding` + `assign` on
+`asNamespace(...)`); do not change `kinship()`'s `1L:max(pdepth)` loop to `seq_len()` (founders-only input runs at depth 0); probe with `qcPed` or `examplePedigree`, never `smallPed`; a
+wrap-and-compare check can say "identical" when both runs failed the same way; the full suite and `devtools::check()` run one at a time; a legend row cannot just be appended (the legend rescales and
+the Export button covers the last row); tests here match serialized JSON text, never jsonlite; `vignettes/a3manual.md` is a stale copy (edit the components); `expect_error(f(...))` with no message
+passes while `f` does not exist; `mockery::stub()` replaces a function only in the scope of the test that calls it; the `test-e2e-*` files are opt-in; wrap a never-stops probe in `setTimeLimit(elapsed
+= 5, transient = TRUE)`; `list_connected_browsers` before offering a browser option; one Chrome session at a time; `testServer()` closes on an observer error, not an output error, and an undefined
+output errors; kill by PID (`pkill -f` takes a regex); read `ps`, `sample <pid> 3` and `app$get_logs()` before tuning waits; a scratch `app.R` outside the repo shows the app's real arguments; a window
+picture needs `selector = "viewport"`; run the capture scripts as `NPRC_SHOT_DIR=<scratch> NOT_CRAN=true Rscript vignettes/articles/<script>.R` and restore the 900 px window after a taller shot; put
+animal IDs in code backticks in `.qmd` text; the `status` column is optional (Learning 905); `isBreedingAgeFemale()` gives `NA`, not `FALSE`, for an uncounted female with no age;
+`makeExamplePedigreeFile()` and `ExamplePedigree.csv` differ (column case).
 **Carried:** `reportGV(smallPed)` unfiled (3 of 3 calls fail in `geneDrop()`); hover text on the dashed link (not built); the D2 dogleg observation from S910 (untested); the
 seventh-label scan test (unfiled); `rhub` is in neither `renv.lock` nor `DESCRIPTION`.
 
@@ -402,11 +404,10 @@ seventh-label scan test (unfiled); `rhub` is in neither `renv.lock` nor `DESCRIP
 S873-S910: the `sexCodes` adoption, `getPotentialParents()` helpers (S881), PED_GV builds, the red-CI diagnosis (`docs/audits/CI_RED_MASTER_DIAGNOSIS_2026-10-04.md`), `HANDOFFS.md`
 trims (S892, S897), pushes by SHA and the end of push-only sessions (S905), the `paths-ignore` list (`test_workflowPathsIgnore.R`, S899), `KJ5HST/methodology#93`, `qcdRhesusPed()`
 (S905), `isAddedRecord()` (S908), Candidate C closed (S910). Evaluations 8-9/10, self 8/10.
-**Gotchas kept:** push by SHA (`git push origin <sha>:master`) when a claim commit sits on top; `gh run list --commit` needs the full SHA, and a "no run" result needs a wait and a
-control query; date ledger entries by local time (`date`); `gh issue view --comments` fails here (use `gh api repos/<repo>/issues/<n>/comments`); `gh run view --log-failed` omits
-test-coverage's testthat output (use `--log`); in zsh a leading `=` word is an expansion; macOS `sed -i` needs an extension argument (edit scratch files with Python); an `Edit`
-whose `old_string` ends mid-line leaves a ragged line; edit `BACKLOG.md` by script with asserted anchors; re-run a stored count before a ruling; the trimmer writes its own ledger
-entry and never commits (stage the ledger, shard and `.verify.sh` together); 262,144 B is the Read tool's refusal; to run a test file on another fixture define `read.csv()` in the
-`env` given to `test_file()`; the QC'd rhesus copy has `sex` a factor, `birth` a `Date`, plus `recordStatus` and `placeholder`; a delegation test needs a stub whose answer differs
-from the real rule; diagram rows are 150 apart in `y`; never regenerate `gpp_pinned_*.rds` from post-split code; `sexCodes["male"]` is named and breaks `identical()`;
-`reportErrors` is the app's QC contract (never change one function's return alone); `AskUserQuestion` takes at most 4 questions per call; the context-budget hook is in `.git/hooks`.
+**Gotchas kept:** push by SHA (`git push origin <sha>:master`) when a claim commit sits on top; `gh run list --commit` needs the full SHA, and a "no run" result needs a wait and a control query; date
+ledger entries by local time (`date`); `gh issue view --comments` fails here (use `gh api repos/<repo>/issues/<n>/comments`); `gh run view --log-failed` omits test-coverage's testthat output (use
+`--log`); in zsh a leading `=` word is an expansion; macOS `sed -i` needs an extension argument (edit scratch files with Python); an `Edit` whose `old_string` ends mid-line leaves a ragged line; edit
+`BACKLOG.md` by script with asserted anchors; re-run a stored count before a ruling; the trimmer writes its own ledger entry and never commits (stage the ledger, shard and `.verify.sh` together); to
+run a test file on another fixture define `read.csv()` in the `env` given to `test_file()`; the QC'd rhesus copy has `sex` a factor, `birth` a `Date`, plus `recordStatus` and `placeholder`; a
+delegation test needs a stub whose answer differs from the real rule; diagram rows are 150 apart in `y`; never regenerate `gpp_pinned_*.rds` from post-split code; `sexCodes["male"]` is named and
+breaks `identical()`; `reportErrors` is the app's QC contract (never change one function's return alone); the context-budget hook is in `.git/hooks`.
