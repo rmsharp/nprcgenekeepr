@@ -99,33 +99,27 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1150 Did
-**Deliverable:** pedkindraw Phase 5 set-up, Mark's rulings (IN PROGRESS; picker option 1). Claude clones the empty
-`rmsharp/pedkindraw` to `/Users/rmsharp/Development/pedkindraw`; Mark starts a new session there for the skeleton,
-which may push once after a clean local check. **Started:** 2026-11-10 16:56 CST.
-**Ledger:** `CHANGELOG: pending`. Notes shortened 630 B first (duplicate gotchas, Sessions 873-946).
+**Deliverable: pedkindraw Phase 5 set-up ruled, DONE** (picker option 1; Mark's picks, each Claude's recommendation; plan
+ruling R15). Claim `e9e4783e7`; work `617420377`. Decision and set-up only, no package code, no TDD gates. Learning 1115.
+**Result:** Claude cloned the empty `rmsharp/pedkindraw` to `/Users/rmsharp/Development/pedkindraw` (branch `master`, no
+commits, nothing pushed). Phase 5 runs there as two sessions Mark starts: 5a the methodology files and `CLAUDE.md`, then
+stop (Claude Code reads `CLAUDE.md` only at session start); 5b the R skeleton test-first, then one push after a clean
+local `R CMD check --as-cran`. Recorded in the plan (`:9`, R15 at `:84`, Phase 5 at `:289-304`) and `BACKLOG.md:50-55`.
+**Verify:** `bin/sync --layout new --dry-run` from the clone: 31 files, all under `methodology/`. Notes, receipt and
+BACKLOG readers: 8 files, 0 failed. Gates not re-run (Mark's pick): S1149's 12/12 at `1adaf9457` cited, 0 measured files changed.
+**Handoff evaluation of S1149: 8/10.** Helped: next_steps said Phase 5 runs from a clone not on this Mac and that Mark
+starts it there. Missing: the plan's one-session Phase 5 against the bootstrap guide's "start a new session after
+set-up". Wrong: the notes' read limit was put at about 56,750 B; 56,165 B already read as 25,454 tokens.
+**Self: 8/10.** + answered both mid-turn questions first; dry-ran the sync from both folders before writing it down.
+- four questions after the picker; a zsh `echo ======` slip (a known gotcha); started a gate waiter before saying what a run gives.
+**Gotchas:** the 5a start prompt is in the receipt's next_steps; the methodology checkout is 1 commit ahead of its origin (a
+docs commit), so a sync reports version `v4.2-2724-g34067813`.
+**Next:** Mark opens Claude Code in `/Users/rmsharp/Development/pedkindraw` and pastes the start prompt (5a). Here: #138
+scoping, BACKLOG compression, outreach (Mark's review), papers (BLOCKED). Nothing since S1114 is pushed.
 
-### What Session 1149 Did
-**Deliverable: pedkindraw's License line ruled, DONE** (Mark's pick, option 1, then "MIT, as nprcgenekeepr", Claude's
-recommendation; plan ruling R14). Claim `7f7b74b40`; work `1adaf9457`. Decision only, no code, no TDD gates. Learning 1114.
-**Result:** `License: MIT + file LICENSE`, the `LICENSE` file naming R. Mark Sharp as copyright holder; the `YEAR` line
-was not asked (nprcgenekeepr's reads 2017-2026). Recorded in `docs/planning/standalone-pedigree-package-plan.md` (`:8`,
-`:61`, R14 at `:83`, `:85`, Phase 5 at `:290`) and `docs/planning/pedkindraw-api-contract.md` (`:10`, `:246`); the BACKLOG
-item went DECISION NEEDED to READY and stays open for the build.
-**Basis put to Mark:** all of pedkindraw's code is copied from nprcgenekeepr (C2), whose S1140 sweep found no kinship2,
-kinship or Therneau code; `Matrix` and `quadprog` are GPL (>= 2) and nprcgenekeepr already imports them under MIT.
-**Verify:** `test_docsAuditLooseEnds.R`, `test_docsAuditSixRulings.R` 14 blocks, 0 failed; no test reads plan or contract.
-Ratchet 12/12 at `1adaf9457` (`1cec90f0401a`), run once CPU was 80% idle (13 min wait): the dashboard's HIGH clears.
-**Handoff evaluation of S1148: 8/10.** Helped: next_steps put Phase 5's License line first and said the build runs from a
-clone not on this Mac. Missing: `SESSION_NOTES.md` sat about 320 B under its 25,000-token read limit, so the claim stub
-went 127 B over (caught by `context_budget.py`, stub shortened). Wrong: nothing found.
-**Self: 8/10.** + measured licenses and read the rewrite's final record before the question; answered first try.
-- the turn's first text lacked the TDD-phase line; the first stub went over the read limit before the check.
-**Gotchas:** the contract's section 10 items 2 and 3 still read open, though C2 and L1 settled them (left as found).
-Phase 5 runs from a clone of `rmsharp/pedkindraw` (not on this Mac) and writes that repository's notes.
-**Next:** pedkindraw Phase 5 from that clone (Mark starts the session there); here: #138 scoping, BACKLOG compression,
-outreach (Mark's review), papers (BLOCKED). Nothing since S1114 is pushed.
-
-### Sessions 947-1148 (condensed S950 to S1149; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1149 (condensed S950 to S1150; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1149 (pedkindraw's License line ruled, R14: MIT, as nprcgenekeepr; Learning 1114; hashes in `CHANGELOG.md`).
+**Gotchas kept:** the contract's section 10 items 2 and 3 still read open, though C2 and L1 settled them.
 S1148 (`tools/cleanroom/runCalibration.R` retired, Mark's pick; Learning 1113; hashes in `CHANGELOG.md`). **Gotchas kept:**
 the dashboard's MEDIUM risk is a git-ignored picture folder (deleting `timing/lib/` alone breaks six saved drawing pages).
 S1147 (the methodology sync S1032 held back: six files, `close_out_report.py` 1.2.1, the gate line inside `runtime_smoke`;
@@ -209,19 +203,15 @@ the fork's `starter-kit/close_out_report.py` still refuses on our `HANDOFFS.md` 
 S1107 (`CHANGELOG.md` entries limited to 1,000 B, gate `changelog_entries_over_limit`, `tools/changelog_entry_limit.py`; Learning 1072; hashes in `CHANGELOG.md`). **Gotchas kept:** fuller detail goes in the receipt; receipts cite 12 gates;
 its 18 tests are in `tools/`, because `tests/` is frozen, so no CI runs them.
 S1106 (`HANDOFFS.md` trimmed 197,992 to 32,259 B; Learning 1071; hashes in `CHANGELOG.md`). **Gotchas kept:** the next plain trim of it is refused past 197,992 B, only 1,384 B above the warn line, so dry-run before offering it and expect `--force`.
-S1105 (CRAN plan Phase 8 DONE; Learning 1070; hashes in `CHANGELOG.md`): `cran-comments.md` holds the results (win-builder 1 NOTE on three R versions, R-devel 284 s; R-hub `Status: OK`; the macOS builder
-down, its line dropped); the owner submitted from `fa1f2849e`. **Gotchas kept:** `use_github_release()` tags the `CRAN-SUBMISSION` SHA, so push before Phase 10 (derived, not run); name "Claude" and "Mark" in option text.
+S1105 (CRAN plan Phase 8 DONE; Learning 1070; hashes in `CHANGELOG.md`). **Gotchas kept:** `use_github_release()` tags the `CRAN-SUBMISSION` SHA, so push before Phase 10 (derived, not run); name "Claude" and "Mark" in option text.
 S1104 (CRAN plan Phase 8 first half; Learning 1069; hashes in `CHANGELOG.md`): the cover note and `docs/planning/cran-3.0.0-phase8-runbook.md`. **Gotchas kept:** an upload gives no receipt; `slowTestFiles.txt`'s header says 79 where a trace finds 80.
-S1103 (CRAN plan Phase 7 DONE; Learning 1068; hashes in `CHANGELOG.md`): `Status: OK` on macOS (with `V8` in a scratch library) and in CRAN's arm64 image; clean read 0 failed, 0 errors.
+S1103 (CRAN plan Phase 7 DONE; Learning 1068; hashes in `CHANGELOG.md`).
 **Gotchas kept:** V8 recipe: plan dragon 10; container `ngk-arm64-s1093` (stopped; 163 packages; `/root/s1103`): dragon 11; `docker start` works, though its bind mount names a deleted folder.
-S1102 (CRAN plan Phase 6 DONE; Learning 1067; hashes in `CHANGELOG.md`): every version line reads 3.0.0 (`DESCRIPTION:4`, `NEWS.Rmd:14`, `CITATION.cff:11`, `README.md:4,8`); pushed
-`1778d738f..74715d95b`, CI green. **Gotchas kept:** `runGeneKeepR(port = <p>, launch.browser = FALSE)`, `options()` do nothing; `README.md:8` shows the install's UTC build date;
+S1102 (CRAN plan Phase 6 DONE; Learning 1067; hashes in `CHANGELOG.md`). **Gotchas kept:** `runGeneKeepR(port = <p>, launch.browser = FALSE)`, `options()` do nothing; `README.md:8` shows the install's UTC build date;
 v2.0.0's NEWS date moved after its tag (20260708 to 20260721).
-S1101 (CRAN plan Phase 5 DONE; Learning 1066; hashes in `CHANGELOG.md`): a new feature gets a general description in NEWS, the block
-574 to 391 lines; `newFeatureDetail` in `test_newsReleaseState.R` holds the rule. **Gotchas kept:** an audit stays on the named class;
+S1101 (CRAN plan Phase 5 DONE; Learning 1066; hashes in `CHANGELOG.md`). **Gotchas kept:** an audit stays on the named class;
 `git grep -E '\b'` found nothing here, use plain `grep`; "Speed and Memory" figures unchecked against `v2.0.0` except loading.
-S1099 (CRAN plan Phase 5 first half; Learning 1065; hashes in `CHANGELOG.md`): NEWS opens with where its tabs are explained, 17
-sections in `R/appUI.R`'s order, General Fixes 183 to 54 lines. **Gotchas kept:** grep every NEWS reader first; only proposed
+S1099 (CRAN plan Phase 5 first half; Learning 1065; hashes in `CHANGELOG.md`). **Gotchas kept:** grep every NEWS reader first; only proposed
 text in a review file; "Large files detected" is a false alarm (it reads a top-10 rank).
 S1098 (CRAN plan Phase 4 DONE; Learning 1064; hashes in `CHANGELOG.md`): `shinyBS` in Imports, the app failed to start without it, in 2.0.0 too; a check with
 Suggests absent reads `Status: OK`. **Gotchas kept:** R's own library holds 16 of the 17 Suggests, so hide it (plan Phase 4 DONE paragraph, dragon 9); testthat skips a
