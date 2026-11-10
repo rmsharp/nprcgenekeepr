@@ -99,38 +99,29 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1149 Did
-**Deliverable:** pedkindraw's License line, Mark's ruling (plan Phase 5 "First:"; picker option 1) (IN PROGRESS)
-**Started:** 2026-11-10
-**Status:** Session claimed. Decision only, no code.
-**Ledger:** `CHANGELOG: pending` (the claim entry says in progress).
+**Deliverable: pedkindraw's License line ruled, DONE** (Mark's pick, option 1, then "MIT, as nprcgenekeepr", Claude's
+recommendation; plan ruling R14). Claim `7f7b74b40`; work `1adaf9457`. Decision only, no code, no TDD gates. Learning 1114.
+**Result:** `License: MIT + file LICENSE`, the `LICENSE` file naming R. Mark Sharp as copyright holder; the `YEAR` line
+was not asked (nprcgenekeepr's reads 2017-2026). Recorded in `docs/planning/standalone-pedigree-package-plan.md` (`:8`,
+`:61`, R14 at `:83`, `:85`, Phase 5 at `:290`) and `docs/planning/pedkindraw-api-contract.md` (`:10`, `:246`); the BACKLOG
+item went DECISION NEEDED to READY and stays open for the build.
+**Basis put to Mark:** all of pedkindraw's code is copied from nprcgenekeepr (C2), whose S1140 sweep found no kinship2,
+kinship or Therneau code; `Matrix` and `quadprog` are GPL (>= 2) and nprcgenekeepr already imports them under MIT.
+**Verify:** `test_docsAuditLooseEnds.R`, `test_docsAuditSixRulings.R` 14 blocks, 0 failed; no test reads plan or contract.
+Ratchet 12/12 at `1adaf9457` (`1cec90f0401a`), run once CPU was 80% idle (13 min wait): the dashboard's HIGH clears.
+**Handoff evaluation of S1148: 8/10.** Helped: next_steps put Phase 5's License line first and said the build runs from a
+clone not on this Mac. Missing: `SESSION_NOTES.md` sat about 320 B under its 25,000-token read limit, so the claim stub
+went 127 B over (caught by `context_budget.py`, stub shortened). Wrong: nothing found.
+**Self: 8/10.** + measured licenses and read the rewrite's final record before the question; answered first try.
+- the turn's first text lacked the TDD-phase line; the first stub went over the read limit before the check.
+**Gotchas:** the contract's section 10 items 2 and 3 still read open, though C2 and L1 settled them (left as found).
+Phase 5 runs from a clone of `rmsharp/pedkindraw` (not on this Mac) and writes that repository's notes.
+**Next:** pedkindraw Phase 5 from that clone (Mark starts the session there); here: #138 scoping, BACKLOG compression,
+outreach (Mark's review), papers (BLOCKED). Nothing since S1114 is pushed.
 
-### What Session 1148 Did
-**Deliverable: `tools/cleanroom/runCalibration.R` retired, DONE** (Mark's pick, option 2, then "Retire it"; BACKLOG
-item removed). Claim `0491fbbc8`; work `c634b351b`. Comments and doc only, no TDD gates. Learning 1113.
-**Result:** the script's header and `docs/research/cleanroom-similarity-calibration.md:34-47` say it stops since S1136
-(batches A and B put the clean-room code in `R/`), keep the S1131 commands, and warn never to run `fetchOriginals.R`
-at `HEAD`. Measured first: a scratch copy reading the six old files from `cleanroom/originals/nprcgenekeepr-6652419a7/`
-remade `calibration.tsv` and `fingerprints.txt` byte for byte (about 3 minutes, exit 0).
-**Mark asked** "What is the benefit of running this code?": nothing current (C4 set, the list committed, no batch
-coming), only reproducible evidence, so the recommendation flipped from Repoint to Retire. Also asked mid-turn: the
-dashboard's MEDIUM flag (`jspdf.debug.js` in a git-ignored picture folder) can go; answered "keep for now", not deleted.
-**Verify:** script parses; `lint()` and `lint_package()` 0; no test reads either file. Ratchet 8/12 at `c634b351b`
-(`2f642a0dea1b`): four timing gates failed under load average 115.6 (other work on this Mac); no measured file changed
-since S1147's 12/12, so load, not regression; thresholds untouched. Re-run on a quiet machine (12/12 expected, estimate).
-**Handoff evaluation of S1147: 9/10.** Helped: next_steps named the cache path and that it is git-ignored; S1140's
-gotcha that the script stops at `kinshipGeneral`. Missing: nothing for this task. Wrong: the BACKLOG item (S1140's
-text) called `calibration.tsv` committed; `.gitignore:132` ignores it.
-**Self: 7/10.** + measured the repoint before asking; corrected the stored claim and the doc's unsafe fetch step.
-- the first question's recommendation rested on mechanism, not purpose; Mark had to ask what a run gives.
-**Key files:** `tools/cleanroom/runCalibration.R:1-15`; `docs/research/cleanroom-similarity-calibration.md:34-47`;
-`tools/cleanroom/fetchOriginals.R:171` (`nprcCommit` defaults to `HEAD`); `.gitignore:130-132`.
-**Gotchas:** the dashboard's MEDIUM risk is a git-ignored folder
-(`docs/research/pedigree-package-comparison-2026-11/timing/lib/`), not a repository risk; deleting `lib/` alone breaks
-six saved drawing pages. The S1148 scratch copy that remade the results died with the scratchpad.
-**Next:** from BACKLOG: pedkindraw Phase 5 (Mark's License line), #138 scoping, BACKLOG compression; outreach (send
-time now, nine days after CRAN) and papers keep options. Nothing since S1114 is pushed (272 commits after close-out).
-
-### Sessions 947-1147 (condensed S950 to S1148; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1148 (condensed S950 to S1149; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1148 (`tools/cleanroom/runCalibration.R` retired, Mark's pick; Learning 1113; hashes in `CHANGELOG.md`). **Gotchas kept:**
+the dashboard's MEDIUM risk is a git-ignored picture folder (deleting `timing/lib/` alone breaks six saved drawing pages).
 S1147 (the methodology sync S1032 held back: six files, `close_out_report.py` 1.2.1, the gate line inside `runtime_smoke`;
 Learning 1112; hashes in `CHANGELOG.md`). **Gotchas kept:** 3G ends with `close_out_report.py`, which refuses while the
 receipt is pending; the ratchet's summary line goes inside `runtime_smoke`, never on a key line of its own.

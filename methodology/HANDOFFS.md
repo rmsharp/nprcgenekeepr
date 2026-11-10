@@ -228,11 +228,19 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S1149
 date: 2026-11-10
-status: pending
-active_task: pedkindraw License line, Mark's ruling (plan Phase 5 "First:" step; BACKLOG item, DECISION NEEDED; Mark's pick, picker option 1). Decision only, no code.
-what_was_done: pending
-commit: pending
+status: complete
+self_score: 8
+predecessor_score: 8
+active_task: pedkindraw's License line (plan Phase 5's "First:" step; BACKLOG item, DECISION NEEDED; Mark's pick, picker option 1). DONE: ruled R14, MIT, as nprcgenekeepr. The BACKLOG item stays open (READY) for the build itself.
+what_was_done: Claim 7f7b74b40. Research: R11 said the license is ruled once the rewrite exists; docs/planning/cleanroom-rewrite-plan.md's Phase 15 Done record (S1140 sweep: no tracked file matches kinship2, kinship 1.1.3 or Therneau's 2003 code) and C2 (pedkindraw copies the rewrite) show the condition met. Measured from installed DESCRIPTIONs: Matrix 1.7-6 and quadprog 1.5-8 GPL (>= 2), data.table MPL-2.0, visNetwork MIT; nprcgenekeepr already imports Matrix and quadprog under MIT (S671 note). One question, three options (MIT as nprcgenekeepr, recommended; GPL (>= 2) as kinship2; hold for an outside check); Mark took MIT first try. 1adaf9457: R14 recorded in docs/planning/standalone-pedigree-package-plan.md (status line, section 1.3, rulings row, open line, Phase 5's License line), docs/planning/pedkindraw-api-contract.md (status, section 10 item 1) and BACKLOG.md (DECISION NEEDED to READY, rulings R1-R14). Close-out: CHANGELOG.md DONE entry (751 B); Learning 1114; SESSION_NOTES.md (S1148 folded, 56,061 B). Not pushed.
+next_steps: pedkindraw Phase 5, the skeleton, in a clone of rmsharp/pedkindraw (empty on GitHub, not cloned on this Mac): Mark starts that session there; it writes that repository's notes and sets LICENSE's YEAR line (not asked; nprcgenekeepr's reads 2017-2026). In this repository, from BACKLOG.md: #138 scoping (design only), BACKLOG compression (not pressing), outreach (Mark's review; the send window is now) and papers (BLOCKED on use evidence). Nothing since S1114 is pushed.
+key_files: docs/planning/standalone-pedigree-package-plan.md:83 (R14), :290 (Phase 5 License line), :8 and :61 (status, section 1.3); docs/planning/pedkindraw-api-contract.md:246 (section 10 item 1), :10 (status); BACKLOG.md:40-62 (the item, READY); docs/planning/cleanroom-rewrite-plan.md:712-730 (Phase 15 Done record, the basis); PROJECT_LEARNINGS.md Learning 1114.
+gotchas: The contract's section 10 items 2 (R11's reach into the layout engine) and 3 (nprcgenekeepr's own license) still read open, though C2 and L1 settled them; left as found, a Phase 8 session should not ask Mark item 2 again. SESSION_NOTES.md sits near its 25,000-token read limit (about 56,750 B): run context_budget.py before a claim commit and keep the stub short. The dashboard's HIGH risk is the last gate run; it clears only with a run on a quiet machine.
+runtime_smoke: n/a for runtime (decision and docs only, no code). Gate run at 1adaf9457, the work commit, started by a waiter once the CPU was 80.6% idle and memory 55% free (after 792 s of waiting; load average 6.15 at start, 5.86 at end, 73 s run): quality_ratchet: 12/12 pass · 0 fail · 0 unmeasured · results 1cec90f0401a · manifest d26a8cecc699. The four timing gates S1148 failed under load all pass (groupAddAssign_1000 4.89 s of 7.1, harem 3.98 of 5.9, diagram 3.49 of 4.6, backfill_jmac 0.89 of 1.3), so the dashboard HIGH risk clears.
+changelog_ref: 1adaf9457
+commit: 1adaf9457
 ```
+Decision session: no code changed, so no runtime behavior to smoke-test. Self 8/10: + the deciding facts were read from the rewrite plan's own final record and the dependency licenses measured before the question, which Mark answered first try with the recommended option; - the turn's first text lacked the TDD-phase declaration (acknowledged and corrected in the report), and the first claim stub went 127 B over the notes' read limit before the budget check caught it.
 
 ```handoff
 session: S1148
