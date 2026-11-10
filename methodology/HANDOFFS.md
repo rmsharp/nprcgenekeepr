@@ -63,6 +63,16 @@ when it reconstructs a receipt a crashed session never completed — you never w
 `what_was_done: pending` are legal at write time (the receipt ships in the very commit whose sha it
 would name); the next session reconciles them to real shas.
 
+## Citing the gate run
+
+A `status: complete` receipt cites the session's own gate run (`methodology/.quality-gates.json`
+declares the gates): paste the summary line `quality_ratchet.py --run` prints (`quality_ratchet: N/M
+pass · F fail · U unmeasured · results <sha12> · manifest <sha12>`) into `runtime_smoke`, after the
+run result. `close_out_report.py` reads it only there; receipts S981-S1146 put it on a key line of its
+own, which the report prints as "gate run: not cited" (S1147). A run with `U` above 0 is not a clean
+one: repair the gate and run again, or name each unmeasured gate in the same field as `unmeasured:
+<gate>, <gate> — by hand: <result>`.
+
 ## Size, and when to archive
 
 handoffs-format: 2 — keep this marker, and bring it across with this section; `bin/status` reads it.
