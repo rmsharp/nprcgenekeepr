@@ -214,10 +214,18 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S1141
 date: 2026-11-09
-status: pending
-active_task: Compare nprcgenekeepr 3.0.0 with today's clean-room code (no kinship2-derived code): speed, memory footprint and numeric output (Mark's request at the Phase 0 picker, in place of the listed options).
-what_was_done: pending
-commit: pending
+status: complete
+self_score: 8
+predecessor_score: 8
+active_task: Compare nprcgenekeepr 3.0.0 with today's clean-room code (no kinship2-derived code): speed, memory footprint and numeric output (Mark's request at the Phase 0 picker, in place of the listed options). DONE.
+what_was_done: Claim 69c35c22a. Scope (Mark, recommended options): also compare the timed runs' outputs; time the rewritten functions plus two app paths; Mark added "wait for a largely idle machine", set as CPU >= 80% idle and memory >= 50% free with no time limit. RED 568b41949 (test_versionTiming.R 35 blocks, 8 new harness blocks); GREEN ca01dc0b5 (timingHarness.R memory floor; versionTiming.R, timeVersion.R, runVersionTiming.R, summarizeVersionTiming.R); REFACTOR 267848906 (one scriptOption() for three identical option() copies, proved on 44 probes) and 24241c3c1 (packagesNamed(), projectRoot, npgLibReady() in helper-checks.R). Both versions installed from git archive into scratch libraries. Re-ran all 363 saved 3.0.0 results against today's code: identical. Timed runs 17:04-23:00 (157 runs, 30.7 min of process time): 20 of 20 output pairs identical; kinship, reportGV() and the layout same speed and memory; shrinkPedigree() 5.6-6.7x faster, a third of the memory, 3,000 animals 92 s vs 548 s (one 3.0.0 run without the limit). Report docs/research/cleanroom-vs-3.0.0-comparison-2026-11.md, results tools/pedigreeComparison/results/version/ (25ba45ecb). Found: qcStudbook() fails unless the package is attached (speciesGestation by bare name, 3.0.0 and today): BACKLOG item, 470a87b54. Learning 1106.
+next_steps: No follow-up owed by this comparison. From BACKLOG.md: the new qcStudbook()-unattached bug (READY, Effort S; fix with TDD, then check other data sets read by bare name), the roxygen2 8.1.1 decision, CRAN's check page for 3.0.0, the arm64 read-fix tests, pedkindraw Phase 5, runCalibration.R (repoint or retire). Release timing is Mark's; nothing since S1114 is pushed.
+key_files: tools/pedigreeComparison/versionTiming.R:24 versionCases(), :62 versionInput(), :84 versionRunPlan(), :106 keepValue(), :152 outputDifference(), :162 outputVerdict(), :189 versionComparisonTable(); tools/pedigreeComparison/timeVersion.R (child); tools/pedigreeComparison/runVersionTiming.R:45-48 (120 s, 32 GB, quiet rule); tools/pedigreeComparison/timingHarness.R:13 scriptOption(), :98 parseMemoryFree(), :117 waitForQuiet(); tools/pedigreeComparison/tests/helper-checks.R:28 packagesNamed(); docs/research/cleanroom-vs-3.0.0-comparison-2026-11.md; R/getSpeciesMinBreedingAge.R:41, R/getSpeciesGestation.R:30, R/loadSpeciesOverrides.R:133 (the bug).
+gotchas: The scratch libraries die with the scratchpad; rebuild per the report's section 6. versionInput() attaches nprcgenekeepr before the example trim (the speciesGestation bug); remove that only after the bug is fixed and a run shows it unneeded. Kept results go to VALUES_DIR outside the repository (a 30,000-animal kinship matrix is 7 GB). The driver waits without limit for the quiet rule, so a busy machine looks like a hang: read versionRuns.csv's last 'started'. versionOutputs.csv says 'no result' for shrinking at 3,000; the 3.0.0 result is in the report, section 3.2. Sparse kinship's lower footprint has the same R heap peak; do not cite it as smaller results.
+runtime_smoke: No package code changed (tools/, which is .Rbuildignore'd, docs, BACKLOG, ledgers). The driver ran end to end (157 runs, exit 0) and summarizeVersionTiming.R printed its table; tools/pedigreeComparison/tests all files 0 failed (versionTiming 35 with each library); lint_package() 0; the 8 suite files reading the changed files 0 failed (98 blocks).
+changelog_ref: 25ba45ecb
+commit: 25ba45ecb
+quality_ratchet: 12/12 pass · 0 fail · 0 unmeasured · results fa1a27ae942c · manifest d26a8cecc699 (run at 25ba45ecb, the last work commit; load average 4.70 before and 5.30 after; perf_diagram_example_direct_seconds 3.48 s of 4.6)
 ```
 
 ```handoff

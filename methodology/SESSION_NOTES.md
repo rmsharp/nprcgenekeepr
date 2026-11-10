@@ -99,44 +99,46 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1141 Did
-**Deliverable:** compare nprcgenekeepr 3.0.0 with today's clean-room code: speed, memory and numeric output (Mark's
-request at the picker, in place of the listed options) (IN PROGRESS)
-**Started:** 2026-11-09
-**Status:** Session claimed. Work beginning: scope question, then both versions installed in scratch libraries and
-measured with `tools/pedigreeComparison/`'s fresh-process harness; a report in `docs/research/`.
-**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+**Deliverable: nprcgenekeepr 3.0.0 against the clean-room code, speed, memory and numeric output, DONE** (Mark's request
+at the picker, in place of the listed options). Claim `69c35c22a`; RED `568b41949`; GREEN `ca01dc0b5`; REFACTOR `267848906`
+`24241c3c1`; report draft and BACKLOG item `470a87b54`; results `25ba45ecb`. Learning 1106.
+**Result (`docs/research/cleanroom-vs-3.0.0-comparison-2026-11.md`):** output identical, 363 of 363 saved 3.0.0 results and
+20 of 20 run pairs (300 to 30,000 animals, layout bit for bit); kinship (whole, X, sparse), `reportGV()` and the Diagram layout
+the same speed (within -6% to +6%) and memory (sparse kinship's footprint 9-23% lower with the same heap peak);
+`shrinkPedigree()` 5.6-6.7 times faster, about a third of the memory, 3,000 animals 92 s against 548 s.
+**Mark:** scope "also compare run outputs" and "functions plus app paths" (recommended); "wait for a largely idle machine"
+(Claude set CPU 80% idle and memory 50% free in the RED gate, approved); RED, GREEN, REFACTOR gates first try. The driver
+started on its own at 17:04, before Mark's notice that his other sessions were idle; runs 17:04-23:00, 30.7 minutes of process time.
+**Verify:** `tools/pedigreeComparison/tests/` all files 0 failed (versionTiming 35 with each library; timingHarness 31, 3
+comparator skips; drawing tests skip without `CMP_LIB`); `lint_package()` 0; 8 suite files reading the changed files 0
+failed (98 blocks); ratchet 12/12 at `25ba45ecb` (results `fa1a27ae942c`, diagram 3.48 s of 4.6, load about 5). Package code
+unchanged (as `d280dc8e8`), so no full suite or `check()`.
+**Handoff evaluation of S1140: 8/10.** Helped: the plan's sections 3.1 (what was rewritten), 3.3 (pinning tests) and 4.5
+(acceptance rules), reached from the key-files list, and the ratchet citation, which matched the results file. Missing: that
+no side-by-side speed or memory comparison with 3.0.0 existed (the gates are absolute limits), and that the package suite
+checks only the kinship and layout saved sets, not `shrinkPedigree()`'s or batch A's. Wrong: none found.
+**Self: 8/10.** + measured before each question (saved-case sizes, the 708-row trim, the copies' md5s, 44 probe answers for
+REFACTOR), re-ran all 363 saved cases instead of citing swap-time claims, found the `speciesGestation` bug. - GREEN's commit
+touched 7 files (5-file limit; two test lint fixes folded in); a RED `expect_error()` pattern passed against the missing
+function (caught before commit); three report sentences needed correcting on re-read ("eight files under `R/`", "to the MB",
+an unsupported "expected to widen"), and the learning's "about 35 minutes" was 30.7 when measured.
+**Key files:** `tools/pedigreeComparison/versionTiming.R:24` `versionCases()`, `:62` `versionInput()`, `:84`
+`versionRunPlan()`, `:106` `keepValue()`, `:152` `outputDifference()`, `:162` `outputVerdict()`, `:189`
+`versionComparisonTable()`; `timeVersion.R` (the child); `runVersionTiming.R:45-48` (limits, quiet rule);
+`timingHarness.R:13` `scriptOption()`, `:98` `parseMemoryFree()`, `:117` `waitForQuiet()`; `tests/helper-checks.R:28`
+`packagesNamed()`; results in `tools/pedigreeComparison/results/version/`.
+**Gotchas:** the two scratch libraries are gone with the scratchpad, so rebuild them (report section 6); `versionInput()`
+attaches nprcgenekeepr before the example trim (the `speciesGestation` bug); kept results go to `VALUES_DIR`, never the
+repository (a 30,000 kinship matrix is 7 GB); the driver waits without limit, so a busy machine means a silent wait (check
+`versionRuns.csv`'s last `started`); `versionOutputs.csv` says "no result" for shrinking at 3,000 (the 3.0.0 result is in the
+report, section 3.2).
+**Next:** from BACKLOG: the new `qcStudbook()`-unattached bug (READY, S), the roxygen2 decision, CRAN's check page, the arm64
+read-fix tests, pedkindraw Phase 5, `runCalibration.R`. Release timing is Mark's; nothing since S1114 is pushed.
 
-### What Session 1140 Did
-**Deliverable: clean-room plan Phase 15 DONE, the plan complete** (Mark's pick, option 1). Claim `0053f8b7d`; Mark's
-rulings C22-C25 `771b34086`; RED `c72cdbb7a`; GREEN `aa76bca28`; REFACTOR `15f7a4501`; REUSE and NEWS `076ce2c47`;
-plan, scoping doc and BACKLOG `4869bc363`. Learning 1105.
-**Sweep (`tools/cleanroom/runSweep.R`):** 1,235 swept (995 `.R` files, 25 R Markdown files' R code, 215 help pages'
-examples), 828,981 tokens; **0 files match kinship2, kinship 1.1.3, Therneau 2003 or base R**; 18 share text with this
-package's own old derived functions (75 stretches, each read, none needing a change). Tables in `tools/cleanroom/results/`.
-**Mark:** C22 Therneau stays `aut` for 3.x.x ("Since we released 3.0.0 with his code..."; he clarified instead of
-picking, against my `ctb` recommendation); C23 REUSE history note, C24 NEWS rewrite line, C25 keep the sweep (each the
-recommended option); RED, GREEN, REFACTOR gates the full option, first try.
-**Verify:** suite 4,562 blocks, 18,845 expectations, 0 failed, 0 errors; `check()` 0/0/0; `lint_package()` 0; ratchet
-12/12 at `4869bc363` (results `1a6a0d0bdb67`, diagram 3.71 s of 4.6, load about 20); clean-room tool tests 0 failed (8 Docker skips).
-**Handoff evaluation of S1139: 9/10.** Helped: the exact "Next" list (sweep, attribution, the four NEWS lines), "never re-run
-`fetchOriginals.R` at `HEAD`", and the note that the two files' kinship2 comments need reading. Missing: the cache holds this
-package's old files whole, so a sweep must use only their derived functions (worked out from the plan's section 3.1); and
-`runCalibration.R` had stopped since S1136. Wrong: none.
-**Self: 8/10.** + measured before each question (the scratch sweep, `citation()` with `ctb`, the fixture facts before RED), an
-equivalence proof on 1,080 files for REFACTOR. - the REFACTOR gate promised a calibration byte-check that passed only because
-the script stopped first (caught in the log, replaced); GREEN's table missed `runSweep.R` itself; the RED gate said 26 old
-blocks (25); one `sed` edit missed its line.
-**Key files:** `tools/cleanroom/similarity.R:311` `sweepCode()`, `:378` `sharedStretches()`, `:413` `enclosingDefinition()`,
-`:440` `rmdCode()`, `:464` `rdExampleCode()`, `:61` `parserTokens()`, `:285` `tokenRunHashes()`; `tools/cleanroom/runSweep.R:28`
-(`ownParts`, the old derived functions); `tools/cleanroom/test_similarity.R:339` (13 blocks); plan section 2 C22-C25 and Phase 15's
-record (`:712`); `NEWS.Rmd:16`; `REUSE.toml:6`.
-**Gotchas:** `runSweep.R` sweeps `git ls-files`, so commit a new `.R` file before sweeping, and re-run it after editing
-`tools/cleanroom/` (its own files are rows); `runCalibration.R` stops at `kinshipGeneral` (BACKLOG, repoint or retire);
-never re-run `fetchOriginals.R` at `HEAD`; do not offer `ctb` for Therneau in a 3.x.x release (C22).
-**Next:** the plan is complete. From BACKLOG: the roxygen2 decision, CRAN's check page, the arm64 read-fix tests, pedkindraw
-Phase 5 (its License line no longer waits on the rewrite), `runCalibration.R`. Release timing is Mark's; nothing since S1114 is pushed.
-
-### Sessions 947-1139 (condensed S950 to S1140; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1140 (condensed S950 to S1141; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1140 (plan Phase 15: the whole-package sweep, 0 files matching a third-party original; Mark's C22-C25, Therneau stays an
+author for 3.x.x; Learning 1105; hashes in `CHANGELOG.md`). **Gotchas kept:** `runSweep.R` sweeps `git ls-files`, so commit a
+new `.R` file first; `runCalibration.R` stops at `kinshipGeneral` (BACKLOG); never re-run `fetchOriginals.R` at `HEAD`.
 S1139 (plan Phases 11 and 14: batch C integrated, `shrinkPedigree()` and `.solveJointQP()` clean-room, Mark cleared nine C4
 stretches; Learning 1104; hashes in `CHANGELOG.md`). **Gotchas kept:** a roxygen block sits directly above its function in the
 delivered files; never start R inside a scratch copy of the repository (its `.Rprofile` bootstraps renv).
