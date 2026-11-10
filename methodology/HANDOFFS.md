@@ -218,10 +218,18 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S1145
 date: 2026-11-10
-status: pending
-active_task: Let CRAN's linux-arm64 job run the read fix's tests: take test_readWithFinalNewline.R and test_modInput_incomplete_final_line.R off tests/testthat/slowTestFiles.txt and fix the list header's count of files CRAN runs (BACKLOG item found S1119; Mark's pick, picker option 1).
-what_was_done: pending
-commit: pending
+status: complete
+self_score: 8
+predecessor_score: 9
+active_task: Let CRAN's linux-arm64 job run the read fix's tests: take test_readWithFinalNewline.R and test_modInput_incomplete_final_line.R off tests/testthat/slowTestFiles.txt and fix the list header's count of files CRAN runs (BACKLOG item found S1119; Mark's pick, picker option 1). DONE; the BACKLOG item is removed.
+what_was_done: Claim bf65fc1a6. Strict TDD. Before the scope question, a CRAN-mode run of the unlisted files (NOT_CRAN "false", cranTestFilter(), load_all, 14 s, 0 failed): of 115 unlisted files, 81 gave results, 2 skipped every block (test_cleanroomProvenance.R, test_roxygenVersion.R), 32 skipped whole (31 with a top-level testthat::skip_on_cran(), test_basic.R all comments); S1104 counted 80 for 3.0.0, and test_dataSetReads.R came since. Exports: the same 236 names as 3.0.0's NAMESPACE. Mark's scope pick "Dated count" (over "no number" and "count plus a test"). RED 7eb919335: test_slowTestFiles.R block "a CRAN check runs the read fix's tests" (both files exist and slowTestFiles.txt names neither), failing "Lengths differ: 2 is not 0". GREEN 396b482d7: the two lines removed by a script asserting each (383 names left); test_slowTestFiles.R 8 blocks, test_readWithFinalNewline.R 10, test_modInput_incomplete_final_line.R 2, 0 failed; CRAN mode then 83 files with results, both files among them (0.29 s, 0.32 s). REFACTOR 5070096a9: header's two "79"s replaced by the dated count Mark approved in the gate preview. Mid-session, Mark asked for a BACKLOG item to mention the speed gains from removing the old kinship code: 98a3f6a86, figures from docs/research/cleanroom-vs-3.0.0-comparison-2026-11.md section 1 (shrinkPedigree() 6.7x at 300 animals, 5.6x at 1,000, 92 s against 548 s at 3,000, about a third of the memory; the rest the same within a few percent); no app tab calls shrinkPedigree(). Learning 1110.
+next_steps: From BACKLOG.md: the speed-gain NEWS line (READY, Effort S; now first in Up Next), pedkindraw Phase 5 (Mark's License line first), runCalibration.R (repoint or retire), #138 scoping, BACKLOG compression. Mark's call, not filed: test_dataSetReads.R, unlisted and new since 3.0.0, took 0.53 s in one CRAN-mode run under load 6, just over the contributing guide's 0.5 s. CRAN sees this session's change only with the next release (Mark's timing). Nothing since S1114 is pushed.
+key_files: tests/testthat/slowTestFiles.txt:1-16 (header) and its list; tests/testthat/test_slowTestFiles.R:80-90 (new block); tests/testthat/helper-slowTestFiles.R (slowTestFiles(), cranTestFilter()); tests/testthat.R; BACKLOG.md (speed-gain item opens Up Next); PROJECT_LEARNINGS.md Learning 1110.
+gotchas: A scan for a top-level skip_on_cran() must match the testthat::skip_on_cran() form too: a `::` call's head is `::`, so identical(e[[1]], as.name("skip_on_cran")) found 1 file where 31 skip; the files that give no rows in a CRAN-mode test_dir() run are the reliable list. "Files a CRAN check runs" means files with a non-skipped result; files that skip every block still appear in test_dir()'s rows. An Rscript -e regex holding a backslash-dot failed with "unrecognized escape"; put such R code in a script file, as the kept gotcha says.
+runtime_smoke: No runtime surface changed: a test list, its header comment and one test block; nothing under R/. The CRAN-mode run (NOT_CRAN "false" with tests/testthat.R's cranTestFilter()) is this change's surface on this Mac; CRAN's linux-arm64 job is the real one and sees it only in the next release. Full suite (NOT_CRAN true, unfiltered) 0 failed, 0 errors, 499 files, 4,568 blocks, 18,854 expectations, 226 skipped, 509 s; lintr::lint_package() 0; devtools::check() 0 errors, 0 warnings, 0 notes.
+changelog_ref: 5070096a9
+commit: 5070096a9
+quality_ratchet: 12/12 pass · 0 fail · 0 unmeasured · results 19c0776a4a06 · manifest d26a8cecc699 (run at 98a3f6a86, the last commit before close-out; load average 3.39 before and 3.22 after; perf_diagram_example_direct_seconds 3.47 s of 4.6)
 ```
 
 ```handoff

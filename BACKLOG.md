@@ -5,14 +5,6 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 ## Up Next
 
-- [ ] **Let CRAN's linux-arm64 job run the read fix's tests, in the next release** (found S1119,
-      Mark's pick; READY, Effort S; reaches CRAN only with a release, whose timing is Mark's call)
-      -- `test_readWithFinalNewline.R` and `test_modInput_incomplete_final_line.R` are on
-      `tests/testthat/slowTestFiles.txt` (since S1095), and that job sets no `NOT_CRAN`
-      (`check.yml`), so its 3.0.0 run left them out and could not confirm the plan's Phase 1 fix,
-      which `cran-comments.md` said CRAN's run would. Take both off the list (0.32 s and 0.57 s on
-      this Mac in CRAN mode, S1119) and fix the list header's count of files CRAN runs (79).
-
 - [ ] **Mention the speed gain from the clean-room rewrite in the next release's notes** (Mark's request
       S1145; READY, Effort S) -- S1141 timed 3.0.0 against the rewritten code, which no longer holds the
       kinship and kinship2 code (`docs/research/cleanroom-vs-3.0.0-comparison-2026-11.md` section 1, on an

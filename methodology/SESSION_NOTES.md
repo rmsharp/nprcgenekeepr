@@ -99,37 +99,29 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1145 Did
-**Deliverable:** let CRAN's linux-arm64 job run the read fix's tests: take two files off
-`tests/testthat/slowTestFiles.txt` and fix its header count (Mark's pick, picker option 1) (IN PROGRESS)
-**Started:** 2026-11-10
-**Status:** Session claimed. Work beginning: strict TDD, RED first.
-**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+**Deliverable: CRAN's linux-arm64 job runs the read fix's tests, DONE** (Mark's pick, picker option 1; the BACKLOG item,
+removed). Claim `bf65fc1a6`; RED `7eb919335`; GREEN `396b482d7`; REFACTOR `5070096a9`. Strict TDD. Learning 1110.
+**Result:** `test_readWithFinalNewline.R` and `test_modInput_incomplete_final_line.R` are off
+`tests/testthat/slowTestFiles.txt` (383 names left), so a check without `NOT_CRAN` runs them; new block "a CRAN check
+runs the read fix's tests" (`tests/testthat/test_slowTestFiles.R:80-90`). Header: both "79"s replaced by Mark's pick
+"Dated count": a CRAN-mode run (S1145, NOT_CRAN "false", a Mac) gave results from 83 files (81 before the change).
+**Also (Mark, mid-session):** BACKLOG item for a NEWS line on the clean-room speed gain (`98a3f6a86`, S1141's figures).
+**Verify:** suite 0 failed, 0 errors (499 files, 18,854 expectations, 509 s); lint 0; `check()` 0/0/0; ratchet 12/12
+at `98a3f6a86` (`19c0776a4a06`, load 3.4 to 3.2); readers of `BACKLOG.md` (10, 4 blocks) pass.
+**Handoff evaluation of S1144: 9/10.** Helped: the item's two file names and timings; S1104's kept "header says 79 where
+a trace finds 80". Missing: what the header count measures and that "79" appears twice. Wrong: "254 local commits" was
+256 at Phase 0 (the trim and addendum came after).
+**Self: 8/10.** + counted the three classes of unlisted file before the scope question; every check run. - the RED
+gate said "the other 8 blocks" (7); a first skip scan missed `testthat::skip_on_cran()`; one blocked `sleep 45`.
+**Key files:** `tests/testthat/slowTestFiles.txt:1-16`; `tests/testthat/test_slowTestFiles.R:80-90`; `BACKLOG.md`.
+**Gotchas:** `test_dataSetReads.R` (new since 3.0.0, unlisted) took 0.53 s in CRAN mode under load 6, one run, just
+over the guide's 0.5 s: not acted on, Mark's call; a top-level skip scan must match the `::` form (Learning 1110).
+**Next:** from BACKLOG: the speed-gain NEWS line (READY, S), pedkindraw Phase 5 (Mark's License line), `runCalibration.R`,
+#138 scoping. CRAN sees this session's change only with a release (Mark's timing). Nothing since S1114 is pushed.
 
-### What Session 1144 Did
-**Deliverable: CRAN's check page for 3.0.0 read, DONE** (Mark's pick, picker option 1; the BACKLOG item, removed).
-Claim `922ed97ec`; result `620ebfb83`. Read and record, no code, no TDD phase. Learning 1109.
-**Result:** the page of 2026-11-10 18:51:18 CET: all 13 flavors on 3.0.0, all OK, no additional issues (the three
-windows, r-patched-linux and r-release-linux moved since S1127's read of 11-03; r-patched-linux shows no timings).
-Package page: every Windows and macOS binary is 3.0.0 (Windows was 2.0.0 at S1127). noSuggests: no entry (newest file
-11-10 16:45). r-devel/linux-arm64-checks `index.csv`: no entry, last touched `80903912d` (11-02, the 3.0.0 OK).
-**Docs:** `docs/planning/cran-3.0.0-submission-plan.md:5,978,1061` Phase 10 fully done; `docs/planning/
-journal-papers-scoping.md:22,146` its Next step 1 DONE. After close-out, Mark: plan status "COMPLETE".
-**Verify:** `test_docsAuditLooseEnds.R` 10 blocks, `test_docsAuditSixRulings.R` 4, 0 failed; ratchet 12/12 at `620ebfb83` (`3c57f210eade`, load 5.9-6.2).
-**Handoff evaluation of S1143: 9/10.** Helped: the check page first in Next; the kept S1119-S1127 gotchas (stamp first,
-`curl -L`, arm64 keeps only flagged packages); the `HANDOFFS.md` size figure, exact. Missing: the five "still to read"
-claims in the two planning documents (found by grep). Wrong: nothing found.
-**Self: 8/10.** + stamp first, then flavors, binaries, noSuggests and the arm64 index; only the two readers run;
-the BACKLOG range removed by a script asserting both edges. - repeated S1129's zsh `=`-word slip (`echo ===PKG`);
-one 40-file test grep before narrowing to non-comment lines.
-**Key files:** `BACKLOG.md` (item removed; Up Next now opens with the arm64 tests);
-`docs/planning/cran-3.0.0-submission-plan.md:978`; `docs/planning/journal-papers-scoping.md:146`.
-**Gotchas:** a blank timing on the check page is not a missing check; time an outreach send or a citation about a week
-after a release (Learning 1109); zsh expands a word starting with `=`, quote it.
-**Next:** from BACKLOG: the arm64 read-fix tests (release-timed), pedkindraw Phase 5 (Mark's License line),
-`runCalibration.R`, #138 scoping. Outreach: Windows now installs 3.0.0, so only Mark's review of the drafts is left.
-Papers: next is Mark's use evidence. Release and push timing are Mark's; nothing since S1114 is pushed (254 local commits).
-
-### Sessions 947-1143 (condensed S950 to S1144; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1144 (condensed S950 to S1145; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1144 (CRAN's check page for 3.0.0 read: all 13 flavors OK, every binary 3.0.0; Learning 1109; hashes in `CHANGELOG.md`).
+**Gotchas kept:** a blank timing on the check page is not a missing check; time an outreach send or a citation about a week after a release.
 S1143 (roxygen2 8.1.1 adopted for the generated files, guard test `test_roxygenVersion.R`; Learning 1108; hashes in
 `CHANGELOG.md`). **Gotchas kept:** `test_wordlist_coverage.R` reads `NEWS.md` and help through `spell_check_package()`,
 so run it after the last text commit; a roxygen2 update fails `test_roxygenVersion.R` locally: adopt it in its own commit.
