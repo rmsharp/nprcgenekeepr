@@ -1,15 +1,18 @@
 ## Test files a CRAN check leaves out (tests/testthat.R, helper-slowTestFiles.R).
 ## CRAN rejects a package whose whole check takes more than 10 minutes on its
 ## Windows check machine. Since S1095 (owner pick "Example+loops+skip 315",
-## target 540 s) this names every test file except the 79 that a CRAN check
-## needs so that each of the 236 exported functions is still called by a test
-## it runs: a trace of every export over the CRAN-run files of the installed
+## target 540 s) this names every test file except those a CRAN check needs
+## so that each of the 236 exported functions is still called by a test it
+## runs: a trace of every export over the CRAN-run files of the installed
 ## package chose them (S1095). S1092's files of 0.5 s or more are among those
-## named; the files that skip themselves on CRAN are not named. CI and local
-## runs set NOT_CRAN to "true" and still run every file. A test file added
-## later runs on CRAN until it is named here. One name a line; `#` starts a
-## comment. Three of the 79 skip only their slow blocks on CRAN (S1092:
-## test_markerKinship.R, test_markerParentageLikelihood.R and test_idsAsText.R;
+## named; the files that skip themselves on CRAN are not named. S1145 took the
+## read fix's two test files off the list, so CRAN's linux-arm64 job runs
+## them; a CRAN-mode run then (NOT_CRAN "false", on a Mac) gave results from
+## 83 test files. CI and local runs set NOT_CRAN to "true" and still run every
+## file. A test file added later runs on CRAN until it is named here. One name
+## a line; `#` starts a comment. Three of the files a CRAN check runs skip only
+## their slow blocks on CRAN (S1092: test_markerKinship.R,
+## test_markerParentageLikelihood.R and test_idsAsText.R;
 ## test_appServer_logging.R runs whole).
 test_addAnimalsWithNoRelative.R
 test_addBackSecondParents.R
