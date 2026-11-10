@@ -98,6 +98,12 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1143 Did
+**Deliverable:** settle the roxygen2 version that writes the generated files (8.1.1 in the renv library, 8.0.0 in `DESCRIPTION`) and carry out Mark's ruling (Mark's pick, picker option 1) (IN PROGRESS)
+**Started:** 2026-11-10
+**Status:** Session claimed. Work beginning: measure what each choice changes, put the decision to Mark, then apply it.
+**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+
 ### What Session 1142 Did
 **Deliverable: `qcStudbook()` and four other exported functions work with nprcgenekeepr loaded but not attached, DONE**
 (Mark's pick, picker option 1; the S1141 BACKLOG item, removed). Claim `036800c16`; RED `c79c57b82`; GREEN `205e3c2f6`;

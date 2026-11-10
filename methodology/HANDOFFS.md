@@ -212,6 +212,15 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-10-30.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1143
+date: 2026-11-10
+status: pending
+active_task: Settle the roxygen2 version that writes the generated files (renv library 8.1.1, DESCRIPTION Config/roxygen2/version 8.0.0; BACKLOG item found S1134, DECISION NEEDED; Mark's pick at the Phase 0 picker, option 1) and carry out Mark's ruling.
+what_was_done: pending
+commit: pending
+```
+
+```handoff
 session: S1142
 date: 2026-11-10
 status: complete
