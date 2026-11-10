@@ -226,6 +226,15 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-09.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1148
+date: 2026-11-10
+status: pending
+active_task: tools/cleanroom/runCalibration.R stops since S1136 (it reads kinshipGeneral() from today's R/kinship.R, gone since batch B's swap 234f20fd3): repoint it at the cache's copies of the derived functions or retire it, Mark's choice asked before RED (BACKLOG item, DECISION NEEDED; Mark's pick, picker option 2). TDD gates apply to any R change.
+what_was_done: pending
+commit: pending
+```
+
+```handoff
 session: S1147
 date: 2026-11-10
 status: complete

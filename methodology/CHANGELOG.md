@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-10 · [ad hoc] S1148 claim (in progress): `tools/cleanroom/runCalibration.R`, which stops since S1136 on the missing `kinshipGeneral()`: repoint it at the cache's copies or retire it, Mark's choice asked before RED (BACKLOG item, DECISION NEEDED; Mark's pick, picker option 2). Phase 0 reconcile: nothing to backfill.
+
 ### 2026-11-10 · [ad hoc] S1147 DONE: the methodology sync the S1032 sync held back (claim `3743c29af`, Mark's pick; BACKLOG item removed). `bd47968ee`: `bin/sync --force` from the fork at `34067813`, 6 files identical to its blobs (`SESSION_RUNNER.md`, `SAFEGUARDS.md`, new `close_out_report.py` 1.2.1, `CLAUDE_TEMPLATE.md`, `BOOTSTRAP.md`, `context_budget.py` 1.4.1); the trimmer patch applied back to a file identical to `HEAD`, `--check` unchanged. `4269a58a7`: `HANDOFFS.md` front matter puts the gate line in `runtime_smoke`, the only field the script reads ("not cited" came from S981-S1146's separate key line). Ledger and BACKLOG readers 0 failed; budget OK; ratchet 12/12 (`506f04d61a08`). Learning 1112. Not pushed.
 
 ### 2026-11-10 · [ad hoc] S1147 claim (in progress): the methodology sync the S1032 sync held back (`SESSION_RUNNER.md`, `SAFEGUARDS.md`, `close_out_report.py` from the fork's `main`; the trimmer patch re-applied; the "gate run: not cited" line explained; BACKLOG item, Mark's pick, picker option 4). Methodology files only, no TDD gates. Phase 0 reconcile: nothing to backfill.

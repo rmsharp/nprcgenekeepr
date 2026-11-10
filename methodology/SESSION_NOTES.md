@@ -98,6 +98,14 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1148 Did
+**Deliverable:** `tools/cleanroom/runCalibration.R`, which stops since S1136 (it reads `kinshipGeneral()` from today's
+`R/kinship.R`, gone since batch B): repoint it at the cache's copies or retire it, Mark's choice (BACKLOG item, DECISION
+NEEDED; Mark's pick, picker option 2) (IN PROGRESS)
+**Started:** 2026-11-10
+**Status:** Session claimed. The repoint-or-retire choice is Mark's, asked before RED; TDD gates apply to any R change.
+**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+
 ### What Session 1147 Did
 **Deliverable: the methodology sync the S1032 sync held back, DONE** (Mark's pick, option 4; BACKLOG item removed).
 Claim `3743c29af`; sync `bd47968ee`; citing rule `4269a58a7`. Methodology files only, no TDD gates. Learning 1112.
