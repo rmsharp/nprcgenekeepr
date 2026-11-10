@@ -216,6 +216,15 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-09.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1146
+date: 2026-11-10
+status: pending
+active_task: One release-notes line in NEWS.Rmd's 3.0.0.9000 block (Kinship & Pedigree Calculations) on the clean-room rewrite's speed gain: shrinkPedigree() faster, less memory, same results (S1141's figures, docs/research/cleanroom-vs-3.0.0-comparison-2026-11.md section 1; BACKLOG item, Mark's S1145 request; picker option 1). Docs only, no TDD gates.
+what_was_done: pending
+commit: pending
+```
+
+```handoff
 session: S1145
 date: 2026-11-10
 status: complete

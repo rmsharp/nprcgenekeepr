@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-10 · [ad hoc] S1146 claim (in progress): one `NEWS.Rmd` line in the 3.0.0.9000 block on the clean-room rewrite's speed gain (`shrinkPedigree()`, S1141's figures; BACKLOG item, Mark's S1145 request; picker option 1). Docs only, no TDD gates. Phase 0 reconcile: nothing to backfill.
+
 ### 2026-11-10 · [ad hoc] S1145 DONE: CRAN's linux-arm64 job runs the read fix's tests (BACKLOG item found S1119, removed; Mark's pick; claim `bf65fc1a6`). RED `7eb919335` (`test_slowTestFiles.R`: the two files exist and the list names neither); GREEN `396b482d7` (`test_readWithFinalNewline.R` and `test_modInput_incomplete_final_line.R` off `tests/testthat/slowTestFiles.txt`, 383 names left); REFACTOR `5070096a9` (header's two "79"s replaced by Mark's "Dated count": a CRAN-mode run, S1145, gave results from 83 files, 81 before). Suite 0 failed, 0 errors (18,854); `check()` 0/0/0; lint 0; ratchet 12/12 at `98a3f6a86`. Learning 1110. Not pushed.
 
 ### 2026-11-10 · [ad hoc] S1145: new `BACKLOG.md` item (Mark's request, mid-session): mention the clean-room rewrite's speed gain in the next release's notes (READY, Effort S). Figures from S1141's report (`docs/research/cleanroom-vs-3.0.0-comparison-2026-11.md` section 1): `shrinkPedigree()` 6.7 times faster at 300 animals, 5.6 at 1,000, 3,000 in 92 s against 3.0.0's 548 s, about a third of the memory; `kinship()`, `reportGV()` and the layout the same within a few percent. No app tab calls `shrinkPedigree()`. Readers of `BACKLOG.md` pass (10, 4 blocks).

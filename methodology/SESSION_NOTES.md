@@ -98,6 +98,13 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1146 Did
+**Deliverable:** one release-notes line in `NEWS.Rmd`'s 3.0.0.9000 block on the clean-room rewrite's speed gain
+(`shrinkPedigree()`; S1141's figures; Mark's S1145 request, picker option 1) (IN PROGRESS)
+**Started:** 2026-11-10
+**Status:** Session claimed. Docs only, no code; no TDD gates, and no test of the note's wording (Mark's S1115 ruling).
+**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+
 ### What Session 1145 Did
 **Deliverable: CRAN's linux-arm64 job runs the read fix's tests, DONE** (Mark's pick, picker option 1; the BACKLOG item,
 removed). Claim `bf65fc1a6`; RED `7eb919335`; GREEN `396b482d7`; REFACTOR `5070096a9`. Strict TDD. Learning 1110.
