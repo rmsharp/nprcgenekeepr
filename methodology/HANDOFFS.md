@@ -228,10 +228,17 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S1148
 date: 2026-11-10
-status: pending
-active_task: tools/cleanroom/runCalibration.R stops since S1136 (it reads kinshipGeneral() from today's R/kinship.R, gone since batch B's swap 234f20fd3): repoint it at the cache's copies of the derived functions or retire it, Mark's choice asked before RED (BACKLOG item, DECISION NEEDED; Mark's pick, picker option 2). TDD gates apply to any R change.
-what_was_done: pending
-commit: pending
+status: complete
+self_score: 7
+predecessor_score: 9
+active_task: tools/cleanroom/runCalibration.R, stopped since S1136 (BACKLOG item, DECISION NEEDED; Mark's pick, picker option 2). DONE as "Retire it" (Mark's pick after asking what a run gives); the BACKLOG item is removed.
+what_was_done: Claim 0491fbbc8. Measured first, on a scratch copy of the runner that read the six old files (positive controls and list B) from cleanroom/originals/nprcgenekeepr-6652419a7/ instead of R/ and wrote to the scratchpad: exit 0 in about 3 minutes, 4,851 rows, 21 controls, 77 originals, fingerprints A 74, B 10; fingerprints.txt byte-identical to the committed file (S1137's bitSize hand edit included) and calibration.tsv byte-identical to S1131's local copy; the six cached files are byte-identical to R/ at efad469b9. First question recommended Repoint; Mark asked "What is the benefit of running this code?"; answer: nothing current (C4 set, three tools read the committed list without the script, no clean-room batch coming), only reproducible evidence; recommendation flipped, Mark picked Retire. c634b351b: the script's header (RETIRED paragraph, lines 3-15) and docs/research/cleanroom-similarity-calibration.md's Reproduce block (S1131 commands kept and labelled; never fetch at HEAD; the S1148 remake recorded). Close-out: BACKLOG item removed; CHANGELOG.md DONE entry (764 B); Learning 1113; SESSION_NOTES.md (S1147 folded). Mid-turn, Mark asked about the dashboard's MEDIUM flag (jspdf.debug.js, 17,129 lines, in the git-ignored docs/research/pedigree-package-comparison-2026-11/timing/lib/): answered "safe to delete, keep for now" (it supports six saved interactive drawing pages); nothing deleted. Not pushed.
+next_steps: From BACKLOG.md, in its order: pedkindraw Phase 5 (Mark's License line first; the build runs from a clone of rmsharp/pedkindraw, still empty on GitHub and not cloned locally), #138 scoping (a design session, no code), BACKLOG compression (not pressing: 9,857 B after this session); outreach (Mark's review; nine days after CRAN's 2026-11-01 listing, the send window S1144 named is now) and papers (BLOCKED on use evidence) keep options. Nothing since S1114 is pushed.
+key_files: tools/cleanroom/runCalibration.R:1-15 (RETIRED header); docs/research/cleanroom-similarity-calibration.md:34-47 (Reproduce block); tools/cleanroom/fetchOriginals.R:171 (nprcCommit defaults to HEAD); .gitignore:130-132 (calibration.tsv ignored); PROJECT_LEARNINGS.md Learning 1113.
+gotchas: The dashboard's one MEDIUM risk is a git-ignored file, not a repository risk; deleting timing/lib/ alone breaks six saved drawing pages, the whole picture folder (51 MB) is remade by runDrawing.R and runDrawingTiming.R. The scratch copy that remade the calibration died with the scratchpad; the doc says how it differed (rDir pointed at the cache folder). Never run fetchOriginals.R at HEAD.
+runtime_smoke: n/a for runtime (comments and doc only). quality_ratchet: 8/12 pass · 4 fail · 0 unmeasured · results 2f642a0dea1b · manifest d26a8cecc699 (run at c634b351b, the last work commit, with load average 115.6 at its end from other work on this Mac: a VM, miniforge Python, headless Chromium, next-server). The four fails are timing gates: groupAddAssign_1000 13.81 s of 7.1, groupAddAssign_harem_1000 14.63 of 5.9, diagram_example_direct 24.84 of 4.6, backfill_jmac 2.34 of 1.3. No file they measure changed since S1147's 12/12 at 4269a58a7 (git diff --name-only over R, tests, tools/perf, DESCRIPTION, NAMESPACE, inst, data, src: 0 files), so read as load, not regression; thresholds untouched. Re-run --run on a quiet machine (12/12 expected, an estimate). The calibration remake on the scratch copy exited 0 (see what_was_done).
+changelog_ref: c634b351b
+commit: c634b351b
 ```
 
 ```handoff

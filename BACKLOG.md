@@ -88,13 +88,6 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       action; the issue says a real need warrants a design session (for example a colony summary
       view), not a higher cap.
 
-- [ ] **`tools/cleanroom/runCalibration.R` stops since S1136** (found S1140; DECISION NEEDED -- repoint or retire,
-      Effort S) -- it reads its positive controls, the derived functions, from today's `R/kinship.R`, where
-      `kinshipGeneral()` has been gone since batch B's swap (`234f20fd3`), so it stops at "'kinshipGeneral' is not
-      defined". Its committed results (`tools/cleanroom/results/calibration.tsv`, `fingerprints.txt`) are the S1131
-      record behind Mark's C4. Repoint it at the cache's copies (`cleanroom/originals/nprcgenekeepr-6652419a7/`, as
-      `runSweep.R` reads them), or mark it retired with the plan complete.
-
 ## Outreach
 - [ ] **NPRC outreach & announcement plan** (DECISION NEEDED -- CRAN listed 3.0.0 on 2026-11-01;
       owner review/edit of drafts + send timing; Effort N/A, not a coding task) -- plan

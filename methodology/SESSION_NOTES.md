@@ -99,36 +99,35 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1148 Did
-**Deliverable:** `tools/cleanroom/runCalibration.R`, which stops since S1136 (it reads `kinshipGeneral()` from today's
-`R/kinship.R`, gone since batch B): repoint it at the cache's copies or retire it, Mark's choice (BACKLOG item, DECISION
-NEEDED; Mark's pick, picker option 2) (IN PROGRESS)
-**Started:** 2026-11-10
-**Status:** Session claimed. The repoint-or-retire choice is Mark's, asked before RED; TDD gates apply to any R change.
-**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+**Deliverable: `tools/cleanroom/runCalibration.R` retired, DONE** (Mark's pick, option 2, then "Retire it"; BACKLOG
+item removed). Claim `0491fbbc8`; work `c634b351b`. Comments and doc only, no TDD gates. Learning 1113.
+**Result:** the script's header and `docs/research/cleanroom-similarity-calibration.md:34-47` say it stops since S1136
+(batches A and B put the clean-room code in `R/`), keep the S1131 commands, and warn never to run `fetchOriginals.R`
+at `HEAD`. Measured first: a scratch copy reading the six old files from `cleanroom/originals/nprcgenekeepr-6652419a7/`
+remade `calibration.tsv` and `fingerprints.txt` byte for byte (about 3 minutes, exit 0).
+**Mark asked** "What is the benefit of running this code?": nothing current (C4 set, the list committed, no batch
+coming), only reproducible evidence, so the recommendation flipped from Repoint to Retire. Also asked mid-turn: the
+dashboard's MEDIUM flag (`jspdf.debug.js` in a git-ignored picture folder) can go; answered "keep for now", not deleted.
+**Verify:** script parses; `lint()` and `lint_package()` 0; no test reads either file. Ratchet 8/12 at `c634b351b`
+(`2f642a0dea1b`): four timing gates failed under load average 115.6 (other work on this Mac); no measured file changed
+since S1147's 12/12, so load, not regression; thresholds untouched. Re-run on a quiet machine (12/12 expected, estimate).
+**Handoff evaluation of S1147: 9/10.** Helped: next_steps named the cache path and that it is git-ignored; S1140's
+gotcha that the script stops at `kinshipGeneral`. Missing: nothing for this task. Wrong: the BACKLOG item (S1140's
+text) called `calibration.tsv` committed; `.gitignore:132` ignores it.
+**Self: 7/10.** + measured the repoint before asking; corrected the stored claim and the doc's unsafe fetch step.
+- the first question's recommendation rested on mechanism, not purpose; Mark had to ask what a run gives.
+**Key files:** `tools/cleanroom/runCalibration.R:1-15`; `docs/research/cleanroom-similarity-calibration.md:34-47`;
+`tools/cleanroom/fetchOriginals.R:171` (`nprcCommit` defaults to `HEAD`); `.gitignore:130-132`.
+**Gotchas:** the dashboard's MEDIUM risk is a git-ignored folder
+(`docs/research/pedigree-package-comparison-2026-11/timing/lib/`), not a repository risk; deleting `lib/` alone breaks
+six saved drawing pages. The S1148 scratch copy that remade the results died with the scratchpad.
+**Next:** from BACKLOG: pedkindraw Phase 5 (Mark's License line), #138 scoping, BACKLOG compression; outreach (send
+time now, nine days after CRAN) and papers keep options. Nothing since S1114 is pushed (272 commits after close-out).
 
-### What Session 1147 Did
-**Deliverable: the methodology sync the S1032 sync held back, DONE** (Mark's pick, option 4; BACKLOG item removed).
-Claim `3743c29af`; sync `bd47968ee`; citing rule `4269a58a7`. Methodology files only, no TDD gates. Learning 1112.
-**Result:** `bin/sync --force` from `../methodology` (`34067813`): 6 files, each the fork's blob: `SESSION_RUNNER.md` (3G ends
-with `close_out_report.py`'s output; 3E: unmeasured gates are not a clean run), `SAFEGUARDS.md`, `close_out_report.py`
-1.2.1 (new), `CLAUDE_TEMPLATE.md`, `BOOTSTRAP.md`, `context_budget.py` 1.4.1 (line cap in bytes; no finding changes). The
-trimmer patch (`e90a9b997`) applied back to an identical file; `--check` unchanged on all three ledgers.
-**"not cited":** `close_out_report.py:133` reads the gate line only from `runtime_smoke`; S981-S1146 put it on a
-`quality_ratchet:` line of its own (165 receipts). Moved on a scratch copy it reads "12/12 pass". Rule: `HANDOFFS.md:66-74`.
-**Verify:** `test_contextBudgetLedgers.R` 26, `test_handoffsReceiptPlacement.R` 10 blocks, 0 failed; budget `--status` OK;
-ratchet 12/12 at `4269a58a7` (`506f04d61a08`, under load 17.8). No suite or `check()` (no R code).
-**Handoff evaluation of S1146: 9/10.** Helped: the BACKLOG note (`29bac609`, the `--ledger` run, "not cited"); Learning
-1111's `../methodology` path. Missing: the scope was 6 files, not 3 (`bin/status`, Learning 998). Wrong: nothing found.
-**Self: 8/10.** + scope from `bin/status`; blobs checked after a fork commit landed mid-sync; the cause proved on scratch
-ledgers. - the picker said "three files"; the receipt rule changed without asking Mark (canonical rule; reported).
-**Key files:** `methodology/close_out_report.py:78,133`; `methodology/HANDOFFS.md:66-74`; `methodology/SESSION_RUNNER.md:284,298`.
-**Gotchas:** 3G ends with `python3 methodology/close_out_report.py --deliverable .. --outcome .. --well .. --badly ..
---predecessor .. --next ..` (each at most 300 characters, no `|`; at most 2,000 B; refuses while the receipt is pending);
-the canonical seed also allows the gate line in `what_was_done`, the script does not (upstream report: Mark's call).
-**Next:** from BACKLOG: pedkindraw Phase 5 (Mark's License line), `runCalibration.R` (repoint or retire), #138 scoping,
-BACKLOG compression; outreach and papers keep options. Nothing since S1114 is pushed (269 commits after close-out).
-
-### Sessions 947-1146 (condensed S950 to S1147; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1147 (condensed S950 to S1148; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1147 (the methodology sync S1032 held back: six files, `close_out_report.py` 1.2.1, the gate line inside `runtime_smoke`;
+Learning 1112; hashes in `CHANGELOG.md`). **Gotchas kept:** 3G ends with `close_out_report.py`, which refuses while the
+receipt is pending; the ratchet's summary line goes inside `runtime_smoke`, never on a key line of its own.
 S1146 (the clean-room speed gain in NEWS: `shrinkPedigree()` five to seven times faster; Learning 1111; hashes in
 `CHANGELOG.md`). **Gotchas kept:** quote a short draft inside the question text; `rmarkdown::render()` of `NEWS.Rmd` can
 leave `NEWS.html`, delete it.
