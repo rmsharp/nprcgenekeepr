@@ -136,15 +136,6 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       record behind Mark's C4. Repoint it at the cache's copies (`cleanroom/originals/nprcgenekeepr-6652419a7/`, as
       `runSweep.R` reads them), or mark it retired with the plan complete.
 
-- [ ] **`qcStudbook()` fails unless nprcgenekeepr is attached** (found S1141; READY, Effort S) -- with the package
-      loaded but not attached, `nprcgenekeepr::qcStudbook(nprcgenekeepr::examplePedigree)` stops with "object
-      'speciesGestation' not found", in 3.0.0 and today. `getSpeciesMinBreedingAge()` (`R/getSpeciesMinBreedingAge.R:41`),
-      `getSpeciesGestation()` (`R/getSpeciesGestation.R:30`) and `loadSpeciesOverrides()` (`R/loadSpeciesOverrides.R:133`)
-      read the data set by its bare name, which only an attached package finds; `utils::globalVariables()` keeps the
-      check quiet. A script that calls the functions with `nprcgenekeepr::` and never runs `library()` hits it; the app
-      and `library()` users do not. Other data sets read the same way are not checked yet. Evidence:
-      `docs/research/cleanroom-vs-3.0.0-comparison-2026-11.md` section 5.
-
 ## Outreach
 - [ ] **NPRC outreach & announcement plan** (DECISION NEEDED -- CRAN listed 3.0.0 on 2026-11-01;
       owner review/edit of drafts + send timing; Effort N/A, not a coding task) -- plan

@@ -99,49 +99,38 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1142 Did
-**Deliverable:** fix `qcStudbook()` failing unless nprcgenekeepr is attached (Mark's pick, picker option 1) (IN PROGRESS)
-**Started:** 2026-11-10
-**Status:** Session claimed. Work beginning: measure the bare-name data reads, scope question, then RED, GREEN, REFACTOR.
-**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+**Deliverable: `qcStudbook()` and four other exported functions work with nprcgenekeepr loaded but not attached, DONE**
+(Mark's pick, picker option 1; the S1141 BACKLOG item, removed). Claim `036800c16`; RED `c79c57b82`; GREEN `205e3c2f6`;
+REFACTOR `6b4b0ead9` `3665e1c48`; NEWS `76351ce33`. Learning 1107.
+**Result:** `R/getSpeciesGestation.R:30`, `R/getSpeciesMinBreedingAge.R:41` and `R/loadSpeciesOverrides.R:133` read
+`nprcgenekeepr::speciesGestation` (the package's convention, 19 other reads); their `globalVariables()` lines are gone.
+Measured first: of the 25 data sets' 41 bare-symbol uses in `R/`, 38 are locals; on a scratch install of HEAD `qcStudbook()`,
+`checkParentAge()`, `getPotentialParents()`, both species accessors and the override merge stopped unattached.
+**Tests:** `tests/testthat/test_dataSetReads.R` (a source scan, skips without `R/`; a fresh-R block via `freshInstalledR()`,
+`tests/testthat/helper-freshR.R`, shared with `test_packageLoadLight.R`, skips under `load_all()` and covr). CRAN runs it.
+**Mark:** scope "Fix plus two tests" (recommended); the TDD gates first try; "Let CRAN run it". He asked mid-session whether
+the new code is committed and pushed: committed, not pushed (`origin/master` is still `ddf248c44`, S1114).
+**Verify:** fresh R on the GREEN install 6 of 6 OK (pre-fix 6 of 6 fail); suite 0 failed, 0 errors (18,851, 8.4 min);
+`check()` 0/0/0 (fresh-R blocks ran); lint 0; NEWS readers 0 failed; ratchet 12/12 at `76351ce33` (results `59a25b5db046`).
+**Handoff evaluation of S1141: 9/10.** Helped: the BACKLOG item's three exact file:line places, the report's section 5 and
+Learning 1106's `loadNamespace()` remark. Missing: that the bug cannot show under `load_all()`, so its test runs only from an
+install. Wrong: "the app ... do not" holds only for an app started after `library()` (read from the code, not run).
+**Self: 8/10.** + measured each count before its question; RED and GREEN shown on installed copies; the shared helper proved
+to still catch the bug. - told Mark every related test file runs on CRAN (a zsh loop that never split; all seven are listed),
+corrected ten calls later; the first scan helper had three defects (caught on re-read); one `check()` start lost to `check_dir = ""`.
+**Key files:** `tests/testthat/test_dataSetReads.R:11` `bareDataReads()`, `:87` source scan, `:102` fresh-R block;
+`tests/testthat/helper-freshR.R:6` `freshInstalledR()`; `NEWS.Rmd:40-48`.
+**Gotchas:** to see a fresh-R block locally, install `git archive HEAD` into a scratch library and run `test_file(<f>, package
+= "nprcgenekeepr", load_package = "installed")` (Learning 1107); `tools/pedigreeComparison/versionTiming.R:67` still attaches
+the package, which its 3.0.0 runs need; the comparison report's section 5 still calls the bug open (dated, left as written);
+`HANDOFFS.md` is 192,816 B, near its 196,608 B warn line, so a trim is owed soon.
+**Next:** from BACKLOG: the roxygen2 decision, CRAN's check page, the arm64 read-fix tests, pedkindraw Phase 5,
+`runCalibration.R`. Release and push timing are Mark's; nothing since S1114 is pushed (245 local commits).
 
-### What Session 1141 Did
-**Deliverable: nprcgenekeepr 3.0.0 against the clean-room code, speed, memory and numeric output, DONE** (Mark's request
-at the picker, in place of the listed options). Claim `69c35c22a`; RED `568b41949`; GREEN `ca01dc0b5`; REFACTOR `267848906`
-`24241c3c1`; report draft and BACKLOG item `470a87b54`; results `25ba45ecb`. Learning 1106.
-**Result (`docs/research/cleanroom-vs-3.0.0-comparison-2026-11.md`):** output identical, 363 of 363 saved 3.0.0 results and
-20 of 20 run pairs (300 to 30,000 animals, layout bit for bit); kinship (whole, X, sparse), `reportGV()` and the Diagram layout
-the same speed (within -6% to +6%) and memory (sparse kinship's footprint 9-23% lower with the same heap peak);
-`shrinkPedigree()` 5.6-6.7 times faster, about a third of the memory, 3,000 animals 92 s against 548 s.
-**Mark:** scope "also compare run outputs" and "functions plus app paths" (recommended); "wait for a largely idle machine"
-(Claude set CPU 80% idle and memory 50% free in the RED gate, approved); RED, GREEN, REFACTOR gates first try. The driver
-started on its own at 17:04, before Mark's notice that his other sessions were idle; runs 17:04-23:00, 30.7 minutes of process time.
-**Verify:** `tools/pedigreeComparison/tests/` all files 0 failed (versionTiming 35 with each library; timingHarness 31, 3
-comparator skips; drawing tests skip without `CMP_LIB`); `lint_package()` 0; 8 suite files reading the changed files 0
-failed (98 blocks); ratchet 12/12 at `25ba45ecb` (results `fa1a27ae942c`, diagram 3.48 s of 4.6, load about 5). Package code
-unchanged (as `d280dc8e8`), so no full suite or `check()`.
-**Handoff evaluation of S1140: 8/10.** Helped: the plan's sections 3.1 (what was rewritten), 3.3 (pinning tests) and 4.5
-(acceptance rules), reached from the key-files list, and the ratchet citation, which matched the results file. Missing: that
-no side-by-side speed or memory comparison with 3.0.0 existed (the gates are absolute limits), and that the package suite
-checks only the kinship and layout saved sets, not `shrinkPedigree()`'s or batch A's. Wrong: none found.
-**Self: 8/10.** + measured before each question (saved-case sizes, the 708-row trim, the copies' md5s, 44 probe answers for
-REFACTOR), re-ran all 363 saved cases instead of citing swap-time claims, found the `speciesGestation` bug. - GREEN's commit
-touched 7 files (5-file limit; two test lint fixes folded in); a RED `expect_error()` pattern passed against the missing
-function (caught before commit); three report sentences needed correcting on re-read ("eight files under `R/`", "to the MB",
-an unsupported "expected to widen"), and the learning's "about 35 minutes" was 30.7 when measured.
-**Key files:** `tools/pedigreeComparison/versionTiming.R:24` `versionCases()`, `:62` `versionInput()`, `:84`
-`versionRunPlan()`, `:106` `keepValue()`, `:152` `outputDifference()`, `:162` `outputVerdict()`, `:189`
-`versionComparisonTable()`; `timeVersion.R` (the child); `runVersionTiming.R:45-48` (limits, quiet rule);
-`timingHarness.R:13` `scriptOption()`, `:98` `parseMemoryFree()`, `:117` `waitForQuiet()`; `tests/helper-checks.R:28`
-`packagesNamed()`; results in `tools/pedigreeComparison/results/version/`.
-**Gotchas:** the two scratch libraries are gone with the scratchpad, so rebuild them (report section 6); `versionInput()`
-attaches nprcgenekeepr before the example trim (the `speciesGestation` bug); kept results go to `VALUES_DIR`, never the
-repository (a 30,000 kinship matrix is 7 GB); the driver waits without limit, so a busy machine means a silent wait (check
-`versionRuns.csv`'s last `started`); `versionOutputs.csv` says "no result" for shrinking at 3,000 (the 3.0.0 result is in the
-report, section 3.2).
-**Next:** from BACKLOG: the new `qcStudbook()`-unattached bug (READY, S), the roxygen2 decision, CRAN's check page, the arm64
-read-fix tests, pedkindraw Phase 5, `runCalibration.R`. Release timing is Mark's; nothing since S1114 is pushed.
-
-### Sessions 947-1140 (condensed S950 to S1141; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1141 (condensed S950 to S1142; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1141 (3.0.0 against the clean-room code: output identical, `shrinkPedigree()` 5.6-6.7 times faster, kinship and layout the same;
+report `docs/research/cleanroom-vs-3.0.0-comparison-2026-11.md`; Learning 1106; hashes in `CHANGELOG.md`). **Gotchas kept:** the
+scratch libraries die with the scratchpad (report section 6); a 30,000-animal kinship result is 7 GB, keep it in `VALUES_DIR`.
 S1140 (plan Phase 15: the whole-package sweep, 0 files matching a third-party original; Mark's C22-C25, Therneau stays an
 author for 3.x.x; Learning 1105; hashes in `CHANGELOG.md`). **Gotchas kept:** `runSweep.R` sweeps `git ls-files`, so commit a
 new `.R` file first; `runCalibration.R` stops at `kinshipGeneral` (BACKLOG); never re-run `fetchOriginals.R` at `HEAD`.
@@ -265,11 +254,8 @@ never cut an inventory grep with a per-file `head`; the guide chunk reads the in
 added to `trendDefaultMetrics` fails `test_snapshotTrendsGuidance.R` until the page explains it; shinytest2 needs `NOT_CRAN=true`,
 `R_LIBS=<scratch>/lib:<renv path>`, `RENV_CONFIG_AUTOLOADER_ENABLED=false`; a `.well` element picture: an id by `app$get_js()`, then
 `app$get_screenshot(file, selector = "#<id>")`; roxygen2 is not on CI's test machines; a `helper-*.R` loads for every test file.
-S1067: the nightly `shinytest2` deceased-slash failure (run `40286217416`), test code only: CI's Chrome paints the canvas on the CPU and
-`diagram_pixel_js()` counted a partly see-through outline pixel as white; the reader now blends onto white, outline cutoff 194, 25
-sub-pixel shifts, one `overhang_js`. Owner ruling: local runs test CPU and GPU (`BACKLOG.md:282`). (Learning 1033) **Gotchas kept:** run pixel tests also under
-`chromote::set_chrome_args(c(chromote::default_chrome_args(), "--disable-accelerated-2d-canvas"))`; `net.redraw()` paints at once;
-`R_LIBS=<scratch>:` the renv path `.libPaths()` prints; `test_file(desc =)` runs one block.
+S1067 (the nightly deceased-slash failure: CI's Chrome paints the canvas on the CPU; the pixel reader blends onto white; Learning
+1033). **Gotchas kept:** run pixel tests also with `--disable-accelerated-2d-canvas` in `chromote::set_chrome_args()`.
 S1066: Phase 11 of the campaign, consolidation (no code; the campaign is complete): `docs/audits/PERF_CAMPAIGN_REPORT_2026-10-26.md`, 20
 scenarios x 3 at `c4fb07453` against Phase 0 (the example's analysis 3.28 to 0.23 s, 1,000 trials 23.04 to 5.54 s, the app's upload + QC
 696.6 to 516.0 MB); NEWS "Speed and Memory"; gates `reportGV` 0.3 s, relationships 0.1 s, backfill 1.3 s; `helper-perfReference.R` kept, D2
