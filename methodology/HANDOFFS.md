@@ -226,6 +226,15 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-09.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1149
+date: 2026-11-10
+status: pending
+active_task: pedkindraw License line, Mark's ruling (plan Phase 5 "First:" step; BACKLOG item, DECISION NEEDED; Mark's pick, picker option 1). Decision only, no code.
+what_was_done: pending
+commit: pending
+```
+
+```handoff
 session: S1148
 date: 2026-11-10
 status: complete

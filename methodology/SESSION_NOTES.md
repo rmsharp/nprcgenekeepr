@@ -98,6 +98,12 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1149 Did
+**Deliverable:** pedkindraw's License line, Mark's ruling (plan Phase 5 "First:"; picker option 1) (IN PROGRESS)
+**Started:** 2026-11-10
+**Status:** Session claimed. Decision only, no code.
+**Ledger:** `CHANGELOG: pending` (the claim entry says in progress).
+
 ### What Session 1148 Did
 **Deliverable: `tools/cleanroom/runCalibration.R` retired, DONE** (Mark's pick, option 2, then "Retire it"; BACKLOG
 item removed). Claim `0491fbbc8`; work `c634b351b`. Comments and doc only, no TDD gates. Learning 1113.

@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-10 · [ad hoc] S1149 claim (in progress): pedkindraw's License line, Mark's ruling, the "First:" step of `docs/planning/standalone-pedigree-package-plan.md` Phase 5 (BACKLOG item, DECISION NEEDED; Mark's pick, picker option 1). Decision only; the skeleton build runs later from a clone of `rmsharp/pedkindraw`. Phase 0 reconcile: nothing to backfill.
+
 ### 2026-11-10 · [ad hoc] S1148 DONE: `tools/cleanroom/runCalibration.R` retired (`c634b351b`; Mark's pick "Retire it", after he asked what running it gives now: nothing current, both its results are finished). Its header and `docs/research/cleanroom-similarity-calibration.md`'s Reproduce block say it stops since S1136, keep the S1131 commands, and warn never to fetch at `HEAD`. Measured first: a scratch copy reading the six old files from `cleanroom/originals/nprcgenekeepr-6652419a7/` remade `calibration.tsv` and `fingerprints.txt` byte for byte. `BACKLOG.md` item removed (its "committed `calibration.tsv`" was wrong: that file is git-ignored). Comments and doc only, no TDD gates; `lint_package()` 0; no test reads either file. Learning 1113. Not pushed.
 
 ### 2026-11-10 · [ad hoc] S1148 claim (in progress): `tools/cleanroom/runCalibration.R`, which stops since S1136 on the missing `kinshipGeneral()`: repoint it at the cache's copies or retire it, Mark's choice asked before RED (BACKLOG item, DECISION NEEDED; Mark's pick, picker option 2). Phase 0 reconcile: nothing to backfill.
