@@ -97,15 +97,10 @@ test_that("no function in R/ reads a bundled data set by its bare name", {
 })
 
 ## The behavior a script sees: a fresh R that loads the installed package
-## without attaching it. Under pkgload::load_all() the fresh R would load some
-## other installed copy, so R CMD check and CI's R-CMD-check run this block.
+## without attaching it (freshInstalledR(), helper-freshR.R, skips under
+## pkgload::load_all(); R CMD check and CI's R-CMD-check run this block).
 test_that("species-table functions work with the package only loaded", {
-  skip_on_covr()
-  skip_if(exists(".__DEVTOOLS__", envir = asNamespace("nprcgenekeepr"),
-                 inherits = FALSE),
-          "loaded by pkgload::load_all(); a fresh R loads another copy")
-  script <- withr::local_tempfile(fileext = ".R")
-  writeLines(c(
+  out <- freshInstalledR(c(
     "invisible(loadNamespace(\"nprcgenekeepr\"))",
     "writeLines(paste(\"attached\", \"package:nprcgenekeepr\" %in% search()))",
     "ped <- nprcgenekeepr::rhesusPedigree",
@@ -131,12 +126,7 @@ test_that("species-table functions work with the package only loaded", {
     "  }, error = function(e) conditionMessage(e))",
     "  writeLines(paste(nm, res))",
     "}"
-  ), script)
-  withr::local_envvar(R_LIBS = paste(.libPaths(),
-                                     collapse = .Platform$path.sep))
-  out <- system2(file.path(R.home("bin"), "Rscript"),
-                 c("--vanilla", shQuote(script)), stdout = TRUE,
-                 stderr = FALSE)
+  ))
   expect_identical(out, c(
     "attached FALSE",
     "qcStudbook OK",

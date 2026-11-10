@@ -29,20 +29,10 @@ test_that("the NAMESPACE imports nothing from Matrix or ggplot2", {
 ## NAMESPACE says, so only a fresh R loading the installed package shows what
 ## loading it loads: R CMD check and CI's R-CMD-check run this block.
 test_that("a fresh R loading the installed package leaves Matrix and ggplot2 unloaded", {
-  skip_on_covr()
-  skip_if(exists(".__DEVTOOLS__", envir = asNamespace("nprcgenekeepr"),
-                 inherits = FALSE),
-          "loaded by pkgload::load_all(), which loads every Imports package")
-  script <- withr::local_tempfile(fileext = ".R")
-  writeLines(c(
+  out <- freshInstalledR(c(
     "invisible(loadNamespace(\"nprcgenekeepr\"))",
     sprintf("writeLines(c(\"loaded\", intersect(%s, loadedNamespaces())))",
             deparse(lateLoaded))
-  ), script)
-  withr::local_envvar(R_LIBS = paste(.libPaths(),
-                                     collapse = .Platform$path.sep))
-  out <- system2(file.path(R.home("bin"), "Rscript"),
-                 c("--vanilla", shQuote(script)), stdout = TRUE,
-                 stderr = FALSE)
+  ))
   expect_identical(out, "loaded", info = paste(out, collapse = " | "))
 })
