@@ -98,6 +98,14 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1147 Did
+**Deliverable:** the methodology sync the S1032 sync held back: `SESSION_RUNNER.md`, `SAFEGUARDS.md` and
+`close_out_report.py` from the fork's `main`, the trimmer patch re-applied, and the "gate run: not cited" line explained
+(BACKLOG item, READY since S1146; Mark's pick, picker option 4) (IN PROGRESS)
+**Started:** 2026-11-10
+**Status:** Session claimed. Methodology files only, no R code; no TDD gates.
+**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+
 ### What Session 1146 Did
 **Deliverable: the clean-room speed gain in the release notes, DONE** (Mark's pick, picker option 1; the BACKLOG item,
 removed). Claim `1ce2e53a3`; NEWS `9edb0e7fc`. Docs only, no TDD gates (no test of a note's wording, S1115). Learning 1111.

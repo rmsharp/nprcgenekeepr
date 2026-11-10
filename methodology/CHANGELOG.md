@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-10 · [ad hoc] S1147 claim (in progress): the methodology sync the S1032 sync held back (`SESSION_RUNNER.md`, `SAFEGUARDS.md`, `close_out_report.py` from the fork's `main`; the trimmer patch re-applied; the "gate run: not cited" line explained; BACKLOG item, Mark's pick, picker option 4). Methodology files only, no TDD gates. Phase 0 reconcile: nothing to backfill.
+
 ### 2026-11-10 · [ad hoc] S1146 DONE: the clean-room rewrite's speed gain is in the release notes (`9edb0e7fc`, Mark's wording pick "As drafted"): `NEWS.Rmd` and `NEWS.md`, 3.0.0.9000, Kinship & Pedigree Calculations, second bullet: `shrinkPedigree()` five to seven times faster, about a third of the memory, 1,000 animals about 4 s instead of about 20, same results, Script only (S1141's quiet-machine medians; its one-off 548 s run left out). `BACKLOG.md` item removed; the methodology-sync item now READY (the fork's `close_out_report.py` 1.2.1, measured at Phase 0). `test_newsReleaseState.R` 14 and `test_wordlist_coverage.R` 3 blocks 0 failed; `NEWS.md` parses, 0 bad; ratchet 12/12 (`172341d93380`). Docs only, no TDD gates. Learning 1111. Not pushed.
 
 ### 2026-11-10 · [ad hoc] S1146 claim (in progress): one `NEWS.Rmd` line in the 3.0.0.9000 block on the clean-room rewrite's speed gain (`shrinkPedigree()`, S1141's figures; BACKLOG item, Mark's S1145 request; picker option 1). Docs only, no TDD gates. Phase 0 reconcile: nothing to backfill.
