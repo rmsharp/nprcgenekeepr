@@ -106,7 +106,7 @@ windows, r-patched-linux and r-release-linux moved since S1127's read of 11-03; 
 Package page: every Windows and macOS binary is 3.0.0 (Windows was 2.0.0 at S1127). noSuggests: no entry (newest file
 11-10 16:45). r-devel/linux-arm64-checks `index.csv`: no entry, last touched `80903912d` (11-02, the 3.0.0 OK).
 **Docs:** `docs/planning/cran-3.0.0-submission-plan.md:5,978,1061` Phase 10 fully done; `docs/planning/
-journal-papers-scoping.md:22,146` its Next step 1 DONE. The plan's status still reads "DRAFT" (left alone, not asked).
+journal-papers-scoping.md:22,146` its Next step 1 DONE. After close-out, Mark: plan status "COMPLETE".
 **Verify:** `test_docsAuditLooseEnds.R` 10 blocks, `test_docsAuditSixRulings.R` 4, 0 failed; ratchet 12/12 at `620ebfb83` (`3c57f210eade`, load 5.9-6.2).
 **Handoff evaluation of S1143: 9/10.** Helped: the check page first in Next; the kept S1119-S1127 gotchas (stamp first,
 `curl -L`, arm64 keeps only flagged packages); the `HANDOFFS.md` size figure, exact. Missing: the five "still to read"

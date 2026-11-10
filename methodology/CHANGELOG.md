@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-10 · [ad hoc] S1144 addendum: `docs/planning/cran-3.0.0-submission-plan.md` status line DRAFT to COMPLETE (Mark, after close-out: "set CRAN 3.0.0 plan status line to complete"); every phase was already DONE. No test reads the plan.
+
 ### 2026-11-10 · [ad hoc] Ledger trim: `methodology/HANDOFFS.md` → `methodology/archive/HANDOFFS-through-2026-11-09.md` (42 record(s), 200,024 B → 29,796 B)
 
 **Written by:** `methodology_trim.py` v1.8.1 — a tool action, not a session's judgment.

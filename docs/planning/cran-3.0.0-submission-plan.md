@@ -2,7 +2,7 @@
 
 **Session:** S1091, 2026-10-29. A planning session: nothing under `R/`, `tests/`, `man/`, `vignettes/`,
 `inst/` or `data/` changed.
-**Status:** DRAFT. Phases 1 to 8 are DONE (S1093; S1092 to S1096; S1097; S1098; S1099 and S1101; S1102; S1103; S1104 and S1105); the owner submitted on 2026-10-31 (Phase 9, `fa1f2849e`); CRAN published 3.0.0 on 2026-11-01; Phase 10 is DONE (S1114; CRAN's check page read S1144, 2026-11-10: all 13 flavors OK on 3.0.0). The owner has ruled on all of D1 to D6 (section 6;
+**Status:** COMPLETE (S1144, 2026-11-10, at the owner's word). Phases 1 to 8 are DONE (S1093; S1092 to S1096; S1097; S1098; S1099 and S1101; S1102; S1103; S1104 and S1105); the owner submitted on 2026-10-31 (Phase 9, `fa1f2849e`); CRAN published 3.0.0 on 2026-11-01; Phase 10 is DONE (S1114; CRAN's check page read S1144, 2026-11-10: all 13 flavors OK on 3.0.0). The owner has ruled on all of D1 to D6 (section 6;
 D4 at S1092, the rest at S1097), each the recommended option. They shape Phase 2's measurement (D4), Phases 3 to 5, and
 Phase 8 (D5).
 **Owner's direction (S1091):** "This session make a plan to complete preparations to submit version
