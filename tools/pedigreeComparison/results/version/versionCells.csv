@@ -1,0 +1,41 @@
+"case","computation","input","version","status","message","seconds","heapPeakMb","preRssMb","maxRssMb","warmupSeconds","runs"
+"npg_kin","Kinship, autosomal","synthetic_300","3.0.0","ok","",0.002,5.2,254.2,257.453125,0.002,3
+"npg_kin","Kinship, autosomal","synthetic_300","new","ok","",0.002,5.4,258.8,261.296875,0.003,3
+"npg_kin","Kinship, autosomal","synthetic_1000","3.0.0","ok","",0.016,36.8,255.6,289.90625,0.018,3
+"npg_kin","Kinship, autosomal","synthetic_1000","new","ok","",0.016,37.3,261.8,295.984375,0.016,3
+"npg_kin","Kinship, autosomal","synthetic_3000","3.0.0","ok","",0.225,104.9,255.4,360.765625,0.229,3
+"npg_kin","Kinship, autosomal","synthetic_3000","new","ok","",0.222,105.1,260.1,365.453125,0.217,3
+"npg_kin","Kinship, autosomal","synthetic_10000","3.0.0","ok","",2.778,1133.5,253.2,1833.453125,2.801,3
+"npg_kin","Kinship, autosomal","synthetic_10000","new","ok","",2.746,1134.1,262.1,1801.140625,2.714,3
+"npg_kin","Kinship, autosomal","synthetic_30000","3.0.0","ok","",28.176,9926.4,265.6,13511.4375,28.07,3
+"npg_kin","Kinship, autosomal","synthetic_30000","new","ok","",28.065,9928.2,266.8,13532.703125,27.858,3
+"npg_kin_sparse","Kinship, autosomal, sparse or by family","synthetic_300","3.0.0","ok","",0.007,12.2,259.3,265.625,0.007,3
+"npg_kin_sparse","Kinship, autosomal, sparse or by family","synthetic_300","new","ok","",0.007,14.5,256.7,263.515625,0.007,3
+"npg_kin_sparse","Kinship, autosomal, sparse or by family","synthetic_1000","3.0.0","ok","",0.11,43.6,260.3,339.625,0.106,3
+"npg_kin_sparse","Kinship, autosomal, sparse or by family","synthetic_1000","new","ok","",0.112,43.2,255.5,316.328125,0.111,3
+"npg_kin_sparse","Kinship, autosomal, sparse or by family","synthetic_3000","3.0.0","ok","",0.75,365.8,255.3,788.34375,0.758,3
+"npg_kin_sparse","Kinship, autosomal, sparse or by family","synthetic_3000","new","ok","",0.798,365.5,253,676.421875,0.796,3
+"npg_kin_sparse","Kinship, autosomal, sparse or by family","synthetic_10000","3.0.0","ok","",6.042,3451.4,258.6,5604.21875,5.998,3
+"npg_kin_sparse","Kinship, autosomal, sparse or by family","synthetic_10000","new","ok","",5.842,3453.9,260.7,4451.859375,5.835,3
+"npg_kin_sparse","Kinship, autosomal, sparse or by family","synthetic_30000","3.0.0","ok","",53.488,24482.9,259,25872.703125,54.828,3
+"npg_kin_sparse","Kinship, autosomal, sparse or by family","synthetic_30000","new","ok","",50.365,24491,262.2,23676.390625,52.911,3
+"npg_kinX","Kinship, X chromosome","synthetic_300","3.0.0","ok","",0.002,4.4,259.2,261.203125,0.001,3
+"npg_kinX","Kinship, X chromosome","synthetic_300","new","ok","",0.002,4.6,261.5,263.578125,0.002,3
+"npg_kinX","Kinship, X chromosome","synthetic_1000","3.0.0","ok","",0.014,37.2,253.1,287.296875,0.014,3
+"npg_kinX","Kinship, X chromosome","synthetic_1000","new","ok","",0.015,37.3,259,293.125,0.013,3
+"npg_kinX","Kinship, X chromosome","synthetic_3000","3.0.0","ok","",0.191,105.1,259.8,365.21875,0.197,3
+"npg_kinX","Kinship, X chromosome","synthetic_3000","new","ok","",0.191,105.1,260.6,366.296875,0.195,3
+"npg_kinX","Kinship, X chromosome","synthetic_10000","3.0.0","ok","",2.279,1134.1,253.8,1482.609375,2.27,3
+"npg_kinX","Kinship, X chromosome","synthetic_10000","new","ok","",2.249,1134.1,252.6,1475.125,2.284,3
+"npg_kinX","Kinship, X chromosome","synthetic_30000","3.0.0","ok","",22.835,9928.2,259.4,13538.3125,22.034,3
+"npg_kinX","Kinship, X chromosome","synthetic_30000","new","ok","",22.567,9928.2,259.2,13530.703125,22.304,3
+"npg_shrink","Shrink to 16 bits","synthetic_300","3.0.0","ok","",0.703,160.3,260.3,416.09375,0.73,3
+"npg_shrink","Shrink to 16 bits","synthetic_300","new","ok","",0.105,52.2,256.6,313.96875,0.111,3
+"npg_shrink","Shrink to 16 bits","synthetic_1000","3.0.0","ok","",20.516,154.3,255.5,546.71875,20.662,3
+"npg_shrink","Shrink to 16 bits","synthetic_1000","new","ok","",3.688,42.2,261.5,362.4375,3.658,3
+"npg_shrink","Shrink to 16 bits","synthetic_3000","3.0.0","time","over 120 s after the call started",NA,NA,NA,NA,NA,1
+"npg_shrink","Shrink to 16 bits","synthetic_3000","new","ok","",92.038,39.5,259,387.015625,92.027,3
+"npg_layout","Diagram layout (direct edges)","exampleTrim","3.0.0","ok","",3.397,146.8,301.5,559.4375,3.417,3
+"npg_layout","Diagram layout (direct edges)","exampleTrim","new","ok","",3.319,118.4,305,549.15625,3.362,3
+"npg_reportGV","Genetic value report (1,000 iterations)","exampleTrim","3.0.0","ok","",0.182,46.7,309.4,409.796875,0.183,3
+"npg_reportGV","Genetic value report (1,000 iterations)","exampleTrim","new","ok","",0.181,47.1,300.8,401.421875,0.18,3
