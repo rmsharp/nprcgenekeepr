@@ -130,7 +130,7 @@ readAndMergeSpeciesOverrides <- function(path) {
 #' @return the merged data.frame (bundled columns, bundled order plus appends).
 #' @noRd
 mergeSpeciesOverrides <- function(userTbl) {
-  merged <- speciesGestation
+  merged <- nprcgenekeepr::speciesGestation
   cols <- c("gestation", "minMaleBreedingAge", "minFemaleBreedingAge")
   bKey <- toupper(trimws(as.character(merged$species)))
   for (j in seq_len(nrow(userTbl))) {

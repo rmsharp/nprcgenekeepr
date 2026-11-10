@@ -27,7 +27,7 @@
 getSpeciesGestation <- function(species, gestationTable = NULL,
                                 default = 210L) {
   if (is.null(gestationTable)) {
-    gestationTable <- speciesGestation
+    gestationTable <- nprcgenekeepr::speciesGestation
   }
   default <- as.integer(default)
   if (length(species) == 0L) {

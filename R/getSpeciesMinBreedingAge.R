@@ -38,7 +38,7 @@
 getSpeciesMinBreedingAge <- function(species, sex, breedingTable = NULL,
                                      default = 2.0) {
   if (is.null(breedingTable)) {
-    breedingTable <- speciesGestation
+    breedingTable <- nprcgenekeepr::speciesGestation
   }
   default <- as.numeric(default)
   if (length(species) == 0L || length(sex) == 0L) {
