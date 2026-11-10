@@ -32,6 +32,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 Losslessness is proved by [`methodology/archive/CHANGELOG-through-2026-10-27.md.verify.sh`](archive/CHANGELOG-through-2026-10-27.md.verify.sh), which re-derives L1/L2/L3 from git; run it rather
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
+### 2026-11-10 · [ad hoc] S1144 claim (in progress): read CRAN's check page for 3.0.0 (the 5 flavors still on 2.0.0 at S1127's read of 2026-11-03) and record each flavor, any additional issues and the binary versions in the `BACKLOG.md` item (Mark's pick, picker option 1).
+
 ### 2026-11-10 · [ad hoc] S1143 DONE: roxygen2 8.1.1 adopted for the generated files, with a guard test (BACKLOG item found S1134, removed; Mark's pick, ruling "Adopt 8.1.1 + guard test"; claim `eb698b6af`). RED `fcf5327a5` (`test_roxygenVersion.R`: `DESCRIPTION` records the installed roxygen2; skips on CRAN and CI); GREEN `b85214194` (one `document()` run: `NAMESPACE`'s 139 `importFrom()` lines grouped into 19, same 140 imports; 25 data pages' usage `x`, not `data(x)`; `DESCRIPTION` 8.1.1; `contributing.qmd:61` `roxygen2@8.1.1`); REFACTOR `29c26a56f` (`recordedRoxygenVersion()`). Suite 0 failed, 0 errors (18,852); `check()` 0/0/0; lint 0; ratchet 12/12. Learning 1108. Not pushed.
 
 ### 2026-11-10 · [ad hoc] S1143: `speciesGestation` added to `inst/WORDLIST` (`6f9d049ab`; Mark: "Add it to WORDLIST"). S1142's NEWS line quotes the error "object 'speciesGestation' not found", and `test_wordlist_coverage.R` failed on the word from `76351ce33`; S1142's suite ran before that commit.

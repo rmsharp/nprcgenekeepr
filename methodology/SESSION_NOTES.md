@@ -98,6 +98,13 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1144 Did
+**Deliverable:** read CRAN's check page for 3.0.0 (5 flavors still on 2.0.0 at S1127's read of 2026-11-03) and record the
+result in the `BACKLOG.md` item (Mark's pick, picker option 1) (IN PROGRESS)
+**Started:** 2026-11-10
+**Status:** Session claimed. Work beginning: compare the page's "Last updated" stamp first, then each flavor.
+**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+
 ### What Session 1143 Did
 **Deliverable: roxygen2 8.1.1 adopted for the generated files, with a guard test, DONE** (Mark's pick, picker option 1;
 the S1134 BACKLOG item, removed). Claim `eb698b6af`; RED `fcf5327a5`; GREEN `b85214194`; WORDLIST fix `6f9d049ab`;
