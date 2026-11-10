@@ -99,38 +99,33 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1144 Did
-**Deliverable:** read CRAN's check page for 3.0.0 (5 flavors still on 2.0.0 at S1127's read of 2026-11-03) and record the
-result in the `BACKLOG.md` item (Mark's pick, picker option 1) (IN PROGRESS)
-**Started:** 2026-11-10
-**Status:** Session claimed. Work beginning: compare the page's "Last updated" stamp first, then each flavor.
-**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+**Deliverable: CRAN's check page for 3.0.0 read, DONE** (Mark's pick, picker option 1; the BACKLOG item, removed).
+Claim `922ed97ec`; result `620ebfb83`. Read and record, no code, no TDD phase. Learning 1109.
+**Result:** the page of 2026-11-10 18:51:18 CET: all 13 flavors on 3.0.0, all OK, no additional issues (the three
+windows, r-patched-linux and r-release-linux moved since S1127's read of 11-03; r-patched-linux shows no timings).
+Package page: every Windows and macOS binary is 3.0.0 (Windows was 2.0.0 at S1127). noSuggests: no entry (newest file
+11-10 16:45). r-devel/linux-arm64-checks `index.csv`: no entry, last touched `80903912d` (11-02, the 3.0.0 OK).
+**Docs:** `docs/planning/cran-3.0.0-submission-plan.md:5,978,1061` Phase 10 fully done; `docs/planning/
+journal-papers-scoping.md:22,146` its Next step 1 DONE. The plan's status still reads "DRAFT" (left alone, not asked).
+**Verify:** `test_docsAuditLooseEnds.R` 10 blocks, `test_docsAuditSixRulings.R` 4, 0 failed; ratchet 12/12 at `620ebfb83` (`3c57f210eade`, load 5.9-6.2).
+**Handoff evaluation of S1143: 9/10.** Helped: the check page first in Next; the kept S1119-S1127 gotchas (stamp first,
+`curl -L`, arm64 keeps only flagged packages); the `HANDOFFS.md` size figure, exact. Missing: the five "still to read"
+claims in the two planning documents (found by grep). Wrong: nothing found.
+**Self: 8/10.** + stamp first, then flavors, binaries, noSuggests and the arm64 index; only the two readers run;
+the BACKLOG range removed by a script asserting both edges. - repeated S1129's zsh `=`-word slip (`echo ===PKG`);
+one 40-file test grep before narrowing to non-comment lines.
+**Key files:** `BACKLOG.md` (item removed; Up Next now opens with the arm64 tests);
+`docs/planning/cran-3.0.0-submission-plan.md:978`; `docs/planning/journal-papers-scoping.md:146`.
+**Gotchas:** a blank timing on the check page is not a missing check; time an outreach send or a citation about a week
+after a release (Learning 1109); zsh expands a word starting with `=`, quote it.
+**Next:** from BACKLOG: the arm64 read-fix tests (release-timed), pedkindraw Phase 5 (Mark's License line),
+`runCalibration.R`, #138 scoping. Outreach: Windows now installs 3.0.0, so only Mark's review of the drafts is left.
+Papers: next is Mark's use evidence. Release and push timing are Mark's; nothing since S1114 is pushed (254 local commits).
 
-### What Session 1143 Did
-**Deliverable: roxygen2 8.1.1 adopted for the generated files, with a guard test, DONE** (Mark's pick, picker option 1;
-the S1134 BACKLOG item, removed). Claim `eb698b6af`; RED `fcf5327a5`; GREEN `b85214194`; WORDLIST fix `6f9d049ab`;
-REFACTOR `29c26a56f`. Learning 1108.
-**Result:** one `document()` run (27 files): `DESCRIPTION` 8.1.1; `NAMESPACE`'s 139 `importFrom()` lines grouped into 19,
-same 140 imports; 25 data pages' usage `pedOne`, not `data(pedOne)`; `contributing.qmd:61` installs `roxygen2@8.1.1`.
-**Tests:** `tests/testthat/test_roxygenVersion.R` fails a local run when the installed roxygen2 differs from `DESCRIPTION`
-(skips on CRAN, CI, no roxygen2, no `DESCRIPTION`); `recordedRoxygenVersion()` (`tests/testthat/helper-packageCalls.R`)
-is shared with `test_contributingGuide.R:172`.
-**Mark:** "Adopt 8.1.1 + guard test" (recommended); the three TDD gates first try; "Add it to WORDLIST" for S1142's word.
-**Verify:** suite 0 failed, 0 errors (18,852, 7.8 min, after REFACTOR); `check()` 0/0/0; lint 0; `document()` at HEAD
-changes nothing; a `DESCRIPTION` mutant at 8.1.0 fails both roxygen tests; ratchet 12/12 at `29c26a56f` (`bc6a731f4763`).
-**Handoff evaluation of S1142: 8/10.** Helped: the roxygen2 item first in Next; S1134's gotcha naming the 25 pages,
-`NAMESPACE` and `DESCRIPTION`; the `HANDOFFS.md` size warning. Wrong: "suite 0 failed" ran before its NEWS commit
-`76351ce33`, whose quoted `speciesGestation` failed `test_wordlist_coverage.R` at HEAD (fixed `6f9d049ab`).
-**Self: 8/10.** + both versions measured on scratch copies before the question; guard and helper mutation-checked.
-- the scope option said 27 files, GREEN was 28 (the guide line); told Mark twice `check()` ran `document()`, unverified.
-**Key files:** `tests/testthat/test_roxygenVersion.R:15`; `tests/testthat/helper-packageCalls.R:72`;
-`vignettes/articles/contributing.qmd:61`; `inst/WORDLIST:587`.
-**Gotchas:** `test_wordlist_coverage.R` reads `NEWS.md` and help through `spell_check_package()` without naming them,
-so run it after the last text commit (Learning 1108); a roxygen2 update now fails `test_roxygenVersion.R` locally: adopt
-it in a commit of its own, `contributing.qmd:61` with it; `HANDOFFS.md` is 196,408 B, a trim is owed (dry run, expect `--force`).
-**Next:** from BACKLOG: CRAN's check page, the arm64 read-fix tests, pedkindraw Phase 5 (Mark's License line),
-`runCalibration.R`, #138 scoping. Release and push timing are Mark's; nothing since S1114 is pushed (251 local commits).
-
-### Sessions 947-1142 (condensed S950 to S1143; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1143 (condensed S950 to S1144; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1143 (roxygen2 8.1.1 adopted for the generated files, guard test `test_roxygenVersion.R`; Learning 1108; hashes in
+`CHANGELOG.md`). **Gotchas kept:** `test_wordlist_coverage.R` reads `NEWS.md` and help through `spell_check_package()`,
+so run it after the last text commit; a roxygen2 update fails `test_roxygenVersion.R` locally: adopt it in its own commit.
 S1142 (`qcStudbook()` and four other exports work loaded but not attached: `nprcgenekeepr::speciesGestation` reads;
 Learning 1107; hashes in `CHANGELOG.md`). **Gotchas kept:** a fresh-R block runs only from an install (`test_file(<f>,
 package = "nprcgenekeepr", load_package = "installed")`); `tools/pedigreeComparison/versionTiming.R:67` attaches on purpose.
