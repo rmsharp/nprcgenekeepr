@@ -77,6 +77,18 @@ test_that("slowTestFiles.txt names test files in this folder, each once", {
   expect_identical(setdiff(listed, testFiles), character(0))
 })
 
+## CRAN's r-devel linux-arm64 job sets no NOT_CRAN, so it leaves out every file
+## named in slowTestFiles.txt. 3.0.0's cran-comments.md said that job would
+## confirm the fix to R's misread of a quoted last value (readWithFinalNewline()),
+## but both of the fix's test files were on the list, so it ran neither (S1119).
+test_that("a CRAN check runs the read fix's tests", {
+  readFixTests <- c("test_readWithFinalNewline.R",
+                    "test_modInput_incomplete_final_line.R")
+  expect_true(all(file.exists(testthat::test_path(readFixTests))))
+  listed <- slowTestFiles(testthat::test_path())
+  expect_identical(intersect(readFixTests, listed), character(0))
+})
+
 test_that("tests/testthat.R hands cranTestFilter() to test_check() with invert = TRUE", {
   runner <- testthat::test_path("..", "testthat.R")
   skip_if_not(file.exists(runner), "tests/testthat.R is not beside this folder")
