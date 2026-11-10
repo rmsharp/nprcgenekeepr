@@ -243,7 +243,6 @@ test_modFounderStats.R
 test_modGeneticDiversity.R
 test_modGeneticValue_snapshotSource.R
 test_modGvAndBgDesc.R
-test_modInput_incomplete_final_line.R
 test_modInput_qcStudbook.R
 test_modInput_sexSpecificAge.R
 test_modMarkerGenetics.R
@@ -314,7 +313,6 @@ test_readAncestryRules.R
 test_readConfigLines.R
 test_readOneFileGenotypes.R
 test_readSnapshotHistory.R
-test_readWithFinalNewline.R
 test_removeDuplicates.R
 test_removeEarlyDates.R
 test_reportGV.R
