@@ -7,8 +7,8 @@
 **Measured at:** `8c7805f63` (the S1128 claim; `R/` identical to `39e82eaaa`). kinship2 source read from its CRAN
 tarball `kinship2_1.9.6.2.tar.gz`; Terry Therneau's older package from `kinship_1.1.3.tar.gz` (CRAN archive).
 **Repository:** https://github.com/rmsharp/pedkindraw, public, created empty by Claude this session (R12).
-**Status:** DONE for Phase 4, with the license open by Mark's ruling R11 (section 2). Section 10 lists what is
-still open.
+**Status:** DONE for Phase 4, with the license open by Mark's ruling R11 (section 2) until S1149 (plan R14: MIT).
+Section 10 lists what is still open.
 
 ---
 
@@ -243,8 +243,8 @@ it, an export or argument is removed only after one release with a `.Deprecated(
 
 ## 10. Open items
 
-1. **License** (R11): ruled when the rewrite exists; fallback GPL (>= 2) or the authors' answer. Phase 5 needs a
-   License line first.
+1. **License** (R11): ruled S1149, plan R14: MIT, as nprcgenekeepr (`License: MIT + file LICENSE`, copyright holder
+   R. Mark Sharp). The rewrite existed (S1140, plan C2), so neither fallback was needed.
 2. **R11's reach into the layout engine**: `.solveJointQP()` terms 1-2 and `comparePedigreeStructure()`'s mate-pair
    step are re-expressed from kinship2 (section 3). Mark confirms before Phase 8 whether they are rewritten.
 3. **nprcgenekeepr's own license**: it ships the same code (section 3) under MIT. Separate work, recorded as its

@@ -5,7 +5,8 @@
 changed. **Status:** plan approved in scope by Mark's rulings below; Phase 1 DONE (S1122-S1123,
 `docs/research/pedigree-package-comparison-2026-11.md`); Phase 2 DONE (S1124-S1125, the same doc's sections 8-10);
 Phase 3 DONE (S1126, the same doc's section 11: R7 ruled); Phase 4 DONE (S1128: `docs/planning/pedkindraw-api-contract.md`,
-rulings R10-R13, repository `rmsharp/pedkindraw`; the license is open under R11); Phase 5 (skeleton) is the next pickup.
+rulings R10-R13, repository `rmsharp/pedkindraw`); License line ruled S1149 (R14: MIT, as nprcgenekeepr); Phase 5
+(skeleton) is the next pickup, from a clone of that repository.
 **Measured at:** `03591fa1d` (the S1121 claim; `R/` and `tests/` identical to `8c2926388`).
 
 ---
@@ -57,6 +58,7 @@ Since then:
   **S1128:** the contract's section 3 found more: `kinship()`'s base is copied from Therneau's 2003 `kinship.s` (CRAN
   package `kinship`, GPL (>= 2)), and the layout solver's terms 1-2 and `comparePedigreeStructure()`'s mate-pair step
   are re-expressed from kinship2. Mark ruled R11 (§2): those parts are rewritten from the published methods.
+  **S1149:** the rewrite exists (S1140; C2), so Mark ruled R14 (§2): MIT, as nprcgenekeepr.
 
 ---
 
@@ -78,8 +80,10 @@ Since then:
 | R12 | Repository `rmsharp/pedkindraw`, public, created empty by Claude | S1128 | Mark |
 | R13 | The file readers stay out (32 outside packages instead of 47) | S1128 | Mark |
 | C2 | R11's rewrite is done once, in nprcgenekeepr, by the clean-room process of `docs/planning/cleanroom-rewrite-plan.md`; pedkindraw copies the results like any other nprcgenekeepr code: Phase 7 after that plan's Phase 8, Phase 8 after its Phases 5 and 14, Phase 10 after its Phase 11 (its section 4.8) | S1130 | Mark |
+| R14 | License: **MIT**, as nprcgenekeepr: `License: MIT + file LICENSE`, the `LICENSE` file naming R. Mark Sharp as copyright holder. Basis: all of pedkindraw's code is copied from nprcgenekeepr (C2), whose S1140 sweep found no file matching kinship2, kinship or Therneau's 2003 code, so R11's condition (the rewrite exists) is met. Consequence: Phase 12 writes `familyCheck()` and `ibdMatrix()` from kinship2's documentation, never its source (as R11 says). The `YEAR` line was not asked (nprcgenekeepr's reads 2017-2026). Picked over GPL (>= 2) and over holding for an outside check; Claude's recommendation | S1149 | Mark |
 
-Open: the license (R11; Phase 5 needs a License line first), in `docs/planning/pedkindraw-api-contract.md` section 10.
+The license, open under R11 until the rewrite existed, is ruled: R14 (S1149); `docs/planning/pedkindraw-api-contract.md`
+section 10 item 1 records it.
 Settled by C2 (S1130): the layout solver's terms 1-2 and the mate-pair step are rewritten too (that plan's batches D and A).
 
 ---
@@ -283,7 +287,8 @@ empty. The license is open (R11).
 
 ### Phase 5 -- Skeleton (new repository; first session there)
 
-**First:** Mark rules on the License line (R11 left it open; the empty package needs one).
+**License line:** ruled S1149 (R14): `License: MIT + file LICENSE`, `LICENSE` naming R. Mark Sharp as copyright holder
+(the `YEAR` line was not asked; nprcgenekeepr's reads 2017-2026).
 Bootstrap the methodology from the methodology repository; `CLAUDE.md` carrying this project's strict TDD
 contract and Build/Test/Verify table; `DESCRIPTION`, `LICENSE`, `NAMESPACE`; `testthat` 3rd edition; `renv`
 on a dated repository (this project's `CLAUDE.md` S1111 ruling); `lintr` settings copied; GitHub Actions
