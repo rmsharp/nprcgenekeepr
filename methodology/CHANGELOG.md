@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-10 · [ad hoc] S1145 claim (in progress): let CRAN's linux-arm64 job run the read fix's tests -- take `test_readWithFinalNewline.R` and `test_modInput_incomplete_final_line.R` off `tests/testthat/slowTestFiles.txt` and fix its header's count of files CRAN runs (BACKLOG item found S1119; Mark's pick, picker option 1).
+
 ### 2026-11-10 · [ad hoc] S1144 addendum: `docs/planning/cran-3.0.0-submission-plan.md` status line DRAFT to COMPLETE (Mark, after close-out: "set CRAN 3.0.0 plan status line to complete"); every phase was already DONE. No test reads the plan.
 
 ### 2026-11-10 · [ad hoc] Ledger trim: `methodology/HANDOFFS.md` → `methodology/archive/HANDOFFS-through-2026-11-09.md` (42 record(s), 200,024 B → 29,796 B)

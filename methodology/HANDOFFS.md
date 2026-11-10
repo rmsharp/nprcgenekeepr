@@ -216,6 +216,15 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-09.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1145
+date: 2026-11-10
+status: pending
+active_task: Let CRAN's linux-arm64 job run the read fix's tests: take test_readWithFinalNewline.R and test_modInput_incomplete_final_line.R off tests/testthat/slowTestFiles.txt and fix the list header's count of files CRAN runs (BACKLOG item found S1119; Mark's pick, picker option 1).
+what_was_done: pending
+commit: pending
+```
+
+```handoff
 session: S1144
 date: 2026-11-10
 status: complete

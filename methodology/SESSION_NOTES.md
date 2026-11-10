@@ -98,6 +98,13 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1145 Did
+**Deliverable:** let CRAN's linux-arm64 job run the read fix's tests: take two files off
+`tests/testthat/slowTestFiles.txt` and fix its header count (Mark's pick, picker option 1) (IN PROGRESS)
+**Started:** 2026-11-10
+**Status:** Session claimed. Work beginning: strict TDD, RED first.
+**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+
 ### What Session 1144 Did
 **Deliverable: CRAN's check page for 3.0.0 read, DONE** (Mark's pick, picker option 1; the BACKLOG item, removed).
 Claim `922ed97ec`; result `620ebfb83`. Read and record, no code, no TDD phase. Learning 1109.
