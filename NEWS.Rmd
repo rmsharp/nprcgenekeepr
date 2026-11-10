@@ -19,6 +19,9 @@ knitr::opts_chunk$set(echo = TRUE)
   Diagram's layout were rewritten so that they no longer contain code copied
   from the kinship and kinship2 packages, whose license is the GPL. Their
   results are unchanged, apart from the changes below.
+- `shrinkPedigree()` is now five to seven times faster and uses about a third
+  of the memory: 1,000 animals take about 4 seconds instead of about 20. Its
+  results are the same. Script only.
 - `kinship()`'s parent arguments are now `fatherId` and `motherId` (they were
   `father.id` and `mother.id`). A script that names the old arguments must use
   the new names. Script only.
