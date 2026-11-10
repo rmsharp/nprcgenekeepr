@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-10 · [issue #138] S1151 claim (in progress): #138 scoping, drawing the full colony beyond the Diagram tab's cap (BACKLOG item, READY; Mark's pick, picker option 1). A scoping note and Mark's decisions, not a build. `SESSION_NOTES.md` shortened first (seven duplicate gotchas, Sessions 947-1134). Phase 0 reconcile: nothing to backfill.
+
 ### 2026-11-10 · [ad hoc] S1150 DONE: pedkindraw Phase 5 set-up ruled, R15 (`617420377`; Mark's picks, each Claude's recommendation): Claude cloned the empty `rmsharp/pedkindraw` to `/Users/rmsharp/Development/pedkindraw` (local, nothing pushed); Phase 5 runs there as two sessions Mark starts, 5a set-up (the methodology's bootstrap guide: Claude Code reads `CLAUDE.md` only at session start), 5b the R skeleton with one push after a clean local check. Recorded in the plan and `BACKLOG.md` (item stays open). Mark ruled the timing gates run only when a measured file changed; 0 had, so S1149's 12/12 is cited. `SESSION_NOTES.md` cut 1,334 B in all, 54,908 B. Learning 1115.
 
 ### 2026-11-10 · [ad hoc] S1150 claim (in progress): pedkindraw Phase 5 set-up (BACKLOG item, READY; Mark's pick, picker option 1). Mark's rulings: Claude clones the empty `rmsharp/pedkindraw` to `/Users/rmsharp/Development/pedkindraw`; Mark starts a new session there for the skeleton, which may push once after a clean local check. `SESSION_NOTES.md` shortened 630 B (duplicate gotchas, Sessions 873-946) to fit the Read limit. Phase 0 reconcile: nothing to backfill.

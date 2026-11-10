@@ -98,6 +98,11 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1151 Did
+**Deliverable:** #138 scoping, drawing the full colony beyond the Diagram tab's cap (IN PROGRESS; picker option 1,
+Mark's pick). A scoping note and Mark's decisions, not a build. **Started:** 2026-11-10 17:46 CST.
+**Ledger:** `CHANGELOG: pending`. Notes shortened first (seven duplicate gotchas, Sessions 947-1134).
+
 ### What Session 1150 Did
 **Deliverable: pedkindraw Phase 5 set-up ruled, DONE** (picker option 1; Mark's picks, each Claude's recommendation; plan
 ruling R15). Claim `e9e4783e7`; work `617420377`. Decision and set-up only, no package code, no TDD gates. Learning 1115.
@@ -158,8 +163,8 @@ S1136 (plan Phase 8: batch B integrated, Mark cleared two C4 stretches; Learning
 zsh never `while read ... path` (it is `PATH`); `kinship()`'s twinRelations help says it has no `sex` argument (it has one; not asked).
 S1135 (plan Phase 6: spec B approved and exported, Mark's C11-C13; Learning 1100; hashes in `CHANGELOG.md`). **Gotchas kept:** the
 `match.arg()` message has curly quotes in a UTF-8 session; another batch's Docker blocks collide with a same-named container (`docker ps`).
-S1134 (plan Phase 5: batch A integrated, Mark cleared one C4 stretch; Learning 1099; hashes in `CHANGELOG.md`). **Gotchas kept:** never re-run
-`fetchOriginals.R` at `HEAD`; roxygen2 8.1.1 adopted S1143, so `document()` changes nothing.
+S1134 (plan Phase 5: batch A integrated, Mark cleared one C4 stretch; Learning 1099; hashes in `CHANGELOG.md`). **Gotchas kept:** roxygen2 8.1.1 adopted
+S1143, so `document()` changes nothing.
 S1133 (plan Phase 3: batch A's specification, Mark's C9-C10; Learning 1098; hashes in `CHANGELOG.md`). **Gotchas kept:** deliver a
 dotted function in a file without the dot; `makeAcceptanceData.R` refuses while `R/` has uncommitted changes; an `.rds` records its R version.
 S1132 (plan Phase 2: container, bundle scripts, brief, dry run on Z; Mark's C5-C8; Learning 1097; hashes in `CHANGELOG.md`).
@@ -248,7 +253,7 @@ builds only male-female pairs (9.5 s to 0.1 s). **Gotchas kept:** a pre-fix swap
 S1077-S1080 (Learnings 1043-1046; condensed S1096, hashes and file lines in `CHANGELOG.md`): Summary Statistics builds the
 relationship table inside each download (S1080); the `reportGV` gate times the middle of 5 runs (S1078); Rectilinear edge buttons stay
 above the over-limit message (S1077). **Gotchas kept:** the tie order is pinned only by `groupAddAssignReference()`
-(`helper-perfReference.R:672`); a probe before a timed call moves it; read `uptime` before timing.
+(`helper-perfReference.R:672`); a probe before a timed call moves it.
 S1072-S1076 (Learnings 1038-1042; condensed S1079 and S1096, hashes and file lines in `CHANGELOG.md`): pixel tests run twice,
 default and CPU drawing (S1076); founder contributions, the first Diagram layout, the penalty table and harem set-ups built once
 (S1072-S1075). **Gotchas kept:** `test_file(desc =)` cannot select a generated test; the harness peak cannot rank two designs (count
@@ -294,7 +299,7 @@ S1040-S1045 (Learnings 1006-1011; hashes in `CHANGELOG.md`): #170 Slice 4 and cl
 **Gotchas kept:** re-measure the layout constants (115, 150, 130, 80) for a longer title or another legend; `testServer()`'s
 client data is a fixed 600-px box (real windows: `test-e2e-snapshot-trends-module.R:177`); run `devtools::document()` after any roxygen
 edit and read `git status`; build `ggplotGrob()` on `pdf(NULL)`; grid has no `"px"` unit; a `\b` name search misses `__name__` markup;
-put regexes in a script file; "Retrospective colony-snapshot backfill" must not return to `BACKLOG.md` (`test_docsAuditSixRulings.R`
+"Retrospective colony-snapshot backfill" must not return to `BACKLOG.md` (`test_docsAuditSixRulings.R`
 SR3); render the tutorial without byproducts in `vignettes/`; the owner declined an age-pyramid guard test; take an element picture of
 anything below the fold (`get_screenshot(selector = ...)`); NEWS.md writes `\#170`.
 S1036-S1039, the colony-snapshot backfill, #170, design and Slices 1-3 (Learnings 1002-1005; hashes in `CHANGELOG.md`; design `docs/planning/retrospective-snapshot-backfill-plan.md`; `R/backfillColonySnapshots.R`). **Gotchas kept:** the backfill needs
@@ -305,8 +310,7 @@ file; the cost line's 4 s per 1,000 iterations is unmeasured above 3,694 rows; a
 S1035: the three long guides (`a2interactive`, `gvaConvergence`, `simulatedKValues`) moved from `html_document` (`df_print: paged`) to `rmarkdown::html_vignette` with `df_print: kable`
 (owner pick, "Slim inst/doc/", scope "Light template only"; strict TDD, REFACTOR skipped at the owner's word): the clean-export tarball went 3,971,754 to 3,222,746 B (-749,008 B);
 `a2interactive` also `fig_width: 7`, `fig_height: 5` (`vignettes/a2interactive.Rmd:4-9`; gate `tests/testthat/test_vignetteLightTemplate.R`). (Learning 1001). **Gotchas kept:** the light template draws figures 3 x 3 in, so set `fig_width`/`fig_height` on any
-vignette moved to it; `df_print: paged` is accepted under it but draws nothing; pkgdown ignores a vignette's YAML format; `wc -c`, not `stat -f%z` (GNU stat here); `quality_ratchet.py
---run` overwrites the results file.
+vignette moved to it; `df_print: paged` is accepted under it but draws nothing; pkgdown ignores a vignette's YAML format; `wc -c`, not `stat -f%z` (GNU stat here).
 S1033-S1034 (hashes in `CHANGELOG.md`; Learnings 999-1000): the ten red archive-proof scripts re-derived, none a loss, and the owner ruled "leave them"
 (`docs/audits/SHARD_VERIFY_REVERIFY_2026-10-22.md`). **Gotchas kept:** a pick on a decision item is the item, not the ruling; zsh: `printf -- '---\n'`, never `echo "==="`.
 S1032: methodology sync, 7 of 10 files from checkout `515b3a7e` (trimmer patch re-applied, `e90a9b997`; Learning 998); `SESSION_RUNNER.md`,
@@ -329,8 +333,8 @@ S1020-S1025 (strict TDD; Learnings 986-991; hashes in `CHANGELOG.md`): help and 
 counts were short); a dry-run trim is refused (`P1_UNDOCUMENTED`) while a commit is newer than the `CHANGELOG.md` frontier (use a scratch worktree after one throwaway commit), `--cut`
 needs a date inside the file's records, and the `SESSION_NOTES.md` dry run says `SRF_UNDEFINED` although 23 shards exist (not investigated); a new `test-e2e-*.R` file needs a line in
 `.github/workflows/shinytest2.yaml` `groups`; `test_dir(filter=)` matches the name without `test-` or `test_`; a hidden Shiny tab's download link has `href=""`; `rbind()` drops zero-row
-pieces; `withCallingHandlers()` goes inside `tryCatch()`; re-knit NEWS with `Rscript -e 'rmarkdown::render("NEWS.Rmd", quiet = TRUE)'` and compare head and tail with HEAD; check `git
-status` after `devtools::document()`; `quality_ratchet.py --run` overwrites the results file, so compare the last receipt's hash first.
+pieces; `withCallingHandlers()` goes inside `tryCatch()`; re-knit NEWS with `Rscript -e 'rmarkdown::render("NEWS.Rmd", quiet = TRUE)'` and compare head and tail with HEAD;
+`quality_ratchet.py --run` overwrites the results file, so compare the last receipt's hash first.
 S1015-S1019 (hashes in `CHANGELOG.md`): Export Current Group, the `windows-latest` leg, the guide's groups sentence, 13 small wrong statements, `helper-inputTabUpload.R`.
 **Gotchas kept:** the Read tool cuts this file at 25,000 tokens (about 55,300 B: S1061 measured 56,560 B as 25,532), so condense before adding; a workflow
 "success" does not name its legs (`gh run view <id> --json jobs`); only a picture and `innerText` say what a page shows; a mutant run edits `R/` in place, so confirm with `git diff`; never quote a
@@ -344,10 +348,10 @@ reused id (S1011); the `CHANGELOG.md` trim to 34,299 B (S1001); no "character(0)
 Pair pairs only males with females (S1006); `convertFromCenter()` reads whole values (S1007); plain sentences for groups holding animals outside the pedigree (S993, S995-S996); twin pairs
 after a focal trim (S997); genotype-file notes (S998-S999); "Unused animals" (S1000); wording fixes (S989-S994). **Gotchas kept:** measure each named case of a ruled fix before RED; `req(x)`
 stops for a length-0 value; pass `--cut <day before today>` to the trimmer when today's records stay live; `writeTestXlsx()` (`tests/testthat/helper-excelFixtures.R`) builds a workbook;
-`R/*.R` may not hold a bare "M" or "F" (`test_sexCodes.R`); `AppDriver` needs `NOT_CRAN=true`; `kinship()` and the layout builder stop on a twin pair with an animal they do not hold; a
+`R/*.R` may not hold a bare "M" or "F" (`test_sexCodes.R`); `kinship()` and the layout builder stop on a twin pair with an animal they do not hold; a
 mutant of an observer's read destroys the `testServer` session; read the picture, not `textContent`; `test_moduleContract.R` pins each module's returned names; name an item `\code{}` in
 help or the spelling test flags it; commit a phase's edit before a mutation run and restore from saved text, never `git checkout` (Learning 961), and a "revert to `HEAD`" mutant is a no-op
-after GREEN; real-app runs need a scratch `app.R` with `load_all()`; never `git add -A` (the studbook stays untracked) or `git stash`; `.help-block` color is forced gray;
+after GREEN; real-app runs need a scratch `app.R` with `load_all()`; `.help-block` color is forced gray;
 `withDiversityApp()` (`tests/testthat/test_appServer_server.R:761`) wraps the whole `testServer()` call.
 
 S947-S988 (hashes, scores and file lines in `CHANGELOG.md` and `HANDOFFS.md`, condensed S1042; strict TDD where code changed, evaluations 8-9/10, self 7-8/10): drift gates for
