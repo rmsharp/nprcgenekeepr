@@ -99,37 +99,31 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1147 Did
-**Deliverable:** the methodology sync the S1032 sync held back: `SESSION_RUNNER.md`, `SAFEGUARDS.md` and
-`close_out_report.py` from the fork's `main`, the trimmer patch re-applied, and the "gate run: not cited" line explained
-(BACKLOG item, READY since S1146; Mark's pick, picker option 4) (IN PROGRESS)
-**Started:** 2026-11-10
-**Status:** Session claimed. Methodology files only, no R code; no TDD gates.
-**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+**Deliverable: the methodology sync the S1032 sync held back, DONE** (Mark's pick, option 4; BACKLOG item removed).
+Claim `3743c29af`; sync `bd47968ee`; citing rule `4269a58a7`. Methodology files only, no TDD gates. Learning 1112.
+**Result:** `bin/sync --force` from `../methodology` (`34067813`): 6 files, each the fork's blob: `SESSION_RUNNER.md` (3G ends
+with `close_out_report.py`'s output; 3E: unmeasured gates are not a clean run), `SAFEGUARDS.md`, `close_out_report.py`
+1.2.1 (new), `CLAUDE_TEMPLATE.md`, `BOOTSTRAP.md`, `context_budget.py` 1.4.1 (line cap in bytes; no finding changes). The
+trimmer patch (`e90a9b997`) applied back to an identical file; `--check` unchanged on all three ledgers.
+**"not cited":** `close_out_report.py:133` reads the gate line only from `runtime_smoke`; S981-S1146 put it on a
+`quality_ratchet:` line of its own (165 receipts). Moved on a scratch copy it reads "12/12 pass". Rule: `HANDOFFS.md:66-74`.
+**Verify:** `test_contextBudgetLedgers.R` 26, `test_handoffsReceiptPlacement.R` 10 blocks, 0 failed; budget `--status` OK;
+ratchet 12/12 at `4269a58a7` (`506f04d61a08`, under load 17.8). No suite or `check()` (no R code).
+**Handoff evaluation of S1146: 9/10.** Helped: the BACKLOG note (`29bac609`, the `--ledger` run, "not cited"); Learning
+1111's `../methodology` path. Missing: the scope was 6 files, not 3 (`bin/status`, Learning 998). Wrong: nothing found.
+**Self: 8/10.** + scope from `bin/status`; blobs checked after a fork commit landed mid-sync; the cause proved on scratch
+ledgers. - the picker said "three files"; the receipt rule changed without asking Mark (canonical rule; reported).
+**Key files:** `methodology/close_out_report.py:78,133`; `methodology/HANDOFFS.md:66-74`; `methodology/SESSION_RUNNER.md:284,298`.
+**Gotchas:** 3G ends with `python3 methodology/close_out_report.py --deliverable .. --outcome .. --well .. --badly ..
+--predecessor .. --next ..` (each at most 300 characters, no `|`; at most 2,000 B; refuses while the receipt is pending);
+the canonical seed also allows the gate line in `what_was_done`, the script does not (upstream report: Mark's call).
+**Next:** from BACKLOG: pedkindraw Phase 5 (Mark's License line), `runCalibration.R` (repoint or retire), #138 scoping,
+BACKLOG compression; outreach and papers keep options. Nothing since S1114 is pushed (269 commits after close-out).
 
-### What Session 1146 Did
-**Deliverable: the clean-room speed gain in the release notes, DONE** (Mark's pick, picker option 1; the BACKLOG item,
-removed). Claim `1ce2e53a3`; NEWS `9edb0e7fc`. Docs only, no TDD gates (no test of a note's wording, S1115). Learning 1111.
-**Result:** `NEWS.Rmd:22-24` and `NEWS.md` (re-knit, the same 3 lines), 3.0.0.9000, Kinship & Pedigree Calculations,
-second bullet, Mark's "As drafted": "`shrinkPedigree()` is now five to seven times faster and uses about a third of the
-memory: 1,000 animals take about 4 seconds instead of about 20. Its results are the same. Script only." Figures: S1141's
-report section 4.2 medians (6.7x at 300 animals, 5.6x at 1,000; memory 0.37 and 0.35); its one-off 548 s run left out.
-**Also (Phase 0, read-only; written at close-out):** the methodology-sync item is READY (`BACKLOG.md:83-95`): the fork's
-`close_out_report.py` 1.2.1 (`29bac609`, 2026-11-05) prints a report from this ledger, but says "gate run: not cited".
-**Verify:** `test_newsReleaseState.R` 14 and `test_wordlist_coverage.R` 3 blocks, 0 failed (NOT_CRAN true); R's NEWS.md
-parser reads the bullet, 0 bad; ratchet 12/12 at `9edb0e7fc` (`172341d93380`, load 2.1 to 3.4). No suite or `check()`.
-**Handoff evaluation of S1145: 9/10.** Helped: the BACKLOG item's figures with the report path, and "no app tab calls
-`shrinkPedigree()`" (gave "Script only"); S1143's kept gotcha to run `test_wordlist_coverage.R` after the text commit.
-Missing: the item's "548 s" is one run outside the quiet rule, unlabeled; the sync blocker had shipped upstream five days
-earlier, unchecked. Wrong: nothing found.
-**Self: 8/10.** + figures read from the report's table, medians only; the blocker measured, not assumed; only the notes'
-readers run, plus R's NEWS parser. - the first wording box hid the draft: Mark "I do not see the proposed line".
-**Key files:** `NEWS.Rmd:16-24`; `NEWS.md:9-15`; `BACKLOG.md:83-95`; the S1141 report, section 4.2 (`:126-187`).
-**Gotchas:** quote a short draft inside the question text (the box covers the prose above it); `rmarkdown::render()` of
-`NEWS.Rmd` can leave `NEWS.html`, delete it; `test_contributingGuide.R` names `NEWS.Rmd` but does not read it.
-**Next:** from BACKLOG: pedkindraw Phase 5 (Mark's License line), `runCalibration.R`, #138 scoping, the methodology sync
-(READY; check the "not cited" line), BACKLOG compression. Nothing since S1114 is pushed (265 commits after close-out).
-
-### Sessions 947-1145 (condensed S950 to S1146; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1146 (condensed S950 to S1147; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1146 (the clean-room speed gain in NEWS: `shrinkPedigree()` five to seven times faster; Learning 1111; hashes in
+`CHANGELOG.md`). **Gotchas kept:** quote a short draft inside the question text; `rmarkdown::render()` of `NEWS.Rmd` can
+leave `NEWS.html`, delete it.
 S1145 (CRAN's linux-arm64 job runs the read fix's tests: two files off `slowTestFiles.txt`, header's dated count 83;
 Learning 1110; hashes in `CHANGELOG.md`). **Gotchas kept:** a top-level skip scan must match the `testthat::skip_on_cran()`
 form; `test_dataSetReads.R` took 0.53 s in one CRAN-mode run under load 6, over the guide's 0.5 s: Mark's call, not filed.
@@ -240,8 +234,9 @@ S1089-S1090 (Learnings 1055-1056; hashes in `CHANGELOG.md`): the red `test-cover
 (`rSourceAvailable()`, `tests/testthat/helper-rSource.R`); `BACKLOG.md` 234 to 208 lines and a #138 item. **Gotchas kept:** covr's
 layout: `R CMD INSTALL --no-docs --install-tests --library=<scratch> .`, then outside the repo `test_file(<f>, package =
 "nprcgenekeepr", load_package = "installed")`.
-S1088: `methodology/CHANGELOG.md` trimmed 201,025 to 32,331 B (`--force --cut 2026-10-27` after `SRF_RED` 1.0038) (Learning 1054). **Gotchas kept:** `SRF_RED` fires once the
-file regrows past 201,025 B, so read `--check` at Phase 0 and put `--force` in the picker; `--cut` and its date are two shell words.
+S1048, S1088: `methodology/CHANGELOG.md` trims (Learnings 1014, 1054; S1088 `--force` after `SRF_RED` 1.0038). **Gotchas kept:**
+`--cut <date>` (two shell words) keeps records dated after it; the DONE entry goes above the trimmer's own entry; `SRF_RED`
+fires once the file regrows past 201,025 B, so put `--force` in the picker.
 S1085-S1087 (Learnings 1051-1053; hashes and file lines in `CHANGELOG.md`): the tutorial's twin-kinship section and
 `plotSnapshotTrends(ncol = 3L)`; Build Earlier Snapshots' messages for dates already built or failed. **Gotchas kept:** render the
 tutorial with `knit_root_dir` in `vignettes/`; a `DT::renderDT()` output in `testServer()` holds no rows; a picture of uncommitted
@@ -292,8 +287,6 @@ directory; to find the tests an edit can reach, drop `#` lines from `git grep -n
 S1049: the trend chart drops a blank metric value without a console warning (`na.rm = TRUE`, `R/plotSnapshotTrends.R:125,131,134`) and three
 tests pin the panel notice's 200-character cut (`R/modSnapshotTrends.R:427`); strict TDD (Learning 1015). **Gotchas kept:** wrap the whole `testServer()` call to catch a warning raised while a plot renders; a "draws
 quietly" test must draw (`plotGrob()`).
-S1048: `methodology/CHANGELOG.md` trimmed 200,357 to 23,778 B (`--cut 2026-10-22`; Learning 1014). **Gotchas kept:** `--cut <date>` keeps records
-dated after the date; the trimmer's own entry sits under the pointer block, so the DONE entry goes above it.
 S1046-S1047: the 2026-10-23 `shinytest2` cancel was slow `apt` downloads, not a test (`docs/audits/SHINYTEST2_TIMEOUT_DIAGNOSIS_2026-10-23.md`);
 the limit is 75 minutes (`test_shinytest2_workflow_timeout.R:36`, `.github/workflows/shinytest2.yaml:46`); hashes in `CHANGELOG.md` (Learnings 1012-1013).
 **Gotchas kept:** the test proves the number in the file, not that 75 minutes is enough; `gh run view <id> --json jobs` gives each step's times.

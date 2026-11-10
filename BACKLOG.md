@@ -80,20 +80,6 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       paragraphs duplicated beside the new bullet); (5) cut only finished-work narrative, and leave
       what is still open in an item as written; (6) re-read the compressed result end to end.
 
-- [ ] **Take the methodology files the S1032 sync held back (READY -- the fork's `close_out_report.py` 1.2.1 fixes
-      the blocker, measured S1146; Effort S)** (found S1032, 2026-10-22) -- the sync copied 7 of 10 files and, at the
-      owner's word, held back `SESSION_RUNNER.md`, `SAFEGUARDS.md` and the new `close_out_report.py`. The newest runner
-      (commit `8f63492b`) makes section 3G print that script's output as the last message; v1.2.0 reads the example box in
-      `HANDOFFS.md`'s front matter as the newest receipt and refuses, here and on the blank seed (the fork's copy still
-      did on S1108's test). The runner's Oct 12 commit `95005e87` is held with it. Evidence, a tested 4-line fix and the
-      draft upstream report, **not posted anywhere** (where to post it is the owner's call):
-      `docs/audits/CLOSE_OUT_REPORT_EXAMPLE_BOX_2026-10-22.md`. **What is left:** when the script reads this ledger, sync
-      again (`bin/sync --force`, then the trimmer patch per `docs/conventions/CLOSEOUT_CHECKLISTS.md`) and, before keeping
-      the script, print a report from a ledger whose newest receipt is complete.
-      **S1146 (Phase 0, read-only):** the fork's `main` has had 1.2.1 since 2026-11-05 (`29bac609`); run with
-      `--ledger methodology/HANDOFFS.md` it printed a report from the S1145 receipt (complete) instead of refusing. It said
-      "gate run: not cited" although that receipt has a `quality_ratchet:` line: check the citation format at the sync.
-
 - [ ] **Draw the full colony beyond the Diagram tab's cap (issue #138, low priority; READY -- the
       pickup is a scoping session, not a build; Effort M for that session)** -- the tab draws at
       most 750 animals (400 with Rectilinear edges), about 1,500 drawn nodes
