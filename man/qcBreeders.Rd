@@ -15,7 +15,7 @@ These 29 animal IDs are used for examples and unit tests.
 They were initially selected for having low kinship coefficients.
 }
 \usage{
-data(qcBreeders)
+qcBreeders
 }
 \description{
 A character vector of 29 baboon IDs that are potential breeders.

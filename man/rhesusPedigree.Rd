@@ -8,7 +8,7 @@
 An object of class \code{data.frame} with 375 rows and 8 columns.
 }
 \usage{
-data(rhesusPedigree)
+rhesusPedigree
 }
 \description{
 A pedigree object.

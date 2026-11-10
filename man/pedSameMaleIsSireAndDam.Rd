@@ -8,7 +8,7 @@
 An object of class \code{data.frame} with 8 rows and 5 columns.
 }
 \usage{
-data(pedSameMaleIsSireAndDam)
+pedSameMaleIsSireAndDam
 }
 \description{
 A data frame with 8 rows and 5 columns (ego_id,

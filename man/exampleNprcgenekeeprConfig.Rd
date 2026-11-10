@@ -8,7 +8,7 @@
 An object of class \code{character} of length 89.
 }
 \usage{
-data(exampleNprcgenekeeprConfig)
+exampleNprcgenekeeprConfig
 }
 \description{
 A loadable version of the example

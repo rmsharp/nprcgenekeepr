@@ -89,4 +89,4 @@ Config/renv/profiles/dev/dependencies: checkhelper, devtools, httpuv, qpdf, mark
 Config/Needs/website: quarto
 Config/Needs/coverage: covr
 Config/Needs/dev: devtools, roxygen2
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.1

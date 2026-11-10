@@ -8,7 +8,7 @@
 An object of class \code{list} (inherits from \code{nprcgenekeeprGV}) of length 14.
 }
 \usage{
-data(qcPedGvReport)
+qcPedGvReport
 }
 \description{
 qcPedGvReport is a genetic value report for illustrative purposes only.

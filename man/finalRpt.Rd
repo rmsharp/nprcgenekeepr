@@ -8,7 +8,7 @@
 An object of class \code{list} of length 3.
 }
 \usage{
-data(finalRpt)
+finalRpt
 }
 \description{
 A list object created from the list object \emph{rpt} prepared

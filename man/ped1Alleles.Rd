@@ -31,7 +31,7 @@ example baboon pedigree file provided by Deborah Newman,
 Southwest National Primate Center.
 }
 \usage{
-data(ped1Alleles)
+ped1Alleles
 }
 \description{
 A dataframe created by the \code{geneDrop} function.

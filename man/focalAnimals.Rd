@@ -8,7 +8,7 @@
 An object of class \code{data.frame} with 327 rows and 1 columns.
 }
 \usage{
-data(focalAnimals)
+focalAnimals
 }
 \description{
 A dataframe with one column (\emph{id}) containing the animal

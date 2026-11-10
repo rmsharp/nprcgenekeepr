@@ -8,7 +8,7 @@
 An object of class \code{data.frame} with 8 rows and 5 columns.
 }
 \usage{
-data(pedOne)
+pedOne
 }
 \description{
 A loadable version of a pedigree file fragment used for testing

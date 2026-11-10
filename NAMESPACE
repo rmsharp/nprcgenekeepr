@@ -241,142 +241,170 @@ export(toCharacter)
 export(trimPedigree)
 export(withinIntegerRange)
 import(shiny)
-importFrom(DT,DTOutput)
-importFrom(DT,renderDT)
-importFrom(Rlabkey,labkey.selectRows)
-importFrom(Rlabkey,labkey.setDefaults)
+importFrom(DT,
+  DTOutput,
+  renderDT
+)
+importFrom(Rlabkey,
+  labkey.selectRows,
+  labkey.setDefaults
+)
 importFrom(anytime,anytime)
 importFrom(bslib,bs_theme)
-importFrom(data.table,as.data.table)
-importFrom(data.table,rbindlist)
-importFrom(futile.logger,DEBUG)
-importFrom(futile.logger,INFO)
-importFrom(futile.logger,appender.file)
-importFrom(futile.logger,flog.debug)
-importFrom(futile.logger,flog.info)
-importFrom(futile.logger,flog.logger)
-importFrom(futile.logger,flog.threshold)
-importFrom(futile.logger,flog.warn)
-importFrom(grDevices,dev.off)
-importFrom(grDevices,png)
-importFrom(graphics,boxplot)
-importFrom(graphics,hist)
-importFrom(graphics,par)
-importFrom(graphics,plot.new)
-importFrom(graphics,text)
+importFrom(data.table,
+  as.data.table,
+  rbindlist
+)
+importFrom(futile.logger,
+  DEBUG,
+  INFO,
+  appender.file,
+  flog.debug,
+  flog.info,
+  flog.logger,
+  flog.threshold,
+  flog.warn
+)
+importFrom(grDevices,
+  dev.off,
+  png
+)
+importFrom(graphics,
+  boxplot,
+  hist,
+  par,
+  plot.new,
+  text
+)
 importFrom(htmlTable,htmlTable)
-importFrom(lifecycle,deprecate_warn)
-importFrom(lifecycle,deprecated)
-importFrom(lifecycle,is_present)
-importFrom(lubridate,as.duration)
-importFrom(lubridate,ddays)
-importFrom(lubridate,duration)
-importFrom(lubridate,dyears)
-importFrom(lubridate,interval)
-importFrom(lubridate,is.Date)
-importFrom(lubridate,mdy)
-importFrom(lubridate,now)
-importFrom(lubridate,today)
-importFrom(lubridate,year)
-importFrom(lubridate,ymd)
+importFrom(lifecycle,
+  deprecate_warn,
+  deprecated,
+  is_present
+)
+importFrom(lubridate,
+  as.duration,
+  ddays,
+  duration,
+  dyears,
+  interval,
+  is.Date,
+  mdy,
+  now,
+  today,
+  year,
+  ymd
+)
 importFrom(openxlsx,write.xlsx)
-importFrom(plotrix,color.gradient)
-importFrom(plotrix,pyramid.plot)
-importFrom(readxl,excel_format)
-importFrom(readxl,read_excel)
+importFrom(plotrix,
+  color.gradient,
+  pyramid.plot
+)
+importFrom(readxl,
+  excel_format,
+  read_excel
+)
 importFrom(sessioninfo,package_info)
-importFrom(shiny,NS)
-importFrom(shiny,actionButton)
-importFrom(shiny,br)
-importFrom(shiny,checkboxInput)
-importFrom(shiny,column)
-importFrom(shiny,conditionalPanel)
-importFrom(shiny,div)
-importFrom(shiny,downloadButton)
-importFrom(shiny,downloadHandler)
-importFrom(shiny,eventReactive)
-importFrom(shiny,fileInput)
-importFrom(shiny,fluidRow)
-importFrom(shiny,getDefaultReactiveDomain)
-importFrom(shiny,h1)
-importFrom(shiny,h3)
-importFrom(shiny,h4)
-importFrom(shiny,h5)
-importFrom(shiny,helpText)
-importFrom(shiny,hr)
-importFrom(shiny,htmlOutput)
-importFrom(shiny,icon)
-importFrom(shiny,incProgress)
-importFrom(shiny,includeHTML)
-importFrom(shiny,includeScript)
-importFrom(shiny,insertTab)
-importFrom(shiny,isolate)
-importFrom(shiny,mainPanel)
-importFrom(shiny,modalButton)
-importFrom(shiny,modalDialog)
-importFrom(shiny,moduleServer)
-importFrom(shiny,navbarMenu)
-importFrom(shiny,navbarPage)
-importFrom(shiny,numericInput)
-importFrom(shiny,observe)
-importFrom(shiny,observeEvent)
-importFrom(shiny,p)
-importFrom(shiny,plotOutput)
-importFrom(shiny,radioButtons)
-importFrom(shiny,reactive)
-importFrom(shiny,reactiveVal)
-importFrom(shiny,reactiveValues)
-importFrom(shiny,removeModal)
-importFrom(shiny,removeTab)
-importFrom(shiny,renderPlot)
-importFrom(shiny,renderTable)
-importFrom(shiny,renderUI)
-importFrom(shiny,req)
-importFrom(shiny,runApp)
-importFrom(shiny,selectInput)
-importFrom(shiny,setProgress)
-importFrom(shiny,shinyApp)
-importFrom(shiny,showModal)
-importFrom(shiny,showNotification)
-importFrom(shiny,sidebarLayout)
-importFrom(shiny,sidebarPanel)
-importFrom(shiny,sliderInput)
-importFrom(shiny,strong)
-importFrom(shiny,tabPanel)
-importFrom(shiny,tableOutput)
-importFrom(shiny,tabsetPanel)
-importFrom(shiny,tagList)
-importFrom(shiny,tags)
-importFrom(shiny,textAreaInput)
-importFrom(shiny,textInput)
-importFrom(shiny,uiOutput)
-importFrom(shiny,updateCheckboxInput)
-importFrom(shiny,updateNavbarPage)
-importFrom(shiny,updateNumericInput)
-importFrom(shiny,updateSelectInput)
-importFrom(shiny,updateTabsetPanel)
-importFrom(shiny,updateTextAreaInput)
-importFrom(shiny,verbatimTextOutput)
-importFrom(shiny,wellPanel)
-importFrom(shiny,withMathJax)
-importFrom(shiny,withProgress)
-importFrom(stats,fivenum)
-importFrom(stats,median)
-importFrom(stats,runif)
-importFrom(stats,sd)
-importFrom(stringi,stri_c)
-importFrom(stringi,stri_detect_fixed)
-importFrom(stringi,stri_detect_regex)
-importFrom(stringi,stri_length)
-importFrom(stringi,stri_replace_all_fixed)
-importFrom(stringi,stri_split_boundaries)
-importFrom(stringi,stri_split_regex)
-importFrom(stringi,stri_startswith_fixed)
-importFrom(stringi,stri_sub)
-importFrom(stringi,stri_trim_both)
-importFrom(utils,packageVersion)
-importFrom(utils,read.csv)
-importFrom(utils,read.table)
-importFrom(utils,stack)
-importFrom(utils,write.csv)
-importFrom(utils,write.table)
+importFrom(shiny,
+  NS,
+  actionButton,
+  br,
+  checkboxInput,
+  column,
+  conditionalPanel,
+  div,
+  downloadButton,
+  downloadHandler,
+  eventReactive,
+  fileInput,
+  fluidRow,
+  getDefaultReactiveDomain,
+  h1,
+  h3,
+  h4,
+  h5,
+  helpText,
+  hr,
+  htmlOutput,
+  icon,
+  incProgress,
+  includeHTML,
+  includeScript,
+  insertTab,
+  isolate,
+  mainPanel,
+  modalButton,
+  modalDialog,
+  moduleServer,
+  navbarMenu,
+  navbarPage,
+  numericInput,
+  observe,
+  observeEvent,
+  p,
+  plotOutput,
+  radioButtons,
+  reactive,
+  reactiveVal,
+  reactiveValues,
+  removeModal,
+  removeTab,
+  renderPlot,
+  renderTable,
+  renderUI,
+  req,
+  runApp,
+  selectInput,
+  setProgress,
+  shinyApp,
+  showModal,
+  showNotification,
+  sidebarLayout,
+  sidebarPanel,
+  sliderInput,
+  strong,
+  tabPanel,
+  tableOutput,
+  tabsetPanel,
+  tagList,
+  tags,
+  textAreaInput,
+  textInput,
+  uiOutput,
+  updateCheckboxInput,
+  updateNavbarPage,
+  updateNumericInput,
+  updateSelectInput,
+  updateTabsetPanel,
+  updateTextAreaInput,
+  verbatimTextOutput,
+  wellPanel,
+  withMathJax,
+  withProgress
+)
+importFrom(stats,
+  fivenum,
+  median,
+  runif,
+  sd
+)
+importFrom(stringi,
+  stri_c,
+  stri_detect_fixed,
+  stri_detect_regex,
+  stri_length,
+  stri_replace_all_fixed,
+  stri_split_boundaries,
+  stri_split_regex,
+  stri_startswith_fixed,
+  stri_sub,
+  stri_trim_both
+)
+importFrom(utils,
+  packageVersion,
+  read.csv,
+  read.table,
+  stack,
+  write.csv,
+  write.table
+)

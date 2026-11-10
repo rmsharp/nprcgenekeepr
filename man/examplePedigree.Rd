@@ -8,7 +8,7 @@
 An object of class \code{data.frame} with 3694 rows and 13 columns.
 }
 \usage{
-data(examplePedigree)
+examplePedigree
 }
 \description{
 A pedigree object created by \code{qcStudbook}.

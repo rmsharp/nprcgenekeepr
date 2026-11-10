@@ -8,7 +8,7 @@
 An object of class \code{list} of length 17.
 }
 \usage{
-data(smallPedTree)
+smallPedTree
 }
 \description{
 A pedigree tree made from \code{smallPed}. It is a named list with one

@@ -11,7 +11,7 @@ A dataframe containing 280 records with 12 columns: \code{id},
 codes), and \code{first_name} and \code{second_name} (the allele names).
 }
 \usage{
-data(pedWithGenotype)
+pedWithGenotype
 }
 \description{
 A dataframe produced from qcPed by adding made up

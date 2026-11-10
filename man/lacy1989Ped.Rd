@@ -28,7 +28,7 @@ generation) of the animal indicated by the \code{id} column.}
 }
 }
 \usage{
-data(lacy1989Ped)
+lacy1989Ped
 }
 \description{
 Small hypothetical pedigree (Lacy 1989)

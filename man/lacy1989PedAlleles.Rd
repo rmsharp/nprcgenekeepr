@@ -23,7 +23,7 @@ Founder Equivalents and Founder Genome Equivalents" Zoo Biology 8:111-123
 (1989).
 }
 \usage{
-data(lacy1989PedAlleles)
+lacy1989PedAlleles
 }
 \description{
 A dataframe produced by \code{geneDrop} on

@@ -8,7 +8,7 @@
 An object of class \code{data.frame} with 31 rows and 3 columns.
 }
 \usage{
-data(rhesusGenotypes)
+rhesusGenotypes
 }
 \description{
 A dataframe with two haplotypes per animal.

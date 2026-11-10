@@ -8,7 +8,7 @@
 An object of class \code{data.frame} with 14 rows and 4 columns.
 }
 \usage{
-data(speciesGestation)
+speciesGestation
 }
 \description{
 A lookup table mapping a species name to reproductive parameters used across

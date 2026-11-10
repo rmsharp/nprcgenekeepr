@@ -23,7 +23,7 @@ file = "data/pedWithGenotypeReport.RData")
 }
 }
 \usage{
-data(pedWithGenotypeReport)
+pedWithGenotypeReport
 }
 \description{
 A list containing the output of \code{reportGV}.
