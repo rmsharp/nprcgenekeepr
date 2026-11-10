@@ -1,6 +1,17 @@
 ## Calibration of the clean-room similarity check
-## (docs/planning/cleanroom-rewrite-plan.md section 4.4, Phase 1). Run from the
-## project root after tools/cleanroom/fetchOriginals.R:
+## (docs/planning/cleanroom-rewrite-plan.md section 4.4, Phase 1).
+## RETIRED (S1148, Mark's pick): kept as the record of how S1131 made
+## tools/cleanroom/results/calibration.tsv (git-ignored) and
+## tools/cleanroom/results/fingerprints.txt (committed; S1137 then took bitSize
+## off list A under ruling C17). It stops since S1136: it reads its positive
+## controls from today's R/, where batches A (S1134) and B (S1136) put the
+## clean-room code (kinshipGeneral() left R/kinship.R at 234f20fd3). S1148
+## remade both results byte for byte with a copy that reads the six old files
+## (the positive controls and list B) from
+## cleanroom/originals/nprcgenekeepr-6652419a7/ instead of R/; that folder holds
+## them as R/ held them at S1131. Never run fetchOriginals.R at HEAD: it would
+## add the clean-room code to the cache as a second old copy.
+## As run at S1131, from the project root after fetchOriginals.R:
 ##   Rscript tools/cleanroom/runCalibration.R
 ## It compares each control with each GPL original in cleanroom/originals/:
 ##   positive controls: today's derived parts (scoping doc rows 1-6 and 8);

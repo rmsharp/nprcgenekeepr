@@ -31,12 +31,20 @@ section 4), each cut out of its file by `extractFunctionCode()`.
 **Negative controls:** for each positive, the two nprcgenekeepr functions nearest it in token count, each used once,
 from `R/` files that are not derived files and never name kinship2 or Therneau (`selectNegativeControls()`; 14 in all).
 
-**Reproduce** (from the project root; the fetch needs the network, about 5 s; the calibration about 2 minutes 40 s):
+**Reproduce** (from the project root; the fetch needs the network, about 5 s; the calibration about 2 minutes 40 s),
+as run at S1131:
 
 ```
 Rscript tools/cleanroom/fetchOriginals.R
 Rscript tools/cleanroom/runCalibration.R
 ```
+
+**The runner stops since S1136 and is retired (S1148, Mark's pick).** It reads its positive controls from today's `R/`,
+where batches A and B put the clean-room code (`kinshipGeneral()` left `R/kinship.R` at `234f20fd3`). Never run the
+fetch above at `HEAD`: it would add the clean-room code to the cache as a second old copy. The cache's
+`cleanroom/originals/nprcgenekeepr-6652419a7/` holds the six `R/` files as they were here, byte for byte
+(`fetchOriginals()` names the commit with `nprcCommit`). S1148 remade both results byte for byte with a copy of the
+runner that reads those six files from that folder instead of `R/`.
 
 The runner writes the full table, one row per k, control and original (4,851 rows), to the git-ignored
 `tools/cleanroom/results/calibration.tsv`, and the fingerprint list to `tools/cleanroom/results/fingerprints.txt`
