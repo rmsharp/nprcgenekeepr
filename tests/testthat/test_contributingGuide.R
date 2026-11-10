@@ -171,11 +171,9 @@ test_that("the commands a contributor runs are all there", {
 
 test_that("the guide installs the roxygen2 version the package records", {
   ## Any other version rewrites DESCRIPTION, NAMESPACE and many help pages when
-  ## a contributor runs devtools::document(); 8.1.1 changed 27 files (S1110).
-  recorded <- read.dcf(
-    file.path(repoRoot, "DESCRIPTION"),
-    fields = "Config/roxygen2/version"
-  )[[1L]]
+  ## a contributor runs devtools::document(); 8.0.0 and 8.1.1 differ in 27
+  ## files (S1110, S1143).
+  recorded <- recordedRoxygenVersion(file.path(repoRoot, "DESCRIPTION"))
   expect_false(is.na(recorded))
   expect_match(
     guideText(articlePath),

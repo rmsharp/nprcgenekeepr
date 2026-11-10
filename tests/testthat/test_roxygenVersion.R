@@ -17,9 +17,7 @@ test_that("DESCRIPTION records the installed roxygen2 version", {
   skip_on_ci()
   skip_if_not_installed("roxygen2")
   skip_if_not(file.exists(descriptionPath), "DESCRIPTION absent")
-  recorded <- unname(
-    read.dcf(descriptionPath, fields = "Config/roxygen2/version")[1L, 1L]
-  )
+  recorded <- recordedRoxygenVersion(descriptionPath)
   installed <- format(utils::packageVersion("roxygen2"))
   expect_identical(recorded, installed, info = paste0(
     "roxygen2 ", installed, " is installed but DESCRIPTION records ", recorded,

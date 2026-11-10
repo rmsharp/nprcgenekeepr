@@ -66,6 +66,13 @@ readDescriptionField <- function(field) {
   pkgs[nzchar(pkgs)]
 }
 
+## The roxygen2 version the DESCRIPTION at `path` records in its
+## Config/roxygen2/version field, or NA when the field is absent
+## (test_roxygenVersion.R, test_contributingGuide.R).
+recordedRoxygenVersion <- function(path) {
+  unname(read.dcf(path, fields = "Config/roxygen2/version")[1L, 1L])
+}
+
 ## The rows of packageCallsIn() that a check would object to: not guarded, not a
 ## package listed in `declared`, not a base package, and not this package.
 undeclaredPackageCalls <- function(calls, declared, self = "nprcgenekeepr") {
