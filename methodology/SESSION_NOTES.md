@@ -99,34 +99,32 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1146 Did
-**Deliverable:** one release-notes line in `NEWS.Rmd`'s 3.0.0.9000 block on the clean-room rewrite's speed gain
-(`shrinkPedigree()`; S1141's figures; Mark's S1145 request, picker option 1) (IN PROGRESS)
-**Started:** 2026-11-10
-**Status:** Session claimed. Docs only, no code; no TDD gates, and no test of the note's wording (Mark's S1115 ruling).
-**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+**Deliverable: the clean-room speed gain in the release notes, DONE** (Mark's pick, picker option 1; the BACKLOG item,
+removed). Claim `1ce2e53a3`; NEWS `9edb0e7fc`. Docs only, no TDD gates (no test of a note's wording, S1115). Learning 1111.
+**Result:** `NEWS.Rmd:22-24` and `NEWS.md` (re-knit, the same 3 lines), 3.0.0.9000, Kinship & Pedigree Calculations,
+second bullet, Mark's "As drafted": "`shrinkPedigree()` is now five to seven times faster and uses about a third of the
+memory: 1,000 animals take about 4 seconds instead of about 20. Its results are the same. Script only." Figures: S1141's
+report section 4.2 medians (6.7x at 300 animals, 5.6x at 1,000; memory 0.37 and 0.35); its one-off 548 s run left out.
+**Also (Phase 0, read-only; written at close-out):** the methodology-sync item is READY (`BACKLOG.md:83-95`): the fork's
+`close_out_report.py` 1.2.1 (`29bac609`, 2026-11-05) prints a report from this ledger, but says "gate run: not cited".
+**Verify:** `test_newsReleaseState.R` 14 and `test_wordlist_coverage.R` 3 blocks, 0 failed (NOT_CRAN true); R's NEWS.md
+parser reads the bullet, 0 bad; ratchet 12/12 at `9edb0e7fc` (`172341d93380`, load 2.1 to 3.4). No suite or `check()`.
+**Handoff evaluation of S1145: 9/10.** Helped: the BACKLOG item's figures with the report path, and "no app tab calls
+`shrinkPedigree()`" (gave "Script only"); S1143's kept gotcha to run `test_wordlist_coverage.R` after the text commit.
+Missing: the item's "548 s" is one run outside the quiet rule, unlabeled; the sync blocker had shipped upstream five days
+earlier, unchecked. Wrong: nothing found.
+**Self: 8/10.** + figures read from the report's table, medians only; the blocker measured, not assumed; only the notes'
+readers run, plus R's NEWS parser. - the first wording box hid the draft: Mark "I do not see the proposed line".
+**Key files:** `NEWS.Rmd:16-24`; `NEWS.md:9-15`; `BACKLOG.md:83-95`; the S1141 report, section 4.2 (`:126-187`).
+**Gotchas:** quote a short draft inside the question text (the box covers the prose above it); `rmarkdown::render()` of
+`NEWS.Rmd` can leave `NEWS.html`, delete it; `test_contributingGuide.R` names `NEWS.Rmd` but does not read it.
+**Next:** from BACKLOG: pedkindraw Phase 5 (Mark's License line), `runCalibration.R`, #138 scoping, the methodology sync
+(READY; check the "not cited" line), BACKLOG compression. Nothing since S1114 is pushed (265 commits after close-out).
 
-### What Session 1145 Did
-**Deliverable: CRAN's linux-arm64 job runs the read fix's tests, DONE** (Mark's pick, picker option 1; the BACKLOG item,
-removed). Claim `bf65fc1a6`; RED `7eb919335`; GREEN `396b482d7`; REFACTOR `5070096a9`. Strict TDD. Learning 1110.
-**Result:** `test_readWithFinalNewline.R` and `test_modInput_incomplete_final_line.R` are off
-`tests/testthat/slowTestFiles.txt` (383 names left), so a check without `NOT_CRAN` runs them; new block "a CRAN check
-runs the read fix's tests" (`tests/testthat/test_slowTestFiles.R:80-90`). Header: both "79"s replaced by Mark's pick
-"Dated count": a CRAN-mode run (S1145, NOT_CRAN "false", a Mac) gave results from 83 files (81 before the change).
-**Also (Mark, mid-session):** BACKLOG item for a NEWS line on the clean-room speed gain (`98a3f6a86`, S1141's figures).
-**Verify:** suite 0 failed, 0 errors (499 files, 18,854 expectations, 509 s); lint 0; `check()` 0/0/0; ratchet 12/12
-at `98a3f6a86` (`19c0776a4a06`, load 3.4 to 3.2); readers of `BACKLOG.md` (10, 4 blocks) pass.
-**Handoff evaluation of S1144: 9/10.** Helped: the item's two file names and timings; S1104's kept "header says 79 where
-a trace finds 80". Missing: what the header count measures and that "79" appears twice. Wrong: "254 local commits" was
-256 at Phase 0 (the trim and addendum came after).
-**Self: 8/10.** + counted the three classes of unlisted file before the scope question; every check run. - the RED
-gate said "the other 8 blocks" (7); a first skip scan missed `testthat::skip_on_cran()`; one blocked `sleep 45`.
-**Key files:** `tests/testthat/slowTestFiles.txt:1-16`; `tests/testthat/test_slowTestFiles.R:80-90`; `BACKLOG.md`.
-**Gotchas:** `test_dataSetReads.R` (new since 3.0.0, unlisted) took 0.53 s in CRAN mode under load 6, one run, just
-over the guide's 0.5 s: not acted on, Mark's call; a top-level skip scan must match the `::` form (Learning 1110).
-**Next:** from BACKLOG: the speed-gain NEWS line (READY, S), pedkindraw Phase 5 (Mark's License line), `runCalibration.R`,
-#138 scoping. CRAN sees this session's change only with a release (Mark's timing). Nothing since S1114 is pushed.
-
-### Sessions 947-1144 (condensed S950 to S1145; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1145 (condensed S950 to S1146; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1145 (CRAN's linux-arm64 job runs the read fix's tests: two files off `slowTestFiles.txt`, header's dated count 83;
+Learning 1110; hashes in `CHANGELOG.md`). **Gotchas kept:** a top-level skip scan must match the `testthat::skip_on_cran()`
+form; `test_dataSetReads.R` took 0.53 s in one CRAN-mode run under load 6, over the guide's 0.5 s: Mark's call, not filed.
 S1144 (CRAN's check page for 3.0.0 read: all 13 flavors OK, every binary 3.0.0; Learning 1109; hashes in `CHANGELOG.md`).
 **Gotchas kept:** a blank timing on the check page is not a missing check; time an outreach send or a citation about a week after a release.
 S1143 (roxygen2 8.1.1 adopted for the generated files, guard test `test_roxygenVersion.R`; Learning 1108; hashes in

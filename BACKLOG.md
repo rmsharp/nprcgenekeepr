@@ -5,17 +5,6 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 ## Up Next
 
-- [ ] **Mention the speed gain from the clean-room rewrite in the next release's notes** (Mark's request
-      S1145; READY, Effort S) -- S1141 timed 3.0.0 against the rewritten code, which no longer holds the
-      kinship and kinship2 code (`docs/research/cleanroom-vs-3.0.0-comparison-2026-11.md` section 1, on an
-      Apple M2 Max): `shrinkPedigree()` is 6.7 times faster at 300 animals and 5.6 times at 1,000, finishes
-      3,000 animals in 92 s where 3.0.0 took 548 s, and uses about a third of the memory; `kinship()`,
-      `reportGV()` and the Diagram tab's layout take the same time to within a few percent, and every result
-      is the same. `NEWS.Rmd`'s 3.0.0.9000 block (Kinship & Pedigree Calculations) says only that the results
-      are unchanged. No app tab calls `shrinkPedigree()`, so the gain is for scripts. NEWS rules are in
-      `docs/conventions/CLOSEOUT_CHECKLISTS.md` (a general description; no test of a note's wording). The
-      outreach drafts or the papers may cite it too.
-
 - [ ] **Earlier-snapshots follow-up after #170: build cost on a larger colony** (BLOCKED --
       needs a studbook above 3,694 rows from the owner, Effort S; #170 is closed and its other
       follow-ups shipped S1042, S1049, S1085 and S1086, see `CHANGELOG.md`) -- the cost line's
@@ -91,8 +80,8 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       paragraphs duplicated beside the new bullet); (5) cut only finished-work narrative, and leave
       what is still open in an item as written; (6) re-read the compressed result end to end.
 
-- [ ] **Take the methodology files the S1032 sync held back (BLOCKED -- on a fix to `close_out_report.py` in the
-      methodology repo, Effort S once it ships)** (found S1032, 2026-10-22) -- the sync copied 7 of 10 files and, at the
+- [ ] **Take the methodology files the S1032 sync held back (READY -- the fork's `close_out_report.py` 1.2.1 fixes
+      the blocker, measured S1146; Effort S)** (found S1032, 2026-10-22) -- the sync copied 7 of 10 files and, at the
       owner's word, held back `SESSION_RUNNER.md`, `SAFEGUARDS.md` and the new `close_out_report.py`. The newest runner
       (commit `8f63492b`) makes section 3G print that script's output as the last message; v1.2.0 reads the example box in
       `HANDOFFS.md`'s front matter as the newest receipt and refuses, here and on the blank seed (the fork's copy still
@@ -101,6 +90,9 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       `docs/audits/CLOSE_OUT_REPORT_EXAMPLE_BOX_2026-10-22.md`. **What is left:** when the script reads this ledger, sync
       again (`bin/sync --force`, then the trimmer patch per `docs/conventions/CLOSEOUT_CHECKLISTS.md`) and, before keeping
       the script, print a report from a ledger whose newest receipt is complete.
+      **S1146 (Phase 0, read-only):** the fork's `main` has had 1.2.1 since 2026-11-05 (`29bac609`); run with
+      `--ledger methodology/HANDOFFS.md` it printed a report from the S1145 receipt (complete) instead of refusing. It said
+      "gate run: not cited" although that receipt has a `quality_ratchet:` line: check the citation format at the sync.
 
 - [ ] **Draw the full colony beyond the Diagram tab's cap (issue #138, low priority; READY -- the
       pickup is a scoping session, not a build; Effort M for that session)** -- the tab draws at

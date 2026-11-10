@@ -218,11 +218,20 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S1146
 date: 2026-11-10
-status: pending
-active_task: One release-notes line in NEWS.Rmd's 3.0.0.9000 block (Kinship & Pedigree Calculations) on the clean-room rewrite's speed gain: shrinkPedigree() faster, less memory, same results (S1141's figures, docs/research/cleanroom-vs-3.0.0-comparison-2026-11.md section 1; BACKLOG item, Mark's S1145 request; picker option 1). Docs only, no TDD gates.
-what_was_done: pending
-commit: pending
+status: complete
+self_score: 8
+predecessor_score: 9
+active_task: One release-notes line in NEWS.Rmd's 3.0.0.9000 block (Kinship & Pedigree Calculations) on the clean-room rewrite's speed gain (BACKLOG item, Mark's S1145 request; picker option 1). DONE; the BACKLOG item is removed.
+what_was_done: Claim 1ce2e53a3. Docs only, no TDD gates (no test of a note's wording, Mark's S1115 ruling). Figures read from docs/research/cleanroom-vs-3.0.0-comparison-2026-11.md section 4.2: medians of three quiet-machine runs, shrinkPedigree() 6.7x faster at 300 animals and 5.6x at 1,000 (0.70 s to 0.10 s; 20.5 s to 3.7 s), footprint 0.37 and 0.35 of 3.0.0's; the 548 s at 3,000 animals is one run outside the quiet rule, left out. The first wording box (draft in prose above it and in previews) was rejected: Mark "I do not see the proposed line"; re-asked with the line quoted in the question, Mark picked "As drafted" over "Also say the rest held". NEWS 9edb0e7fc: NEWS.Rmd:22-24 and NEWS.md re-knit (rmarkdown::render, github_document; the same 3 lines, no reflow; NEWS.html removed). At Phase 0, read-only: the fork's close_out_report.py 1.2.1 (29bac609, 2026-11-05) printed a report from this ledger's S1145 receipt instead of refusing; recorded at close-out in the BACKLOG sync item, now READY. Learning 1111.
+next_steps: From BACKLOG.md, in its order: pedkindraw Phase 5 (Mark's License line first; the build runs from a clone of rmsharp/pedkindraw), tools/cleanroom/runCalibration.R (Mark: repoint at cleanroom/originals/ or retire), #138 scoping, the methodology sync (READY: bin/sync --force, the trimmer patch per CLOSEOUT_CHECKLISTS.md, and check why close_out_report.py says "gate run: not cited" for a receipt with a quality_ratchet: line), BACKLOG compression; outreach (Mark's review) and papers (BLOCKED on use evidence) keep options. Nothing since S1114 is pushed; CRAN sees the NEWS line only with the next release (Mark's timing).
+key_files: NEWS.Rmd:16-24 (Kinship & Pedigree Calculations, new bullet at 22-24); NEWS.md:9-15; BACKLOG.md:83-95 (methodology-sync item, S1146 note); docs/research/cleanroom-vs-3.0.0-comparison-2026-11.md:126-187 (section 4.2); PROJECT_LEARNINGS.md Learning 1111.
+gotchas: An AskUserQuestion box covers the prose above it and a preview shows only on a focused option, so quote a short draft inside the question text. rmarkdown::render("NEWS.Rmd") can leave NEWS.html; delete it before committing. The tests whose code reads the notes' text are test_newsReleaseState.R and test_wordlist_coverage.R (test_contributingGuide.R and test_workflowPathsIgnore.R only name the files). No full suite or check() was run: NEWS text plus build-ignored files only.
+runtime_smoke: n/a, docs only: no code changed. The notes' surface is R's NEWS reader: tools:::.build_news_db_from_package_NEWS_md("NEWS.md") parses the new bullet in 3.0.0.9000 with 0 bad entries. test_newsReleaseState.R 14 blocks and test_wordlist_coverage.R 3 blocks, 0 failed, 0 errors (NOT_CRAN true, load_all).
+changelog_ref: 9edb0e7fc
+commit: 9edb0e7fc
+quality_ratchet: 12/12 pass · 0 fail · 0 unmeasured · results 172341d93380 · manifest d26a8cecc699 (run at 9edb0e7fc, the work commit; load average 2.12 before and 3.41 after; perf_diagram_example_direct_seconds 3.45 s of 4.6)
 ```
+The speed gain from the clean-room rewrite is in the 3.0.0.9000 release notes as one plain bullet with Mark's approved wording. Self 8/10: + every figure read from the report's table, the one-off run left out; the blocked sync item's blocker checked and measured, not assumed; only the notes' readers run, plus R's own NEWS parser. - the first wording question hid the draft from Mark, one extra round trip, though memory already said to show the whole text.
 
 ```handoff
 session: S1145
