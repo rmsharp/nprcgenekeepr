@@ -5,20 +5,6 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 ## Up Next
 
-- [ ] **Read CRAN's check page for 3.0.0: the 5 flavors still on 2.0.0** (READY; Effort S;
-      CRAN published 3.0.0 on 2026-11-01) --
-      https://cran.r-project.org/web/checks/check_results_nprcgenekeepr.html. S1127 read the
-      page of 2026-11-03 22:58 CET: 8 of 13 flavors on 3.0.0, all OK (both debian, both fedora,
-      the four macOS); still on 2.0.0: the three windows, r-patched-linux, r-release-linux.
-      No additional-issues section. The two debian flavors moved in the day between S1120's read
-      and S1127's (earlier reads in `CHANGELOG.md`). The package page still offered 3.0.0
-      binaries for macOS but 2.0.0 for all three Windows builds, so Windows users still install
-      2.0.0 (a point for the outreach send date). The linux-arm64 job checked 3.0.0, `Status: OK`, and dropped
-      the 2.0.0 flag (r-devel/linux-arm64-checks run 41396547710), but without the read fix's
-      tests (next item). noSuggests (https://www.stats.ox.ac.uk/pub/bdr/noSuggests/) lists no
-      problem for the package; whether it has checked 3.0.0 is unknown. A paper should not cite a
-      release with an open check problem. Any problem found is Mark's call on a 3.0.1.
-
 - [ ] **Let CRAN's linux-arm64 job run the read fix's tests, in the next release** (found S1119,
       Mark's pick; READY, Effort S; reaches CRAN only with a release, whose timing is Mark's call)
       -- `test_readWithFinalNewline.R` and `test_modInput_incomplete_final_line.R` are on

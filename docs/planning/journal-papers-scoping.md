@@ -18,7 +18,8 @@ CRAN accepted 3.0.0 (Uwe Ligges: "Thanks, on its way to CRAN"), and CRAN's packa
 **Version 3.0.0, Published 2026-11-01**. That meets *The R Journal*'s CRAN rule and the backlog's
 "a released 3.0.0 to cite". Plan Phase 10 (`docs/planning/cran-3.0.0-submission-plan.md`) is still
 owed and comes before any paper work. CRAN's check page should be read a few days after
-publication, because a paper should not cite a release with an open check problem.
+publication, because a paper should not cite a release with an open check problem. (Both done
+since: Phase 10 at S1114, the check page at S1144, all 13 flavors OK on 3.0.0.)
 
 ## 3. *The R Journal*: its rules against the package
 
@@ -142,7 +143,8 @@ only if one becomes a candidate.
 
 ## 8. Next, in order
 
-1. **Claude:** read CRAN's check page, a few days after 2026-11-01 (CRAN plan Phase 10 is otherwise DONE, S1114).
+1. **DONE S1144 (2026-11-10).** Claude read CRAN's check page: all 13 flavors on 3.0.0, all OK, no
+   additional issues, so no open check problem stands in the way of citing 3.0.0.
 2. **Mark:** find out whether any center uses the package (section 5), and confirm the data
    descriptions (section 4).
 3. **Mark:** ask *The R Journal*'s editors about AI disclosure and fees. Claude can draft the message.
