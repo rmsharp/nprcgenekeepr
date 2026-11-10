@@ -32,6 +32,16 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 Losslessness is proved by [`methodology/archive/CHANGELOG-through-2026-10-27.md.verify.sh`](archive/CHANGELOG-through-2026-10-27.md.verify.sh), which re-derives L1/L2/L3 from git; run it rather
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
+## 2026-11
+
+### 2026-11-10 · [ad hoc] Ledger trim: `methodology/HANDOFFS.md` → `methodology/archive/HANDOFFS-through-2026-11-09.md` (42 record(s), 200,024 B → 29,796 B)
+
+**Written by:** `methodology_trim.py` v1.8.1 — a tool action, not a session's judgment.
+Moved the oldest **42** record(s) (2026-10-30 → 2026-11-09) out of [`methodology/HANDOFFS.md`](HANDOFFS.md) into
+[`methodology/archive/HANDOFFS-through-2026-11-09.md`](archive/HANDOFFS-through-2026-11-09.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`methodology/archive/HANDOFFS-through-2026-11-09.md.verify.sh`](archive/HANDOFFS-through-2026-11-09.md.verify.sh)
+rather than trusting a digest printed here. Live file 200,024 B → 29,796 B (−85.1%).
+
 ### 2026-11-10 · [ad hoc] S1144 DONE: CRAN's check page read for 3.0.0, BACKLOG item done and removed (Mark's pick; claim `922ed97ec`, result `620ebfb83`). Page of 2026-11-10 18:51:18 CET: all 13 flavors on 3.0.0, all OK (the three windows, r-patched-linux, r-release-linux moved since S1127), no additional issues. Package page: every Windows and macOS binary 3.0.0. noSuggests: no entry; r-devel/linux-arm64-checks: no entry since `80903912d`. `cran-3.0.0-submission-plan.md` Phase 10 fully done; `journal-papers-scoping.md` Next step 1 DONE. Readers of `BACKLOG.md` pass (10, 4 blocks); ratchet 12/12 at `620ebfb83` (`3c57f210eade`). Learning 1109. Not pushed.
 
 ### 2026-11-10 · [ad hoc] S1144 claim (in progress): read CRAN's check page for 3.0.0 (the 5 flavors still on 2.0.0 at S1127's read of 2026-11-03) and record each flavor, any additional issues and the binary versions in the `BACKLOG.md` item (Mark's pick, picker option 1).
