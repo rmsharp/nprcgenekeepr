@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-10 · [ad hoc] S1145: new `BACKLOG.md` item (Mark's request, mid-session): mention the clean-room rewrite's speed gain in the next release's notes (READY, Effort S). Figures from S1141's report (`docs/research/cleanroom-vs-3.0.0-comparison-2026-11.md` section 1): `shrinkPedigree()` 6.7 times faster at 300 animals, 5.6 at 1,000, 3,000 in 92 s against 3.0.0's 548 s, about a third of the memory; `kinship()`, `reportGV()` and the layout the same within a few percent. No app tab calls `shrinkPedigree()`. Readers of `BACKLOG.md` pass (10, 4 blocks).
+
 ### 2026-11-10 · [ad hoc] S1145 claim (in progress): let CRAN's linux-arm64 job run the read fix's tests -- take `test_readWithFinalNewline.R` and `test_modInput_incomplete_final_line.R` off `tests/testthat/slowTestFiles.txt` and fix its header's count of files CRAN runs (BACKLOG item found S1119; Mark's pick, picker option 1).
 
 ### 2026-11-10 · [ad hoc] S1144 addendum: `docs/planning/cran-3.0.0-submission-plan.md` status line DRAFT to COMPLETE (Mark, after close-out: "set CRAN 3.0.0 plan status line to complete"); every phase was already DONE. No test reads the plan.

@@ -13,6 +13,17 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       which `cran-comments.md` said CRAN's run would. Take both off the list (0.32 s and 0.57 s on
       this Mac in CRAN mode, S1119) and fix the list header's count of files CRAN runs (79).
 
+- [ ] **Mention the speed gain from the clean-room rewrite in the next release's notes** (Mark's request
+      S1145; READY, Effort S) -- S1141 timed 3.0.0 against the rewritten code, which no longer holds the
+      kinship and kinship2 code (`docs/research/cleanroom-vs-3.0.0-comparison-2026-11.md` section 1, on an
+      Apple M2 Max): `shrinkPedigree()` is 6.7 times faster at 300 animals and 5.6 times at 1,000, finishes
+      3,000 animals in 92 s where 3.0.0 took 548 s, and uses about a third of the memory; `kinship()`,
+      `reportGV()` and the Diagram tab's layout take the same time to within a few percent, and every result
+      is the same. `NEWS.Rmd`'s 3.0.0.9000 block (Kinship & Pedigree Calculations) says only that the results
+      are unchanged. No app tab calls `shrinkPedigree()`, so the gain is for scripts. NEWS rules are in
+      `docs/conventions/CLOSEOUT_CHECKLISTS.md` (a general description; no test of a note's wording). The
+      outreach drafts or the papers may cite it too.
+
 - [ ] **Earlier-snapshots follow-up after #170: build cost on a larger colony** (BLOCKED --
       needs a studbook above 3,694 rows from the owner, Effort S; #170 is closed and its other
       follow-ups shipped S1042, S1049, S1085 and S1086, see `CHANGELOG.md`) -- the cost line's
