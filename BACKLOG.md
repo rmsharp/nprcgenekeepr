@@ -5,14 +5,6 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 ## Up Next
 
-- [ ] **roxygen2 8.1.1 in the renv library re-lays out generated files** (found S1134; DECISION NEEDED -- adopt 8.1.1
-      in a commit of its own, or keep 8.0.0's output; Effort S) -- `DESCRIPTION` records `Config/roxygen2/version: 8.0.0`,
-      but the renv library holds 8.1.1, linked 2026-10-31 17:10, likely during S1111's renv work (roxygen2 is in no lock
-      file since S721 moved it to `Config/Needs/dev`). `devtools::document()`
-      with it groups `NAMESPACE`'s `importFrom()` lines, rewrites 25 other help pages (a data page's `\usage{data(pedOne)}`
-      becomes `\usage{pedOne}`) and moves that version line. S1134 restored those and removed its one import line by hand;
-      until this is settled, every `document()` run needs the same restore.
-
 - [ ] **Read CRAN's check page for 3.0.0: the 5 flavors still on 2.0.0** (READY; Effort S;
       CRAN published 3.0.0 on 2026-11-01) --
       https://cran.r-project.org/web/checks/check_results_nprcgenekeepr.html. S1127 read the

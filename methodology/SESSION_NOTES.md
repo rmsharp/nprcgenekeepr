@@ -99,41 +99,34 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1143 Did
-**Deliverable:** settle the roxygen2 version that writes the generated files (8.1.1 in the renv library, 8.0.0 in `DESCRIPTION`) and carry out Mark's ruling (Mark's pick, picker option 1) (IN PROGRESS)
-**Started:** 2026-11-10
-**Status:** Session claimed. Work beginning: measure what each choice changes, put the decision to Mark, then apply it.
-**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+**Deliverable: roxygen2 8.1.1 adopted for the generated files, with a guard test, DONE** (Mark's pick, picker option 1;
+the S1134 BACKLOG item, removed). Claim `eb698b6af`; RED `fcf5327a5`; GREEN `b85214194`; WORDLIST fix `6f9d049ab`;
+REFACTOR `29c26a56f`. Learning 1108.
+**Result:** one `document()` run (27 files): `DESCRIPTION` 8.1.1; `NAMESPACE`'s 139 `importFrom()` lines grouped into 19,
+same 140 imports; 25 data pages' usage `pedOne`, not `data(pedOne)`; `contributing.qmd:61` installs `roxygen2@8.1.1`.
+**Tests:** `tests/testthat/test_roxygenVersion.R` fails a local run when the installed roxygen2 differs from `DESCRIPTION`
+(skips on CRAN, CI, no roxygen2, no `DESCRIPTION`); `recordedRoxygenVersion()` (`tests/testthat/helper-packageCalls.R`)
+is shared with `test_contributingGuide.R:172`.
+**Mark:** "Adopt 8.1.1 + guard test" (recommended); the three TDD gates first try; "Add it to WORDLIST" for S1142's word.
+**Verify:** suite 0 failed, 0 errors (18,852, 7.8 min, after REFACTOR); `check()` 0/0/0; lint 0; `document()` at HEAD
+changes nothing; a `DESCRIPTION` mutant at 8.1.0 fails both roxygen tests; ratchet 12/12 at `29c26a56f` (`bc6a731f4763`).
+**Handoff evaluation of S1142: 8/10.** Helped: the roxygen2 item first in Next; S1134's gotcha naming the 25 pages,
+`NAMESPACE` and `DESCRIPTION`; the `HANDOFFS.md` size warning. Wrong: "suite 0 failed" ran before its NEWS commit
+`76351ce33`, whose quoted `speciesGestation` failed `test_wordlist_coverage.R` at HEAD (fixed `6f9d049ab`).
+**Self: 8/10.** + both versions measured on scratch copies before the question; guard and helper mutation-checked.
+- the scope option said 27 files, GREEN was 28 (the guide line); told Mark twice `check()` ran `document()`, unverified.
+**Key files:** `tests/testthat/test_roxygenVersion.R:15`; `tests/testthat/helper-packageCalls.R:72`;
+`vignettes/articles/contributing.qmd:61`; `inst/WORDLIST:587`.
+**Gotchas:** `test_wordlist_coverage.R` reads `NEWS.md` and help through `spell_check_package()` without naming them,
+so run it after the last text commit (Learning 1108); a roxygen2 update now fails `test_roxygenVersion.R` locally: adopt
+it in a commit of its own, `contributing.qmd:61` with it; `HANDOFFS.md` is 196,408 B, a trim is owed (dry run, expect `--force`).
+**Next:** from BACKLOG: CRAN's check page, the arm64 read-fix tests, pedkindraw Phase 5 (Mark's License line),
+`runCalibration.R`, #138 scoping. Release and push timing are Mark's; nothing since S1114 is pushed (251 local commits).
 
-### What Session 1142 Did
-**Deliverable: `qcStudbook()` and four other exported functions work with nprcgenekeepr loaded but not attached, DONE**
-(Mark's pick, picker option 1; the S1141 BACKLOG item, removed). Claim `036800c16`; RED `c79c57b82`; GREEN `205e3c2f6`;
-REFACTOR `6b4b0ead9` `3665e1c48`; NEWS `76351ce33`. Learning 1107.
-**Result:** `R/getSpeciesGestation.R:30`, `R/getSpeciesMinBreedingAge.R:41` and `R/loadSpeciesOverrides.R:133` read
-`nprcgenekeepr::speciesGestation` (the package's convention, 19 other reads); their `globalVariables()` lines are gone.
-Measured first: of the 25 data sets' 41 bare-symbol uses in `R/`, 38 are locals; on a scratch install of HEAD `qcStudbook()`,
-`checkParentAge()`, `getPotentialParents()`, both species accessors and the override merge stopped unattached.
-**Tests:** `tests/testthat/test_dataSetReads.R` (a source scan, skips without `R/`; a fresh-R block via `freshInstalledR()`,
-`tests/testthat/helper-freshR.R`, shared with `test_packageLoadLight.R`, skips under `load_all()` and covr). CRAN runs it.
-**Mark:** scope "Fix plus two tests" (recommended); the TDD gates first try; "Let CRAN run it". He asked mid-session whether
-the new code is committed and pushed: committed, not pushed (`origin/master` is still `ddf248c44`, S1114).
-**Verify:** fresh R on the GREEN install 6 of 6 OK (pre-fix 6 of 6 fail); suite 0 failed, 0 errors (18,851, 8.4 min);
-`check()` 0/0/0 (fresh-R blocks ran); lint 0; NEWS readers 0 failed; ratchet 12/12 at `76351ce33` (results `59a25b5db046`).
-**Handoff evaluation of S1141: 9/10.** Helped: the BACKLOG item's three exact file:line places, the report's section 5 and
-Learning 1106's `loadNamespace()` remark. Missing: that the bug cannot show under `load_all()`, so its test runs only from an
-install. Wrong: "the app ... do not" holds only for an app started after `library()` (read from the code, not run).
-**Self: 8/10.** + measured each count before its question; RED and GREEN shown on installed copies; the shared helper proved
-to still catch the bug. - told Mark every related test file runs on CRAN (a zsh loop that never split; all seven are listed),
-corrected ten calls later; the first scan helper had three defects (caught on re-read); one `check()` start lost to `check_dir = ""`.
-**Key files:** `tests/testthat/test_dataSetReads.R:11` `bareDataReads()`, `:87` source scan, `:102` fresh-R block;
-`tests/testthat/helper-freshR.R:6` `freshInstalledR()`; `NEWS.Rmd:40-48`.
-**Gotchas:** to see a fresh-R block locally, install `git archive HEAD` into a scratch library and run `test_file(<f>, package
-= "nprcgenekeepr", load_package = "installed")` (Learning 1107); `tools/pedigreeComparison/versionTiming.R:67` still attaches
-the package, which its 3.0.0 runs need; the comparison report's section 5 still calls the bug open (dated, left as written);
-`HANDOFFS.md` is 192,816 B, near its 196,608 B warn line, so a trim is owed soon.
-**Next:** from BACKLOG: the roxygen2 decision, CRAN's check page, the arm64 read-fix tests, pedkindraw Phase 5,
-`runCalibration.R`. Release and push timing are Mark's; nothing since S1114 is pushed (245 local commits).
-
-### Sessions 947-1141 (condensed S950 to S1142; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1142 (condensed S950 to S1143; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1142 (`qcStudbook()` and four other exports work loaded but not attached: `nprcgenekeepr::speciesGestation` reads;
+Learning 1107; hashes in `CHANGELOG.md`). **Gotchas kept:** a fresh-R block runs only from an install (`test_file(<f>,
+package = "nprcgenekeepr", load_package = "installed")`); `tools/pedigreeComparison/versionTiming.R:67` attaches on purpose.
 S1141 (3.0.0 against the clean-room code: output identical, `shrinkPedigree()` 5.6-6.7 times faster, kinship and layout the same;
 report `docs/research/cleanroom-vs-3.0.0-comparison-2026-11.md`; Learning 1106; hashes in `CHANGELOG.md`). **Gotchas kept:** the
 scratch libraries die with the scratchpad (report section 6); a 30,000-animal kinship result is 7 GB, keep it in `VALUES_DIR`.
@@ -154,7 +147,7 @@ zsh never `while read ... path` (it is `PATH`); `kinship()`'s twinRelations help
 S1135 (plan Phase 6: spec B approved and exported, Mark's C11-C13; Learning 1100; hashes in `CHANGELOG.md`). **Gotchas kept:** the
 `match.arg()` message has curly quotes in a UTF-8 session; another batch's Docker blocks collide with a same-named container (`docker ps`).
 S1134 (plan Phase 5: batch A integrated, Mark cleared one C4 stretch; Learning 1099; hashes in `CHANGELOG.md`). **Gotchas kept:** never re-run
-`fetchOriginals.R` at `HEAD`; `document()` uses roxygen2 8.1.1, so restore the 25 pages, `NAMESPACE` and `DESCRIPTION` after it.
+`fetchOriginals.R` at `HEAD`; roxygen2 8.1.1 adopted S1143, so `document()` changes nothing.
 S1133 (plan Phase 3: batch A's specification, Mark's C9-C10; Learning 1098; hashes in `CHANGELOG.md`). **Gotchas kept:** deliver a
 dotted function in a file without the dot; `makeAcceptanceData.R` refuses while `R/` has uncommitted changes; an `.rds` records its R version.
 S1132 (plan Phase 2: container, bundle scripts, brief, dry run on Z; Mark's C5-C8; Learning 1097; hashes in `CHANGELOG.md`).

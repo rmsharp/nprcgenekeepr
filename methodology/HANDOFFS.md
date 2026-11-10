@@ -214,10 +214,18 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S1143
 date: 2026-11-10
-status: pending
-active_task: Settle the roxygen2 version that writes the generated files (renv library 8.1.1, DESCRIPTION Config/roxygen2/version 8.0.0; BACKLOG item found S1134, DECISION NEEDED; Mark's pick at the Phase 0 picker, option 1) and carry out Mark's ruling.
-what_was_done: pending
-commit: pending
+status: complete
+self_score: 8
+predecessor_score: 8
+active_task: Settle the roxygen2 version that writes the generated files (renv library 8.1.1, DESCRIPTION 8.0.0; BACKLOG item found S1134, DECISION NEEDED; Mark's pick at the Phase 0 picker, option 1) and carry out Mark's ruling. Strict TDD. DONE; the BACKLOG item is removed.
+what_was_done: Claim eb698b6af. Measured on git-archive copies of HEAD: roxygen2 8.1.1 changes 27 files (DESCRIPTION's version line; NAMESPACE's 139 one-line importFrom() grouped into 19, parseNamespaceFile() identical, 140 imports; the 25 data pages' usage data(x) to x, roxygen2 7.3.2's form before S113); 8.0.0 from a scratch library reproduces HEAD exactly; dated Posit snapshots served 8.1.0 by 2026-09-01 and 8.1.1 by 2026-10-31; no CI workflow runs roxygen2; none of five NAMESPACE text readers needs the one-line form. Mark: "Adopt 8.1.1 + guard test" (recommended), then the three TDD gates first try. RED fcf5327a5 (test_roxygenVersion.R fails on "8.0.0" vs "8.1.1"; skips with CI=true, in CRAN mode, with no DESCRIPTION). GREEN b85214194 (one document() run, byte-identical to the scratch run, plus contributing.qmd:61 roxygen2@8.1.1, which test_contributingGuide.R:172 ties to DESCRIPTION; 28 files in one commit, as S113's 30). The GREEN suite failed test_wordlist_coverage.R on speciesGestation from S1142's NEWS line (NEWS.Rmd:42), failing since 76351ce33; Mark: "Add it to WORDLIST", 6f9d049ab. REFACTOR 29c26a56f (recordedRoxygenVersion() in helper-packageCalls.R for the two reader copies, same return on three inputs; the S1110 comment reworded). Learning 1108.
+next_steps: No follow-up owed. From BACKLOG.md: CRAN's check page for 3.0.0 (READY), the arm64 read-fix tests (READY; reaches CRAN only with a release), pedkindraw Phase 5 (Mark's License line first), runCalibration.R (repoint or retire), #138 scoping; a HANDOFFS.md trim is owed. Release and push timing are Mark's; 251 local commits are unpushed.
+key_files: tests/testthat/test_roxygenVersion.R:15; tests/testthat/helper-packageCalls.R:72 recordedRoxygenVersion(); tests/testthat/test_contributingGuide.R:172; vignettes/articles/contributing.qmd:61; DESCRIPTION:92; NAMESPACE; inst/WORDLIST:587.
+gotchas: test_wordlist_coverage.R reads NEWS.md, help and vignettes through spelling::spell_check_package() without naming them, so a grep for the tests that read a changed text file misses it: run it, or the suite, after the last text commit (Learning 1108). A roxygen2 update now fails test_roxygenVersion.R on a local run: measure document() on a git-archive copy, adopt it in a commit of its own, and change contributing.qmd:61 with it. devtools::check() printed no "Updating documentation" line, so run document() itself to see drift. HANDOFFS.md is 196,408 B against its 196,608 B warn line.
+runtime_smoke: The runtime surface is the installed package's NAMESPACE and help. devtools::check() on the GREEN plus WORDLIST tree installed and loaded the package and ran examples and tests: Status OK, 0/0/0 (9 min). document() run again at HEAD changed nothing. Full suite under load_all after REFACTOR: 499 files, 4,567 blocks, 18,852 expectations, 0 failed, 0 errors, 226 skipped (7.8 min). lint_package() 0. The app was not started: no app code changed.
+changelog_ref: 29c26a56f
+commit: 29c26a56f
+quality_ratchet: 12/12 pass · 0 fail · 0 unmeasured · results bc6a731f4763 · manifest d26a8cecc699 (run at 29c26a56f, the last work commit; load average 4.53 before and 5.80 after; perf_diagram_example_direct_seconds 3.7 s of 4.6)
 ```
 
 ```handoff
