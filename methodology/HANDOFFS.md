@@ -212,6 +212,15 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-10-30.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1142
+date: 2026-11-10
+status: pending
+active_task: Fix qcStudbook() failing unless nprcgenekeepr is attached (speciesGestation read by its bare name in three functions; BACKLOG item found S1141; Mark's pick at the Phase 0 picker, option 1). Strict TDD.
+what_was_done: pending
+commit: pending
+```
+
+```handoff
 session: S1141
 date: 2026-11-09
 status: complete

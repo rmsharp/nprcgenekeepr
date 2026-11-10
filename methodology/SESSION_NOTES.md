@@ -98,6 +98,12 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1142 Did
+**Deliverable:** fix `qcStudbook()` failing unless nprcgenekeepr is attached (Mark's pick, picker option 1) (IN PROGRESS)
+**Started:** 2026-11-10
+**Status:** Session claimed. Work beginning: measure the bare-name data reads, scope question, then RED, GREEN, REFACTOR.
+**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+
 ### What Session 1141 Did
 **Deliverable: nprcgenekeepr 3.0.0 against the clean-room code, speed, memory and numeric output, DONE** (Mark's request
 at the picker, in place of the listed options). Claim `69c35c22a`; RED `568b41949`; GREEN `ca01dc0b5`; REFACTOR `267848906`
