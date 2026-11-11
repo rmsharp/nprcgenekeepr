@@ -53,11 +53,7 @@ drawPedigreeDiagram <- function(layout, edgeStyle = c("rectilinear",
          "data frames.")
   }
   edgeStyle <- match.arg(edgeStyle)
-  if (!is.null(onClick) &&
-        (!is.character(onClick) || length(onClick) != 1L || is.na(onClick))) {
-    stop("drawPedigreeDiagram() requires 'onClick' to be NULL or one ",
-         "JavaScript function, as a character string.")
-  }
+  .checkOnClick(onClick, "drawPedigreeDiagram")
   # [[ ]], not $: `layout$conditions` would partially match
   # `conditionsNotDrawn` in a layout that lacks `conditions`.
   conditions <- layout[["conditions"]]
@@ -275,4 +271,26 @@ drawPedigreeDiagram <- function(layout, edgeStyle = c("rectilinear",
         algorithm = "all"
       )
     )
+}
+
+#' Stop unless onClick is NULL or one JavaScript function, as a string
+#'
+#' The check \code{drawPedigreeDiagram()} and \code{drawColonyOverview()}
+#' share (S1153). The error names the function the user called and carries
+#' that call, as when each function made the check itself.
+#'
+#' @param onClick the caller's \code{onClick} argument.
+#' @param caller the caller's name, without parentheses, for the message.
+#' @return \code{NULL}, invisibly, when \code{onClick} is acceptable.
+#' @noRd
+.checkOnClick <- function(onClick, caller) {
+  if (!is.null(onClick) &&
+        (!is.character(onClick) || length(onClick) != 1L || is.na(onClick))) {
+    stop(simpleError(
+      paste0(caller, "() requires 'onClick' to be NULL or one JavaScript ",
+             "function, as a character string."),
+      call = sys.call(-1L)
+    ))
+  }
+  invisible(NULL)
 }

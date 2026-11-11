@@ -44,11 +44,7 @@ drawColonyOverview <- function(overview, onClick = NULL) {
     stop("drawColonyOverview() requires 'overview' to be the list ",
          "makeColonyOverview() returns.")
   }
-  if (!is.null(onClick) &&
-        (!is.character(onClick) || length(onClick) != 1L || is.na(onClick))) {
-    stop("drawColonyOverview() requires 'onClick' to be NULL or one ",
-         "JavaScript function, as a character string.")
-  }
+  .checkOnClick(onClick, "drawColonyOverview")
   lines <- overview[["lines"]]
   if (nrow(lines) == 0L) {
     stop("drawColonyOverview() has nothing to draw. No maternal line has ",
