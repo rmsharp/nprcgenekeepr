@@ -510,6 +510,16 @@ modPedigreeServer <- function(id, studbook) {
       )
     }
 
+    # The click code a widget is given: it sends the clicked nodes' ids to
+    # the input `inputId`. With resendSame = TRUE it sends them with priority
+    # "event", so a value equal to the last one sent still arrives (the
+    # browser drops it otherwise).
+    .clickToInput <- function(inputId, resendSame = FALSE) {
+      sprintf("function(nodes) { Shiny.setInputValue('%s', nodes.nodes%s); }",
+              session$ns(inputId),
+              if (resendSame) ", {priority: 'event'}" else "")
+    }
+
     # Issue #136 Slice 2: whether the diagram shows names alongside id.
     # Off by default (owner-ratified "some centers, inconsistently"
     # framing) -- defaulting to FALSE before the toggle below has ever
@@ -825,11 +835,7 @@ modPedigreeServer <- function(id, studbook) {
       req(nrow(overview$lines) > 0L)
       drawColonyOverview(
         overview,
-        onClick = sprintf(
-          paste("function(nodes) { Shiny.setInputValue('%s', nodes.nodes,",
-                "{priority: 'event'}); }"),
-          session$ns("colonyOverview_click")
-        )
+        onClick = .clickToInput("colonyOverview_click", resendSame = TRUE)
       )
     })
 
@@ -879,10 +885,7 @@ modPedigreeServer <- function(id, studbook) {
       drawPedigreeDiagram(
         diagramLayout(),
         edgeStyle = .currentEdgeStyle(),
-        onClick = sprintf(
-          "function(nodes) { Shiny.setInputValue('%s', nodes.nodes); }",
-          session$ns("pedigreeDiagram_click")
-        )
+        onClick = .clickToInput("pedigreeDiagram_click")
       )
     })
 
