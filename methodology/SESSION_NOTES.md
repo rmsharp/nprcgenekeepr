@@ -99,31 +99,26 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1153 Did
-**Deliverable:** #138 build slice 1, `makeColonyOverview()` and `drawColonyOverview()`, strict TDD (IN PROGRESS)
-**Started:** 2026-11-10 19:16 CST. **Status:** Session claimed (Mark's pick, picker option 1). Work beginning.
-**Ledger:** `CHANGELOG: pending` -- the claim commit's entry says (in progress); Phase 3F records the rest.
+**Deliverable: #138 build slice 1, DONE** (picker option 1; Mark's pick, Claude's recommendation). Claim `974aa7046`; RED
+`0a567d619`; GREEN `40e9b52ed`, `23c82bb27`; NEWS `0afdba2f5`; REFACTOR `471589138`. Strict TDD. Learning 1118.
+**Result:** `makeColonyOverview()` and `drawColonyOverview()` exported (`R/makeColonyOverview.R:64`,
+`R/drawColonyOverview.R:42`), 42 blocks in `test_makeColonyOverview.R`, `test_colonyOverviewColonies.R` (CRAN skips it) and
+`test_drawColonyOverview.R`; Mark's D9: "Click to draw this line" only with `onClick`; font 18, 800 px (labels 8 to 10 px);
+`.checkOnClick()` shared with `drawPedigreeDiagram()`. Suite 502 files 0 failed; check 0/0/0; gates 12/12.
+**Handoff evaluation of S1152: 9/10.** Helped: next_steps named both signatures, the counts and the picture check; every
+count reproduced from section 5.1. Missing: CRAN skip list and the 5-file cap for a 7-file GREEN. Wrong: none.
+**Self: 8/10.** + counts recounted before RED; RED messages checked; label size measured; six answers first try. - "grey"
+in help found only by the full suite; GREEN reached 7 files before its commit; three status nudges.
+**Gotchas:** measure labels with `network.getScale()` x 18, not by eye; run `test_wordlist_coverage.R` after
+`devtools::document()` (the package spells "gray"); `devtools::check()` builds first, edit only once `Rcmd check` runs.
+**Next:** slice 2, `getMaternalLinePedigree()`: Mark's scope question first (third export or part of the overview, D6;
+design section 6). Also: pedkindraw 5a (Mark, in the clone), outreach (Mark's review), papers (BLOCKED).
 
-### What Session 1152 Did
-**Deliverable: #138 design, DONE** (picker option 1; Mark's pick, Claude's recommendation). Claim `e96085bd4`; work
-`4a85b0209`. Design only, no code, no TDD gates. Learning 1117.
-**Result:** `docs/planning/colony-overview-design.md`. Mark's D1-D4 (all recommended, first try): every link drawn, lines
-on a circle; a click draws the line plus its sires and changes nothing else; the overview sits below the limit message;
-lines of 10+ animals get a circle, grey with none living. Three exports (`makeColonyOverview()`, `drawColonyOverview()`,
-`getMaternalLinePedigree()`, the third Mark's call at slice 2); four test-first slices (section 6). `BACKLOG.md:83-92`
-picks up at slice 1 (READY). Gates not re-run: 0 measured files changed since `1adaf9457`.
-**Handoff evaluation of S1151: 9/10.** Helped: next_steps named every design question and said to measure link weights
-first; section 3's definitions remade the counts exactly (28 lines, 185 links). Missing: today's diagram click changes the
-other tabs' population (read in code). Wrong: none; 422 is the largest line's drawing, the largest drawing is 423.
-**Self: 8/10.** + probes and link weights before the question; pictures opened; four answers first try. - three
-picture-read figures in the first draft (counted in R before commit); three status nudges.
-**Gotchas:** count from the data, never from a probe picture; `pedigreeOfSize()` has no line of 10+; clear a drawn line
-on a change of the animal-id set, not of `pedigreeData()` (the population column changes on every click).
-**Next:** slice 1, `makeColonyOverview()` and `drawColonyOverview()` (design section 6). Also: pedkindraw 5a (Mark, in
-the clone), BACKLOG compression, outreach (Mark's review), papers (BLOCKED). Nothing since S1114 is pushed.
-
-### Sessions 947-1151 (condensed S950 to S1152; full record in `CHANGELOG.md` and `HANDOFFS.md`)
-S1151 (#138 scoped, Mark's pick "Design a colony overview"; Learning 1116; hashes in `CHANGELOG.md`). **Gotchas kept:**
-`findGeneration()` warns on a subset whose parents are absent (set them `NA` first).
+### Sessions 947-1152 (condensed S950 to S1153; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1151-S1152 (#138 scoped and designed, `docs/planning/colony-overview-design.md`, Mark's D1-D4; Learnings 1116-1117;
+hashes in `CHANGELOG.md`). **Gotchas kept:** `findGeneration()` warns on a subset whose parents are absent (set them
+`NA` first); `pedigreeOfSize()` has no line of 10+; clear a drawn line on a change of the animal-id set, not of
+`pedigreeData()`.
 S1150 (pedkindraw Phase 5 set-up ruled, R15: the clone at `/Users/rmsharp/Development/pedkindraw`, two sessions Mark
 starts, 5a set-up and 5b the skeleton with one push; Learning 1115; hashes in `CHANGELOG.md`). **Gotchas kept:** the 5a
 start prompt is in S1150's receipt; the methodology checkout is 1 commit ahead of its origin (version `v4.2-2724-g34067813`).
