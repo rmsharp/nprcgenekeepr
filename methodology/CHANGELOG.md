@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-11 · [issue #138] S1155 claim (in progress): #138 build slice 3, the colony overview on the Diagram tab (BACKLOG item, READY; Mark's pick, picker option 1, Claude's recommendation). Strict TDD with phase gates; design `docs/planning/colony-overview-design.md` sections 5.5 and 6; Mark approves the four proposed sentences first. Phase 0 reconcile: nothing to backfill.
+
 ### 2026-11-11 · [issue #138] S1154 DONE: #138 build slice 2 (claim `abbea206f`; RED `f8cd56fde`; GREEN `082c93c21`, `b0c7b0b71`; NEWS `02092ca2f`; REFACTOR `625ac7e98`; docs `ce7c6001f`): `getMaternalLinePedigree()` exported for scripts, strict TDD, 20 new test blocks. Mark's D6 (a third export), the picture, the NEWS sentence and the shared ped check and line walk were each Claude's recommendation, first try. Both colonies' drawing sizes recounted and pinned (largest 423 and 473). GREEN corrected one RED expected value's type (disclosed). Suite 503 files 0 failed; check 0/0/0; gates 12/12. `BACKLOG.md` #138 item picks up at slice 3. Learning 1119.
 
 ### 2026-11-11 · [issue #138] S1154 claim (in progress): #138 build slice 2, `getMaternalLinePedigree()` (BACKLOG item, READY; Mark's pick, picker option 1, Claude's recommendation). Strict TDD with phase gates; design `docs/planning/colony-overview-design.md` sections 5.4 and 6; Mark's scope question (D6) first. Phase 0 reconcile: nothing to backfill.
