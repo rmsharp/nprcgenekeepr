@@ -99,27 +99,26 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1152 Did
-**Deliverable:** #138 design, the colony overview (IN PROGRESS; picker option 1, Mark's pick, Claude's recommendation).
-A design document with test-first build slices, no code. **Started:** 2026-11-10 18:23 CST.
-**Ledger:** `CHANGELOG: pending`.
+**Deliverable: #138 design, DONE** (picker option 1; Mark's pick, Claude's recommendation). Claim `e96085bd4`; work
+`4a85b0209`. Design only, no code, no TDD gates. Learning 1117.
+**Result:** `docs/planning/colony-overview-design.md`. Mark's D1-D4 (all recommended, first try): every link drawn, lines
+on a circle; a click draws the line plus its sires and changes nothing else; the overview sits below the limit message;
+lines of 10+ animals get a circle, grey with none living. Three exports (`makeColonyOverview()`, `drawColonyOverview()`,
+`getMaternalLinePedigree()`, the third Mark's call at slice 2); four test-first slices (section 6). `BACKLOG.md:83-92`
+picks up at slice 1 (READY). Gates not re-run: 0 measured files changed since `1adaf9457`.
+**Handoff evaluation of S1151: 9/10.** Helped: next_steps named every design question and said to measure link weights
+first; section 3's definitions remade the counts exactly (28 lines, 185 links). Missing: today's diagram click changes the
+other tabs' population (read in code). Wrong: none; 422 is the largest line's drawing, the largest drawing is 423.
+**Self: 8/10.** + probes and link weights before the question; pictures opened; four answers first try. - three
+picture-read figures in the first draft (counted in R before commit); three status nudges.
+**Gotchas:** count from the data, never from a probe picture; `pedigreeOfSize()` has no line of 10+; clear a drawn line
+on a change of the animal-id set, not of `pedigreeData()` (the population column changes on every click).
+**Next:** slice 1, `makeColonyOverview()` and `drawColonyOverview()` (design section 6). Also: pedkindraw 5a (Mark, in
+the clone), BACKLOG compression, outreach (Mark's review), papers (BLOCKED). Nothing since S1114 is pushed.
 
-### What Session 1151 Did
-**Deliverable: #138 scoped, DONE** (picker option 1; Mark's pick "Design a colony overview", Claude's recommendation,
-first try). Claim `a452ec3ff`; work `e5b42d5d0`. Scoping only, no code, no TDD gates. Learning 1116.
-**Result:** `docs/planning/colony-overview-scoping.md`: one node per maternal line, sized by animal count, linked where a
-line's sire fathered young in another line; a click draws the line with today's diagram. Measured on both shipped
-colonies: one family holds about 80% of rows; 28 lines of 10+ hold 87-88% of real animals; the largest line with sires is
-422/473 (none over the 750 Direct cap, 2 each over the 400 Rectilinear cap); 185/208 line-to-line links.
-`BACKLOG.md:83-91` points the item at the design session (READY, Effort M). Gates not re-run: 0 measured files changed.
-**Handoff evaluation of S1150: 8/10.** Helped: the picker order, the 55,000 B notes limit, run gates only on a measured
-change. Missing: a pointer to S1125's drawing capacity (comparison doc section 9), the key #138 evidence. Wrong: none.
-**Self: 8/10.** + measured before the question; opened the picture first; answered first try. - four status nudges.
-**Gotchas:** the line counts drop the generated stand-ins (`isGeneratedUnknownId()`); `findGeneration()` warns on a
-subset whose parents are absent (set them `NA` first); the probe scripts were scratch, the doc's section 3 defines them.
-**Next:** the #138 design session (scoping doc section 6). Also: pedkindraw 5a (Mark, in the clone), BACKLOG compression,
-outreach (Mark's review), papers (BLOCKED). Nothing since S1114 is pushed.
-
-### Sessions 947-1150 (condensed S950 to S1151; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1151 (condensed S950 to S1152; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1151 (#138 scoped, Mark's pick "Design a colony overview"; Learning 1116; hashes in `CHANGELOG.md`). **Gotchas kept:**
+`findGeneration()` warns on a subset whose parents are absent (set them `NA` first).
 S1150 (pedkindraw Phase 5 set-up ruled, R15: the clone at `/Users/rmsharp/Development/pedkindraw`, two sessions Mark
 starts, 5a set-up and 5b the skeleton with one push; Learning 1115; hashes in `CHANGELOG.md`). **Gotchas kept:** the 5a
 start prompt is in S1150's receipt; the methodology checkout is 1 commit ahead of its origin (version `v4.2-2724-g34067813`).
@@ -215,7 +214,7 @@ S1103 (CRAN plan Phase 7 DONE; Learning 1068; hashes in `CHANGELOG.md`).
 S1102 (CRAN plan Phase 6 DONE; Learning 1067; hashes in `CHANGELOG.md`). **Gotchas kept:** `runGeneKeepR(port = <p>, launch.browser = FALSE)`, `options()` do nothing; `README.md:8` shows the install's UTC build date;
 v2.0.0's NEWS date moved after its tag (20260708 to 20260721).
 S1101 (CRAN plan Phase 5 DONE; Learning 1066; hashes in `CHANGELOG.md`). **Gotchas kept:** an audit stays on the named class;
-`git grep -E '\b'` found nothing here, use plain `grep`; "Speed and Memory" figures unchecked against `v2.0.0` except loading.
+"Speed and Memory" figures unchecked against `v2.0.0` except loading.
 S1099 (CRAN plan Phase 5 first half; Learning 1065; hashes in `CHANGELOG.md`). **Gotchas kept:** grep every NEWS reader first; only proposed
 text in a review file; "Large files detected" is a false alarm (it reads a top-10 rank).
 S1098 (CRAN plan Phase 4 DONE; Learning 1064; hashes in `CHANGELOG.md`): `shinyBS` in Imports, the app failed to start without it, in 2.0.0 too; a check with
@@ -264,8 +263,7 @@ snapshot history holds values the package makes (`neGD` = `1 - 1/(2*fg)`, GU x10
 `R/modSnapshotTrends.R:95-109`, `helpBoxStyle`); S1069, the Build Earlier Snapshots box names `reconstructedLiving` and its `membershipRule`
 column (`R/modSnapshotTrends.R:69-72`); S1068, two empty `@inheritParams` deleted, guard `test_roxygenInheritParams.R`. **Gotchas kept:**
 never cut an inventory grep with a per-file `head`; the guide chunk reads the installed package (scratch install on `R_LIBS`); a panel
-added to `trendDefaultMetrics` fails `test_snapshotTrendsGuidance.R` until the page explains it; shinytest2 needs `NOT_CRAN=true`,
-`R_LIBS=<scratch>/lib:<renv path>`, `RENV_CONFIG_AUTOLOADER_ENABLED=false`; a `.well` element picture: an id by `app$get_js()`, then
+added to `trendDefaultMetrics` fails `test_snapshotTrendsGuidance.R` until the page explains it; a `.well` element picture: an id by `app$get_js()`, then
 `app$get_screenshot(file, selector = "#<id>")`; roxygen2 is not on CI's test machines; a `helper-*.R` loads for every test file.
 S1067 (the nightly deceased-slash failure: CI's Chrome paints the canvas on the CPU; the pixel reader blends onto white; Learning
 1033). **Gotchas kept:** run pixel tests also with `--disable-accelerated-2d-canvas` in `chromote::set_chrome_args()`.
@@ -306,7 +304,7 @@ S1036-S1039, the colony-snapshot backfill, #170, design and Slices 1-3 (Learning
 `processedPedigree`, never `analysisPedigree`; read the jmac file with `na.strings = c("", "NA")` and `qcStudbook(minSireAge = 0, minDamAge = 0)`; filter generated stand-ins with
 `isGeneratedUnknownId(id, ped = ped)` before any data-quality share; record notices with `local_mocked_bindings(showNotification = ..., .package = "nprcgenekeepr", .env = parent.frame())`
 (`testServer()` lets no observer error escape); `guIter`/`guThresh` follow `dates = NULL` with a `nolint` each (a test pins the signature); `AppDriver$get_screenshot()` refuses an existing
-file; the cost line's 4 s per 1,000 iterations is unmeasured above 3,694 rows; a background launcher's "completed" means the launcher exited, not the job (use `pgrep`).
+file; the cost line's 4 s per 1,000 iterations is unmeasured above 3,694 rows.
 S1035: the three long guides (`a2interactive`, `gvaConvergence`, `simulatedKValues`) moved from `html_document` (`df_print: paged`) to `rmarkdown::html_vignette` with `df_print: kable`
 (owner pick, "Slim inst/doc/", scope "Light template only"; strict TDD, REFACTOR skipped at the owner's word): the clean-export tarball went 3,971,754 to 3,222,746 B (-749,008 B);
 `a2interactive` also `fig_width: 7`, `fig_height: 5` (`vignettes/a2interactive.Rmd:4-9`; gate `tests/testthat/test_vignetteLightTemplate.R`). (Learning 1001). **Gotchas kept:** the light template draws figures 3 x 3 in, so set `fig_width`/`fig_height` on any
@@ -322,13 +320,13 @@ HANDOFFS.md"; the plain run was refused with `SRF_RED`, 1.0638, 178,760 B regrow
 free preview; trim only with the claim in git and commit the trim alone; the trimmer adds a `## 2026-10` heading and its own entry at the top of `CHANGELOG.md`, so the DONE entry goes
 above it; the ratchet gate builds from `git archive HEAD` and its results file is gitignored.
 S1030 (`drawPedigreeDiagram()` exported, the app's render one call to it; Learning 996; condensed S1125, hashes in `CHANGELOG.md`). **Gotchas kept:** an
-E2E-tier file calls exports as `nprcgenekeepr::f()`; `visExport()` keeps ".png" in `x$export$name`; a saved widget page is 960 px wide; never pipe a long `Rscript` into `head`.
+E2E-tier file calls exports as `nprcgenekeepr::f()`; `visExport()` keeps ".png" in `x$export$name`; a saved widget page is 960 px wide.
 S1028-S1029 (strict TDD; Learnings 994-995; condensed S1108, hashes in `CHANGELOG.md`): S1029, the Diagram tab draws up to four affected conditions per animal (`R/affectedConditions.R`); S1028, a slash through
 an animal whose `status` reads DECEASED and no other (`R/deceasedSlash.R:28`). **Gotchas kept:** QC rewrites a header first (`affected_2` is `affected2`) and turns sex `H`, `X` and `O` into `U`; a pixel test of a painted
 shape needs a probe outside the outline and one on each boundary; a harness must print `ANCHOR PROBLEM` and stop; the app's own script paints sections and slash, so `visNetwork()` alone draws neither; a legend row takes
 2 x size + 25 world units, and the legend is `HTMLWidgets.find(...).legend`; `getImageData` off the canvas is black; the browser tier needs a scratch install plus `R_LIBS`, `NOT_CRAN=true`, `NPRC_RUN_E2E=true`.
 S1026-S1027 (the last docs-audit rulings and loose ends; Learnings 992-993; condensed S1125, hashes in `CHANGELOG.md`). **Gotchas kept:** grep the tests for
-a BACKLOG block's phrases before removing it; live comments still cite removed BACKLOG lines (`R/reportGV.R:298`), dated records by ruling; wait on a pid with `kill -0`.
+a BACKLOG block's phrases before removing it; live comments still cite removed BACKLOG lines (`R/reportGV.R:298`), dated records by ruling.
 S1020-S1025 (strict TDD; Learnings 986-991; hashes in `CHANGELOG.md`): help and example lines, NEWS grouping, archive-pointer links, Cross-Center merge columns, `NA` column names, Changed Columns tab. **Gotchas kept:** scan the whole class before scoping (the backlog's
 counts were short); a dry-run trim is refused (`P1_UNDOCUMENTED`) while a commit is newer than the `CHANGELOG.md` frontier (use a scratch worktree after one throwaway commit), `--cut`
 needs a date inside the file's records, and the `SESSION_NOTES.md` dry run says `SRF_UNDEFINED` although 23 shards exist (not investigated); a new `test-e2e-*.R` file needs a line in
@@ -400,7 +398,7 @@ trims (S892, S897), pushes by SHA and the end of push-only sessions (S905), the 
 (S905), `isAddedRecord()` (S908), Candidate C closed (S910). Evaluations 8-9/10, self 8/10.
 **Gotchas kept:** push by SHA (`git push origin <sha>:master`) when a claim commit sits on top; `gh run list --commit` needs the full SHA, and a "no run" result needs a wait and a control query; date
 ledger entries by local time (`date`); `gh issue view --comments` fails here (use `gh api repos/<repo>/issues/<n>/comments`); `gh run view --log-failed` omits test-coverage's testthat output (use
-`--log`); in zsh a leading `=` word is an expansion; macOS `sed -i` needs an extension argument (edit scratch files with Python); an `Edit` whose `old_string` ends mid-line leaves a ragged line; edit
+`--log`); macOS `sed -i` needs an extension argument (edit scratch files with Python); an `Edit` whose `old_string` ends mid-line leaves a ragged line; edit
 `BACKLOG.md` by script with asserted anchors; re-run a stored count before a ruling; the trimmer writes its own ledger entry and never commits (stage the ledger, shard and `.verify.sh` together); to
 run a test file on another fixture define `read.csv()` in the `env` given to `test_file()`; the QC'd rhesus copy has `sex` a factor, `birth` a `Date`, plus `recordStatus` and `placeholder`; a
 delegation test needs a stub whose answer differs from the real rule; diagram rows are 150 apart in `y`; never regenerate `gpp_pinned_*.rds` from post-split code; `sexCodes["male"]` is named and
