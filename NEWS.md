@@ -11,7 +11,9 @@ R. Mark Sharp, Ph.D.
   sized by its number of animals and gray when none is living, linked
   where one line's sires fathered young in another.
   `getMaternalLinePedigree()` returns one line and the sires of its
-  young as a pedigree the Diagram's functions can draw. Script only.
+  young as a pedigree the Diagram's functions can draw. When a pedigree
+  is too large to draw, the Diagram tab shows this overview, and
+  clicking a line draws that line and the sires of its young.
 
 ## Kinship & Pedigree Calculations
 
