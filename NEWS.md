@@ -9,7 +9,9 @@ R. Mark Sharp, Ph.D.
 - `makeColonyOverview()` and `drawColonyOverview()` draw a colony too
   large for the Diagram as its maternal lines: one circle per line,
   sized by its number of animals and gray when none is living, linked
-  where one line's sires fathered young in another. Script only.
+  where one line's sires fathered young in another.
+  `getMaternalLinePedigree()` returns one line and the sires of its
+  young as a pedigree the Diagram's functions can draw. Script only.
 
 ## Kinship & Pedigree Calculations
 
