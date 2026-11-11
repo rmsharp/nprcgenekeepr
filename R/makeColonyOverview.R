@@ -62,15 +62,7 @@
 #' overview$smallerLines
 #' @export
 makeColonyOverview <- function(ped, minLineSize = 10L) {
-  if (!is.data.frame(ped)) {
-    stop("makeColonyOverview() requires 'ped' to be a data frame with id, ",
-         "sire and dam columns.")
-  }
-  missingCols <- setdiff(c("id", "sire", "dam"), names(ped))
-  if (length(missingCols) > 0L) {
-    stop("makeColonyOverview() requires 'ped' to have the columns id, sire ",
-         "and dam; missing: ", toString(missingCols), ".")
-  }
+  .checkPedColumns(ped, "makeColonyOverview")
   if (!is.numeric(minLineSize) || length(minLineSize) != 1L ||
         !is.finite(minLineSize) || minLineSize < 1.0 ||
         minLineSize != round(minLineSize)) {
@@ -78,18 +70,15 @@ makeColonyOverview <- function(ped, minLineSize = 10L) {
          "number of at least 1.")
   }
   minLineSize <- as.integer(minLineSize)
-  id <- as.character(ped[["id"]])
-  sire <- as.character(ped[["sire"]])
-  dam <- as.character(ped[["dam"]])
-  standIn <- isGeneratedUnknownId(id, ped = ped)
-  real <- !is.na(standIn) & !standIn
-
-  ## Each row's dam and sire row, kept only when that parent is a real
-  ## animal of the pedigree.
-  damRow <- .realParentRow(dam, id, real)
+  maternal <- .maternalLines(ped, "makeColonyOverview")
+  id <- maternal$id
+  sire <- maternal$sire
+  dam <- maternal$dam
+  real <- maternal$real
+  line <- maternal$line
+  ## Each row's sire row, kept only when the sire is a real animal of the
+  ## pedigree.
   sireRow <- .realParentRow(sire, id, real)
-  line <- id[.foundingDamRow(damRow, id)]
-  line[!real] <- NA_character_
 
   lineIds <- sort(unique(line[real]), method = "radix")
   lineIndex <- match(line, lineIds)
@@ -123,6 +112,65 @@ makeColonyOverview <- function(ped, minLineSize = 10L) {
   )
 }
 
+#' Stop unless ped is a data frame with id, sire and dam columns
+#'
+#' The check \code{makeColonyOverview()} and
+#' \code{getMaternalLinePedigree()} share (S1154). The error names the
+#' function the user called and carries that call, as when each function made
+#' the check itself.
+#'
+#' @param ped the caller's \code{ped} argument.
+#' @param caller the caller's name, without parentheses, for the message.
+#' @return \code{NULL}, invisibly, when \code{ped} is acceptable.
+#' @noRd
+.checkPedColumns <- function(ped, caller) {
+  if (!is.data.frame(ped)) {
+    stop(simpleError(
+      paste0(caller, "() requires 'ped' to be a data frame with id, sire ",
+             "and dam columns."),
+      call = sys.call(-1L)
+    ))
+  }
+  missingCols <- setdiff(c("id", "sire", "dam"), names(ped))
+  if (length(missingCols) > 0L) {
+    stop(simpleError(
+      paste0(caller, "() requires 'ped' to have the columns id, sire and ",
+             "dam; missing: ", toString(missingCols), "."),
+      call = sys.call(-1L)
+    ))
+  }
+  invisible(NULL)
+}
+
+#' Each pedigree row's maternal line
+#'
+#' The line \code{makeColonyOverview()} and \code{getMaternalLinePedigree()}
+#' share (S1154): each real animal's dams are followed back to the founding
+#' dam, whose id names the line; a generated unknown-parent id is in no line.
+#'
+#' @param ped a pedigree data frame with \code{id}, \code{sire} and
+#'   \code{dam} columns.
+#' @param caller the caller's name, without parentheses, for the message on
+#'   a loop in the dams.
+#' @return A list of five vectors, one element per row: \code{id},
+#'   \code{sire} and \code{dam} as text, \code{real} (\code{TRUE} for a
+#'   real animal, not a generated unknown-parent id) and \code{line} (the
+#'   founding dam's id, \code{NA} for a generated unknown-parent id).
+#' @noRd
+.maternalLines <- function(ped, caller) {
+  id <- as.character(ped[["id"]])
+  dam <- as.character(ped[["dam"]])
+  standIn <- isGeneratedUnknownId(id, ped = ped)
+  real <- !is.na(standIn) & !standIn
+  ## Each row's dam row, kept only when the dam is a real animal of the
+  ## pedigree.
+  damRow <- .realParentRow(dam, id, real)
+  line <- id[.foundingDamRow(damRow, id, caller)]
+  line[!real] <- NA_character_
+  list(id = id, sire = as.character(ped[["sire"]]), dam = dam, real = real,
+       line = line)
+}
+
 #' The row of each animal's parent, when the parent is a real animal
 #'
 #' @param parent character vector of parent ids, one per row.
@@ -146,10 +194,11 @@ makeColonyOverview <- function(ped, minLineSize = 10L) {
 #'
 #' @param damRow integer vector: each row's dam row, \code{NA} for none.
 #' @param id character vector of the pedigree's ids.
-#' @param caller the calling function's name, for the message.
+#' @param caller the calling function's name, without parentheses, for the
+#'   message.
 #' @return An integer vector of rows, one per row.
 #' @noRd
-.foundingDamRow <- function(damRow, id, caller = "makeColonyOverview()") {
+.foundingDamRow <- function(damRow, id, caller) {
   founder <- seq_along(damRow)
   for (step in seq_along(damRow)) {
     upward <- damRow[founder]
@@ -161,7 +210,7 @@ makeColonyOverview <- function(ped, minLineSize = 10L) {
   }
   stuck <- founder[!is.na(damRow[founder])]
   if (length(stuck) > 0L) {
-    stop(caller, " found a loop in the dams: animal ",
+    stop(caller, "() found a loop in the dams: animal ",
          id[[stuck[[1L]]]], " is its own maternal ancestor.")
   }
   founder

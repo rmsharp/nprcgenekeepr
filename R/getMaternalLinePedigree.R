@@ -43,28 +43,16 @@
 #' drawPedigreeDiagram(layout)
 #' @export
 getMaternalLinePedigree <- function(ped, line) {
-  if (!is.data.frame(ped)) {
-    stop("getMaternalLinePedigree() requires 'ped' to be a data frame with ",
-         "id, sire and dam columns.")
-  }
-  missingCols <- setdiff(c("id", "sire", "dam"), names(ped))
-  if (length(missingCols) > 0L) {
-    stop("getMaternalLinePedigree() requires 'ped' to have the columns id, ",
-         "sire and dam; missing: ", toString(missingCols), ".")
-  }
+  .checkPedColumns(ped, "getMaternalLinePedigree")
   if ((!is.character(line) && !is.factor(line)) || length(line) != 1L ||
         is.na(line)) {
     stop("getMaternalLinePedigree() requires 'line' to be one id.")
   }
   line <- as.character(line)
-  id <- as.character(ped[["id"]])
-  sire <- as.character(ped[["sire"]])
-  dam <- as.character(ped[["dam"]])
-  standIn <- isGeneratedUnknownId(id, ped = ped)
-  real <- !is.na(standIn) & !standIn
-  damRow <- .realParentRow(dam, id, real)
-  lineOf <- id[.foundingDamRow(damRow, id, "getMaternalLinePedigree()")]
-  lineOf[!real] <- NA_character_
+  maternal <- .maternalLines(ped, "getMaternalLinePedigree")
+  id <- maternal$id
+  real <- maternal$real
+  lineOf <- maternal$line
 
   notFounder <- paste0("getMaternalLinePedigree() requires 'line' to be the ",
                        "id of a founding dam in 'ped': '", line, "'")
@@ -80,12 +68,12 @@ getMaternalLinePedigree <- function(ped, line) {
   }
 
   inLine <- which(lineOf == line)
-  sireRow <- match(sire[inLine], id)
+  sireRow <- match(maternal$sire[inLine], id)
   keep <- sort(unique(c(inLine, sireRow[!is.na(sireRow)])))
   rows <- ped[keep, , drop = FALSE]
   keptIds <- id[keep]
-  rows$sire[!(sire[keep] %in% keptIds)] <- NA
-  rows$dam[!(dam[keep] %in% keptIds)] <- NA
+  rows$sire[!(maternal$sire[keep] %in% keptIds)] <- NA
+  rows$dam[!(maternal$dam[keep] %in% keptIds)] <- NA
   rownames(rows) <- NULL
   rows
 }
