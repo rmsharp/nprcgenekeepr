@@ -411,7 +411,9 @@ tour of every feature this tab offers, with a screenshot of each.
 ![The Pedigree Browser Diagram tab with its shape-to-sex legend.](shiny_app_use/pb_diagram_legend.png){fig-alt="Pedigree Browser Diagram tab showing an interactive pedigree diagram with sex-shaped nodes and a shape-to-sex legend panel (dot=Female, square=Male, star=Hermaphrodite, triangle=Unknown, diamond=Other/Unrecorded, hexagon=Affected) to the right of the diagram."}
 
 Diagrams render up to **400 animals** under the default rectilinear style
-(**750** if switched to the straight-line style) -- for larger populations,
+(**750** if switched to the straight-line style). Above that, the tab shows
+the colony's maternal lines as an overview, and clicking a line draws that
+line (see **The Pedigree Diagram Tab** article); to draw other animals,
 narrow the focal-animal selection first (see **Focal animals** above).
 Hovering any node
 shows its ID, sex, generation, sire, dam, and (when present) affected status

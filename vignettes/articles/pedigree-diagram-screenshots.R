@@ -67,9 +67,11 @@ app_dir <- system.file("shinytest", package = "nprcgenekeepr")
 
 ## new_app(): construct a fresh AppDriver against the modular app -- one per
 ## fixture group, matching the E2E-test convention (see header comment).
-new_app <- function(name) {
+## `height` is the window's height: a picture of an element taller than the
+## window is offset, so the colony overview (section 6) opens a taller one.
+new_app <- function(name, height = 900) {
   app <- shinytest2::AppDriver$new(
-    app_dir, name = name, height = 900, width = 1300, load_timeout = 30000
+    app_dir, name = name, height = height, width = 1300, load_timeout = 30000
   )
   app$wait_for_idle(timeout = 30000)
   app
@@ -227,6 +229,39 @@ if (ok) {
   wait_for_popups_before(app, "diagram_twin_connectors.png")
   shot(app, "diagram_twin_connectors.png",
        selector = "#pedigree-moduleContainer")
+}
+app$stop()
+
+# --------------------------------------------------------------------------
+# 6. The example colony (examplePedigree, 3,694 animals), too large to draw:
+#    the "Diagram not shown" message with the colony overview below it
+#    (issue #138; docs/planning/colony-overview-design.md section 5.5). The
+#    overview widget is 800 px tall, so the window is 2,600 px tall and the
+#    picture is of the tab's own output, message, key line, overview and
+#    note together.
+# --------------------------------------------------------------------------
+example_file <- makeExamplePedigreeFile(
+  file.path(tempdir(), "Example_Pedigree.csv"),
+  fileType = "csv"
+)
+app <- new_app("pedigree_diagram_colony_overview", height = 2600)
+ok <- upload_and_wait(app, example_file)
+if (!ok) {
+  message("STEP FAILED: upload/QC for the example colony")
+} else {
+  do_step("navigate to Pedigree Browser -- example colony", {
+    app$set_inputs(mainNavbar = "Pedigree Browser")
+  })
+  click_element_safe(app, 'a[data-value="Diagram"]')
+  do_step("wait for the colony overview to draw", {
+    if (!wait_for_element(app, "#pedigree-colonyOverview canvas",
+                          timeout = 30000)) {
+      stop("the colony overview did not draw within 30 seconds")
+    }
+  })
+  wait_for_popups_before(app, "diagram_colony_overview.png")
+  shot(app, "diagram_colony_overview.png",
+       selector = "#pedigree-pedigreeDiagramUI")
 }
 app$stop()
 

@@ -40,9 +40,10 @@ right of the diagram shows the same mapping, so it never has to be memorized.
 ![The Diagram tab on a small, real 21-animal pedigree, with its shape-to-sex legend. The two connector lines joining `8LKBV9` to his daughter `FJIB3R` (third row from the top) render thicker and in a distinct vermillion color -- see "Consanguineous mating marker" below.](shiny_app_use/pb_diagram_legend.png){fig-alt="Pedigree Browser Diagram tab showing a small interactive pedigree diagram with sex-shaped nodes and a shape-to-sex legend panel (dot=Female, square=Male, star=Hermaphrodite, triangle=Unknown, diamond=Other/Unrecorded, hexagon=Affected) to the right of the diagram."}
 
 Diagrams render up to **400 animals** under the default Rectilinear edge
-style (**750** if switched to Direct, below) -- for a larger population,
-narrow the focal-animal selection first (the **Focal Animals** panel above the
-diagram; see the Colony Manager's Guide article for the full
+style (**750** if switched to Direct, below). A larger population shows the
+colony overview instead ("Colonies too large to draw" below); to draw other
+animals, narrow the focal-animal selection first (the **Focal Animals** panel
+above the diagram; see the Colony Manager's Guide article for the full
 trimming workflow). Rectilinear's lower cap reflects it rendering more
 total diagram nodes per animal (invisible routing waypoints, described
 below) for the same visual complexity.
@@ -309,9 +310,35 @@ kinship changes.
   the current view as an image file, useful for husbandry reports, IACUC
   documents, or presentations.
 
+## Colonies too large to draw {#sec-colony-overview}
+
+When a pedigree is over the limit, the tab keeps its "Diagram not shown"
+message and shows the colony overview below it. Each circle is a maternal
+line: the animals whose dams, followed back, lead to the same earliest dam,
+whose id names the line. A line of 10 or more animals gets a circle, sized by
+its number of animals and gray when none of them is living. A link joins two
+lines when sires in one fathered young in the other; thicker links mean more
+young. A note under the overview counts the animals in the smaller lines,
+which the Table tab lists.
+
+![The example colony (3,694 animals): 28 maternal lines of 10 or more animals, 9 of them gray.](shiny_app_use/diagram_colony_overview.png){fig-alt="Pedigree Browser Diagram tab for the 3,694-animal example colony: a 'Diagram not shown' warning, a key line, then 28 circles in a ring, blue for lines with a living animal and gray for lines with none, each labeled with its founding dam id, number of animals and number living, joined by gray links of varying thickness; an Export Overview (PNG) button and a note counting the animals in smaller lines below."}
+
+Hovering over a circle shows its line's animals, living animals and linked
+lines, and fades the lines not linked to it. Clicking a circle draws that
+line's animals and the sires of their young, under a heading such as
+"Maternal line of `VF5TA6`: 49 animals and the sires of their young (96
+animals in all)."; the **Back to the colony overview** button returns to the
+overview. Choosing a line changes nothing else: the focal animals, the Table
+tab and the other tabs stay as they were. **Export Overview (PNG)** saves the
+overview as an image.
+
+A script builds the same overview with `makeColonyOverview()` and
+`drawColonyOverview()`, and gets the animals a click draws with
+`getMaternalLinePedigree()`.
+
 ## Script-callable equivalent {#sec-scripting}
 
-Everything this tab renders is built on two exported, script-callable
+Every diagram this tab draws is built on two exported, script-callable
 functions that work identically outside the Shiny application:
 `makePedigreeMatingLayout()` prepares a pedigree's node/edge data in the
 mating-unit convention this whole article describes (including the
