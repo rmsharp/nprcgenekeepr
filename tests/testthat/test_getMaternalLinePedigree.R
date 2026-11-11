@@ -85,7 +85,7 @@ test_that(
    line is left out and set to NA", {
   expect_identical(
     getMaternalLinePedigree(.linePed(), "G1"),
-    .lineRows(c("S3", "G1"), sire = c(NA, "S3"), dam = c(NA, NA))
+    .lineRows(c("S3", "G1"), sire = c(NA, "S3"), dam = rep(NA_character_, 2L))
   )
 })
 
