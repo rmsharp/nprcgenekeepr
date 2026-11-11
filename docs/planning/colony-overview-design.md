@@ -3,7 +3,8 @@
 **Session:** S1152, 2026-11-10. **Status:** design done. Mark ruled the four open choices (section 1).
 The build is four test-first slices, one session each (section 6). **Slice 1 built S1153**
 (`R/makeColonyOverview.R`, `R/drawColonyOverview.R`; ruling D9 and the constants in section 5.3);
-slice 2 is next. Scoping, with the earlier measurements and the options not picked:
+**slice 2 built S1154** (`R/getMaternalLinePedigree.R`; ruling D6 and what was measured in section
+5.4); slice 3 is next. Scoping, with the earlier measurements and the options not picked:
 `docs/planning/colony-overview-scoping.md`.
 
 ## 1. Rulings
@@ -16,7 +17,7 @@ slice 2 is next. Scoping, with the earlier measurements and the options not pick
 | D3 | Where does the overview appear? | **Where the limit message is**: when the pedigree is too big to draw, the Diagram tab shows the overview below today's "Diagram not shown" message. Under the limit the tab is unchanged; no new tab | Mark, S1152 (Claude's recommendation) |
 | D4 | Which lines get a circle? | **Lines of 10 or more animals**; lines with no living animal are grey; a note counts the animals in smaller lines | Mark, S1152 (Claude's recommendation) |
 | D5 | The scripted path | Two calls give a script the overview, as the diagram's two do today: `makeColonyOverview()` builds the table of lines and links, `drawColonyOverview()` draws it. The app calls the same two | Claude, stated to Mark before D1-D4; no objection |
-| D6 | Drawing one line from a script | `getMaternalLinePedigree()` returns the rows a click draws, so a script draws a line exactly as the tab does (the S1030 parity ruling) | Claude, this document; the third export is new since D5 was stated, so Mark may change it at slice 2's scope question |
+| D6 | Drawing one line from a script | `getMaternalLinePedigree()` returns the rows a click draws, so a script draws a line exactly as the tab does (the S1030 parity ruling) | Mark, S1154 (Claude's recommendation), at slice 2's scope question |
 | D7 | Documentation | The build updates the guide and the help pages (Mark's S436 direction on #138) | Claude, stated to Mark |
 | D8 | Where it is built | In nprcgenekeepr. Whether pedkindraw copies it later is Mark's call | Claude, stated to Mark |
 | D9 | Does a script's hover text say "Click to draw this line"? | **Only in the app**: the line is added only when `onClick` is given, since a click does nothing in a script or a saved page | Mark, S1153 (Claude's recommendation) |
@@ -168,6 +169,15 @@ A `visNetwork` widget, built the way `drawPedigreeDiagram()` builds the diagram:
 - **Stops** when `line` is not one id or is not a founding dam's id in `ped` (the message says
   so); same `ped` checks as section 5.2.
 - Sizes on both colonies: section 4 (largest 423 and 473; every line under 750).
+- **Built S1154:** any line's founding dam may be given, not only a drawn line's, and `line` may be
+  a factor. The rows are numbered afresh. A dam loop's message names the function (the walk is
+  shared with `makeColonyOverview()`). Measured S1154, recounted from the raw files: section 4's
+  sizes exactly (the example's largest drawing is VXTG4H's, 423, and the next VE6WXY's, 422, though
+  VE6WXY has the most animals); all 56 lines laid out and drawn with Direct edges took 5.9 s in all,
+  the slowest 0.61 s, with no warning (one run, machine 76% idle: not an idle-machine timing).
+  With Rectilinear edges the four drawings over 400 warn of 16 to 37 edge collisions the layout
+  could not clear; the tab never draws Rectilinear over 400, so slice 3 shows them the S1077
+  message, as section 5.5 says.
 
 ### 5.5 The Diagram tab (slice 3)
 
