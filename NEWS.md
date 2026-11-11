@@ -4,6 +4,13 @@ R. Mark Sharp, Ph.D.
 
 # nprcgenekeepr 3.0.0.9000 (development version)
 
+## Pedigree Diagram
+
+- `makeColonyOverview()` and `drawColonyOverview()` draw a colony too
+  large for the Diagram as its maternal lines: one circle per line,
+  sized by its number of animals and gray when none is living, linked
+  where one line's sires fathered young in another. Script only.
+
 ## Kinship & Pedigree Calculations
 
 - `kinship()`, `shrinkPedigree()`, `dataframe2string()` and the Pedigree
