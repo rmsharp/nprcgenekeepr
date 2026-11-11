@@ -146,9 +146,10 @@ makeColonyOverview <- function(ped, minLineSize = 10L) {
 #'
 #' @param damRow integer vector: each row's dam row, \code{NA} for none.
 #' @param id character vector of the pedigree's ids.
+#' @param caller the calling function's name, for the message.
 #' @return An integer vector of rows, one per row.
 #' @noRd
-.foundingDamRow <- function(damRow, id) {
+.foundingDamRow <- function(damRow, id, caller = "makeColonyOverview()") {
   founder <- seq_along(damRow)
   for (step in seq_along(damRow)) {
     upward <- damRow[founder]
@@ -160,7 +161,7 @@ makeColonyOverview <- function(ped, minLineSize = 10L) {
   }
   stuck <- founder[!is.na(damRow[founder])]
   if (length(stuck) > 0L) {
-    stop("makeColonyOverview() found a loop in the dams: animal ",
+    stop(caller, " found a loop in the dams: animal ",
          id[[stuck[[1L]]]], " is its own maternal ancestor.")
   }
   founder

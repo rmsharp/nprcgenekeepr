@@ -286,6 +286,7 @@ reference:
   - '`getIncludeColumns`'
   - '`getLkDirectAncestors`'
   - '`getLkDirectRelatives`'
+  - '`getMaternalLinePedigree`'
   - '`getOffspring`'
   - '`getParents`'
   - '`getPedDirectRelatives`'
