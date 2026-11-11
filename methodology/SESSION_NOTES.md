@@ -98,6 +98,11 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1153 Did
+**Deliverable:** #138 build slice 1, `makeColonyOverview()` and `drawColonyOverview()`, strict TDD (IN PROGRESS)
+**Started:** 2026-11-10 19:16 CST. **Status:** Session claimed (Mark's pick, picker option 1). Work beginning.
+**Ledger:** `CHANGELOG: pending` -- the claim commit's entry says (in progress); Phase 3F records the rest.
+
 ### What Session 1152 Did
 **Deliverable: #138 design, DONE** (picker option 1; Mark's pick, Claude's recommendation). Claim `e96085bd4`; work
 `4a85b0209`. Design only, no code, no TDD gates. Learning 1117.

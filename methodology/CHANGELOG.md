@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-10 · [issue #138] S1153 claim (in progress): #138 build slice 1, `makeColonyOverview()` and `drawColonyOverview()` exported for scripts (BACKLOG item, READY; Mark's pick, picker option 1, Claude's recommendation). Strict TDD with phase gates; design `docs/planning/colony-overview-design.md` section 6. Phase 0 reconcile: nothing to backfill.
+
 ### 2026-11-10 · [issue #138] S1152 DONE: #138 designed (`4a85b0209`; Mark's D1-D4, each Claude's recommendation, first try): every link drawn, lines on a circle; a click draws the line plus its sires and changes nothing else; the overview sits below the Diagram tab's limit message; lines of 10+ animals get a circle, grey with none living. `docs/planning/colony-overview-design.md`: measurements on both colonies (28 lines; 115 and 126 links; largest drawing 423 and 473, none over 750), three exports (`makeColonyOverview()`, `drawColonyOverview()`, `getMaternalLinePedigree()`, the third Mark's call at slice 2), four test-first slices. `BACKLOG.md` item stays open, READY, at slice 1. Design only, no code; gates not re-run (0 measured files changed). Learning 1117.
 
 ### 2026-11-10 · [issue #138] S1152 claim (in progress): #138 design, the colony overview (BACKLOG item, READY; Mark's pick, picker option 1, Claude's recommendation). A design document with test-first build slices, no code. Phase 0 reconcile: nothing to backfill.
