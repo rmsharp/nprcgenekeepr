@@ -99,30 +99,25 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1151 Did
-**Deliverable:** #138 scoping, drawing the full colony beyond the Diagram tab's cap (IN PROGRESS; picker option 1,
-Mark's pick). A scoping note and Mark's decisions, not a build. **Started:** 2026-11-10 17:46 CST.
-**Ledger:** `CHANGELOG: pending`. Notes shortened first (seven duplicate gotchas, Sessions 947-1134).
+**Deliverable: #138 scoped, DONE** (picker option 1; Mark's pick "Design a colony overview", Claude's recommendation,
+first try). Claim `a452ec3ff`; work `e5b42d5d0`. Scoping only, no code, no TDD gates. Learning 1116.
+**Result:** `docs/planning/colony-overview-scoping.md`: one node per maternal line, sized by animal count, linked where a
+line's sire fathered young in another line; a click draws the line with today's diagram. Measured on both shipped
+colonies: one family holds about 80% of rows; 28 lines of 10+ hold 87-88% of real animals; the largest line with sires is
+422/473 (none over the 750 Direct cap, 2 each over the 400 Rectilinear cap); 185/208 line-to-line links.
+`BACKLOG.md:83-91` points the item at the design session (READY, Effort M). Gates not re-run: 0 measured files changed.
+**Handoff evaluation of S1150: 8/10.** Helped: the picker order, the 55,000 B notes limit, run gates only on a measured
+change. Missing: a pointer to S1125's drawing capacity (comparison doc section 9), the key #138 evidence. Wrong: none.
+**Self: 8/10.** + measured before the question; opened the picture first; answered first try. - four status nudges.
+**Gotchas:** the line counts drop the generated stand-ins (`isGeneratedUnknownId()`); `findGeneration()` warns on a
+subset whose parents are absent (set them `NA` first); the probe scripts were scratch, the doc's section 3 defines them.
+**Next:** the #138 design session (scoping doc section 6). Also: pedkindraw 5a (Mark, in the clone), BACKLOG compression,
+outreach (Mark's review), papers (BLOCKED). Nothing since S1114 is pushed.
 
-### What Session 1150 Did
-**Deliverable: pedkindraw Phase 5 set-up ruled, DONE** (picker option 1; Mark's picks, each Claude's recommendation; plan
-ruling R15). Claim `e9e4783e7`; work `617420377`. Decision and set-up only, no package code, no TDD gates. Learning 1115.
-**Result:** Claude cloned the empty `rmsharp/pedkindraw` to `/Users/rmsharp/Development/pedkindraw` (branch `master`, no
-commits, nothing pushed). Phase 5 runs there as two sessions Mark starts: 5a the methodology files and `CLAUDE.md`, then
-stop (Claude Code reads `CLAUDE.md` only at session start); 5b the R skeleton test-first, then one push after a clean
-local `R CMD check --as-cran`. Recorded in the plan (`:9`, R15 at `:84`, Phase 5 at `:289-304`) and `BACKLOG.md:50-55`.
-**Verify:** `bin/sync --layout new --dry-run` from the clone: 31 files, all under `methodology/`. Notes, receipt and
-BACKLOG readers: 8 files, 0 failed. Gates not re-run (Mark's pick): S1149's 12/12 at `1adaf9457` cited, 0 measured files changed.
-**Handoff evaluation of S1149: 8/10.** Helped: next_steps said Phase 5 runs from a clone not on this Mac and that Mark
-starts it there. Missing: the plan's one-session Phase 5 against the bootstrap guide's "start a new session after
-set-up". Wrong: the notes' read limit was put at about 56,750 B; 56,165 B already read as 25,454 tokens.
-**Self: 8/10.** + answered both mid-turn questions first; dry-ran the sync from both folders before writing it down.
-- four questions after the picker; a zsh `echo ======` slip (a known gotcha); started a gate waiter before saying what a run gives.
-**Gotchas:** the 5a start prompt is in the receipt's next_steps; the methodology checkout is 1 commit ahead of its origin (a
-docs commit), so a sync reports version `v4.2-2724-g34067813`.
-**Next:** Mark opens Claude Code in `/Users/rmsharp/Development/pedkindraw` and pastes the start prompt (5a). Here: #138
-scoping, BACKLOG compression, outreach (Mark's review), papers (BLOCKED). Nothing since S1114 is pushed.
-
-### Sessions 947-1149 (condensed S950 to S1150; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1150 (condensed S950 to S1151; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1150 (pedkindraw Phase 5 set-up ruled, R15: the clone at `/Users/rmsharp/Development/pedkindraw`, two sessions Mark
+starts, 5a set-up and 5b the skeleton with one push; Learning 1115; hashes in `CHANGELOG.md`). **Gotchas kept:** the 5a
+start prompt is in S1150's receipt; the methodology checkout is 1 commit ahead of its origin (version `v4.2-2724-g34067813`).
 S1149 (pedkindraw's License line ruled, R14: MIT, as nprcgenekeepr; Learning 1114; hashes in `CHANGELOG.md`).
 **Gotchas kept:** the contract's section 10 items 2 and 3 still read open, though C2 and L1 settled them.
 S1148 (`tools/cleanroom/runCalibration.R` retired, Mark's pick; Learning 1113; hashes in `CHANGELOG.md`). **Gotchas kept:**

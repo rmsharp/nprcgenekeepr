@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-10 · [issue #138] S1151 DONE: #138 scoped (`e5b42d5d0`; Mark's pick "Design a colony overview", Claude's recommendation): one node per maternal line, sized by animal count, linked by sires across lines; a click draws the line with today's diagram. `docs/planning/colony-overview-scoping.md` holds the ruling, measurements on both shipped colonies (one family about 80% of rows; 28 lines of 10+ hold 87-88% of animals; largest line with sires 422/473, under the 750 cap), options not picked and the design session's questions. `BACKLOG.md` item retitled, READY for that session. No code; gates not re-run (0 measured files changed). Learning 1116.
+
 ### 2026-11-10 · [issue #138] S1151 claim (in progress): #138 scoping, drawing the full colony beyond the Diagram tab's cap (BACKLOG item, READY; Mark's pick, picker option 1). A scoping note and Mark's decisions, not a build. `SESSION_NOTES.md` shortened first (seven duplicate gotchas, Sessions 947-1134). Phase 0 reconcile: nothing to backfill.
 
 ### 2026-11-10 · [ad hoc] S1150 DONE: pedkindraw Phase 5 set-up ruled, R15 (`617420377`; Mark's picks, each Claude's recommendation): Claude cloned the empty `rmsharp/pedkindraw` to `/Users/rmsharp/Development/pedkindraw` (local, nothing pushed); Phase 5 runs there as two sessions Mark starts, 5a set-up (the methodology's bootstrap guide: Claude Code reads `CLAUDE.md` only at session start), 5b the R skeleton with one push after a clean local check. Recorded in the plan and `BACKLOG.md` (item stays open). Mark ruled the timing gates run only when a measured file changed; 0 had, so S1149's 12/12 is cited. `SESSION_NOTES.md` cut 1,334 B in all, 54,908 B. Learning 1115.
