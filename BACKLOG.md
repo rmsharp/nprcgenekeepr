@@ -38,29 +38,16 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       Research base: `docs/research/labkey-integration-options-2026-06-19.md`.
 
 - [ ] **Build a kinship2-similar standalone pedigree package from this repository's code**
-      (READY -- Phase 5 runs from a clone of `rmsharp/pedkindraw`, not this repository; Effort M for Phase 5;
-      plan DONE S1121, 2026-11-02: `docs/planning/standalone-pedigree-package-plan.md`;
-      Phase 1 DONE S1122-S1123: function table, input checks, agreement, and timing, memory and
-      capacity in `docs/research/pedigree-package-comparison-2026-11.md`, scripts in
-      `tools/pedigreeComparison/`; Phase 2 DONE S1124-S1125: drawing, timing, readability and the
-      closing answer (doc sections 8-10; pictures git-ignored, remade by `runDrawing.R` and
-      `runDrawingTiming.R`); Phase 3 DONE S1126: Mark's R7, data frames plus converters from
-      kinship2 and Pedixplorer objects (doc section 11); Phase 4 DONE S1128: name **pedkindraw**, the
-      contract `docs/planning/pedkindraw-api-contract.md`, R10-R13, https://github.com/rmsharp/pedkindraw
-      created empty; next: Phase 5, the skeleton, two sessions Mark starts in the clone at
-      `/Users/rmsharp/Development/pedkindraw` (S1150, plan R15: 5a set-up, 5b the R skeleton and one push;
-      License line R14: MIT, as nprcgenekeepr); Effort L overall, about 17 phases)
-      -- purpose (Mark, S742): a standalone near-equivalent of kinship2 carrying this package's
-      drawing, annotation and interactivity; nprcgenekeepr may use it later, not the primary goal.
-      Rulings R1-R15 (S742, S1121, S1126, S1128, S1149, S1150) are in the plan's section 2: copy the code, except
-      the kinship2-derived parts, which are rewritten (R11); nprcgenekeepr unchanged until Mark decides
-      otherwise; `qcStudbook()` and `groupAddAssign()` stay here; input: data frames plus converters
-      (R7); no file readers (R13). Phases 1-4 ran in this repository, Phase 5 on run in the new one. Pedixplorer (Bioconductor, kinship2's authors listed) was unknown before S1121.
-      S1129-S1130: nprcgenekeepr's own derived code gets a clean-room rewrite (L1, top item); Mark's C2 (S1130): pedkindraw
-      copies that rewrite instead of writing its own, so its Phases 7, 8 and 10 wait on that plan's batches B, A+D and C
-      (`docs/planning/cleanroom-rewrite-plan.md` section 4.8); Phases 5-6 can go ahead, batch B landed S1136, and
-      batch C (C and D) S1139. The rewrite finished S1140 (its Phase 15), so no pedkindraw phase waits on it now: Phases
-      7, 8 and 10 can copy the clean-room code.
+      (RECURRING -- the drift watch only, Effort S; the package's own work is carried in `rmsharp/pedkindraw`
+      from 2026-11-11, Mark's direction, and its open work goes to that repository's `methodology/BACKLOG.md`)
+      -- purpose (Mark, S742): a standalone near-equivalent of kinship2 carrying this package's drawing,
+      annotation and interactivity; nprcgenekeepr may use it later, not the primary goal. Phases 1-4 ran here
+      (S1121-S1128); Phase 5 and Phase 6a ran in the clone at `/Users/rmsharp/Development/pedkindraw` (its
+      S1-S3). The plan (`docs/planning/standalone-pedigree-package-plan.md`, rulings R1-R15 and C2), the contract
+      and the comparison studies stay here, frozen; pedkindraw copies them and keeps its own copies up to date
+      (its `docs/planning/planning-handover-plan.md`). **The one duty left here** (plan section 5): a fix to a
+      function pedkindraw copied (its `tools/compareWithNprcgenekeepr.R` lists them) that is not yet mirrored
+      there gets a line in this file naming it.
 
 - [ ] **`BACKLOG.md`'s own ledger-size housekeeping -- editorial compression, not a
       `methodology_trim.py` config** (found S518, 2026-08-11, READY, Effort L; RECURRING --

@@ -6,7 +6,11 @@ changed. **Status:** plan approved in scope by Mark's rulings below; Phase 1 DON
 `docs/research/pedigree-package-comparison-2026-11.md`); Phase 2 DONE (S1124-S1125, the same doc's sections 8-10);
 Phase 3 DONE (S1126, the same doc's section 11: R7 ruled); Phase 4 DONE (S1128: `docs/planning/pedkindraw-api-contract.md`,
 rulings R10-R13, repository `rmsharp/pedkindraw`); License line ruled S1149 (R14: MIT, as nprcgenekeepr); Phase 5
-(skeleton) is the next pickup, two sessions in the clone at `/Users/rmsharp/Development/pedkindraw` (R15, S1150).
+(skeleton) DONE in the clone at `/Users/rmsharp/Development/pedkindraw` (R15, S1150; pedkindraw S1-S2); Phase 6a DONE
+(pedkindraw S3: 10 of Phase 6's functions; Mark split Phase 6 there). **Frozen 2026-11-11:** from here on this plan is
+carried in pedkindraw's repository (Mark's direction, pedkindraw S3-S4), whose sessions follow it and change it where
+needed in their own copy (`docs/planning/` there; the move is that repository's `docs/planning/planning-handover-plan.md`).
+This copy is not updated here again. nprcgenekeepr's one standing duty is section 5's last line.
 **Measured at:** `03591fa1d` (the S1121 claim; `R/` and `tests/` identical to `8c2926388`).
 
 ---
