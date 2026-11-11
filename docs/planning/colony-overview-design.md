@@ -4,7 +4,8 @@
 The build is four test-first slices, one session each (section 6). **Slice 1 built S1153**
 (`R/makeColonyOverview.R`, `R/drawColonyOverview.R`; ruling D9 and the constants in section 5.3);
 **slice 2 built S1154** (`R/getMaternalLinePedigree.R`; ruling D6 and what was measured in section
-5.4); slice 3 is next. Scoping, with the earlier measurements and the options not picked:
+5.4); **slice 3 built S1155** (`R/modPedigree.R`; ruling D10 and the notes in section 5.5); slice 4
+is next. Scoping, with the earlier measurements and the options not picked:
 `docs/planning/colony-overview-scoping.md`.
 
 ## 1. Rulings
@@ -21,6 +22,7 @@ The build is four test-first slices, one session each (section 6). **Slice 1 bui
 | D7 | Documentation | The build updates the guide and the help pages (Mark's S436 direction on #138) | Claude, stated to Mark |
 | D8 | Where it is built | In nprcgenekeepr. Whether pedkindraw copies it later is Mark's call | Claude, stated to Mark |
 | D9 | Does a script's hover text say "Click to draw this line"? | **Only in the app**: the line is added only when `onClick` is given, since a click does nothing in a script or a saved page | Mark, S1153 (Claude's recommendation) |
+| D10 | The tab's four sentences (section 5.5) | **As proposed**, spelled "gray", with the no-line note cut to one sentence (its second repeated the limit message above it) | Mark, S1155 (Claude's recommendation) |
 
 ## 2. Who uses it and what for
 
@@ -214,6 +216,20 @@ Top to bottom, by state:
     young (422 animals in all)."
 - The module's help (`R/modPedigree.R:8-14`, `:197-213`) and its return value are unchanged in
   meaning; the description gains one sentence on the overview.
+- **Built S1155** (`R/modPedigree.R`; tests `tests/testthat/test_modPedigree_colonyOverview.R`,
+  24 blocks, 5.4 s, named in `slowTestFiles.txt`): Mark approved the four sentences (ruling D10),
+  with "gray" as the help pages spell it, and the no-line note cut to its first sentence, since
+  the limit message directly above already says to narrow the selection. Counts of 1 take the
+  singular ("1 animal ... is not shown"); the smaller-lines note is left out when there is no
+  smaller line. The circle click sends its line with `{priority: 'event'}`: the browser drops a
+  value equal to the last one sent, so without it a line clicked, left with Back and clicked
+  again would not be drawn (`testServer()` cannot see this; the real-app run clicked twice).
+  Only a drawn line's id is chosen. The chosen line is cleared by a priority-1 observer on the
+  sorted set of shown ids. The help sentence: "Above that, the tab shows the colony's maternal
+  lines as an overview, and clicking a line draws it." Real app, example colony, Chrome: the
+  overview below the plain message (3,694 animals; note 294, 270, 255 as above); VF5TA6 drew
+  "Maternal line of VF5TA6: 49 animals and the sires of their young (96 animals in all)."; Back
+  and a second click worked; hover faded the unlinked lines. Mark: "Reads fine, go on".
 
 ### 5.6 Left out, and why
 
