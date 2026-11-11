@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-11 · [issue #138] S1156 claim (in progress): #138 build slice 4, the guide and help pages for the colony overview (BACKLOG item, READY; Mark's pick, picker option 1, Claude's recommendation). Documentation only (design `docs/planning/colony-overview-design.md` section 6, Mark's D7); Mark writes or approves each sentence; then #138 closes. Phase 0 reconcile: nothing to backfill.
+
 ### 2026-11-11 · [issue #138] S1155 DONE: #138 build slice 3 (claim `c491eec62`; RED `1ed1402e9`; GREEN `ec642f9d0`; NEWS `da0067b63`; REFACTOR `b3b4884b4`, `d5b884750`; docs `4fa6590fe`): over the limit the Diagram tab shows the colony overview below its message; a circle click draws that line, Back returns. Mark's D10 (the four sentences, "gray", the no-line note one sentence), the gates, the pictures and the NEWS sentence were each Claude's recommendation, first try. 24 new test blocks; the click sends `{priority: 'event'}` so a repeat click draws again (checked in the real app). Suite 504 files 0 failed; check 0/0/0, both twice. `BACKLOG.md` #138 item picks up at slice 4. Learning 1120.
 
 ### 2026-11-11 · [issue #138] S1155 claim (in progress): #138 build slice 3, the colony overview on the Diagram tab (BACKLOG item, READY; Mark's pick, picker option 1, Claude's recommendation). Strict TDD with phase gates; design `docs/planning/colony-overview-design.md` sections 5.5 and 6; Mark approves the four proposed sentences first. Phase 0 reconcile: nothing to backfill.
