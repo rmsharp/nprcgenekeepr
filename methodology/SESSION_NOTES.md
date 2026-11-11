@@ -99,31 +99,28 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1154 Did
-**Deliverable:** #138 build slice 2, `getMaternalLinePedigree()`, strict TDD (IN PROGRESS)
-**Started:** 2026-11-11 10:55 CST. **Status:** Session claimed (Mark's pick, picker option 1). Work beginning.
-**Ledger:** `CHANGELOG: pending` -- the claim commit's entry says (in progress); Phase 3F records the rest.
+**Deliverable: #138 build slice 2, DONE** (picker option 1; Mark's pick, Claude's recommendation). Claim `abbea206f`; RED
+`f8cd56fde`; GREEN `082c93c21` (a RED test-type fix), `b0c7b0b71`; NEWS `02092ca2f`; REFACTOR `625ac7e98`; docs
+`ce7c6001f`. Strict TDD. Learning 1119.
+**Result:** `getMaternalLinePedigree(ped, line)` exported (`R/getMaternalLinePedigree.R:45`; Mark's D6): the line's animals
+plus their sires, parents outside set `NA`. 20 new blocks (16 in `test_getMaternalLinePedigree.R`, 4 in
+`test_colonyOverviewColonies.R`, CRAN-skipped). Shared `.checkPedColumns()` and `.maternalLines()`
+(`R/makeColonyOverview.R:126`, `:160`). Suite 503 files 0 failed; check 0/0/0 twice; gates 12/12.
+**Handoff evaluation of S1153: 9/10.** Helped: next_steps named the scope question, every size (all reproduced) and the
+picture. Missing: the Rectilinear collision warnings over 400 (found by trying). Wrong: `BACKLOG.md:83` (pedkindraw S4 moved it).
+**Self: 8/10.** + sizes recounted before the scope question; drawing measured in both styles before RED; refactor proved by a
+32-item record. - a RED expected value typed logical (found at GREEN); the REFACTOR gate promised unchanged calls.
+**Gotchas:** all-NA expected columns need `NA_character_`; Rectilinear warns on the four drawings over 400, so use Direct;
+the widget adds `__union_`/`__dup_` nodes; `findGeneration()`, not the layout, warns on absent parents.
+**Next:** slice 3, the Diagram tab (design 5.5 and 6): Mark approves the four proposed sentences first, then `testServer()`
+RED. Also: outreach (Mark's review), papers (BLOCKED), larger-colony cost (BLOCKED).
 
-### What Session 1153 Did
-**Deliverable: #138 build slice 1, DONE** (picker option 1; Mark's pick, Claude's recommendation). Claim `974aa7046`; RED
-`0a567d619`; GREEN `40e9b52ed`, `23c82bb27`; NEWS `0afdba2f5`; REFACTOR `471589138`. Strict TDD. Learning 1118.
-**Result:** `makeColonyOverview()` and `drawColonyOverview()` exported (`R/makeColonyOverview.R:64`,
-`R/drawColonyOverview.R:42`), 42 blocks in `test_makeColonyOverview.R`, `test_colonyOverviewColonies.R` (CRAN skips it) and
-`test_drawColonyOverview.R`; Mark's D9: "Click to draw this line" only with `onClick`; font 18, 800 px (labels 8 to 10 px);
-`.checkOnClick()` shared with `drawPedigreeDiagram()`. Suite 502 files 0 failed; check 0/0/0; gates 12/12.
-**Handoff evaluation of S1152: 9/10.** Helped: next_steps named both signatures, the counts and the picture check; every
-count reproduced from section 5.1. Missing: CRAN skip list and the 5-file cap for a 7-file GREEN. Wrong: none.
-**Self: 8/10.** + counts recounted before RED; RED messages checked; label size measured; six answers first try. - "grey"
-in help found only by the full suite; GREEN reached 7 files before its commit; three status nudges.
-**Gotchas:** measure labels with `network.getScale()` x 18, not by eye; run `test_wordlist_coverage.R` after
-`devtools::document()` (the package spells "gray"); `devtools::check()` builds first, edit only once `Rcmd check` runs.
-**Next:** slice 2, `getMaternalLinePedigree()`: Mark's scope question first (third export or part of the overview, D6;
-design section 6). Also: pedkindraw 5a (Mark, in the clone), outreach (Mark's review), papers (BLOCKED).
-
-### Sessions 947-1152 (condensed S950 to S1153; full record in `CHANGELOG.md` and `HANDOFFS.md`)
-S1151-S1152 (#138 scoped and designed, `docs/planning/colony-overview-design.md`, Mark's D1-D4; Learnings 1116-1117;
-hashes in `CHANGELOG.md`). **Gotchas kept:** `findGeneration()` warns on a subset whose parents are absent (set them
-`NA` first); `pedigreeOfSize()` has no line of 10+; clear a drawn line on a change of the animal-id set, not of
-`pedigreeData()`.
+### Sessions 947-1153 (condensed S950 to S1154; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1151-S1153 (#138 scoped, designed and slice 1 built: `makeColonyOverview()`, `drawColonyOverview()`; Mark's D1-D4, D9;
+Learnings 1116-1118; hashes in `CHANGELOG.md`). **Gotchas kept:** `pedigreeOfSize()` has no line of 10+; clear a drawn
+line on a change of the animal-id set, not of `pedigreeData()`; measure labels with `network.getScale()` x 18; run
+`test_wordlist_coverage.R` after `devtools::document()` (the package spells "gray"); `devtools::check()` builds first,
+edit only once `Rcmd check` runs.
 S1150 (pedkindraw Phase 5 set-up ruled, R15: the clone at `/Users/rmsharp/Development/pedkindraw`, two sessions Mark
 starts, 5a set-up and 5b the skeleton with one push; Learning 1115; hashes in `CHANGELOG.md`). **Gotchas kept:** the 5a
 start prompt is in S1150's receipt; the methodology checkout is 1 commit ahead of its origin (version `v4.2-2724-g34067813`).
