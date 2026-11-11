@@ -1,7 +1,7 @@
 # Colony overview (issue #138): scoping
 
 **Session:** S1151, 2026-11-10. **Status:** scoping done. Mark ruled: design a colony overview.
-No code or design has been written yet. The design is the next session's deliverable (section 6).
+The design is done (S1152): `docs/planning/colony-overview-design.md`, which settles section 5 below.
 
 ## 1. Mark's ruling
 
