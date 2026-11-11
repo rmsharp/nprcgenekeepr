@@ -1,8 +1,10 @@
 # Colony overview (issue #138): design
 
 **Session:** S1152, 2026-11-10. **Status:** design done. Mark ruled the four open choices (section 1).
-No code has been written. The build is four test-first slices, one session each (section 6). Scoping,
-with the earlier measurements and the options not picked: `docs/planning/colony-overview-scoping.md`.
+The build is four test-first slices, one session each (section 6). **Slice 1 built S1153**
+(`R/makeColonyOverview.R`, `R/drawColonyOverview.R`; ruling D9 and the constants in section 5.3);
+slice 2 is next. Scoping, with the earlier measurements and the options not picked:
+`docs/planning/colony-overview-scoping.md`.
 
 ## 1. Rulings
 
@@ -17,6 +19,7 @@ with the earlier measurements and the options not picked: `docs/planning/colony-
 | D6 | Drawing one line from a script | `getMaternalLinePedigree()` returns the rows a click draws, so a script draws a line exactly as the tab does (the S1030 parity ruling) | Claude, this document; the third export is new since D5 was stated, so Mark may change it at slice 2's scope question |
 | D7 | Documentation | The build updates the guide and the help pages (Mark's S436 direction on #138) | Claude, stated to Mark |
 | D8 | Where it is built | In nprcgenekeepr. Whether pedkindraw copies it later is Mark's call | Claude, stated to Mark |
+| D9 | Does a script's hover text say "Click to draw this line"? | **Only in the app**: the line is added only when `onClick` is given, since a click does nothing in a script or a saved page | Mark, S1153 (Claude's recommendation) |
 
 ## 2. Who uses it and what for
 
@@ -145,6 +148,15 @@ A `visNetwork` widget, built the way `drawPedigreeDiagram()` builds the diagram:
   message says no maternal line has `minLineSize` or more animals).
 - The key line and the smaller-lines note are the app's text (section 5.5); a script reads the
   same facts from the overview's `lines` and `smallerLines`.
+- **Constants set at slice 1 (S1153, from Chrome pictures of both colonies, which Mark saw):**
+  circle radius `4 + 1.2 * sqrt(animals)`; label font 18 (at vis's default 14 the fitted labels
+  measured 8 px, at 18 they measure 10 px, read with `network.getScale()`); widget 800 px tall;
+  neighbors on the ring sit apart by the larger of two of the largest circles plus a three-line
+  label, or the widest label line, plus 0.6 of the font size; colors `#0072B2` (living) and
+  `#999999` (none living), links `rgba(120, 120, 120, 0.35)`, width `sqrt(young)`. Timing on the
+  jmac colony, idle machine, median of 3: `makeColonyOverview()` 0.003 s, `drawColonyOverview()`
+  0.002 s. The colony-count tests are in `tests/testthat/test_colonyOverviewColonies.R`, which a
+  CRAN check leaves out (`slowTestFiles.txt`, 0.51 s); the hand-built tests run there.
 
 ### 5.4 `getMaternalLinePedigree(ped, line)` (exported, slice 2)
 

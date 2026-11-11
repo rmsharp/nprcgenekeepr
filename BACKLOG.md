@@ -81,15 +81,16 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       what is still open in an item as written; (6) re-read the compressed result end to end.
 
 - [ ] **Colony overview for colonies beyond the Diagram tab's cap (issue #138, low priority; READY --
-      the pickup is build slice 1, strict TDD; Effort M per slice, four slices)** -- the tab draws at
+      the pickup is build slice 2, strict TDD; Effort M per slice, three slices left)** -- the tab draws at
       most 750 animals (400 with Rectilinear edges; `R/modPedigree.R:454,466`), and both shipped
       colonies are over it. Design DONE S1152: `docs/planning/colony-overview-design.md` (scoping
       S1151: `docs/planning/colony-overview-scoping.md`). Mark's rulings D1-D4: every link drawn,
       lines on a circle; a click draws the line plus its sires and changes nothing else; the overview
       sits below the Diagram tab's limit message; lines of 10+ animals get a circle, grey with none
-      living. Next: slice 1 (design section 6), `makeColonyOverview()` and `drawColonyOverview()`
-      for scripts; then slice 2 (`getMaternalLinePedigree()`, Mark's scope question first), slice 3
-      (the Diagram tab), slice 4 (guide and help pages; #138 closes).
+      living. Slice 1 DONE S1153: `makeColonyOverview()` and `drawColonyOverview()` exported for
+      scripts; Mark's D9: "Click to draw this line" only with `onClick`. Next: slice 2
+      (`getMaternalLinePedigree()`, Mark's scope question first, design section 6), slice 3 (the
+      Diagram tab), slice 4 (guide and help pages; #138 closes).
 
 ## Outreach
 - [ ] **NPRC outreach & announcement plan** (DECISION NEEDED -- CRAN listed 3.0.0 on 2026-11-01;
