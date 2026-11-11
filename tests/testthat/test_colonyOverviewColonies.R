@@ -7,6 +7,12 @@
 ## qcStudbook(minSireAge = 0, minDamAge = 0), as the design's measurements
 ## did, so the pedigree holds the generated unknown-parent stand-ins the
 ## Diagram tab gets with Display Unknown IDs on.
+##
+## Issue #138, slice 2: getMaternalLinePedigree() on every drawn line of both
+## colonies gives the drawing sizes the design measured (section 4,
+## recounted S1154), and the two largest lines of each draw with Direct
+## edges. The Diagram tab draws Rectilinear only up to 400 animals, and
+## these four are over it (Rectilinear warns of edge collisions on them).
 
 .qcColony <- function(ped) {
   suppressWarnings(suppressMessages(
@@ -97,4 +103,107 @@ test_that(
     smallerLines = data.frame(lines = 288L, animals = 314L,
                               noRelatives = 270L, living = 1L)
   )
+})
+
+## Each drawn line's rows from getMaternalLinePedigree(), named by line.
+.lineDrawings <- function(ped, overview) {
+  stats::setNames(
+    lapply(overview$lines$line,
+           function(l) getMaternalLinePedigree(ped, l)),
+    overview$lines$line
+  )
+}
+
+## Checks that hold for every drawn line: its rows hold exactly the line's
+## animals plus sires of those animals, and every parent named is a row.
+.expectDrawingsConsistent <- function(ped, overview, drawings) {
+  lineOf <- function(ids) {
+    overview$animals$line[match(ids, overview$animals$id)]
+  }
+  for (l in names(drawings)) {
+    rows <- drawings[[l]]
+    members <- overview$animals$id[which(overview$animals$line == l)]
+    others <- rows$id[!(rows$id %in% members)]
+    expect_identical(sum(lineOf(rows$id) == l, na.rm = TRUE),
+                     overview$lines$animals[overview$lines$line == l])
+    expect_true(all(members %in% rows$id))
+    expect_true(all(others %in% ped$sire[ped$id %in% members]))
+    expect_true(all(stats::na.omit(c(rows$sire, rows$dam)) %in% rows$id))
+  }
+}
+
+## The drawing sizes pinned for one colony.
+.expectDrawingSizes <- function(drawings, largest, median) {
+  sizes <- vapply(drawings, nrow, integer(1L))
+  expect_length(sizes, 28L)
+  expect_identical(sort(sizes, decreasing = TRUE)[1L:2L], largest)
+  expect_identical(stats::median(sizes), median)
+  expect_identical(sum(sizes > 400L), 2L)
+  expect_identical(sum(sizes > 750L), 0L)
+}
+
+## The two largest drawings go through the diagram's two calls, Direct edges.
+.expectDrawsDirect <- function(drawings, lines) {
+  for (l in lines) {
+    expect_no_warning(
+      layout <- makePedigreeMatingLayout(drawings[[l]], edgeStyle = "direct")
+    )
+    expect_no_warning(
+      widget <- drawPedigreeDiagram(layout, edgeStyle = "direct")
+    )
+    expect_s3_class(widget, "visNetwork")
+    expect_true(all(drawings[[l]]$id %in% widget$x$nodes$id))
+  }
+}
+
+.jmacColony <- function() {
+  path <- jmacExamplePath()
+  if (path == "") {
+    return(NULL)
+  }
+  .qcColony(utils::read.csv(path, na.strings = c("", "NA"),
+                            stringsAsFactors = FALSE))
+}
+
+test_that(
+  "getMaternalLinePedigree() gives the design's drawing sizes on the example
+   colony: largest 423, median 68, 2 over 400, none over 750", {
+  ped <- .qcColony(nprcgenekeepr::examplePedigree)
+  overview <- makeColonyOverview(ped)
+  drawings <- .lineDrawings(ped, overview)
+  .expectDrawingsConsistent(ped, overview, drawings)
+  ## VE6WXY is the line with the most animals (226); VXTG4H's sires add more.
+  .expectDrawingSizes(drawings, largest = c(VXTG4H = 423L, VE6WXY = 422L),
+                      median = 68)
+})
+
+test_that(
+  "getMaternalLinePedigree() gives the design's drawing sizes on the jmac
+   colony: largest 473, median 70, 2 over 400, none over 750", {
+  ped <- .jmacColony()
+  skip_if(is.null(ped), "the jmac example pedigree is not installed")
+  overview <- makeColonyOverview(ped)
+  drawings <- .lineDrawings(ped, overview)
+  .expectDrawingsConsistent(ped, overview, drawings)
+  .expectDrawingSizes(drawings, largest = c(LY72I0 = 473L, `03GU1U` = 456L),
+                      median = 70)
+})
+
+test_that(
+  "the example colony's two largest line drawings go through
+   makePedigreeMatingLayout() and drawPedigreeDiagram() with Direct edges,
+   without a warning", {
+  ped <- .qcColony(nprcgenekeepr::examplePedigree)
+  drawings <- .lineDrawings(ped, makeColonyOverview(ped))
+  .expectDrawsDirect(drawings, c("VXTG4H", "VE6WXY"))
+})
+
+test_that(
+  "the jmac colony's two largest line drawings go through
+   makePedigreeMatingLayout() and drawPedigreeDiagram() with Direct edges,
+   without a warning", {
+  ped <- .jmacColony()
+  skip_if(is.null(ped), "the jmac example pedigree is not installed")
+  drawings <- .lineDrawings(ped, makeColonyOverview(ped))
+  .expectDrawsDirect(drawings, c("LY72I0", "03GU1U"))
 })
