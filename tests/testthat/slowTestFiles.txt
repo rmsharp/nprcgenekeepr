@@ -67,6 +67,7 @@ test_checkTwinRelations.R
 test_chooseAllelesChar.R
 test_chooseDate.R
 test_classifyParentage.R
+test_colonyOverviewColonies.R
 test_comparePedigreeStructure.R
 test_configFileNotes.R
 test_contextBudgetLedgers.R
