@@ -11,7 +11,8 @@
 #' Diagram tab draws the pedigree (rectilinear or direct edge style, optional
 #' names and twin connectors, PNG export, and click-to-focal), with a
 #' twin/zygosity sidecar upload; the diagram is drawn only up to 400 animals
-#' (rectilinear) or 750 animals (direct).
+#' (rectilinear) or 750 animals (direct). Above that, the tab shows the
+#' colony's maternal lines as an overview, and clicking a line draws it.
 #'
 #' @param id character vector of length 1. Module namespace identifier.
 #'
@@ -562,12 +563,108 @@ modPedigreeServer <- function(id, studbook) {
       )
     })
 
-    output$pedigreeDiagramUI <- renderUI({
+    # Issue #138 slice 3, design section 5.5 in
+    # docs/planning/colony-overview-design.md: over the limit the tab shows
+    # the colony's maternal lines, and a click on one draws that line and
+    # its sires. Mark's D2: nothing else changes, so the chosen line lives
+    # here, not in the focal animals. It holds the line's founding dam id,
+    # or NULL when no line is chosen.
+    chosenLine <- reactiveVal(NULL)
+
+    # The overview of the pedigree the tab shows, trimmed or not.
+    colonyOverview <- reactive({
       req(pedigreeData())
-      n <- nrow(pedigreeData())
+      makeColonyOverview(pedigreeData())
+    })
+
+    # The chosen line is cleared when the animals shown change (the focal
+    # trim, Display Unknown IDs, a new file), not when only the population
+    # marking changes, so a click on an animal with Trim off keeps the line.
+    # Priority 1 runs this before the outputs that read the chosen line.
+    shownIds <- reactiveVal(NULL)
+    observeEvent(pedigreeData(), {
+      ids <- sort(as.character(pedigreeData()$id), method = "radix")
+      if (!identical(ids, shownIds())) {
+        shownIds(ids)
+        chosenLine(NULL)
+      }
+    }, priority = 1L)
+
+    # The rows the Diagram draws: the chosen line's, as
+    # getMaternalLinePedigree() returns them (Mark's D6, so a script draws a
+    # line exactly as the tab does), or the whole pedigree shown.
+    diagramData <- reactive({
+      req(pedigreeData())
+      line <- chosenLine()
+      if (is.null(line)) {
+        pedigreeData()
+      } else {
+        getMaternalLinePedigree(pedigreeData(), line)
+      }
+    })
+
+    # The Back button and the heading above a chosen line's drawing (the
+    # wording Mark approved, S1155).
+    .chosenLineHeading <- function(line, n) {
+      lines <- colonyOverview()$lines
+      tagList(
+        actionButton(session$ns("backToColonyOverview"),
+                     label = "Back to the colony overview"),
+        h4(sprintf(
+          "Maternal line of %s: %s and the sires of their young (%s in all).",
+          line, .countOf(lines$animals[lines$line == line], "animal"),
+          .countOf(n, "animal")
+        ))
+      )
+    }
+
+    # What sits below the over-limit message: the key line, the overview
+    # and the smaller-lines note, or one note when no line is drawn (the
+    # wording Mark approved, S1155; "gray" as the help pages spell it).
+    .colonyOverviewBlock <- function() {
+      overview <- colonyOverview()
+      if (nrow(overview$lines) == 0L) {
+        return(div(
+          class = "alert alert-info",
+          sprintf(paste("No maternal line has %d or more animals, so there",
+                        "is no overview to draw."),
+                  overview$minLineSize)
+        ))
+      }
+      smaller <- overview$smallerLines
+      tagList(
+        tags$p(paste(
+          "Each circle is a maternal line, sized by its number of animals;",
+          "gray lines have no living animal. A link joins two lines when one",
+          "line's sires fathered young in the other; thicker links mean more",
+          "young. Click a circle to draw that line."
+        )),
+        visNetwork::visNetworkOutput(session$ns("colonyOverview"),
+                                     height = "800px"),
+        if (smaller$lines > 0L) {
+          tags$p(sprintf(
+            paste("%s in %s (fewer than %d animals each) %s not shown; %d of",
+                  "them %s no recorded parent or offspring. Find them in the",
+                  "Table tab."),
+            .countOf(smaller$animals, "animal"),
+            .countOf(smaller$lines, "smaller maternal line"),
+            overview$minLineSize,
+            if (smaller$animals == 1L) "is" else "are",
+            smaller$noRelatives,
+            if (smaller$noRelatives == 1L) "has" else "have"
+          ))
+        }
+      )
+    }
+
+    output$pedigreeDiagramUI <- renderUI({
+      req(diagramData())
+      line <- chosenLine()
+      n <- nrow(diagramData())
       style <- .currentEdgeStyle()
       cap <- .currentDiagramCap()
-      if (n > cap && style == "rectilinear" && n <= pedigreeDiagramMaxNodes) {
+      shown <- if (n > cap && style == "rectilinear" &&
+                     n <= pedigreeDiagramMaxNodes) {
         # S1077 (owner ruling "Buttons and wording"): Direct can draw this
         # pedigree, so the message keeps the edge-style buttons above it.
         tagList(
@@ -707,14 +804,52 @@ modPedigreeServer <- function(id, studbook) {
           )
         }
       }
+      # Issue #138 slice 3: a chosen line gets the Back button and heading
+      # above what the tab shows for that line's size; with no line chosen,
+      # the overview goes below the over-limit message (Mark's D3).
+      if (!is.null(line)) {
+        tagList(.chosenLineHeading(line, n), shown)
+      } else if (n > cap) {
+        tagList(shown, .colonyOverviewBlock())
+      } else {
+        shown
+      }
     })
+
+    # The colony overview (issue #138 slice 3). A click sends the circle's
+    # line with priority "event": the browser drops a value equal to the
+    # last one sent, so without it a line clicked, left with Back and
+    # clicked again would not be drawn.
+    output$colonyOverview <- visNetwork::renderVisNetwork({
+      overview <- colonyOverview()
+      req(nrow(overview$lines) > 0L)
+      drawColonyOverview(
+        overview,
+        onClick = sprintf(
+          paste("function(nodes) { Shiny.setInputValue('%s', nodes.nodes,",
+                "{priority: 'event'}); }"),
+          session$ns("colonyOverview_click")
+        )
+      )
+    })
+
+    # A click on a circle chooses its line; a click on the background
+    # (no node) or on anything but a drawn line does nothing.
+    observeEvent(input$colonyOverview_click, {
+      ids <- as.character(unlist(input$colonyOverview_click))
+      req(length(ids) == 1L)
+      req(ids %in% colonyOverview()$lines$line)
+      chosenLine(ids)
+    })
+
+    observeEvent(input$backToColonyOverview, chosenLine(NULL))
 
     # Shared between the render below and the click-to-navigate observer
     # (Option 2 Slice 3, D6) so both see the same duplicateToReal lookup
     # without recomputing the mating-unit forest twice.
     diagramLayout <- reactive({
-      req(pedigreeData())
-      data <- pedigreeData()
+      req(diagramData())
+      data <- diagramData()
       req(nrow(data) <= .currentDiagramCap())
       # Issue #136 Slice 2: the mating-layout builder is unconditionally
       # name-column-aware (same optional-column contract as affected) --

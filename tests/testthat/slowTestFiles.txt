@@ -253,6 +253,7 @@ test_modMarkerGenetics.R
 test_modMarkerGeneticsIsReadyHelp.R
 test_modORIPReporting_server.R
 test_modORIPReporting.R
+test_modPedigree_colonyOverview.R
 test_modPedigree_diagramLayoutOnce.R
 test_modPedigree_directReachable.R
 test_modPedigree_twinRelations.R
