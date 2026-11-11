@@ -98,6 +98,11 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1154 Did
+**Deliverable:** #138 build slice 2, `getMaternalLinePedigree()`, strict TDD (IN PROGRESS)
+**Started:** 2026-11-11 10:55 CST. **Status:** Session claimed (Mark's pick, picker option 1). Work beginning.
+**Ledger:** `CHANGELOG: pending` -- the claim commit's entry says (in progress); Phase 3F records the rest.
+
 ### What Session 1153 Did
 **Deliverable: #138 build slice 1, DONE** (picker option 1; Mark's pick, Claude's recommendation). Claim `974aa7046`; RED
 `0a567d619`; GREEN `40e9b52ed`, `23c82bb27`; NEWS `0afdba2f5`; REFACTOR `471589138`. Strict TDD. Learning 1118.
