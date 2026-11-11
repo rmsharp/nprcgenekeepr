@@ -99,34 +99,31 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1155 Did
-**Deliverable:** #138 build slice 3, the colony overview on the Diagram tab (IN PROGRESS; Mark's pick, option 1).
-**Started:** 2026-11-11
-**Status:** Session claimed. Mark's sentence question (design 5.5) first, then strict TDD.
-**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+**Deliverable: #138 build slice 3, DONE** (picker option 1; Mark's pick, Claude's recommendation). Claim `c491eec62`; RED
+`1ed1402e9`; GREEN `ec642f9d0`; NEWS `da0067b63`; REFACTOR `b3b4884b4`, `d5b884750`; docs `4fa6590fe`. Strict TDD.
+Learning 1120.
+**Result:** over the limit the Diagram tab shows the overview below its message; a circle click draws that line
+(`getMaternalLinePedigree()`), Back returns (`R/modPedigree.R:582-851`). Mark's D10: the four sentences, "gray", the no-line
+note one sentence. 24 blocks in `test_modPedigree_colonyOverview.R` (on `slowTestFiles.txt`). Suite 504 files 0 failed
+twice; check 0/0/0 twice. Real app: VF5TA6 drawn, Back, second click, hover; Mark "Reads fine, go on".
+**Handoff evaluation of S1154: 9/10.** Helped: next_steps named the sentence question, the eight `visNetwork` sites and the
+data source; the 400 Rectilinear gotcha. Missing: the design's app recipe fails (shinytest2 `load_all()` trap). Wrong: none.
+**Self: 8/10.** + every draft number measured before asking; the repeated no-line sentence and the `{priority: 'event'}`
+need found before GREEN; RED messages read, a test-side error fixed before commit. - "grey" missed in the first wording
+question though the kept gotchas said "gray"; a cyclic first fixture; two app re-runs; "about 22" tests were 24.
+**Gotchas:** a repeatable click input needs `{priority: 'event'}`; drive the app from a scratch copy of `app.R` with renv on
+and the scratch library first (Learning 1120); use a tall viewport, not `scrollIntoView()`; set `clearFocalAnimals` in
+`testServer()`.
+**Next:** slice 4 (design section 6): the three "narrow the focal-animal selection" places
+(`colony-manager-guide.qmd:415`, `pedigree-diagram.qmd:44`, `_pedigree_browser.Rmd:67`), a Pedigree Diagram article
+section with one picture, then #138 closes. Also: outreach (Mark's review), papers (BLOCKED), larger-colony cost (BLOCKED).
 
-### What Session 1154 Did
-**Deliverable: #138 build slice 2, DONE** (picker option 1; Mark's pick, Claude's recommendation). Claim `abbea206f`; RED
-`f8cd56fde`; GREEN `082c93c21` (a RED test-type fix), `b0c7b0b71`; NEWS `02092ca2f`; REFACTOR `625ac7e98`; docs
-`ce7c6001f`. Strict TDD. Learning 1119.
-**Result:** `getMaternalLinePedigree(ped, line)` exported (`R/getMaternalLinePedigree.R:45`; Mark's D6): the line's animals
-plus their sires, parents outside set `NA`. 20 new blocks (16 in `test_getMaternalLinePedigree.R`, 4 in
-`test_colonyOverviewColonies.R`, CRAN-skipped). Shared `.checkPedColumns()` and `.maternalLines()`
-(`R/makeColonyOverview.R:126`, `:160`). Suite 503 files 0 failed; check 0/0/0 twice; gates 12/12.
-**Handoff evaluation of S1153: 9/10.** Helped: next_steps named the scope question, every size (all reproduced) and the
-picture. Missing: the Rectilinear collision warnings over 400 (found by trying). Wrong: `BACKLOG.md:83` (pedkindraw S4 moved it).
-**Self: 8/10.** + sizes recounted before the scope question; drawing measured in both styles before RED; refactor proved by a
-32-item record. - a RED expected value typed logical (found at GREEN); the REFACTOR gate promised unchanged calls.
-**Gotchas:** all-NA expected columns need `NA_character_`; Rectilinear warns on the four drawings over 400, so use Direct;
-the widget adds `__union_`/`__dup_` nodes; `findGeneration()`, not the layout, warns on absent parents.
-**Next:** slice 3, the Diagram tab (design 5.5 and 6): Mark approves the four proposed sentences first, then `testServer()`
-RED. Also: outreach (Mark's review), papers (BLOCKED), larger-colony cost (BLOCKED).
-
-### Sessions 947-1153 (condensed S950 to S1154; full record in `CHANGELOG.md` and `HANDOFFS.md`)
-S1151-S1153 (#138 scoped, designed and slice 1 built: `makeColonyOverview()`, `drawColonyOverview()`; Mark's D1-D4, D9;
-Learnings 1116-1118; hashes in `CHANGELOG.md`). **Gotchas kept:** `pedigreeOfSize()` has no line of 10+; clear a drawn
-line on a change of the animal-id set, not of `pedigreeData()`; measure labels with `network.getScale()` x 18; run
-`test_wordlist_coverage.R` after `devtools::document()` (the package spells "gray"); `devtools::check()` builds first,
-edit only once `Rcmd check` runs.
+### Sessions 947-1154 (condensed S950 to S1155; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1151-S1154 (#138 scoped, designed, slices 1-2 built: `makeColonyOverview()`, `drawColonyOverview()`,
+`getMaternalLinePedigree()`; Mark's D1-D4, D6, D9; Learnings 1116-1119; hashes in `CHANGELOG.md`). **Gotchas kept:**
+`pedigreeOfSize()` has no line of 10+; measure labels with `network.getScale()` x 18; run `test_wordlist_coverage.R` after
+`devtools::document()` (the package spells "gray"); `devtools::check()` builds first, edit only once `Rcmd check` runs;
+all-NA expected columns need `NA_character_`; Rectilinear warns on the four line drawings over 400.
 S1150 (pedkindraw Phase 5 set-up ruled, R15: the clone at `/Users/rmsharp/Development/pedkindraw`, two sessions Mark
 starts, 5a set-up and 5b the skeleton with one push; Learning 1115; hashes in `CHANGELOG.md`). **Gotchas kept:** the 5a
 start prompt is in S1150's receipt; the methodology checkout is 1 commit ahead of its origin (version `v4.2-2724-g34067813`).
