@@ -98,6 +98,11 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1152 Did
+**Deliverable:** #138 design, the colony overview (IN PROGRESS; picker option 1, Mark's pick, Claude's recommendation).
+A design document with test-first build slices, no code. **Started:** 2026-11-10 18:23 CST.
+**Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1151 Did
 **Deliverable: #138 scoped, DONE** (picker option 1; Mark's pick "Design a colony overview", Claude's recommendation,
 first try). Claim `a452ec3ff`; work `e5b42d5d0`. Scoping only, no code, no TDD gates. Learning 1116.
