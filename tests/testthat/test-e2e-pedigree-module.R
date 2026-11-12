@@ -820,6 +820,34 @@ test_that("E2E: Pedigree Browser Diagram tab shows a shape-to-sex legend", {
   expect_match(legendNodes, '"shape":"triangle"',
                info = "Legend should render the Unknown entry as a triangle")
 
+  ## S1159: the colors vis.js actually draws, fill then outline. The fixture
+  ## has no affected column, so every animal in the diagram is open; the
+  ## legend's sex symbols must look the same, and its Affected row must keep
+  ## the diagram's outline (vis.js draws a single color with an outline 20%
+  ## darker, which is how the legend came to differ).
+  drawnColors <- app$get_js(paste0(
+    "(() => { const w = HTMLWidgets.find('#pedigree-pedigreeDiagram'); ",
+    "if (!w || !w.legend || !w.network) return 'null'; ",
+    "const fillAndOutline = (n) => n.options.color.background + ' ' + ",
+    "n.options.color.border; ",
+    "const legend = Object.values(w.legend.body.nodes); ",
+    "const female = legend.find((n) => n.options.label === 'Female'); ",
+    "const affected = legend.find((n) => n.options.label === 'Affected'); ",
+    "const animal = Object.values(w.network.body.nodes).find(",
+    "(n) => !String(n.id).startsWith('__')); ",
+    "if (!female || !affected || !animal) return 'null'; ",
+    "return [fillAndOutline(animal), fillAndOutline(female), ",
+    "fillAndOutline(affected)].join('|'); })()"
+  ))
+  if (identical(drawnColors, "null")) skip("Legend or diagram nodes not found")
+  drawnColors <- strsplit(drawnColors, "|", fixed = TRUE)[[1L]]
+  expect_identical(drawnColors[[1L]], "#FFFFFF #2B7CE9",
+                   info = "An unaffected animal is open, with a blue outline")
+  expect_identical(drawnColors[[2L]], drawnColors[[1L]],
+                   info = "Legend's Female symbol is drawn as the animal is")
+  expect_identical(drawnColors[[3L]], "#CC79A7 #2B7CE9",
+                   info = "Legend's Affected row keeps the diagram's outline")
+
   logs <- app$get_logs()
   diagramErrors <- logs[logs$level == "throw" &
                           grepl("vis|network|pedigreeDiagram", logs$message,
