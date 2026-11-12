@@ -21,7 +21,8 @@ review. Missing: S1112's "Text now, contacts later" pick (found in `CHANGELOG.md
 minus: emails shown with `>` bars and inline "[new today]" markers (Mark asked), and a sign-off box asked before checking for a send.
 **Gotchas:** the Working Group email (A) is unreviewed; contacts still as of 2026-07-28; Mark's own wording stays out of the
 public plan; a Texas Biomed reply on LabKey could give the LabKey items the live server they wait for (Mark delayed them S1031).
-**Next:** outreach follow-up (DECISION NEEDED); papers and larger-colony cost (BLOCKED); `BACKLOG.md` compression (READY, L).
+**Next:** FIRST, at Mark's word after close-out: "The CRAN page's vignettes are out of date" (BACKLOG, DECISION NEEDED); then
+outreach follow-up (DECISION NEEDED); papers and larger-colony cost (BLOCKED); `BACKLOG.md` compression (READY, L).
 
 ### Sessions 947-1159 (condensed S950 to S1160; full record in `CHANGELOG.md` and `HANDOFFS.md`)
 S1159 (the Diagram legend fill: sex rows open white, every outline vis.js's blue, via `color.background` only; Learning 1124;

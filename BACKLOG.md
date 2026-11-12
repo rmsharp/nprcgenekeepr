@@ -5,6 +5,23 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 ## Up Next
 
+- [ ] **The CRAN page's vignettes are out of date** (found by Mark S1160, 2026-11-12: "I want to plan
+      to correct this in the next session"; DECISION NEEDED -- update the manual for 3.0.0, or move it
+      off CRAN as planned in `methodology/ROADMAP.md:18-35`, Slice 4; Effort M, an estimate) -- CRAN's
+      page for 3.0.0 lists four vignettes, built from `vignettes/`: "Genetic Management Tools Manual"
+      (`a3manual.Rmd` plus 13 `manual_components/` files; dated "April 12, 2020"; its sections cover
+      Input, the Pedigree Browser with the Diagram, Genetic Value Analysis, Summary Statistics,
+      Breeding Groups and ORIP reporting, while Marker Genetics, Cross-Center Identity, De-Identified
+      Export, Genetic-Health Trends, Mate Pair and Potential Parents appear only in the shared
+      introduction, `_introduction.Rmd`, which `README.Rmd:36` also uses, and "MHC" nowhere);
+      "Interactive Use of nprcgenekeepr" (`a2interactive.Rmd`, no date, last checklist pass S1158);
+      "Gene-Drop Iteration Convergence" (`gvaConvergence.Rmd`, 2026-06-25); "Simulated Kinships with
+      Partial Parentage" (`simulatedKValues.Rmd`, dated "8/29/2021"). Only the manual has been read
+      against 3.0.0; the other three are unchecked. The website's Colony Manager's Guide is the current
+      guide, and Slice 4 moves the manual to the website, tied to a CRAN release. **Any fix reaches
+      CRAN's page only with the next CRAN release** (3.0.0 was published 2026-11-01). **First step:**
+      a scope question for Mark: update the manual or move it, and whether to check the other three.
+
 - [ ] **Earlier-snapshots follow-up after #170: build cost on a larger colony** (BLOCKED --
       needs a studbook above 3,694 rows from the owner, Effort S; #170 is closed and its other
       follow-ups shipped S1042, S1049, S1085 and S1086, see `CHANGELOG.md`) -- the cost line's
