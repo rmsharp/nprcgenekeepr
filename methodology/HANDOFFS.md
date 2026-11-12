@@ -226,6 +226,14 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-09.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1159
+date: 2026-11-12
+status: pending
+active_task: the Diagram legend fills sex symbols that should be open (BACKLOG item, READY, Effort M; found S1158 by Mark; Mark's pick, picker option 1, Claude's recommendation): the five sex rows of drawPedigreeDiagram()'s legend get the diagram's open (white) fill; the three pinned expectations in test_drawPedigreeDiagram.R change first under strict TDD; a NEWS fix line under the Pedigree Diagram tab.
+what_was_done: pending
+```
+
+```handoff
 session: S1158
 date: 2026-11-12
 status: complete

@@ -9,6 +9,12 @@
 
 ## ACTIVE TASK
 
+### What Session 1159 Did
+**Deliverable:** the Diagram legend's open sex symbols (BACKLOG item; IN PROGRESS; Mark's pick, option 1).
+**Started:** 2026-11-12
+**Status:** Session claimed. Strict TDD with phase gates; a NEWS fix line is owed.
+**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+
 ### What Session 1158 Did
 **Deliverable: the `a2interactive.Rmd` pass for the colony overview, DONE** (option 1; Mark's pick, Claude's recommendation).
 Claim `50506369e`; RED `4375e2715`; GREEN `d304797db`; REFACTOR `33d1dccca`; DONE record `b3c6e970f`. Strict TDD; Mark's
