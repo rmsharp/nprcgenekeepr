@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-11 · [ad hoc] S1157 claim (in progress): `methodology/SESSION_NOTES.md` is past the Read tool's one-page limit (BACKLOG item, DECISION NEEDED; Mark's pick, picker option 1). Mark rules between a lower size ceiling and trimmer budget (about 45,000 B) and a one-time cut of the older condensed blocks; Claude measures both first, then carries out the ruling. Phase 0 reconcile: nothing to backfill.
+
 ### 2026-11-11 · [issue #138] S1156 DONE: #138 build slice 4 (claim `e9970707d`; docs `0f925b725`): the three places that only said to narrow the focal-animal selection now describe the colony overview, and the Pedigree Diagram article gains "Colonies too large to draw" with one picture (screenshot script section 6). Mark approved Claude's five texts and the picture unchanged, first try. `devtools::check()` 0/0/0; both articles and the manual rendered; tarball 3,516,884 B. #138 closed (comment cites this entry). `BACKLOG.md`: the #138 item removed; new item: `SESSION_NOTES.md` past the Read tool's one-page limit (DECISION NEEDED). Learning 1121.
 
 ### 2026-11-11 · [issue #138] S1156 claim (in progress): #138 build slice 4, the guide and help pages for the colony overview (BACKLOG item, READY; Mark's pick, picker option 1, Claude's recommendation). Documentation only (design `docs/planning/colony-overview-design.md` section 6, Mark's D7); Mark writes or approves each sentence; then #138 closes. Phase 0 reconcile: nothing to backfill.

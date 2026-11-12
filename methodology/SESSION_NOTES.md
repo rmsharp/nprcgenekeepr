@@ -98,6 +98,12 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 
 ## ACTIVE TASK
 
+### What Session 1157 Did
+**Deliverable:** the `SESSION_NOTES.md` size decision (IN PROGRESS; Mark's pick, option 1).
+**Started:** 2026-11-11
+**Status:** Session claimed. Claude measures both fixes, Mark rules, Claude carries out the ruling.
+**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+
 ### What Session 1156 Did
 **Deliverable: #138 build slice 4, DONE, and #138 closed** (option 1; Mark's pick, Claude's recommendation). Claim
 `e9970707d`; docs `0f925b725`; DONE record `54d5bd8d3`. Documentation only (design D7). Learning 1121.

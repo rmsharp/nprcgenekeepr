@@ -226,6 +226,14 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-09.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1157
+date: 2026-11-11
+status: pending
+active_task: methodology/SESSION_NOTES.md is past the Read tool's one-page limit (BACKLOG item, DECISION NEEDED; Mark's pick, picker option 1). Mark rules between a lower size ceiling and trimmer budget (about 45,000 B) and a one-time cut of the older condensed blocks; Claude measures both first, then carries out the ruling.
+what_was_done: pending
+```
+
+```handoff
 session: S1156
 date: 2026-11-11
 status: complete
