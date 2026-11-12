@@ -226,6 +226,14 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-09.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1160
+date: 2026-11-12
+status: pending
+active_task: the NPRC outreach drafts ready to send (BACKLOG item "NPRC outreach & announcement plan", DECISION NEEDED; Mark's pick, picker option 1, Claude's recommendation): fill the CRAN date (2026-11-01), check Appendices A and A2 of docs/planning/nprc-outreach-announcement-plan.md against the 3.0.0 CRAN published, offer the "does your center use the package?" question the papers need, and take Mark's review of the text; Mark sends. Docs only, no code.
+what_was_done: pending
+```
+
+```handoff
 session: S1159
 date: 2026-11-12
 status: complete

@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-12 · [ad hoc] S1160 claim (in progress): the NPRC outreach drafts ready to send (BACKLOG item, DECISION NEEDED; Mark's pick, picker option 1, Claude's recommendation). Fill the CRAN date, check the drafts in `docs/planning/nprc-outreach-announcement-plan.md` (Appendices A and A2) against 3.0.0 as CRAN published it, offer the package-use question the papers need, and take Mark's review; Mark sends. Docs only. Phase 0 reconcile: nothing to backfill (`fa71ab65d` is S1159's own close-out, covered by its receipt).
+
 ### 2026-11-12 · [ad hoc] S1159 DONE: the Diagram legend draws its symbols as the diagram draws animals (claim `e8457b0d9`; RED `392dd347e`; GREEN `a85311021`, pictures `025b9a1fc`; REFACTOR `4283e3502`). `drawPedigreeDiagram()` gives the legend's five sex rows the open white fill and leaves every outline at vis.js's blue, so the Affected rows lose their darker pink outline (Mark's scope pick). The browser legend test reads the drawn colours; NEWS has a fix line; the five guide pictures showing the legend were retaken. Suite 0 failed, check 0/0/0. BACKLOG item removed.
 
 ### 2026-11-12 · [ad hoc] S1159 claim (in progress): the Diagram legend fills sex symbols that should be open (BACKLOG item, READY, Effort M; found S1158 by Mark; Mark's pick, picker option 1, Claude's recommendation). The five sex rows of `drawPedigreeDiagram()`'s legend get the diagram's open (white) fill; strict TDD with phase gates; a NEWS fix line is owed. Phase 0 reconcile: nothing to backfill.

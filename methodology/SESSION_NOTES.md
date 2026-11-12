@@ -9,6 +9,12 @@
 
 ## ACTIVE TASK
 
+### What Session 1160 Did
+**Deliverable:** the NPRC outreach drafts ready to send (BACKLOG item; IN PROGRESS; Mark's pick, option 1).
+**Started:** 2026-11-12
+**Status:** Session claimed. Docs only, no code; Mark reviews the drafts and sends them himself.
+**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+
 ### What Session 1159 Did
 **Deliverable: the Diagram legend fill, DONE** (BACKLOG item; option 1; Mark's pick, Claude's recommendation).
 Claim `e8457b0d9`; RED `392dd347e`; GREEN `a85311021`, pictures `025b9a1fc`; REFACTOR `4283e3502`; DONE record `f12810715`.
