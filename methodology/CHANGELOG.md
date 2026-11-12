@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-12 · [ad hoc] S1158 claim (in progress): the `vignettes/a2interactive.Rmd` checklist pass for the colony overview (not a BACKLOG item; S1157's next_steps named it; Mark's pick, picker option 1, Claude's recommendation). The tutorial gains a demonstration of the three exports added since its last pass (S1087): `makeColonyOverview()`, `drawColonyOverview()`, `getMaternalLinePedigree()`; no function it already calls gained a parameter. Strict TDD with phase gates; Mark approves the text. Phase 0 reconcile: nothing to backfill.
+
 ### 2026-11-12 · [ad hoc] S1157 DONE: `methodology/SESSION_NOTES.md` fits one read again (claim `d21cdb393`; RED `eb7354557`; GREEN `55114d3bb`; settings `3bf01b150`). Mark took option 1 of four: the 23 archive links (10,944 B) moved to `methodology/archive/SESSION_NOTES-index.md`, the notes keep a two-line link (55,450 to 44,722 B), and the notes' alarm in `methodology/.context-budget.json` went from 65,536 to 45,000 B (the Read tool stops this file at about 45,350 B, 1.81 B a token). The trimmer keeps `--budget-bytes 65536`, since it reads the whole condensed history as one record. `test_archivePointersResolve.R` checks the index and the link; `CLAUDE.md` and the trimmer checklist say the same. BACKLOG item removed.
 
 ### 2026-11-11 · [ad hoc] S1157 claim (in progress): `methodology/SESSION_NOTES.md` is past the Read tool's one-page limit (BACKLOG item, DECISION NEEDED; Mark's pick, picker option 1). Mark rules between a lower size ceiling and trimmer budget (about 45,000 B) and a one-time cut of the older condensed blocks; Claude measures both first, then carries out the ruling. Phase 0 reconcile: nothing to backfill.

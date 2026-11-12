@@ -9,6 +9,12 @@
 
 ## ACTIVE TASK
 
+### What Session 1158 Did
+**Deliverable:** the `a2interactive.Rmd` pass for the colony overview's three exports (IN PROGRESS; Mark's pick, option 1).
+**Started:** 2026-11-12
+**Status:** Session claimed. Strict TDD; Mark approves the tutorial text.
+**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+
 ### What Session 1157 Did
 **Deliverable: `SESSION_NOTES.md` fits one read again, DONE** (option 1; Mark's pick and ruling, Claude's recommendation).
 Claim `d21cdb393`; RED `eb7354557`; GREEN `55114d3bb`; settings `3bf01b150`; DONE record `1de39d756`. Strict TDD, REFACTOR

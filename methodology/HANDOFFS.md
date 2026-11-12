@@ -226,6 +226,14 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-09.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1158
+date: 2026-11-12
+status: pending
+active_task: the vignettes/a2interactive.Rmd checklist pass for the colony overview (not a BACKLOG item; S1157's next_steps named it; Mark's pick, picker option 1, Claude's recommendation): demonstrate makeColonyOverview(), drawColonyOverview() and getMaternalLinePedigree(), the three exports added since the last pass (S1087). Strict TDD with phase gates; Mark approves the text.
+what_was_done: pending
+```
+
+```handoff
 session: S1157
 date: 2026-11-12
 status: complete
