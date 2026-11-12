@@ -14,6 +14,10 @@ R. Mark Sharp, Ph.D.
   young as a pedigree the Diagram's functions can draw. When a pedigree
   is too large to draw, the Diagram tab shows this overview, and
   clicking a line draws that line and the sires of its young.
+- The Diagram's legend now draws the five sex symbols open (white), as
+  the diagram draws an animal that is not affected, and gives each
+  Affected row the diagram's blue outline. Before, the sex symbols were
+  filled light blue.
 
 ## Kinship & Pedigree Calculations
 
