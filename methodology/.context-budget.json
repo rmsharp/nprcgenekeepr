@@ -38,7 +38,7 @@
       "path": "methodology/SESSION_NOTES.md",
       "class": "read-mandated",
       "max_lines": 1000,
-      "max_bytes": 65536,
+      "max_bytes": 45000,
       "max_tokens": 25000,
       "max_line_bytes": 280,
       "structure": [
@@ -47,7 +47,7 @@
         { "pattern": "^### ", "expect_min": 1,
           "why": "This project's records open at '### What Session N Did' / '### Session N Handoff Evaluation ...' under the single ACTIVE TASK heading (the seed's '^## ' expect_min 2 pattern matched only 1 here — instrument-failed). If this matches nothing the file was restructured and every other check is measuring the wrong thing. No max: only the floor is asserted (S720 measured that max 0 is a literal bound, not a disable)." }
       ],
-      "_": "Ceilings aligned to ONE remedy: max_bytes 65,536 is exactly the methodology_trim.py cadence this project chose (S720, owner-ratified — every trimmer run passes --budget-bytes 65536, recorded in CLAUDE.md), so a red here means a trim is owed, never a judgement call. max_tokens 25,000 is the read-cap fact and binds first for dense content (at 56,750 B). max_lines 1000 ~ 65,536 B / 69 B-per-line (this file's measured density, 79,738 B / 1,150 ln at S720) — the backstop for sparse growth, same trigger in the file's other unit; the seed's 400 was the source project's observed-read ceiling and would have gone red ~550 lines before the trim cadence owed anything, a standing two-trigger disagreement."
+      "_": "max_bytes lowered from 65,536 to 45,000 B at S1157 (Mark's ruling): the Read tool stops this file at 25,000 tokens, measured S1156 and S1157 at about 45,350 B (1.81 B per token here, not the 2.27 above, so max_tokens alone never fires), so 45,000 B is one read. A red means condensing the oldest summaries by hand at close-out; the trimmer keeps --budget-bytes 65536 (S720), because it reads the whole condensed-history section as one record and would move it all. The archive links live in methodology/archive/SESSION_NOTES-index.md. max_tokens 25,000 is the read-cap fact; max_lines 1000 is the S720 backstop for sparse growth."
     },
     {
       "path": "methodology/HANDOFFS.md",

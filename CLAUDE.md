@@ -220,10 +220,11 @@ unnoticed for 13 sessions) is Learning 547; rejected alternatives are recorded i
 at Phase 0 step 5, alongside the dashboard. **Report, don't fix** — fold findings into the step 7
 report like any other health signal. Expected state since the S725 reduction campaign: **no file
 over its ceiling** (`CLAUDE.md` may sit in the 24,000 B warn band — headroom, not a defect); a
-`CLAUDE.md` red means new growth is owed a reduction, and a `methodology/SESSION_NOTES.md` red means a
-`methodology/methodology_trim.py --budget-bytes 65536` trim is owed (the two ceilings are deliberately the
-same number); a per-line finding on `methodology/SESSION_NOTES.md` (280 B ceiling) means an over-long
-line to wrap. A **missing `budget:protected` fence** finding on `CLAUDE.md` means someone
+`CLAUDE.md` red means new growth is owed a reduction, and a `methodology/SESSION_NOTES.md` red (45,000 B,
+one read; S1157) means condensing its oldest summaries by hand, since a `--budget-bytes 65536` trim would
+move them all (its archive links: `methodology/archive/SESSION_NOTES-index.md`); a per-line finding on
+`methodology/SESSION_NOTES.md` (280 B ceiling) means an over-long line to wrap. A **missing
+`budget:protected` fence** finding on `CLAUDE.md` means someone
 removed the Project Overview fence — restore it before anything else. The per-clone pre-commit
 hook (`python3 methodology/context_budget.py install-hook`) refuses only commits that *grow* an over-ceiling
 file; re-install it on a fresh clone, bypass with `--no-verify` only when a legitimate growth
