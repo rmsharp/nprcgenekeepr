@@ -15,7 +15,7 @@
 ## archivePointerRows() and archivePointerProblems()
 ## (tests/testthat/helper-archivePointers.R) read the pointers. The first
 ## blocks run them on small invented repositories, so a pass means the check
-## can fail; the last three read ../../methodology/*.md, which .Rbuildignore
+## can fail; the last five read ../../methodology/, which .Rbuildignore
 ## excludes: a built package holds no copy, so they skip there and run from the
 ## source tree, where the close-out suite runs.
 
@@ -127,19 +127,48 @@ test_that("a proof link with no shard link before it is a problem", {
 
 pkg_root <- testthat::test_path("..", "..")
 
-## Every pointer of methodology/<name> opens its shard and its proof.
-expectPointersOpen <- function(name) {
+## Skips only where there is no methodology/ folder at all (a built package);
+## a ledger missing from the source tree fails instead.
+skipWithoutMethodology <- function() {
+  skip_if_not(dir.exists(file.path(pkg_root, "methodology")),
+              "no methodology/ here (a built package)")
+}
+
+## Every pointer of methodology/<name> opens its shard and its proof, and the
+## file holds at least `minimum` of them.
+expectPointersOpen <- function(name, minimum = 1L) {
+  skipWithoutMethodology()
   ledger <- file.path(pkg_root, "methodology", name)
-  skip_if_not(file.exists(ledger), "no methodology/ here (a built package)")
-  expect_gt(nrow(archivePointerRowsOf(ledger)), 0L)
+  if (!file.exists(ledger)) {
+    fail(paste0("methodology/", name, " does not exist"))
+    return(invisible(NULL))
+  }
+  expect_gte(nrow(archivePointerRowsOf(ledger)), minimum)
   problems <- archivePointerProblems(ledger, pkg_root)
   expect_equal(length(problems), 0L,
                info = paste(c(paste(length(problems), "problems, the first:"),
                               head(problems, 3L)), collapse = "\n"))
 }
 
+## Mark's ruling (S1157): the notes' pointers live in an index beside the
+## shards, so SESSION_NOTES.md fits one read. A later trim still writes its
+## pointer into the notes, so any pointer there must open too.
+sessionNotesIndex <- file.path("archive", "SESSION_NOTES-index.md")
+
 test_that("every archive pointer in SESSION_NOTES.md opens its files", {
-  expectPointersOpen("SESSION_NOTES.md")
+  expectPointersOpen("SESSION_NOTES.md", minimum = 0L)
+})
+
+test_that("every archive pointer in the SESSION_NOTES.md index opens", {
+  expectPointersOpen(sessionNotesIndex)
+})
+
+test_that("SESSION_NOTES.md links to its archive index", {
+  skipWithoutMethodology()
+  notes <- readLines(file.path(pkg_root, "methodology", "SESSION_NOTES.md"),
+                     warn = FALSE, encoding = "UTF-8")
+  expect_true(any(grepl(paste0("](", sessionNotesIndex, ")"), notes,
+                        fixed = TRUE)))
 })
 
 test_that("every archive pointer in HANDOFFS.md opens its files", {
