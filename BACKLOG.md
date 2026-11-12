@@ -67,16 +67,6 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       paragraphs duplicated beside the new bullet); (5) cut only finished-work narrative, and leave
       what is still open in an item as written; (6) re-read the compressed result end to end.
 
-- [ ] **`methodology/SESSION_NOTES.md` is past the Read tool's one-page limit** (found S1156,
-      DECISION NEEDED -- Mark: lower its ceiling or condense by hand; Effort S) -- the Read tool
-      stops at 25,000 tokens, which this file reaches at about 45,350 B (S1156 measured: lines
-      1-349, 45,352 B, read as 25,004 tokens; the S1061 figure of about 55,300 B no longer holds),
-      so a session reading the 55,087 B file gets lines 1-349 of 410 unless it asks for a second
-      page. Its ceiling (`methodology/.context-budget.json`) and the trimmer's `--budget-bytes
-      65536` are both 65,536 B (owner ruling S720), so neither fires. Options: a lower ceiling and
-      budget (about 45,000 B), or a one-time cut of the older condensed blocks
-      ("Sessions 873-910", "911-946") by about 10,000 B.
-
 ## Outreach
 - [ ] **NPRC outreach & announcement plan** (DECISION NEEDED -- CRAN listed 3.0.0 on 2026-11-01;
       owner review/edit of drafts + send timing; Effort N/A, not a coding task) -- plan
