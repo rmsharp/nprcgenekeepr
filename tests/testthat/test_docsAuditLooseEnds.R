@@ -50,7 +50,11 @@ test_that("LE1: BACKLOG.md drops the stale CL9 line and the settled paragraph", 
 
 ## -- LE2 ---------------------------------------------------------------------
 
-test_that("LE2 (green at HEAD): no slide deck; the manual is a knitr vignette", {
+## S1161 (Mark's pick): Slice 4 is done, the manual left the CRAN package and
+## stays on the website. Its checks here, which pinned "not done", were retired
+## (Mark's pick); the build-ignore and website checks are in
+## test_rbuildignore.R. The Slice 3 checks stay.
+test_that("LE2 (green at HEAD): no slide deck", {
   skip_if_not(file.exists(file.path(root(), "DESCRIPTION")), "no source tree")
   dirs <- file.path(root(), c("vignettes", "dev", "inst", "docs"))
   skip_if_not(any(dir.exists(dirs)), "no source tree")
@@ -60,29 +64,14 @@ test_that("LE2 (green at HEAD): no slide deck; the manual is a knitr vignette", 
     any(grepl("revealjs", readLines(f, warn = FALSE), fixed = TRUE))
   }, files)
   expect_length(decks, 0L)
-  vig <- file.path(root(), "vignettes")
-  skip_if_not(dir.exists(vig), "vignettes/ not present")
-  expect_true(file.exists(file.path(vig, "a3manual.Rmd")))
-  expect_true(dir.exists(file.path(vig, "manual_components")))
-  desc <- readLines(file.path(root(), "DESCRIPTION"), warn = FALSE)
-  expect_true(any(grepl("^VignetteBuilder:\\s*knitr", desc)))
-  ignore <- file.path(root(), ".Rbuildignore")
-  if (file.exists(ignore)) {
-    expect_false(any(grepl("a3manual|manual_components",
-                           readLines(ignore, warn = FALSE))))
-  }
 })
 
-test_that("LE2: ROADMAP.md says what became of Quarto slices 3 and 4", {
+test_that("LE2: ROADMAP.md says what became of Quarto slice 3", {
   text <- plainSource("methodology", "ROADMAP.md")
   expectWording(
     text,
-    now = c(paste("Slice 3 (Quarto slide decks) is not started: no revealjs",
-                  "file is in the repository."),
-            paste("Slice 4 (the manual leaves the CRAN vignette set) is not",
-                  "done: a3manual.Rmd and manual_components/ are still built",
-                  "by knitr (VignetteBuilder: knitr), and the analysis ties it",
-                  "to a CRAN resubmission.")),
+    now = paste("Slice 3 (Quarto slide decks) is not started: no revealjs",
+                "file is in the repository."),
     gone = c("status not recorded here"))
 })
 

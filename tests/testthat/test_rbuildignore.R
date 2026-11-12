@@ -9,9 +9,12 @@
 ## a future re-typo of this pattern is caught by the test suite instead of
 ## only by a NOTE someone has to notice and trace back.
 
+## R CMD build matches each pattern case-insensitively ("Writing R
+## Extensions", 1.3.2), so a "must not match" check has to as well.
 anyPatternMatches <- function(patterns, path) {
   any(vapply(patterns, function(p) {
-    isTRUE(tryCatch(grepl(p, path, perl = TRUE), error = function(e) FALSE))
+    isTRUE(tryCatch(grepl(p, path, perl = TRUE, ignore.case = TRUE),
+                    error = function(e) FALSE))
   }, logical(1)))
 }
 
@@ -46,4 +49,43 @@ test_that(".Rbuildignore keeps the repo-root .gitattributes out of the tarball",
 ## reads the filesystem, so a directory no pattern covers ships whole.
 test_that(".Rbuildignore keeps the methodology/ directory out of the tarball", {
   expect_true(anyPatternMatches(readRbuildignorePatterns(), "methodology"))
+})
+
+## S1161 (Mark's pick; methodology/ROADMAP.md, Quarto Slice 4): the 2020
+## manual leaves the CRAN package and stays on the website. R CMD build skips
+## every path .Rbuildignore matches, while pkgdown builds the site from the
+## source tree's vignettes/, so the manual keeps its page there. Its local knit
+## leftovers are git-ignored but sit in the working tree a submission is built
+## from, so they must be matched too, or they would ship as stray files.
+test_that(".Rbuildignore keeps the 2020 manual and its parts out of the tarball", {
+  patterns <- readRbuildignorePatterns()
+  manualPaths <- c(
+    file.path("vignettes", paste0("a3manual.", c("Rmd", "html", "md", "R"))),
+    "vignettes/manual_components",
+    "vignettes/manual_components/_introduction.Rmd"
+  )
+  for (path in manualPaths) {
+    expect_true(anyPatternMatches(patterns, path), info = path)
+  }
+})
+
+test_that(".Rbuildignore still ships the other three vignettes", {
+  patterns <- readRbuildignorePatterns()
+  pages <- c("a2interactive.Rmd", "gvaConvergence.Rmd", "simulatedKValues.Rmd")
+  for (page in pages) {
+    expect_false(anyPatternMatches(patterns, file.path("vignettes", page)),
+                 info = page)
+  }
+  ## A pattern matching the folder itself would drop every vignette.
+  expect_false(anyPatternMatches(patterns, "vignettes"))
+})
+
+test_that("the website still builds the 2020 manual from vignettes/", {
+  root <- testthat::test_path("..", "..")
+  pkgdownConfig <- file.path(root, "_pkgdown.yml")
+  skip_if_not(file.exists(pkgdownConfig), "_pkgdown.yml not present")
+  expect_true(file.exists(file.path(root, "vignettes", "a3manual.Rmd")))
+  expect_true(dir.exists(file.path(root, "vignettes", "manual_components")))
+  expect_true(any(grepl("^\\s*-\\s*a3manual\\s*$",
+                        readLines(pkgdownConfig, warn = FALSE))))
 })
