@@ -10,28 +10,23 @@
 ## ACTIVE TASK
 
 ### What Session 1160 Did
-**Deliverable:** the NPRC outreach drafts ready to send (BACKLOG item; IN PROGRESS; Mark's pick, option 1).
-**Started:** 2026-11-12
-**Status:** Session claimed. Docs only, no code; Mark reviews the drafts and sends them himself.
-**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+**Deliverable: the NPRC outreach drafts ready to send, DONE** (BACKLOG item, stays open; option 1; Mark's pick, Claude's recommendation).
+Claim `00afed711`; drafts `45e0d8bfe`; send log `cd31f2f20`; DONE record `00e627434`. Docs only, no code. Learning 1125.
+**Result:** both emails in `docs/planning/nprc-outreach-announcement-plan.md` (Appendices A, A2) carry the CRAN date, a link to
+the 3.0.0 notes' own section and a question asking each center whether it uses the package (for the papers). Mark sent A2 to
+Daniel Nicolalde (Texas Biomed) on 2026-11-12 with his own opening; the plan's §7 send log records it (Mark's pick: with his name).
+**Handoff evaluation of S1159: 8/10.** Helped: next steps named outreach first, with the plan path, its appendices and Mark's
+review. Missing: S1112's "Text now, contacts later" pick (found in `CHANGELOG.md`); the news page's dev heading. Nothing wrong.
+**Self: 7/10.** + CRAN's tarball `NEWS.md` diffed against the tag before calling the drafts current; links and counts measured;
+minus: emails shown with `>` bars and inline "[new today]" markers (Mark asked), and a sign-off box asked before checking for a send.
+**Gotchas:** the Working Group email (A) is unreviewed; contacts still as of 2026-07-28; Mark's own wording stays out of the
+public plan; a Texas Biomed reply on LabKey could give the LabKey items the live server they wait for (Mark delayed them S1031).
+**Next:** outreach follow-up (DECISION NEEDED); papers and larger-colony cost (BLOCKED); `BACKLOG.md` compression (READY, L).
 
-### What Session 1159 Did
-**Deliverable: the Diagram legend fill, DONE** (BACKLOG item; option 1; Mark's pick, Claude's recommendation).
-Claim `e8457b0d9`; RED `392dd347e`; GREEN `a85311021`, pictures `025b9a1fc`; REFACTOR `4283e3502`; DONE record `f12810715`.
-Strict TDD; Mark's scope pick (the Affected outline too, pictures now) and three gates first try, NEWS text as drafted. Learning 1124.
-**Result:** the legend rows in `R/drawPedigreeDiagram.R` set only `color.background`: sex rows `#FFFFFF`, every outline vis.js's
-`#2B7CE9`, as the diagram's animals; the browser legend test reads the drawn colours; a NEWS fix line; five guide pictures retaken.
-Suite 0 failed, check 0/0/0, tarball 3,527,522 B.
-**Handoff evaluation of S1158: 9/10.** Helped: the three pinned lines and `.affectedColor()` line exact; the unverified-border
-gotcha pointed straight at vis.js's darker outline; "count the screenshots first". Missing: the Affected row's own darker
-outline, visible in the same pictures; the capture script's path and `NPRC_SHOT_DIR`.
-**Self: 8/10.** + drawn colours measured in Chrome and a fix on a scratch widget copy proved before RED; REFACTOR output
-byte-identical (8 widgets); every picture read before copying. - the pedkindraw drift duty was found only at close-out.
-**Gotchas:** pedkindraw's copy still draws the old legend (line in the pedkindraw BACKLOG item); `$color` on a data frame
+### Sessions 947-1159 (condensed S950 to S1160; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1159 (the Diagram legend fill: sex rows open white, every outline vis.js's blue, via `color.background` only; Learning 1124;
+hashes in `CHANGELOG.md`). **Gotchas kept:** pedkindraw's copy still draws the old legend (its own Phase 9 item); `$color`
 partially matches `color.background` (use `[[ ]]`); `test_file(desc = ...)` runs one browser block (26 s, `NPRC_RUN_E2E=true`).
-**Next:** outreach (DECISION NEEDED, Mark's review); papers and larger-colony cost (BLOCKED); `BACKLOG.md` compression (READY, L).
-
-### Sessions 947-1158 (condensed S950 to S1159; full record in `CHANGELOG.md` and `HANDOFFS.md`)
 S1158 (the `a2interactive.Rmd` pass for the colony overview, `vignettes/a2interactive.Rmd:672-728`; Learning 1123; hashes in
 `CHANGELOG.md`). **Gotchas kept:** run `pkgbuild::build()` from the project root (renv on), never from the scratchpad;
 chromote's selector screenshot misses on a tall page (Learning 1123).
