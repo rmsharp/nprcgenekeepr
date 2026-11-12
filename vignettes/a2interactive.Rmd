@@ -669,6 +669,63 @@ The layout built from the matrix has the same edges as the one that computed
 its own, and a matrix without ids is refused with a message that names
 _kinshipMatrix_.
 
+### Colonies Too Large to Draw
+
+The example colony this tutorial read at its start has
+`r nrow(examplePedigree)` animals, more than the Diagram tab draws. For a
+pedigree over its limit the tab shows a colony overview instead, and a script
+builds the same overview. The colony ships with the package as
+_examplePedigree_, with the same animals and parents, so this section uses it
+and needs nothing built earlier.
+
+__makeColonyOverview__ puts each animal in its maternal line: the animals
+whose dams, followed back, lead to the same earliest dam, whose id names the
+line. A line of at least _minLineSize_ animals is drawn, and the rest are
+counted together as the smaller lines.
+
+```{r colony-overview}
+colonyOverview <- makeColonyOverview(examplePedigree)
+nrow(colonyOverview$lines)
+head(colonyOverview$lines)
+colonyOverview$smallerLines
+```
+
+With the default _minLineSize_ of `r colonyOverview$minLineSize`,
+`r nrow(colonyOverview$lines)` lines are drawn, and the other
+`r colonyOverview$smallerLines$lines` lines hold
+`r colonyOverview$smallerLines$animals` animals. The _lines_ table gives each
+drawn line's animals, its living animals and how many other drawn lines it is
+linked to. Two lines are linked when sires in one fathered young in the
+other; the _links_ table counts those young.
+
+__drawColonyOverview__ draws the overview as the tab does: one circle per
+drawn line, sized by its animals and gray when none of them is living, and
+thicker links for more young. Pointing at a circle shows its figures and
+fades the lines not linked to it; the __Export Overview (PNG)__ button saves
+the picture.
+
+```{r colony-overview-draw}
+drawColonyOverview(colonyOverview)
+```
+
+Clicking a circle in the app draws that line. In a script,
+__getMaternalLinePedigree__ returns the same rows, the line's animals and
+their sires, and __makePedigreeMatingLayout__ and __drawPedigreeDiagram__
+draw them as in the sections above. Here they draw the smallest drawn line.
+
+```{r colony-overview-line}
+drawnLines <- colonyOverview$lines
+smallestLine <- drawnLines$line[which.min(drawnLines$animals)]
+lineRows <- getMaternalLinePedigree(examplePedigree, smallestLine)
+nrow(lineRows)
+lineLayout <- makePedigreeMatingLayout(lineRows)
+drawPedigreeDiagram(lineLayout)
+```
+
+The line of _`r smallestLine`_ has
+`r drawnLines$animals[drawnLines$line == smallestLine]` animals; with their
+sires, _lineRows_ holds `r nrow(lineRows)`.
+
 ## Genetic Value Analysis
 
 Your genetic value analysis must be carefully performed. 

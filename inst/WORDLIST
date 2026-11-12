@@ -671,3 +671,8 @@ rareFrequencyThreshold
 reportAncestryViolations
 shrinkPedigree
 unavail
+drawColonyOverview
+getMaternalLinePedigree
+lineRows
+makeColonyOverview
+minLineSize
