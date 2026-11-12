@@ -9,19 +9,12 @@
 ## a future re-typo of this pattern is caught by the test suite instead of
 ## only by a NOTE someone has to notice and trace back.
 
-## R CMD build matches each pattern case-insensitively ("Writing R
-## Extensions", 1.3.2), so a "must not match" check has to as well.
-anyPatternMatches <- function(patterns, path) {
-  any(vapply(patterns, function(p) {
-    isTRUE(tryCatch(grepl(p, path, perl = TRUE, ignore.case = TRUE),
-                    error = function(e) FALSE))
-  }, logical(1)))
-}
+## rbuildignoreExcludes() and cranVignettes are in helper-rbuildignore.R.
 
 test_that(".Rbuildignore covers the real methodology_trim.py at the repo root", {
   patterns <- readRbuildignorePatterns()
   expect_true(
-    anyPatternMatches(patterns, "methodology_trim.py"),
+    rbuildignoreExcludes(patterns, "methodology_trim.py"),
     info = paste(
       "no .Rbuildignore pattern matches the real file \"methodology_trim.py\" --",
       "a typo'd pattern (e.g. \"methodolog_trim\") silently stops excluding it,",
@@ -37,18 +30,18 @@ test_that(".Rbuildignore covers the real methodology_trim.py at the repo root", 
 test_that(".Rbuildignore keeps the repo-root .gitattributes out of the tarball", {
   patterns <- readRbuildignorePatterns()
   expect_true(
-    anyPatternMatches(patterns, ".gitattributes"),
+    rbuildignoreExcludes(patterns, ".gitattributes"),
     info = "no .Rbuildignore pattern matches the repo-root \".gitattributes\""
   )
   expect_false(
-    anyPatternMatches(patterns, "inst/extdata/examples/ExamplePedigree.txt")
+    rbuildignoreExcludes(patterns, "inst/extdata/examples/ExamplePedigree.txt")
   )
 })
 
 ## The methodology files live under methodology/ (bin/migrate-layout). R CMD build
 ## reads the filesystem, so a directory no pattern covers ships whole.
 test_that(".Rbuildignore keeps the methodology/ directory out of the tarball", {
-  expect_true(anyPatternMatches(readRbuildignorePatterns(), "methodology"))
+  expect_true(rbuildignoreExcludes(readRbuildignorePatterns(), "methodology"))
 })
 
 ## S1161 (Mark's pick; methodology/ROADMAP.md, Quarto Slice 4): the 2020
@@ -65,19 +58,18 @@ test_that(".Rbuildignore keeps the 2020 manual and its parts out of the tarball"
     "vignettes/manual_components/_introduction.Rmd"
   )
   for (path in manualPaths) {
-    expect_true(anyPatternMatches(patterns, path), info = path)
+    expect_true(rbuildignoreExcludes(patterns, path), info = path)
   }
 })
 
 test_that(".Rbuildignore still ships the other three vignettes", {
   patterns <- readRbuildignorePatterns()
-  pages <- c("a2interactive.Rmd", "gvaConvergence.Rmd", "simulatedKValues.Rmd")
-  for (page in pages) {
-    expect_false(anyPatternMatches(patterns, file.path("vignettes", page)),
+  for (page in paste0(cranVignettes, ".Rmd")) {
+    expect_false(rbuildignoreExcludes(patterns, file.path("vignettes", page)),
                  info = page)
   }
   ## A pattern matching the folder itself would drop every vignette.
-  expect_false(anyPatternMatches(patterns, "vignettes"))
+  expect_false(rbuildignoreExcludes(patterns, "vignettes"))
 })
 
 test_that("the website still builds the 2020 manual from vignettes/", {

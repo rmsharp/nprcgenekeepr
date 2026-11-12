@@ -122,18 +122,8 @@ anyGlobMatches <- function(globs, path) {
   any(vapply(globs, globMatches, logical(1), path = path))
 }
 
-## R CMD build drops a path when any pattern matches the path itself or one of
-## its parent directories; matching is case-insensitive perl regex.
-rbuildignoreExcludes <- function(patterns, path) {
-  parts <- strsplit(path, "/", fixed = TRUE)[[1]]
-  prefixes <- Reduce(function(a, b) paste0(a, "/", b), parts, accumulate = TRUE)
-  any(vapply(patterns, function(p) {
-    isTRUE(tryCatch(
-      any(grepl(p, prefixes, perl = TRUE, ignore.case = TRUE)),
-      error = function(e) FALSE
-    ))
-  }, logical(1)))
-}
+## rbuildignoreExcludes() (R CMD build's rule for a path) is in
+## helper-rbuildignore.R.
 
 test_that("the glob matcher behaves like GitHub's filter patterns", {
   ## Guards the probes below against passing vacuously: a matcher that never

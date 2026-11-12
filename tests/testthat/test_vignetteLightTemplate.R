@@ -24,7 +24,7 @@
 ## from the source tree (sourceLines(), helper-pageText.R).
 
 light <- "rmarkdown::html_vignette"
-guides <- c("a2interactive", "gvaConvergence", "simulatedKValues")
+## cranVignettes (the three guides) is in helper-rbuildignore.R.
 
 ## The YAML front matter of a page, read from its lines: the text between the
 ## first two "---" lines. list() when the page has no front matter.
@@ -76,7 +76,7 @@ test_that("the header reader handles each shape a vignette header takes", {
 })
 
 test_that("the three guides ship with the light vignette template", {
-  for (guide in guides) {
+  for (guide in cranVignettes) {
     lines <- sourceLines("vignettes", paste0(guide, ".Rmd"))
     expect_identical(firstFormat(lines), light, info = guide)
     expect_false("html_document" %in% names(outputFormats(lines)), info = guide)
@@ -84,7 +84,7 @@ test_that("the three guides ship with the light vignette template", {
 })
 
 test_that("the three guides print data frames with kable, never paged", {
-  for (guide in guides) {
+  for (guide in cranVignettes) {
     lines <- sourceLines("vignettes", paste0(guide, ".Rmd"))
     expect_identical(outputFormats(lines)[[light]]$df_print, "kable",
                      info = guide)
@@ -99,15 +99,20 @@ test_that("a2interactive keeps its plots at 7 x 5 inches and its PDF format", {
   expect_identical(names(outputFormats(lines))[2L], "pdf_document")
 })
 
+## S1161: a page .Rbuildignore drops (the 2020 manual, website-only) is not
+## built into inst/doc, whatever its header says.
 test_that("every vignette that is built into inst/doc uses the light template", {
   vigDir <- file.path(testthat::test_path("..", ".."), "vignettes")
   skip_if_not(dir.exists(vigDir), "vignettes/ not present")
+  patterns <- readRbuildignorePatterns()
   pages <- list.files(vigDir, pattern = "^[^_].*[.]Rmd$")
   built <- Filter(function(page) {
-    any(grepl("VignetteEngine", readLines(file.path(vigDir, page), warn = FALSE),
-              fixed = TRUE))
+    !rbuildignoreExcludes(patterns, file.path("vignettes", page)) &&
+      any(grepl("VignetteEngine",
+                readLines(file.path(vigDir, page), warn = FALSE),
+                fixed = TRUE))
   }, pages)
-  expect_true(all(c(paste0(guides, ".Rmd"), "a3manual.Rmd") %in% built))
+  expect_true(all(paste0(cranVignettes, ".Rmd") %in% built))
 
   heavy <- Filter(function(page) {
     !identical(firstFormat(readLines(file.path(vigDir, page), warn = FALSE)),
