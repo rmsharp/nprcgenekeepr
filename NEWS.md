@@ -47,6 +47,12 @@ R. Mark Sharp, Ph.D.
   digits, like the package's example data, get the same choice as
   before. Script only.
 
+## Documentation
+
+- The Genetic Management Tools Manual, written in 2020 for the app's
+  first tabs, is no longer installed with the package; it stays on the
+  website, where the Colony Manager's Guide explains every tab.
+
 ## General Fixes
 
 - A script that uses the package's functions without first running

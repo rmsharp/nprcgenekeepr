@@ -50,6 +50,11 @@ README\.*\.png$
 # Quarto pkgdown articles (website-only; never shipped). One pattern covers the
 # .qmd articles, vignettes/articles/_quarto.yml, and any .quarto/ build cache.
 ^vignettes/articles$
+# The 2020 manual (methodology/ROADMAP.md, Quarto Slice 4; S1161, Mark's pick) is
+# website-only too: pkgdown still builds it from vignettes/. The first pattern
+# also covers its local knit leftovers (a3manual.html, .md, .R).
+^vignettes/a3manual\.
+^vignettes/manual_components(/|$)
 ^data-raw$
 ^dev$
 # The performance campaign's measuring harness, tools/perf/, S1052: run from the

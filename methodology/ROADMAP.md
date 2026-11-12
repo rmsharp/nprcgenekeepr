@@ -30,9 +30,9 @@ testing (see Planned).
   the set has since grown (see `vignettes/articles/` for the current list). Adding more is a
   drop-in `.qmd` (no new config), each verified the same way.
   **Slice 3** (Quarto slide decks) is not started: no `revealjs` file is in the repository.
-  **Slice 4** (the manual leaves the CRAN vignette set) is not done: `a3manual.Rmd` and
-  `manual_components/` are still built by knitr (`VignetteBuilder: knitr`), and the analysis ties it
-  to a CRAN resubmission.
+  **Slice 4** (the manual leaves the CRAN vignette set) is done (S1161, 2026-11-12, Mark's pick):
+  `.Rbuildignore` keeps `a3manual.*` and `manual_components/` out of the package, and pkgdown still
+  builds the manual for the website from `vignettes/`. CRAN's page changes with the next release.
 - **Audit follow-ups** (full findings in `docs/audits/PED_GV_AUDIT_2026-05-30.md`; the judged status of each
   id is in `docs/audits/PED_GV_AUDIT_TRIAGE_2026-09-26.md`, and what is still open is in the
   PED_GV item of `BACKLOG.md`). The earlier list here (NEW-53, NEW-20 and the
