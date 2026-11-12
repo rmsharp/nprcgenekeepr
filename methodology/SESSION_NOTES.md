@@ -99,37 +99,30 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
 ## ACTIVE TASK
 
 ### What Session 1156 Did
-**Deliverable:** #138 build slice 4, the guide and help pages for the colony overview (IN PROGRESS; Mark's pick, option 1).
-**Started:** 2026-11-11
-**Status:** Session claimed. Documentation only (design D7, section 6); Mark writes or approves each sentence.
-**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+**Deliverable: #138 build slice 4, DONE, and #138 closed** (option 1; Mark's pick, Claude's recommendation). Claim
+`e9970707d`; docs `0f925b725`; DONE record `54d5bd8d3`. Documentation only (design D7). Learning 1121.
+**Result:** the guide, the Pedigree Diagram article and the manual describe the overview where they only said to narrow
+the focal-animal selection (kept as the second route, since the app's message still says it); the article gains "Colonies
+too large to draw" (`#sec-colony-overview`) with `shiny_app_use/diagram_colony_overview.png`, taken by section 6 of
+`vignettes/articles/pedigree-diagram-screenshots.R`. Mark approved all five texts and the picture unchanged. Check 0/0/0.
+**Handoff evaluation of S1155: 9/10.** Helped: next_steps named the three places with lines, the screenshot script, the
+render and check order and the issue close; the 2,600 px viewport gotcha. Missing: how to get the example colony into the
+app (the guide script's `makeExamplePedigreeFile()`). Wrong: "55,087 B, under the Read limit": the Read stopped at line 349.
+**Self: 8/10.** + every number in the drafts measured first; texts and picture approved first try; renders in scratch, no
+byproducts. - a bare `wait_for_element()` broke a capture-script rule a test enforces (one 3-minute re-run).
+**Gotchas:** this file is read in two pages (BACKLOG item, DECISION NEEDED): read from line 350 too; capture scripts need
+`if (!wait_for_element(...))`; `open` refuses a `#anchor` path (use `file://`).
+**Next:** no #138 work is left. Mark's pick: the notes' size decision (BACKLOG), outreach (Mark's review), papers
+(BLOCKED), larger-colony cost (BLOCKED). The `a2interactive.Rmd` pass would cover the three overview exports.
 
-### What Session 1155 Did
-**Deliverable: #138 build slice 3, DONE** (picker option 1; Mark's pick, Claude's recommendation). Claim `c491eec62`; RED
-`1ed1402e9`; GREEN `ec642f9d0`; NEWS `da0067b63`; REFACTOR `b3b4884b4`, `d5b884750`; docs `4fa6590fe`. Strict TDD.
-Learning 1120.
-**Result:** over the limit the Diagram tab shows the overview below its message; a circle click draws that line
-(`getMaternalLinePedigree()`), Back returns (`R/modPedigree.R:582-851`). Mark's D10: the four sentences, "gray", the no-line
-note one sentence. 24 blocks in `test_modPedigree_colonyOverview.R` (on `slowTestFiles.txt`). Suite 504 files 0 failed
-twice; check 0/0/0 twice. Real app: VF5TA6 drawn, Back, second click, hover; Mark "Reads fine, go on".
-**Handoff evaluation of S1154: 9/10.** Helped: next_steps named the sentence question, the eight `visNetwork` sites and the
-data source; the 400 Rectilinear gotcha. Missing: the design's app recipe fails (shinytest2 `load_all()` trap). Wrong: none.
-**Self: 8/10.** + every draft number measured before asking; the repeated no-line sentence and the `{priority: 'event'}`
-need found before GREEN; RED messages read, a test-side error fixed before commit. - "grey" missed in the first wording
-question though the kept gotchas said "gray"; a cyclic first fixture; two app re-runs; "about 22" tests were 24.
-**Gotchas:** a repeatable click input needs `{priority: 'event'}`; drive the app from a scratch copy of `app.R` with renv on
-and the scratch library first (Learning 1120); use a tall viewport, not `scrollIntoView()`; set `clearFocalAnimals` in
-`testServer()`.
-**Next:** slice 4 (design section 6): the three "narrow the focal-animal selection" places
-(`colony-manager-guide.qmd:415`, `pedigree-diagram.qmd:44`, `_pedigree_browser.Rmd:67`), a Pedigree Diagram article
-section with one picture, then #138 closes. Also: outreach (Mark's review), papers (BLOCKED), larger-colony cost (BLOCKED).
-
-### Sessions 947-1154 (condensed S950 to S1155; full record in `CHANGELOG.md` and `HANDOFFS.md`)
-S1151-S1154 (#138 scoped, designed, slices 1-2 built: `makeColonyOverview()`, `drawColonyOverview()`,
-`getMaternalLinePedigree()`; Mark's D1-D4, D6, D9; Learnings 1116-1119; hashes in `CHANGELOG.md`). **Gotchas kept:**
-`pedigreeOfSize()` has no line of 10+; measure labels with `network.getScale()` x 18; run `test_wordlist_coverage.R` after
+### Sessions 947-1155 (condensed S950 to S1156; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1151-S1155 (#138 scoped, designed, slices 1-3 built: `makeColonyOverview()`, `drawColonyOverview()`,
+`getMaternalLinePedigree()`, the Diagram tab's overview; Mark's D1-D4, D6, D9, D10; Learnings 1116-1120; hashes in
+`CHANGELOG.md`). **Gotchas kept:** `pedigreeOfSize()` has no line of 10+; run `test_wordlist_coverage.R` after
 `devtools::document()` (the package spells "gray"); `devtools::check()` builds first, edit only once `Rcmd check` runs;
-all-NA expected columns need `NA_character_`; Rectilinear warns on the four line drawings over 400.
+all-NA expected columns need `NA_character_`; a repeatable click input needs `{priority: 'event'}`; drive the real app
+from a scratch copy of `app.R` with renv on and the scratch library first (Learning 1120); a tall viewport, not
+`scrollIntoView()`; set `clearFocalAnimals` in `testServer()`.
 S1150 (pedkindraw Phase 5 set-up ruled, R15: the clone at `/Users/rmsharp/Development/pedkindraw`, two sessions Mark
 starts, 5a set-up and 5b the skeleton with one push; Learning 1115; hashes in `CHANGELOG.md`). **Gotchas kept:** the 5a
 start prompt is in S1150's receipt; the methodology checkout is 1 commit ahead of its origin (version `v4.2-2724-g34067813`).
