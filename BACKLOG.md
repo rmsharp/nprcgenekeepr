@@ -5,22 +5,18 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 ## Up Next
 
-- [ ] **The CRAN page's vignettes are out of date** (found by Mark S1160, 2026-11-12: "I want to plan
-      to correct this in the next session"; DECISION NEEDED -- update the manual for 3.0.0, or move it
-      off CRAN as planned in `methodology/ROADMAP.md:18-35`, Slice 4; Effort M, an estimate) -- CRAN's
-      page for 3.0.0 lists four vignettes, built from `vignettes/`: "Genetic Management Tools Manual"
-      (`a3manual.Rmd` plus 13 `manual_components/` files; dated "April 12, 2020"; its sections cover
-      Input, the Pedigree Browser with the Diagram, Genetic Value Analysis, Summary Statistics,
-      Breeding Groups and ORIP reporting, while Marker Genetics, Cross-Center Identity, De-Identified
-      Export, Genetic-Health Trends, Mate Pair and Potential Parents appear only in the shared
-      introduction, `_introduction.Rmd`, which `README.Rmd:36` also uses, and "MHC" nowhere);
-      "Interactive Use of nprcgenekeepr" (`a2interactive.Rmd`, no date, last checklist pass S1158);
-      "Gene-Drop Iteration Convergence" (`gvaConvergence.Rmd`, 2026-06-25); "Simulated Kinships with
-      Partial Parentage" (`simulatedKValues.Rmd`, dated "8/29/2021"). Only the manual has been read
-      against 3.0.0; the other three are unchecked. The website's Colony Manager's Guide is the current
-      guide, and Slice 4 moves the manual to the website, tied to a CRAN release. **Any fix reaches
-      CRAN's page only with the next CRAN release** (3.0.0 was published 2026-11-01). **First step:**
-      a scope question for Mark: update the manual or move it, and whether to check the other three.
+- [ ] **Check and correct the other three CRAN vignettes against 3.0.0** (Mark, S1161, 2026-11-12:
+      "make the checks and corrections a backlog item to be addressed next"; READY, Effort M, an
+      estimate) -- CRAN's 3.0.0 page lists four vignettes; S1161 took the fourth, the 2020 manual, out
+      of the package from the next release (it stays on the website; `CHANGELOG.md` S1161). The three
+      that ship are unchecked against 3.0.0: "Interactive Use of nprcgenekeepr"
+      (`vignettes/a2interactive.Rmd`, 2,317 lines, no date, last checklist pass S1158); "Gene-Drop
+      Iteration Convergence" (`vignettes/gvaConvergence.Rmd`, 203 lines, dated 2026-06-25); "Quick
+      Example of Simulated Kinships with Partial Parentage" (`vignettes/simulatedKValues.Rmd`, 302
+      lines, dated "8/29/2021"). Check each for what is missing as well as for wrong sentences: the
+      S824 docs audit asked only whether each sentence still held, and the manual's missing tabs failed
+      no such check (Learning 1126). Fixes reach CRAN's page only with the next CRAN release. **First
+      step:** read the three against 3.0.0 and list what is wrong or missing; Mark rules the fixes.
 
 - [ ] **A build test that the CRAN package leaves out the manual** (Mark, S1161, 2026-11-12: "add
       test(s) to provide full test coverage", scope "This change, end to end"; READY, Effort S) --
