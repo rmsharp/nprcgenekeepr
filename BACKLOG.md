@@ -22,6 +22,17 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       CRAN's page only with the next CRAN release** (3.0.0 was published 2026-11-01). **First step:**
       a scope question for Mark: update the manual or move it, and whether to check the other three.
 
+- [ ] **A build test that the CRAN package leaves out the manual** (Mark, S1161, 2026-11-12: "add
+      test(s) to provide full test coverage", scope "This change, end to end"; READY, Effort S) --
+      S1161 took the 2020 manual off CRAN with two `.Rbuildignore` lines (`^vignettes/a3manual\.`,
+      `^vignettes/manual_components(/|$)`). `tests/testthat/test_rbuildignore.R` checks only that
+      the patterns match, as R's rule reads them; what the built tarball holds was checked by hand
+      (S1161: no manual file, exactly three vignettes in `inst/doc`). The test builds a clean export
+      (as the `tarball_size_clean_export` gate in `methodology/.quality-gates.json` does), lists the
+      tarball and checks both facts. A build takes about 2 minutes, so the test is opt-in (an
+      environment variable, as the browser and perf tests are). It passes on arrival, so RED shows
+      it can fail with a mutant (one `.Rbuildignore` line removed).
+
 - [ ] **Earlier-snapshots follow-up after #170: build cost on a larger colony** (BLOCKED --
       needs a studbook above 3,694 rows from the owner, Effort S; #170 is closed and its other
       follow-ups shipped S1042, S1049, S1085 and S1086, see `CHANGELOG.md`) -- the cost line's
