@@ -62,6 +62,24 @@
 ## twins from 0.25 to 0.5 and the daughter with her aunt from 0.125 to 0.25.
 ## The ids carry digits, so the prose calls the animals the twins and the
 ## daughter and gives each value as inline R.
+##
+## S1158 (the a2interactive.Rmd checklist pass named by S1157's handoff; Mark
+## picked it at the Phase 0 picker and chose the scope at the PRE-RED
+## question: all three functions, two pictures). The three exports added since
+## the S1087 pass (0e65b544e; NAMESPACE measured S1158), makeColonyOverview(),
+## drawColonyOverview() and getMaternalLinePedigree(), get a seventh place, the
+## last part of the Pedigree Diagram section:
+##   ### Colonies Too Large to Draw
+##     colony-overview        colonyOverview
+##     colony-overview-draw   (draws colonyOverview)
+##     colony-overview-line   smallestLine, lineRows, lineLayout (then draws it)
+## It runs on examplePedigree, the same 3,694 animals, sires and dams as the
+## file the tutorial reads at its start (breederPed; the two give the same
+## overview, measured S1158), so it needs no earlier chunk. Measured S1158: 28
+## drawn lines; the smallest, one line of 11 animals, has 21 rows with its
+## sires; the three chunks take 0.28 s with no warning and no message. No
+## function the script already calls gained a parameter since S1087
+## (kinship()'s fatherId/motherId is a rename the script passes by position).
 
 ## sourceLines(), plainText(), chunkCode(), expectNames(), insideChunk(),
 ## sectionProse(), chunkOptionText(), headingLines() and placeLines() are in
@@ -80,10 +98,21 @@ places <- list(
   kinshipMatrix = list(
     title = "### Passing a Kinship Matrix You Already Have",
     before = "### Kinship of Identical Twins",
-    after = "## Genetic Value Analysis",
+    after = "### Colonies Too Large to Draw",
     names = c("makePedigreeMatingLayout", "kinshipMatrix", "twinRelations"),
     prereq = "pedigree-diagram-demo-data",
     chunks = "layout-kinship-matrix"
+  ),
+  colonyOverview = list(
+    title = "### Colonies Too Large to Draw",
+    before = "### Passing a Kinship Matrix You Already Have",
+    after = "## Genetic Value Analysis",
+    names = c("makeColonyOverview", "drawColonyOverview",
+              "getMaternalLinePedigree", "makePedigreeMatingLayout",
+              "drawPedigreeDiagram", "examplePedigree", "minLineSize"),
+    prereq = character(0L),
+    chunks = c("colony-overview", "colony-overview-draw",
+               "colony-overview-line")
   ),
   xKinship = list(
     title = "### X-Chromosome Kinship",
@@ -163,7 +192,7 @@ runPlace <- local({
   }
 })
 
-test_that("the six places stand where the inventory put them, ahead of the closing chunks", {
+test_that("the seven places stand where the inventory put them, ahead of the closing chunks", {
   lines <- tutorialLines()
   titles <- trimws(lines[headingLines(lines)])
   for (key in names(places)) {
@@ -239,7 +268,7 @@ test_that("the chunks hide no warning, read no clock and fix the seed where alia
               info = "mhc-obfuscate sets no seed")
 })
 
-test_that("the prose of the six places gives no number as a literal", {
+test_that("the prose of the seven places gives no number as a literal", {
   for (key in names(places)) {
     section <- placeLines(places[[key]]$title, tutorialLines())
     expect_gt(length(section), 0L)
@@ -326,6 +355,63 @@ test_that("a kinship matrix you already have gives the same diagram, and one wit
       expect_match(env$unnamedMatrixMessage, "kinshipMatrix", fixed = TRUE)
     }
   }
+})
+
+test_that("examplePedigree is the colony the tutorial reads at its start, too large for the Diagram tab", {
+  file <- system.file("extdata", "examples", "ExamplePedigree.csv",
+                      package = "nprcgenekeepr")
+  expect_true(nzchar(file))
+  csv <- read.table(file, sep = ",", header = TRUE, stringsAsFactors = FALSE)
+  ped <- nprcgenekeepr::examplePedigree
+  expect_identical(nrow(ped), nrow(csv))
+  expect_setequal(ped$id, csv$id)
+  ## The same parents too: an empty parent in the file is NA in the data set.
+  blankToNa <- function(x) ifelse(is.na(x) | x == "", NA_character_, x)
+  at <- match(ped$id, csv$id)
+  expect_identical(ped$sire, blankToNa(csv$sire[at]))
+  expect_identical(ped$dam, blankToNa(csv$dam[at]))
+  ## More animals than the Diagram tab draws in either edge style
+  ## (pedigreeDiagramMaxNodes, 750, in R/modPedigree.R), which is what the
+  ## section's title says.
+  expect_gt(nrow(ped), 750L)
+})
+
+test_that("the colony overview is makeColonyOverview()'s, and the line drawn is the smallest drawn line with its sires", {
+  skip_on_cran()
+  run <- runPlace("colonyOverview")
+  expect_false(is.null(run), info = "no 'Colonies Too Large to Draw' place")
+  if (!is.null(run)) {
+    env <- run$env
+    expect_true(all(c("colonyOverview", "smallestLine", "lineRows",
+                      "lineLayout") %in% ls(env)))
+    ped <- nprcgenekeepr::examplePedigree
+    overview <- makeColonyOverview(ped)
+    expect_equal(env$colonyOverview, overview)
+    ## One of the overview's circles: the drawn line with the fewest animals.
+    smallest <- overview$lines$line[which.min(overview$lines$animals)]
+    expect_identical(env$smallestLine, smallest)
+    rows <- getMaternalLinePedigree(ped, smallest)
+    expect_equal(env$lineRows, rows)
+    expect_equal(env$lineLayout, makePedigreeMatingLayout(rows))
+    ## The line's animals and their sires: more rows than the line has
+    ## animals.
+    if (is.data.frame(env$lineRows)) {
+      expect_gt(nrow(env$lineRows),
+                overview$lines$animals[overview$lines$line == smallest])
+    }
+  }
+})
+
+test_that("the colony overview's chunks draw the overview and the line with the package's own functions", {
+  section <- placeLines(places$colonyOverview$title, tutorialLines())
+  draw <- chunkCode(section, "colony-overview-draw")
+  expect_false(is.null(draw), info = "no chunk labelled colony-overview-draw")
+  expect_true(any(grepl("drawColonyOverview(colonyOverview)", draw,
+                        fixed = TRUE)))
+  line <- chunkCode(section, "colony-overview-line")
+  expect_false(is.null(line), info = "no chunk labelled colony-overview-line")
+  expect_true(any(grepl("drawPedigreeDiagram(lineLayout)", line,
+                        fixed = TRUE)))
 })
 
 test_that("X-chromosome kinship gives males 1 and females one half on the diagonal, unlike the autosomal matrix", {
