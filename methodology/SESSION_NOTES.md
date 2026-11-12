@@ -10,26 +10,25 @@
 ## ACTIVE TASK
 
 ### What Session 1159 Did
-**Deliverable:** the Diagram legend's open sex symbols (BACKLOG item; IN PROGRESS; Mark's pick, option 1).
-**Started:** 2026-11-12
-**Status:** Session claimed. Strict TDD with phase gates; a NEWS fix line is owed.
-**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+**Deliverable: the Diagram legend fill, DONE** (BACKLOG item; option 1; Mark's pick, Claude's recommendation).
+Claim `e8457b0d9`; RED `392dd347e`; GREEN `a85311021`, pictures `025b9a1fc`; REFACTOR `4283e3502`; DONE record `f12810715`.
+Strict TDD; Mark's scope pick (the Affected outline too, pictures now) and three gates first try, NEWS text as drafted. Learning 1124.
+**Result:** the legend rows in `R/drawPedigreeDiagram.R` set only `color.background`: sex rows `#FFFFFF`, every outline vis.js's
+`#2B7CE9`, as the diagram's animals; the browser legend test reads the drawn colours; a NEWS fix line; five guide pictures retaken.
+Suite 0 failed, check 0/0/0, tarball 3,527,522 B.
+**Handoff evaluation of S1158: 9/10.** Helped: the three pinned lines and `.affectedColor()` line exact; the unverified-border
+gotcha pointed straight at vis.js's darker outline; "count the screenshots first". Missing: the Affected row's own darker
+outline, visible in the same pictures; the capture script's path and `NPRC_SHOT_DIR`.
+**Self: 8/10.** + drawn colours measured in Chrome and a fix on a scratch widget copy proved before RED; REFACTOR output
+byte-identical (8 widgets); every picture read before copying. - the pedkindraw drift duty was found only at close-out.
+**Gotchas:** pedkindraw's copy still draws the old legend (line in the pedkindraw BACKLOG item); `$color` on a data frame
+partially matches `color.background` (use `[[ ]]`); `test_file(desc = ...)` runs one browser block (26 s, `NPRC_RUN_E2E=true`).
+**Next:** outreach (DECISION NEEDED, Mark's review); papers and larger-colony cost (BLOCKED); `BACKLOG.md` compression (READY, L).
 
-### What Session 1158 Did
-**Deliverable: the `a2interactive.Rmd` pass for the colony overview, DONE** (option 1; Mark's pick, Claude's recommendation).
-Claim `50506369e`; RED `4375e2715`; GREEN `d304797db`; REFACTOR `33d1dccca`; DONE record `b3c6e970f`. Strict TDD; Mark's
-scope pick and three gates first try, the text approved unchanged. Learning 1123.
-**Result:** `vignettes/a2interactive.Rmd:672-728`, "Colonies Too Large to Draw": the overview of `examplePedigree`, then its
-smallest line drawn; `test_inventoryTutorialSections.R` pins it as a seventh place. Suite 0 failed, check 0/0/0, tarball 3,526,734 B.
-**Handoff evaluation of S1157: 8/10.** Helped: next_steps named this pass and its three exports exactly; the stub's 400 B
-(measured 372 B); the `rm -rf` gotcha. Missing: the last pass's commit (S1087, `0e65b544e`) and the test file that pins places.
-**Self: 7/10.** + scope measured before asking (NAMESPACE and formals diffs); pictures checked as element shots. - Mark, not
-Claude, saw the legend's filled sex symbols in a picture Claude had read; a line number told to Mark was off by two (181, 179).
-**Gotchas:** the legend item's pinned tests are `test_drawPedigreeDiagram.R:81`, `:110`, `:119`; run `pkgbuild::build()` from
-the project root (renv on), never from the scratchpad; chromote's selector screenshot misses on a tall page (Learning 1123).
-**Next:** the Diagram legend fill (READY, Mark: next session); outreach (Mark's review); papers and larger-colony cost (BLOCKED).
-
-### Sessions 947-1157 (condensed S950 to S1158; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1158 (condensed S950 to S1159; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1158 (the `a2interactive.Rmd` pass for the colony overview, `vignettes/a2interactive.Rmd:672-728`; Learning 1123; hashes in
+`CHANGELOG.md`). **Gotchas kept:** run `pkgbuild::build()` from the project root (renv on), never from the scratchpad;
+chromote's selector screenshot misses on a tall page (Learning 1123).
 S1157 (`SESSION_NOTES.md` fits one read: archive links moved to `methodology/archive/SESSION_NOTES-index.md`, alarm
 45,000 B; Learning 1122; hashes in `CHANGELOG.md`). **Gotchas kept:** keep this file under 45,000 B at rest (a stub adds
 about 400 B); condense by hand, since a trim archives all the history; a later trim's link may move to the index; a gate's

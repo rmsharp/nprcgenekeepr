@@ -48,6 +48,10 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       (its `docs/planning/planning-handover-plan.md`). **The one duty left here** (plan section 5): a fix to a
       function pedkindraw copied (its `tools/compareWithNprcgenekeepr.R` lists them) that is not yet mirrored
       there gets a line in this file naming it.
+      **Not yet mirrored (S1159):** `drawPedigreeDiagram()`'s legend fill, GREEN `a85311021` and REFACTOR
+      `4283e3502`: the five sex rows open white and every outline vis.js's blue, via `color.background`
+      (pedkindraw's `R/drawPedigreeDiagram.R:162` still has `color = c(NA, NA, NA, NA, NA, ...)`; its
+      Phase 9 item renders this function).
 
 - [ ] **`BACKLOG.md`'s own ledger-size housekeeping -- editorial compression, not a
       `methodology_trim.py` config** (found S518, 2026-08-11, READY, Effort L; RECURRING --
