@@ -10,27 +10,24 @@
 ## ACTIVE TASK
 
 ### What Session 1158 Did
-**Deliverable:** the `a2interactive.Rmd` pass for the colony overview's three exports (IN PROGRESS; Mark's pick, option 1).
-**Started:** 2026-11-12
-**Status:** Session claimed. Strict TDD; Mark approves the tutorial text.
-**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+**Deliverable: the `a2interactive.Rmd` pass for the colony overview, DONE** (option 1; Mark's pick, Claude's recommendation).
+Claim `50506369e`; RED `4375e2715`; GREEN `d304797db`; REFACTOR `33d1dccca`; DONE record `b3c6e970f`. Strict TDD; Mark's
+scope pick and three gates first try, the text approved unchanged. Learning 1123.
+**Result:** `vignettes/a2interactive.Rmd:672-728`, "Colonies Too Large to Draw": the overview of `examplePedigree`, then its
+smallest line drawn; `test_inventoryTutorialSections.R` pins it as a seventh place. Suite 0 failed, check 0/0/0, tarball 3,526,734 B.
+**Handoff evaluation of S1157: 8/10.** Helped: next_steps named this pass and its three exports exactly; the stub's 400 B
+(measured 372 B); the `rm -rf` gotcha. Missing: the last pass's commit (S1087, `0e65b544e`) and the test file that pins places.
+**Self: 7/10.** + scope measured before asking (NAMESPACE and formals diffs); pictures checked as element shots. - Mark, not
+Claude, saw the legend's filled sex symbols in a picture Claude had read; a line number told to Mark was off by two (181, 179).
+**Gotchas:** the legend item's pinned tests are `test_drawPedigreeDiagram.R:81`, `:110`, `:119`; run `pkgbuild::build()` from
+the project root (renv on), never from the scratchpad; chromote's selector screenshot misses on a tall page (Learning 1123).
+**Next:** the Diagram legend fill (READY, Mark: next session); outreach (Mark's review); papers and larger-colony cost (BLOCKED).
 
-### What Session 1157 Did
-**Deliverable: `SESSION_NOTES.md` fits one read again, DONE** (option 1; Mark's pick and ruling, Claude's recommendation).
-Claim `d21cdb393`; RED `eb7354557`; GREEN `55114d3bb`; settings `3bf01b150`; DONE record `1de39d756`. Strict TDD, REFACTOR
-skipped (Mark). Learning 1122.
-**Result:** the 23 archive links live in `methodology/archive/SESSION_NOTES-index.md`, the notes keep a two-line link (55,450
-to 44,722 B), and the notes' alarm (`methodology/.context-budget.json`) is 45,000 B; the trimmer stays at 65,536 B, since it
-would move all the history. `test_archivePointersResolve.R` checks the index and the link. A whole-file Read confirmed one read.
-**Handoff evaluation of S1156: 8/10.** Helped: next_steps put this item first with both options; the two-page gotcha with its
-line. Wrong: the two oldest blocks are 5,582 B, not about 10,000 B, and a lower trimmer budget would move all the history.
-**Self: 7/10.** + all four options measured before asking; ruling and three gates answered first try; copy byte-checked. -
-"22 links" and "the other 13 pass" were eye counts (23, 12) in text Mark answered; one commit message's bytes were off (amended).
-**Gotchas:** keep this file under 45,000 B at rest (a stub adds about 400 B); a trim of it archives all the history, so
-condense by hand; a later trim's link may move to the index; a gate's `rm -rf "$X"` on a `mktemp` path is refused (use the scratchpad).
-**Next:** outreach (Mark's review), papers (BLOCKED), larger-colony cost (BLOCKED); the `a2interactive.Rmd` pass (three overview exports).
-
-### Sessions 947-1156 (condensed S950 to S1157; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1157 (condensed S950 to S1158; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1157 (`SESSION_NOTES.md` fits one read: archive links moved to `methodology/archive/SESSION_NOTES-index.md`, alarm
+45,000 B; Learning 1122; hashes in `CHANGELOG.md`). **Gotchas kept:** keep this file under 45,000 B at rest (a stub adds
+about 400 B); condense by hand, since a trim archives all the history; a later trim's link may move to the index; a gate's
+`rm -rf "$X"` on a `mktemp` path is refused (use the scratchpad).
 S1151-S1156 (#138 scoped, designed, slices 1-4 built, closed S1156: `makeColonyOverview()`, `drawColonyOverview()`,
 `getMaternalLinePedigree()`, the Diagram tab's overview; Mark's D1-D4, D6, D7, D9, D10; Learnings 1116-1121; hashes in
 `CHANGELOG.md`). **Gotchas kept:** capture scripts need `if (!wait_for_element(...))`; `open` refuses a `#anchor`
@@ -290,15 +287,9 @@ returns `NULL` when nothing is reported; under `testServer()` collect warnings w
 walks `docs/archive/` and five `.claude/worktrees/` copies); never `git add -A` (the studbook stays untracked) and never `git stash` here.
 
 ### Sessions 911-946 (condensed S911 to S1030; full record in `CHANGELOG.md`, `HANDOFFS.md` and the lossless shards)
-S911-S921 (decisions and small internal builds, strict TDD where code changed; evaluations 8-9/10, self 7-8/10): `notifyProgress()` (`R/notifyProgress.R`, S914), `walkPedigree()`
-(`R/walkPedigree.R`, S915), `relationClassNames` (S918), `assertRequiredColsPresent()` in `getGeneticDiversityStats()` (S919), `valueLabels` (`R/valueLabels.R`, S920), the dashed-link
-legend row "Same animal, again" (`R/modPedigree.R:707-710`, S921), the `HANDOFFS.md` trim of S917 (92 receipts archived); NEW-24's print method stays open on issue #123 (the owner
-closes it). S922-S931: `test_handoffsReceiptPlacement.R` (S922), `filterKinMatrix()` always returns a matrix and `assertPopulationSize()` (S923-S924), one- and zero-animal input fixed
-at the cause (S925), the Description sync (S926), docs-audit slice 2 planned (S927), the Genetic Value crash on an animal with no birth date (`R/getKinshipWithMaleStatus.R:54-57`, S928;
-its Production twin S931), a hand check in real Chrome (S929), guide screenshot scripts sharing `tests/testthat/helper-captureHarness.R` (S930). S932-S946: the missing-birth-date rules
-(S932-S933), the Genetic Diversity heat map's 22 pt names (S934), `isBreedingAgeFemale()` (`R/isBreedingAgeFemale.R:25`, S935), the QC Summary's colored boxes (`R/qcSummaryBox.R:18`,
-S936), Breeding Groups draws its pool from living animals only (`isLivingAnimal()`, S939), guide pictures retaken (S940-S942), export tables and Marker Genetics pictures scripted
-(S943-S945), the Genetic Value results table without row names (S946).
+S911-S946 (decisions and small internal builds, strict TDD where code changed; evaluations 8-9/10, self 7-8/10; each
+session's record and hashes in `CHANGELOG.md`, condensed further S1158). NEW-24's print method stays open on issue #123
+(the owner closes it).
 **Gotchas kept:** after writing a claim receipt run `test_handoffsReceiptPlacement.R`; take `wc -c` after the last edit; preview a fix by patching the loaded namespace (`unlockBinding` + `assign` on
 `asNamespace(...)`); do not change `kinship()`'s `1L:max(pdepth)` loop to `seq_len()` (founders-only input runs at depth 0); probe with `qcPed` or `examplePedigree`, never `smallPed`; a
 wrap-and-compare check can say "identical" when both runs failed the same way; the full suite and `devtools::check()` run one at a time; a legend row cannot just be appended (the legend rescales and
