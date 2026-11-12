@@ -5,6 +5,20 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 ## Up Next
 
+- [ ] **The Diagram legend fills sex symbols that should be open** (READY, Effort M; found
+      S1158 by Mark in the rendered tutorial; Mark: next session) -- the legend draws Female,
+      Male, Hermaphrodite, Unknown and Other / Unrecorded filled light blue, while the diagram
+      draws an unaffected animal as an outline on white; only affected animals are filled
+      (`.affectedColor()`, `R/makePedigreeDiagramData.R:179`, explicit white since S552/S569
+      because vis.js's own default fill does not read as open). Cause: `R/drawPedigreeDiagram.R:142`
+      gives the five sex rows `color = NA`, so vis.js uses its default fill; 3.0.0 shipped it the
+      same way, so a fix line under the Pedigree Diagram tab in `NEWS.Rmd` is owed.
+      `tests/testthat/test_drawPedigreeDiagram.R:81`, `:110` and `:119` pin those `NA`s. Seen in
+      the app's Diagram tab and every `drawPedigreeDiagram()` picture (the tutorial's three:
+      `vignettes/a2interactive.Rmd:487`, `:551`, `:722`); the guide's screenshots under
+      `vignettes/articles/shiny_app_use/` are not counted yet. Unverified: whether a single
+      color string also sets the border in vis.js, so the rows may need background and border set apart.
+
 - [ ] **Earlier-snapshots follow-up after #170: build cost on a larger colony** (BLOCKED --
       needs a studbook above 3,694 rows from the owner, Effort S; #170 is closed and its other
       follow-ups shipped S1042, S1049, S1085 and S1086, see `CHANGELOG.md`) -- the cost line's
