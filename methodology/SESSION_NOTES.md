@@ -10,32 +10,25 @@
 ## ACTIVE TASK
 
 ### What Session 1157 Did
-**Deliverable:** the `SESSION_NOTES.md` size decision (IN PROGRESS; Mark's pick, option 1).
-**Started:** 2026-11-11
-**Status:** Session claimed. Claude measures both fixes, Mark rules, Claude carries out the ruling.
-**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+**Deliverable: `SESSION_NOTES.md` fits one read again, DONE** (option 1; Mark's pick and ruling, Claude's recommendation).
+Claim `d21cdb393`; RED `eb7354557`; GREEN `55114d3bb`; settings `3bf01b150`; DONE record `1de39d756`. Strict TDD, REFACTOR
+skipped (Mark). Learning 1122.
+**Result:** the 23 archive links live in `methodology/archive/SESSION_NOTES-index.md`, the notes keep a two-line link (55,450
+to 44,722 B), and the notes' alarm (`methodology/.context-budget.json`) is 45,000 B; the trimmer stays at 65,536 B, since it
+would move all the history. `test_archivePointersResolve.R` checks the index and the link. A whole-file Read confirmed one read.
+**Handoff evaluation of S1156: 8/10.** Helped: next_steps put this item first with both options; the two-page gotcha with its
+line. Wrong: the two oldest blocks are 5,582 B, not about 10,000 B, and a lower trimmer budget would move all the history.
+**Self: 7/10.** + all four options measured before asking; ruling and three gates answered first try; copy byte-checked. -
+"22 links" and "the other 13 pass" were eye counts (23, 12) in text Mark answered; one commit message's bytes were off (amended).
+**Gotchas:** keep this file under 45,000 B at rest (a stub adds about 400 B); a trim of it archives all the history, so
+condense by hand; a later trim's link may move to the index; a gate's `rm -rf "$X"` on a `mktemp` path is refused (use the scratchpad).
+**Next:** outreach (Mark's review), papers (BLOCKED), larger-colony cost (BLOCKED); the `a2interactive.Rmd` pass (three overview exports).
 
-### What Session 1156 Did
-**Deliverable: #138 build slice 4, DONE, and #138 closed** (option 1; Mark's pick, Claude's recommendation). Claim
-`e9970707d`; docs `0f925b725`; DONE record `54d5bd8d3`. Documentation only (design D7). Learning 1121.
-**Result:** the guide, the Pedigree Diagram article and the manual describe the overview where they only said to narrow
-the focal-animal selection (kept as the second route, since the app's message still says it); the article gains "Colonies
-too large to draw" (`#sec-colony-overview`) with `shiny_app_use/diagram_colony_overview.png`, taken by section 6 of
-`vignettes/articles/pedigree-diagram-screenshots.R`. Mark approved all five texts and the picture unchanged. Check 0/0/0.
-**Handoff evaluation of S1155: 9/10.** Helped: next_steps named the three places with lines, the screenshot script, the
-render and check order and the issue close; the 2,600 px viewport gotcha. Missing: how to get the example colony into the
-app (the guide script's `makeExamplePedigreeFile()`). Wrong: "55,087 B, under the Read limit": the Read stopped at line 349.
-**Self: 8/10.** + every number in the drafts measured first; texts and picture approved first try; renders in scratch, no
-byproducts. - a bare `wait_for_element()` broke a capture-script rule a test enforces (one 3-minute re-run).
-**Gotchas:** this file is read in two pages (BACKLOG item, DECISION NEEDED): read from line 350 too; capture scripts need
-`if (!wait_for_element(...))`; `open` refuses a `#anchor` path (use `file://`).
-**Next:** no #138 work is left. Mark's pick: the notes' size decision (BACKLOG), outreach (Mark's review), papers
-(BLOCKED), larger-colony cost (BLOCKED). The `a2interactive.Rmd` pass would cover the three overview exports.
-
-### Sessions 947-1155 (condensed S950 to S1156; full record in `CHANGELOG.md` and `HANDOFFS.md`)
-S1151-S1155 (#138 scoped, designed, slices 1-3 built: `makeColonyOverview()`, `drawColonyOverview()`,
-`getMaternalLinePedigree()`, the Diagram tab's overview; Mark's D1-D4, D6, D9, D10; Learnings 1116-1120; hashes in
-`CHANGELOG.md`). **Gotchas kept:** `pedigreeOfSize()` has no line of 10+; run `test_wordlist_coverage.R` after
+### Sessions 947-1156 (condensed S950 to S1157; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1151-S1156 (#138 scoped, designed, slices 1-4 built, closed S1156: `makeColonyOverview()`, `drawColonyOverview()`,
+`getMaternalLinePedigree()`, the Diagram tab's overview; Mark's D1-D4, D6, D7, D9, D10; Learnings 1116-1121; hashes in
+`CHANGELOG.md`). **Gotchas kept:** capture scripts need `if (!wait_for_element(...))`; `open` refuses a `#anchor`
+path (use `file://`); `pedigreeOfSize()` has no line of 10+; run `test_wordlist_coverage.R` after
 `devtools::document()` (the package spells "gray"); `devtools::check()` builds first, edit only once `Rcmd check` runs;
 all-NA expected columns need `NA_character_`; a repeatable click input needs `{priority: 'event'}`; drive the real app
 from a scratch copy of `app.R` with renv on and the scratch library first (Learning 1120); a tall viewport, not
@@ -255,7 +248,7 @@ needs a date inside the file's records, and the `SESSION_NOTES.md` dry run says 
 pieces; `withCallingHandlers()` goes inside `tryCatch()`; re-knit NEWS with `Rscript -e 'rmarkdown::render("NEWS.Rmd", quiet = TRUE)'` and compare head and tail with HEAD;
 `quality_ratchet.py --run` overwrites the results file, so compare the last receipt's hash first.
 S1015-S1019 (hashes in `CHANGELOG.md`): Export Current Group, the `windows-latest` leg, the guide's groups sentence, 13 small wrong statements, `helper-inputTabUpload.R`.
-**Gotchas kept:** the Read tool cuts this file at 25,000 tokens (about 55,300 B: S1061 measured 56,560 B as 25,532), so condense before adding; a workflow
+**Gotchas kept:** the Read tool cuts this file at 25,000 tokens (about 45,350 B: S1156, S1157), so condense before adding; a workflow
 "success" does not name its legs (`gh run view <id> --json jobs`); only a picture and `innerText` say what a page shows; a mutant run edits `R/` in place, so confirm with `git diff`; never quote a
 misspelling in NEWS or help (`test_wordlist_coverage.R`); a backlog "same shape" claim is a guess until each copy's return and callers are read (Learning 981).
 S1012-S1014, the config-file reader (strict TDD; self 8/10): `readConfigLines()` (`R/readConfigLines.R:16`) is the one reader, `getParamDef()` reads a setting in another case, and the owner took option A
