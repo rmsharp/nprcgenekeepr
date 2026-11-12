@@ -226,6 +226,14 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-09.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1161
+date: 2026-11-12
+status: pending
+active_task: the CRAN page's vignettes are out of date (BACKLOG item, DECISION NEEDED; Mark's pick, picker option 1, the item S1160 named first at Mark's word): a scope question for Mark first (update the 2020 manual, vignettes/a3manual.Rmd, for 3.0.0, or move it off CRAN as methodology/ROADMAP.md Slice 4 plans; whether to check the other three vignettes), then the work his pick names. Any fix reaches CRAN's page only with the next release.
+what_was_done: pending
+```
+
+```handoff
 session: S1160
 date: 2026-11-12
 status: complete

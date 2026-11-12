@@ -9,6 +9,12 @@
 
 ## ACTIVE TASK
 
+### What Session 1161 Did
+**Deliverable:** the CRAN page's vignettes are out of date (BACKLOG item; IN PROGRESS; Mark's pick, option 1).
+**Started:** 2026-11-12
+**Status:** Session claimed. First a scope question for Mark (update the 2020 manual or move it off CRAN; check the other three?).
+**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+
 ### What Session 1160 Did
 **Deliverable: the NPRC outreach drafts ready to send, DONE** (BACKLOG item, stays open; option 1; Mark's pick, Claude's recommendation).
 Claim `00afed711`; drafts `45e0d8bfe`; send log `cd31f2f20`; DONE record `00e627434`. Docs only, no code. Learning 1125.
