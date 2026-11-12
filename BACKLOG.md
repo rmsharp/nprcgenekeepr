@@ -67,19 +67,15 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       paragraphs duplicated beside the new bullet); (5) cut only finished-work narrative, and leave
       what is still open in an item as written; (6) re-read the compressed result end to end.
 
-- [ ] **Colony overview for colonies beyond the Diagram tab's cap (issue #138, low priority; READY --
-      the pickup is build slice 4, the guide and help pages; Effort M, one slice left)** -- the tab draws at
-      most 750 animals (400 with Rectilinear edges; `R/modPedigree.R:454,466`), and both shipped
-      colonies are over it. Design DONE S1152: `docs/planning/colony-overview-design.md` (scoping
-      S1151: `docs/planning/colony-overview-scoping.md`). Mark's rulings D1-D4: every link drawn,
-      lines on a circle; a click draws the line plus its sires and changes nothing else; the overview
-      sits below the Diagram tab's limit message; lines of 10+ animals get a circle, grey with none
-      living. Slice 1 DONE S1153: `makeColonyOverview()` and `drawColonyOverview()` exported for
-      scripts; Mark's D9: "Click to draw this line" only with `onClick`. Slice 2 DONE S1154:
-      `getMaternalLinePedigree()` exported (Mark's D6). Slice 3 DONE S1155: over the limit the Diagram
-      tab shows the overview below its message, and a click draws that line (Mark's D10, the four
-      sentences). Next: slice 4 (design section 6: the three places that say "narrow the focal-animal
-      selection", a Pedigree Diagram article section with one picture; then #138 closes).
+- [ ] **`methodology/SESSION_NOTES.md` is past the Read tool's one-page limit** (found S1156,
+      DECISION NEEDED -- Mark: lower its ceiling or condense by hand; Effort S) -- the Read tool
+      stops at 25,000 tokens, which this file reaches at about 45,350 B (S1156 measured: lines
+      1-349, 45,352 B, read as 25,004 tokens; the S1061 figure of about 55,300 B no longer holds),
+      so a session reading the 55,087 B file gets lines 1-349 of 410 unless it asks for a second
+      page. Its ceiling (`methodology/.context-budget.json`) and the trimmer's `--budget-bytes
+      65536` are both 65,536 B (owner ruling S720), so neither fires. Options: a lower ceiling and
+      budget (about 45,000 B), or a one-time cut of the older condensed blocks
+      ("Sessions 873-910", "911-946") by about 10,000 B.
 
 ## Outreach
 - [ ] **NPRC outreach & announcement plan** (DECISION NEEDED -- CRAN listed 3.0.0 on 2026-11-01;

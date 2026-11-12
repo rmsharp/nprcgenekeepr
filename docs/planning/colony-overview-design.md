@@ -4,8 +4,9 @@
 The build is four test-first slices, one session each (section 6). **Slice 1 built S1153**
 (`R/makeColonyOverview.R`, `R/drawColonyOverview.R`; ruling D9 and the constants in section 5.3);
 **slice 2 built S1154** (`R/getMaternalLinePedigree.R`; ruling D6 and what was measured in section
-5.4); **slice 3 built S1155** (`R/modPedigree.R`; ruling D10 and the notes in section 5.5); slice 4
-is next. Scoping, with the earlier measurements and the options not picked:
+5.4); **slice 3 built S1155** (`R/modPedigree.R`; ruling D10 and the notes in section 5.5); **slice 4
+built S1156** (the guide, the Pedigree Diagram article's "Colonies too large to draw" with one picture,
+and the manual; Mark approved the texts unchanged), and #138 is closed. Scoping, with the earlier measurements and the options not picked:
 `docs/planning/colony-overview-scoping.md`.
 
 ## 1. Rulings
