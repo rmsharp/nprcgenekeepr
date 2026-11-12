@@ -365,8 +365,8 @@ test_that("examplePedigree is the colony the tutorial reads at its start, too la
   ped <- nprcgenekeepr::examplePedigree
   expect_identical(nrow(ped), nrow(csv))
   expect_setequal(ped$id, csv$id)
-  ## The same parents too: an empty parent in the file is NA in the data set.
-  blankToNa <- function(x) ifelse(is.na(x) | x == "", NA_character_, x)
+  ## The same parents too: an empty parent in the file is NA in the data set
+  ## (the package's internal blankToNa(), R/readOneFileGenotypes.R).
   at <- match(ped$id, csv$id)
   expect_identical(ped$sire, blankToNa(csv$sire[at]))
   expect_identical(ped$dam, blankToNa(csv$dam[at]))
