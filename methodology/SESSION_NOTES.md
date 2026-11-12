@@ -10,27 +10,23 @@
 ## ACTIVE TASK
 
 ### What Session 1161 Did
-**Deliverable:** the CRAN page's vignettes are out of date (BACKLOG item; IN PROGRESS; Mark's pick, option 1).
-**Started:** 2026-11-12
-**Status:** Session claimed. First a scope question for Mark (update the 2020 manual or move it off CRAN; check the other three?).
-**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
-
-### What Session 1160 Did
-**Deliverable: the NPRC outreach drafts ready to send, DONE** (BACKLOG item, stays open; option 1; Mark's pick, Claude's recommendation).
-Claim `00afed711`; drafts `45e0d8bfe`; send log `cd31f2f20`; DONE record `00e627434`. Docs only, no code. Learning 1125.
-**Result:** both emails in `docs/planning/nprc-outreach-announcement-plan.md` (Appendices A, A2) carry the CRAN date, a link to
-the 3.0.0 notes' own section and a question asking each center whether it uses the package (for the papers). Mark sent A2 to
-Daniel Nicolalde (Texas Biomed) on 2026-11-12 with his own opening; the plan's §7 send log records it (Mark's pick: with his name).
-**Handoff evaluation of S1159: 8/10.** Helped: next steps named outreach first, with the plan path, its appendices and Mark's
-review. Missing: S1112's "Text now, contacts later" pick (found in `CHANGELOG.md`); the news page's dev heading. Nothing wrong.
-**Self: 7/10.** + CRAN's tarball `NEWS.md` diffed against the tag before calling the drafts current; links and counts measured;
-minus: emails shown with `>` bars and inline "[new today]" markers (Mark asked), and a sign-off box asked before checking for a send.
-**Gotchas:** the Working Group email (A) is unreviewed; contacts still as of 2026-07-28; Mark's own wording stays out of the
-public plan; a Texas Biomed reply on LabKey could give the LabKey items the live server they wait for (Mark delayed them S1031).
-**Next:** FIRST, at Mark's word after close-out: "The CRAN page's vignettes are out of date" (BACKLOG, DECISION NEEDED); then
+**Deliverable: the 2020 manual out of the CRAN package, kept on the website, DONE** (BACKLOG item; option 1; Mark's picks, each first try).
+Claim `ec56cb02e`; RED `6521539b8`; GREEN `caefeadb5`; BACKLOG item `39cc26e35`; REFACTOR `0b2d8f3bd`; DONE record `9784a8c97`. Learning 1126.
+**Result:** `.Rbuildignore:53-57` drops `vignettes/a3manual.*` and `manual_components/` (`methodology/ROADMAP.md` Slice 4 done); NEWS has
+a Documentation line; both tarballs hold three vignettes and no manual file; pkgdown still builds the manual. CRAN sees it next release.
+**Handoff evaluation of S1160: 8/10.** Helped: the Next line named this item first, with the manual's date, sections and Slice 4.
+Missing: the guide covers 13 tabs, and the manual has text found nowhere else. Wrong: "13 `manual_components/` files" (14 of 15 are used).
+**Self: 7/10.** + measured before the scope question; caught the knit leftovers a working-tree build would ship; two tarballs listed;
+minus: "written twice" option text (Mark asked why); RED's plain matcher made GREEN widen a pattern; `init_site()` left a `pkgdown/` folder.
+**Gotchas:** `test_rbuildignore.R` reads patterns, not the tarball (BACKLOG item 2); `rbuildignoreExcludes()` and `cranVignettes` are in
+`tests/testthat/helper-rbuildignore.R:18,31`; `pkgdown::init_site()` writes `pkgdown/favicon/` into the repo; the website's manual still says 2020.
+**Next:** FIRST (Mark): "Check and correct the other three CRAN vignettes against 3.0.0" (READY, M); then the build test (READY, S);
 outreach follow-up (DECISION NEEDED); papers and larger-colony cost (BLOCKED); `BACKLOG.md` compression (READY, L).
 
-### Sessions 947-1159 (condensed S950 to S1160; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1160 (condensed S950 to S1161; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1160 (the NPRC outreach drafts ready to send; Mark sent A2 to Texas Biomed on 2026-11-12, logged in the plan's §7; Learning 1125;
+hashes in `CHANGELOG.md`). **Gotchas kept:** the Working Group email (A) is unreviewed; contacts as of 2026-07-28; Mark's own wording
+stays out of the public plan; a Texas Biomed reply on LabKey could give the LabKey items their live server (Mark delayed them S1031).
 S1159 (the Diagram legend fill: sex rows open white, every outline vis.js's blue, via `color.background` only; Learning 1124;
 hashes in `CHANGELOG.md`). **Gotchas kept:** pedkindraw's copy still draws the old legend (its own Phase 9 item); `$color`
 partially matches `color.background` (use `[[ ]]`); `test_file(desc = ...)` runs one browser block (26 s, `NPRC_RUN_E2E=true`).
