@@ -72,14 +72,15 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       what is still open in an item as written; (6) re-read the compressed result end to end.
 
 ## Outreach
-- [ ] **NPRC outreach & announcement plan** (DECISION NEEDED -- CRAN listed 3.0.0 on 2026-11-01;
-      owner review/edit of drafts + send timing; Effort N/A, not a coding task) -- plan
-      complete, with ready-to-edit drafts: `docs/planning/nprc-outreach-announcement-plan.md`
-      (S413; text moved to 3.0.0 S1112, drafts at Appendices A and A2, "fine for now", not signed
-      off). **At send time:** fill the CRAN date, check the drafts against the version CRAN
-      published, and re-check the contact list, still as of 2026-07-28 (owner's ruling S1112). The emails could also ask whether
-      each center uses the package, which the papers need (`docs/planning/journal-papers-scoping.md`
-      section 5; plan not changed). Two
+- [ ] **NPRC outreach & announcement plan** (DECISION NEEDED -- Mark's review of the Working Group
+      email and the send timing; Effort N/A, not a coding task) -- plan with drafts:
+      `docs/planning/nprc-outreach-announcement-plan.md` (S413; 3.0.0 text S1112; S1160 filled the
+      CRAN date, 2026-11-01, checked the drafts against the published 3.0.0, and added a question
+      asking each center whether it uses the package, which the papers need). **Sent:** Mark sent
+      the first colony-manager email (A2) on 2026-11-12, to Texas Biomed (send log, end of the
+      plan's §7). **Still before each send:** Mark's review of the Working Group email (A), the
+      greeting and signature lines, and a re-check of the contact list, still as of 2026-07-28
+      (owner's rulings S1112 and S1160). Two
       items remain genuinely unresolved after dedicated research, not just undone: the
       Working Group's current (2026) chair could not be confirmed (recommended action:
       ask `support@nhprc.org` directly, see the plan's §3/§8); and a colony-manager

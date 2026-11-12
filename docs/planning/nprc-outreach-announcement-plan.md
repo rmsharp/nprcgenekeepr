@@ -1,6 +1,7 @@
 # NPRC Outreach & Announcement Plan — nprcgenekeepr 3.0.0
 
-> **Status banner (S1160, 2026-11-12).** Still a DRAFT, nothing in it has been sent. CRAN published **3.0.0 on
+> **Status banner (S1160, 2026-11-12).** Mark sent the first email on 2026-11-12 (the send log at the end of §7);
+> the rest is still a DRAFT. CRAN published **3.0.0 on
 > 2026-11-01**, and its `NEWS.md` is the one at tag `v3.0.0`. In S1160 the drafts were checked against those release
 > notes, the date was filled in, and every link returned 200 on 2026-11-12.
 > **Before sending:** (1) re-check the contact list, which is still "as of 2026-07-28" (owner's rulings S1112 and S1160:
@@ -8,8 +9,9 @@
 > Hennebold's address (section 6); (3) fill the greeting and signature lines in Appendices A and A2.
 
 **Status:** DRAFT — CRAN published 3.0.0 on 2026-11-01 (Phase 0 DONE); contact roster from S413,
-re-check owed at send time; text checked against 3.0.0 (S1160); awaiting owner review & sign-off
-(Phase 2) before any correspondence is sent
+re-check owed at send time; text checked against 3.0.0 (S1160); Mark sent one colony-manager email
+(A2) on 2026-11-12 (send log, §7); the Working Group email (A) awaits owner review & sign-off
+(Phase 2) before it is sent
 **Owner:** R. Mark Sharp, Ph.D. (package maintainer)
 **Sessions:** S413 (2026-07-28, the plan and roster); S1112 (2026-10-31, the text for 3.0.0);
 S1160 (2026-11-12, the CRAN date, the check against 3.0.0, the package-use question)
@@ -288,6 +290,11 @@ action: email `support@nhprc.org` and ask, rather than assume.**
   `mlyke@txbiomed.org` (owner-sourced; see §3) — corresponding author on a 2026 SNPRC
   rhesus-colony genetic-structure study, independent of and complementary to the
   Tier-3 names above.
+- **Computational research / LabKey contact:** Francisco Daniel Nicolalde — Director of
+  Computational Research Services, Texas Biomedical Research Institute (owner-sourced,
+  S1160). Mark sent him the A2 email on 2026-11-12, with an offer to help set up the
+  authentication that lets nprcgenekeepr read directly from the center's LabKey EHR (send
+  log, §7). No email address is recorded here.
 - **General contact:** `SNPRCresearch@txbiomed.org`, (210) 258-9822.
 
 ### Tulane National Biomedical Research Center
@@ -366,15 +373,23 @@ one is known (e.g. a confirmed Working Group call).
 |---|---|---|
 | **0. CRAN lists 3.0.0** | CRAN's package page shows 3.0.0, and the date and version in the drafts are filled in. | **DONE:** CRAN published 3.0.0 on 2026-11-01; the date was filled in S1160. |
 | **1. Confirm the roster** | Working Group chair confirmed (or a documented best-available fallback), and a named colony-manager and/or head-veterinarian contact identified for all 7 centers, each with a source. | **DONE in S413; re-check owed at send time** (§8 item 2). WG chair: no confirmable name — documented fallback (`support@nhprc.org`) in place. Head-veterinarian-equivalent found for all 7 centers; colony-manager found for 4/7, honestly reported not-found for the other 3 (§6). |
-| **2. Owner review & sign-off** | Owner has read and edited the draft correspondence (Appendices A/A2), confirmed exact recipients, and approved send order (Working Group first, per §5). | Owner-only step — cannot be delegated. |
+| **2. Owner review & sign-off** | Owner has read and edited the draft correspondence (Appendices A/A2), confirmed exact recipients, and approved send order (Working Group first, per §5). | Owner-only step — cannot be delegated. S1160: A2 sent by Mark on 2026-11-12 with his own opening paragraph; A not yet reviewed. |
 | **3. Initial outreach — Working Group** | Email sent to the confirmed Working Group contact; either a reply received or a 2–3 week follow-up date reached with no reply. | First send, per §5 item 1. |
-| **4. Per-center outreach** | Practitioner email (Appendix A2) sent to Tier 2/3 contacts at all 7 centers; replies/no-replies logged. | Per §5 item 2; can run in parallel with Phase 3 follow-up waiting, not necessarily strictly sequential. |
+| **4. Per-center outreach** | Practitioner email (Appendix A2) sent to Tier 2/3 contacts at all 7 centers; replies/no-replies logged. | Per §5 item 2; can run in parallel with Phase 3 follow-up waiting, not necessarily strictly sequential. **Started 2026-11-12:** 1 of 7 centers (send log below). |
 | **5. Offer & deliver a demo** | If the Working Group or any individual center responds positively, a short demo (Appendix C) is scheduled and delivered, or explicitly declined. | Highest-leverage tactic per §5 item 3. |
 | **6. Follow-up & log** | Responses and any resulting adoption/feedback are tracked; genuine feature requests or bug reports feed into the normal GitHub-issue workflow, not a separate channel. | Closes the loop back into the project's existing process. |
 
 Phases 2 onward are **owner-executed, real-world-calendar actions** (sending email,
 waiting for replies, scheduling a call) — not further Claude Code sessions, except
 where the owner wants help drafting a specific follow-up.
+
+### Send log
+
+Every email Mark sends, newest first. Wording Mark adds to a draft is not copied here.
+
+| Date | Draft | Recipient | Center | What was sent | Reply |
+|---|---|---|---|---|---|
+| 2026-11-12 | A2 | Francisco Daniel Nicolalde, Director of Computational Research Services | Texas Biomedical Research Institute (host of Southwest NPRC) | Appendix A2 with `[Center]` filled in, plus Mark's own opening paragraph offering help setting up the authentication that lets nprcgenekeepr read directly from the center's LabKey EHR; signed without an affiliation line. Reported to Claude in S1160. | none yet |
 
 ## 8. Risks / open decisions ("dragons" — not all phases are equally risky)
 
@@ -436,7 +451,9 @@ where the owner wants help drafting a specific follow-up.
       `v3.0.0`, which CRAN's tarball also carries; the release-notes links point at the 3.0.0
       section; a package-use question added to both drafts for the journal papers
       (`docs/planning/journal-papers-scoping.md` section 5). The roster in §6 still not
-      re-checked (owner's pick, S1160: contacts at send time).
+      re-checked (owner's pick, S1160: contacts at send time). Mark sent the first A2 email on
+      2026-11-12; the send log at the end of §7 records it, with the recipient's name (owner's
+      pick, S1160).
 
 ---
 
