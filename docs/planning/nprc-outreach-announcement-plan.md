@@ -1,17 +1,18 @@
 # NPRC Outreach & Announcement Plan — nprcgenekeepr 3.0.0
 
-> **Status banner (S1112, 2026-10-31).** Still a live DRAFT, nothing in it has been sent. It is written for
-> **3.0.0, on the assumption that CRAN accepts it** (the owner's direction, S1112). On 2026-10-31 CRAN's package page
-> still listed 2.0.0 and `nprcgenekeepr_3.0.0.tar.gz` sat in CRAN's `incoming/inspect` folder.
-> **Do not send anything until CRAN's page lists 3.0.0.** Then: (1) fill each `[date CRAN published 3.0.0]`, and if the
-> accepted version is not 3.0.0, change the number throughout; (2) re-check the contact list, which is still "as of
-> 2026-07-28" (owner's ruling, S1112: re-check at send time, section 8 item 2); (3) confirm the links in Appendices A
-> and A2 still load (all returned 200 on 2026-10-31).
+> **Status banner (S1160, 2026-11-12).** Still a DRAFT, nothing in it has been sent. CRAN published **3.0.0 on
+> 2026-11-01**, and its `NEWS.md` is the one at tag `v3.0.0`. In S1160 the drafts were checked against those release
+> notes, the date was filled in, and every link returned 200 on 2026-11-12.
+> **Before sending:** (1) re-check the contact list, which is still "as of 2026-07-28" (owner's rulings S1112 and S1160:
+> re-check at send time, section 8 item 2); (2) choose the Working Group recipient (section 8 item 1) and confirm Jon
+> Hennebold's address (section 6); (3) fill the greeting and signature lines in Appendices A and A2.
 
-**Status:** DRAFT — Phase 1 (contact roster) complete, text updated for 3.0.0; awaiting CRAN's
-acceptance and owner review & sign-off (Phase 2) before any correspondence is sent
+**Status:** DRAFT — CRAN published 3.0.0 on 2026-11-01 (Phase 0 DONE); contact roster from S413,
+re-check owed at send time; text checked against 3.0.0 (S1160); awaiting owner review & sign-off
+(Phase 2) before any correspondence is sent
 **Owner:** R. Mark Sharp, Ph.D. (package maintainer)
-**Sessions:** S413 (2026-07-28, the plan and roster); S1112 (2026-10-31, the text for 3.0.0)
+**Sessions:** S413 (2026-07-28, the plan and roster); S1112 (2026-10-31, the text for 3.0.0);
+S1160 (2026-11-12, the CRAN date, the check against 3.0.0, the package-use question)
 **Deliverable type:** Planning session per `SESSION_RUNNER.md` §Planning Sessions — this
 document is the deliverable; sending any correspondence is a separate, owner-executed
 action outside this session (see §8, item 5).
@@ -37,8 +38,7 @@ then say what 3.0.0 adds, rather than only listing changes since 2.0.0.
 
 ## 2. Why now
 
-- **CRAN's acceptance of 3.0.0 is the news hook** (assumed; submitted 2026-10-31, see the
-  status banner). The release adds marker-based analysis, MHC haplotype reporting,
+- **CRAN's publication of 3.0.0 on 2026-11-01 is the news hook.** The release adds marker-based analysis, MHC haplotype reporting,
   interactive pedigree diagrams, cross-center identity matching, ancestry rules,
   de-identified export and longitudinal monitoring (`NEWS.Rmd`).
 - **Companion public documentation is live.** The documentation audit finished in S1027
@@ -47,7 +47,7 @@ then say what 3.0.0 adds, rather than only listing changes since 2.0.0.
   - *Colony Manager's Guide* — the practical how-to-use walkthrough
     (<https://rmsharp.github.io/nprcgenekeepr/articles/colony-manager-guide.html>)
   - *Release notes* — what changed in 3.0.0, by app tab
-    (<https://rmsharp.github.io/nprcgenekeepr/news/index.html>)
+    (<https://rmsharp.github.io/nprcgenekeepr/news/index.html#nprcgenekeepr-300-20261030>)
   - *kinship2 comparison* — checks by code that the Diagram shows the same individuals
     and relationships as kinship2
     (<https://rmsharp.github.io/nprcgenekeepr/articles/kinship2-fidelity-validation.html>)
@@ -364,7 +364,7 @@ one is known (e.g. a confirmed Working Group call).
 
 | Phase | What DONE looks like | Notes |
 |---|---|---|
-| **0. CRAN lists 3.0.0** | CRAN's package page shows 3.0.0, and the date and version in the drafts are filled in. | Not in the owner's or the plan's control; everything below waits on it. |
+| **0. CRAN lists 3.0.0** | CRAN's package page shows 3.0.0, and the date and version in the drafts are filled in. | **DONE:** CRAN published 3.0.0 on 2026-11-01; the date was filled in S1160. |
 | **1. Confirm the roster** | Working Group chair confirmed (or a documented best-available fallback), and a named colony-manager and/or head-veterinarian contact identified for all 7 centers, each with a source. | **DONE in S413; re-check owed at send time** (§8 item 2). WG chair: no confirmable name — documented fallback (`support@nhprc.org`) in place. Head-veterinarian-equivalent found for all 7 centers; colony-manager found for 4/7, honestly reported not-found for the other 3 (§6). |
 | **2. Owner review & sign-off** | Owner has read and edited the draft correspondence (Appendices A/A2), confirmed exact recipients, and approved send order (Working Group first, per §5). | Owner-only step — cannot be delegated. |
 | **3. Initial outreach — Working Group** | Email sent to the confirmed Working Group contact; either a reply received or a 2–3 week follow-up date reached with no reply. | First send, per §5 item 1. |
@@ -410,6 +410,8 @@ where the owner wants help drafting a specific follow-up.
 6. **The text assumes CRAN's acceptance.** If CRAN asks for changes, the accepted version
    may not be 3.0.0, and a feature changed in response would change the text here. Check
    the drafts against the release notes of the version CRAN actually publishes.
+   **Resolved (S1160):** CRAN published 3.0.0 with the `NEWS.md` of tag `v3.0.0`, and every
+   3.0.0 feature the drafts name is in it.
 
 ## 9. Planning Session Checklist (`SESSION_RUNNER.md`)
 
@@ -430,6 +432,11 @@ where the owner wants help drafting a specific follow-up.
 - [x] S1112: text updated for 3.0.0 against `NEWS.Rmd`, the `speciesGestation` table (14
       rows) and the live links. The roster in §6 was deliberately not re-checked (owner's
       ruling; see the status banner).
+- [x] S1160: the CRAN date filled in (2026-11-01); the drafts checked against `NEWS.md` at tag
+      `v3.0.0`, which CRAN's tarball also carries; the release-notes links point at the 3.0.0
+      section; a package-use question added to both drafts for the journal papers
+      (`docs/planning/journal-papers-scoping.md` section 5). The roster in §6 still not
+      re-checked (owner's pick, S1160: contacts at send time).
 
 ---
 
@@ -445,7 +452,7 @@ and marker-genetics tools for NPRC colonies
 >
 > I wanted to let the Genetics and Genomics Working Group know that **nprcgenekeepr**,
 > an R package I maintain for genetic colony management, reached a major release
-> (3.0.0) and was accepted onto CRAN on [date CRAN published 3.0.0].
+> (3.0.0), which CRAN published on 1 November 2026.
 >
 > The package grew out of work at the Oregon National Primate Research Center. Work on
 > it up to and including version 1.0 was supported in part by NIH grants P51 RR13986
@@ -485,10 +492,15 @@ and marker-genetics tools for NPRC colonies
 > <https://github.com/rmsharp/nprcgenekeepr>. Two pages there may be of particular
 > interest: a practical [Colony Manager's
 > Guide](https://rmsharp.github.io/nprcgenekeepr/articles/colony-manager-guide.html) and
-> the [3.0.0 release notes](https://rmsharp.github.io/nprcgenekeepr/news/index.html).
+> the [3.0.0 release notes](https://rmsharp.github.io/nprcgenekeepr/news/index.html#nprcgenekeepr-300-20261030).
 >
 > I'd be glad to give a short demo at an upcoming Working Group call if that would be
 > useful — happy to tailor it to whatever would be most relevant to the group.
+>
+> I'd also like to know whether any of your centers use nprcgenekeepr now, or have used
+> it before. If yours does, a sentence or two on what you use it for would help me a
+> great deal; please also say whether I may mention that use in a journal article about
+> the package.
 >
 > Best regards,
 > R. Mark Sharp, Ph.D.
@@ -524,6 +536,10 @@ nprcgenekeepr 3.0.0
 > license fee (MIT license, free on CRAN), and can optionally read directly from a
 > LabKey EHR pedigree if your center uses one. A practical walkthrough is here:
 > <https://rmsharp.github.io/nprcgenekeepr/articles/colony-manager-guide.html>.
+>
+> Does [Center] use nprcgenekeepr now, or has it used it before? If so, a sentence or two
+> on what you use it for would help me a great deal; please also say whether I may
+> mention that use in a journal article about the package.
 >
 > Happy to answer questions or walk through it live if that would help.
 >
