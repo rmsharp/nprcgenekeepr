@@ -69,10 +69,9 @@ You can get help from the __R__ console with
 
 ## Reading in a Pedigree
 
-A pedigrees can be imported using either Excel worksheets or text files that 
-contain all of the pedigree information or using either Excel worksheets or 
-text files that contain a list of focal animals with the remainder of the 
-pedigree information is pulled in through the LabKey API.
+A pedigree can be imported from an Excel worksheet or a text file that holds
+all of the pedigree information, or from one that holds a list of focal
+animals, with the rest of the pedigree pulled in through the LabKey API.
 
 This tutorial will use a pedigree file that can be created using the 
 __makeExamplePedigreeFile__ function as shown below.
@@ -86,8 +85,6 @@ Note: by default the file is written to the session's temporary directory
 library(nprcgenekeepr)
 pedigreeFile <- makeExamplePedigreeFile()
 ```
-This writes _examplePedigree.csv_ to the session's temporary directory unless
-you supply a _file_ argument.
 
 ```{r get-file-name, eval = TRUE, echo = FALSE, include = FALSE}
 pedigreeFile <- "../inst/extdata/examples/ExamplePedigree.csv"
@@ -114,6 +111,12 @@ breederPedCsv$fromCenter[
   ))
 ] <- "FALSE"
 ```
+
+The example file has no _fromCenter_ column, so the code above adds one:
+every animal is marked as born at the center except a random 80% of the
+founders (animals with neither parent recorded), which are marked as brought
+in.
+
 Note the number of rows read. Each row represents an individual within the 
 pedigree.
 ```{r row-count}
@@ -129,10 +132,10 @@ empty error list with __getEmptyErrorLst()__.
 We are not showing the output of the function call now 
 because later in this tutorial we will explore errors in more depth.
 
-__qcStudbook__ can take five arguments _sb_, _minSireAge_ and _minDamAge_
-(in years), _reportChanges_,
-and _reportErrors_. However, all but _sb_ have default values and only the
-_sb_ argument is required.
+__qcStudbook__ takes six arguments: _sb_, _minSireAge_ and _minDamAge_ (in
+years), _minParentAge_ (deprecated; use the two before it), _reportChanges_
+and _reportErrors_. All but _sb_ have default values, so only _sb_ is
+required.
 
 It is prudent to ensure that parents are at least of breeding age, which
 is species and sex specific.
@@ -161,8 +164,8 @@ More on this is presented in the __Pedigree Errors__ section.
 You may want to focus your work on a _focal_ group of animals. 
 This can be done by reading in a list of animal IDs that make up the _focal_
 group and use that list to update the pedigree.
-Alternatively you can created a list of animal IDs based on 
-criteria you have selected. 
+Alternatively you can create a list of animal IDs based on criteria you have
+selected.
 
 For example, to select living animals at the facility with at least one parent,
 the following can be used.
@@ -341,7 +344,7 @@ This is appropriate for colony management because in addition to the genetic
 diversity we seek, we have to remain cognizant of the age and sex distributions
 within the colonies we manage.
 
-```{r plot-focal-age-sex-pyramid, include = TRUE}
+```{r plot-focal-age-sex-pyramid, include = TRUE, results = "hide"}
 #| fig.alt: >
 #|   Age Sex Pyramid Plot.
 getPyramidPlot(ped = trimmedPed[is.na(trimmedPed$exit), ])
@@ -364,19 +367,20 @@ the __visNetwork__ package (a dependency of __nprcgenekeepr__); the Diagram
 tab itself calls __drawPedigreeDiagram__. (A
 simpler function, __makePedigreeDiagramData__, remains available for a plain
 one-node-per-animal diagram without this convention -- it is no longer what
-the Shiny app itself uses.) See the _pedigree-diagram_ article for the
-equivalent point-and-click workflow and screenshots of every feature --
-including affected-status shading, name labels, and twin/zygosity
-connectors, none of which this scripted walkthrough demonstrates.
+the Shiny app itself uses.) See the Pedigree Diagram article on the package
+website,
+<https://rmsharp.github.io/nprcgenekeepr/articles/pedigree-diagram.html>, for
+the equivalent point-and-click workflow and screenshots of every feature,
+including affected-status shading and name labels, which this scripted
+walkthrough does not demonstrate.
 
 That parent-to-mating-to-child connector has two available routings,
 selected by __makePedigreeMatingLayout__'s _edgeStyle_ argument:
-`"rectilinear"` (the default, Track 2, docs/planning/pedigree-diagram-
-kinship2-fidelity-remediation-plan.md -- strict horizontal/vertical right
-angles throughout: a horizontal segment between the two parents, a vertical
+`"rectilinear"` (the default), with strict horizontal and vertical right
+angles throughout -- a horizontal segment between the two parents, a vertical
 drop to the mating dot, a horizontal sibship bar across the children, and a
 vertical drop into each one, matching the convention the __kinship2__ R
-package uses) and `"direct"` (a single straight or lightly sloped line all
+package uses -- and `"direct"` (a single straight or lightly sloped line all
 the way from parent to mating dot to child). The Shiny app's Diagram tab
 exposes the same choice live as a "Diagram Edge Style" toggle above the
 diagram; in a script it is just this one argument. Both are demonstrated
@@ -444,17 +448,14 @@ shapes to appear in the diagram below at least once, across
 ### Direct Edge Style
 
 ```{r pedigree-diagram-data}
-## edgeStyle is now explicit -- Track 2 flipped the package's own default
-## to "rectilinear", so this section's own "Direct Edge Style" labeling
-## needs edgeStyle = "direct" spelled out rather than relying on the
-## (now different) implicit default.
+## The default edgeStyle is "rectilinear", so the direct style is named here.
 diagramData <- makePedigreeMatingLayout(demoPed, edgeStyle = "direct")
 names(diagramData)
 nrow(diagramData$nodes)
 nrow(diagramData$edges)
 ```
 
-__makePedigreeMatingLayout__ returns a list of four elements: _nodes_ (one
+__makePedigreeMatingLayout__ returns a list of six elements: _nodes_ (one
 row per real animal that has recorded parents, mates, or offspring -- shaped by sex, dot = Female, square = Male, star =
 Hermaphrodite, triangle = Unknown, diamond = Other/Unrecorded, with an HTML
 hover-tooltip giving ID, sex, generation, sire, and dam -- plus one small,
@@ -463,9 +464,13 @@ carrying its animal's own shape, label, and tooltip with a note that it is a
 duplicate occurrence), _edges_ (parent-to-mating and mating-to-child edges,
 plus a dashed edge from each duplicate occurrence back to the real animal),
 _duplicateToReal_ (a named lookup from each duplicate occurrence's id
-back to the real animal it represents), and `isolatedIds` (the ids of animals
+back to the real animal it represents), `isolatedIds` (the ids of animals
 with no recorded parents, mates, or offspring, which are left out of the
-diagram; the function also prints a message naming them).
+diagram; the function also prints a message naming them), _conditions_ (one
+row for each affected condition drawn, with its column, legend label and
+color; no rows when the pedigree has no affected column) and
+_conditionsNotDrawn_ (the names of any affected columns past the fourth,
+which are not drawn).
 
 Each node already carries its own fixed __x__/__y__ position (computed by
 __makePedigreeMatingLayout__ itself), so rendering it turns vis.js's usual
@@ -503,7 +508,7 @@ animals, same parent/child/mating structure -- with strict right angles: a
 horizontal line directly between mates, a vertical drop to their shared
 mating dot, a horizontal bar across their children, and a vertical drop
 into each child, matching the convention the __kinship2__ R package uses,
-and matching __makePedigreeMatingLayout__'s own default (Track 2).
+and matching __makePedigreeMatingLayout__'s own default.
 
 ```{r pedigree-diagram-rectilinear-data}
 diagramDataRectilinear <- makePedigreeMatingLayout(demoPed,
@@ -598,12 +603,10 @@ twinDiagramData <- makePedigreeMatingLayout(twinPed, twinRelations = twinRelatio
 twinDiagramData$edges
 ```
 
-Compare the _edges_ table above to what __makePedigreeMatingLayout__
-returns for the same pedigree without _twinRelations_: the union/parent
--child edges are identical, but only the version above has the extra row
-connecting _S1_ directly to _S2_ (dashed, labeled `"?"` for the
-undetermined zygosity code) -- that row exists only because a validated
-_twinRelations_ table was supplied.
+One row of the _edges_ table above connects _S1_ directly to _S2_ (dashed,
+labeled `"?"` for the undetermined zygosity code). Without _twinRelations_,
+__makePedigreeMatingLayout__ returns the same parent and child edges and no
+such row.
 
 ### Kinship of Identical Twins
 
@@ -740,6 +743,13 @@ ped <- setPopulation(breederPed, NULL)
 
 Note that a new pedigree object (__ped__) is being created.
 
+The Shiny application does not take every animal by default. Since version
+3.0.0, with no focal animals entered, the Pedigree Browser takes the living
+animals as the population: those whose status is ALIVE, or, in a pedigree
+with no status column, those with no exit date. __setPopulation__ still flags
+every animal when given no IDs, so to match the application give it the IDs
+of the living animals.
+
 ```{r full-pedigree-genetic-value-summary}
 probands <- ped$id[ped$population]
 ped <- trimPedigree(probands, ped,
@@ -796,6 +806,18 @@ trimmedGeneticValue <- reportGV(trimmedPed,
 )
 summary(trimmedGeneticValue)
 ```
+
+Three of the summary's lines need a word of explanation. _Individuals in
+Pedigree_ counts the animals analyzed: here the
+`r nrow(trimmedGeneticValue$report)` focal animals, not the
+`r nrow(trimmedPed)` animals of the trimmed pedigree. _Total Founders_ counts
+only known founders, leaving out the stand-ins generated for unknown parents,
+while _Founder Equivalents_ and _Founder Genome Equivalents_ count every
+animal with both parents unknown as a founder, so they can exceed the founder
+count (see `?reportGV`). _Live Offspring_ adds up, over the animals analyzed,
+each one's offspring that are also among the animals analyzed, alive or not;
+an offspring whose sire and dam were both analyzed counts once for each, which
+is why the whole pedigree's count above is larger than its number of animals.
 
 It is clear that limiting your analysis to the animals of interest
 reduces the effort required to examine the animals of interest.
@@ -873,7 +895,7 @@ rpt$zScores <- round(rpt$zScores, 2L)
 rpt$gu <- round(rpt$gu, 5L)
 rpt <- toCharacter(rpt)
 names(rpt) <- headerDisplayNames(names(rpt))
-knitr::kable(rpt[1L:10L, ]) # needs more work for display purposes.
+knitr::kable(rpt[1L:10L, ])
 ```
 
 We start the next lines of code by getting a fresh copy of the genetic value
@@ -894,14 +916,14 @@ fe <- trimmedGeneticValue[["fe"]]
 fg <- trimmedGeneticValue[["fg"]]
 ```
 
-It is informative to examine the distribution of _genetic uniqueness_, 
+It is informative to examine the distribution of _genome uniqueness_,
 _mean kinship_, and _z-scores_ (normalized _mean kinship_ values).
 
-Creation of the boxplot for the _genetic uniqueness_ values is shown below.
+Creation of the boxplot for the _genome uniqueness_ values is shown below.
 
 ```{r genetic-uniqueness-boxplot}
 #| fig.alt: >
-#|   Genetic Uniqueness Box Plot.
+#|   Genome Uniqueness Box Plot.
 gu <- rpt[, "gu"]
 guBox <- ggplot(data.frame(gu = gu), aes(x = "", y = gu)) +
   geom_boxplot(
@@ -915,7 +937,7 @@ guBox <- ggplot(data.frame(gu = gu), aes(x = "", y = gu)) +
   geom_jitter(width = 0.2) +
   coord_flip() +
   ylab("Score") +
-  ggtitle("Genetic Uniqueness")
+  ggtitle("Genome Uniqueness")
 print(guBox)
 ```
 
@@ -1129,26 +1151,34 @@ according to our best information regarding maintaining the genetic
 characteristics we desire and the realities associated with other animal
 husbandry needs.
 
-There are several options you must consider when forming groups using
-__nprcgenekeepr__, which we will examine using code below.
+There are several options you must consider when forming groups. The
+Breeding Groups tab of the Shiny application names them as follows.
 
--   Animals used to form groups
-    -   _high-value_: Randomly select from only high-value animals in genetic 
-        value analysis
-    -   _all_: Randomly select from all animals in genetic value analysis
-    -   _candidates_: Use candidate animals entered below to form groups
--   Sex ratio
-    -   Randomly assign animals without regard to sex
-    -   Use a harem structure with one breeding male per group
-    -   Specify the sex ratio between 0.5 and 20 (F/M)
--   Whether or not to pre-populate (seed) groups with animals of your choice
--   Number of groups to be formed
--   Whether or not to ignore females at or above the minimum parent age
--   Number of simulations used to search for the optimal group makeup
--   Whether or not kinship coefficients are to be included in results
+-   __Source__ of the animals: _Top ranked_ (the best-ranked animals of the
+    genetic value analysis), _All available_, or _My own list_ (animal IDs you
+    type or paste). Whatever the source, the tab forms groups from living
+    animals only.
+-   __Include animals by__: _Top N ranked_ (a number of the top animals) or
+    _Genetic-value floor_ (every animal the genetic value analysis does not
+    rate Low Value).
+-   __Number of groups__ to be formed.
+-   __Max kinship threshold__: two animals related at or above it are not
+    placed in the same group.
+-   __Ancestry Guardrails__: an optional rules file that blocks or flags the
+    mixing of ancestry groups.
+-   __Sex ratio__: _None_ (animals assigned without regard to sex), _Harem_
+    (one breeding male per group), or _Custom_ (a number of females per male,
+    from 0.5 to 20).
+-   __Minimum breeding age__ (years).
+-   __Number of simulations__ used to search for the best group makeup, and
+    __Candidates to retain__, the number of different groupings kept.
+-   __Exhaustive enumeration mode__, which lists every maximal group instead
+    of simulating, when one group is formed with no sex ratio.
+-   Whether to __Seed groups with specific animals__, and whether to
+    __Include kinship in display of groups__.
 
-You decisions regarding each of the above options are expressed 
-in a call to the function __groupAddAssign__. 
+In a script you choose the candidate animals yourself, and the other
+decisions are arguments of the function __groupAddAssign__.
 A complete description of the function and its arguments is available
 using the code shown below.
 
@@ -1156,23 +1186,22 @@ using the code shown below.
 ?groupAddAssign
 ```
 
-Below are the descriptions of the principal function parameters extracted from
-the documentation near the time this tutorial was prepared. The function has
-further parameters (`maxCandidates`, __exhaustive__,
-`maxExhaustiveCandidates`, `exhaustiveTimeLimit`, and __ancestryRules__,
-which is used in the _Ancestry Rules_ section below), and it returns a list
-with the items __group__, __score__, __candidates__ (up to `maxCandidates`
-distinct candidate solutions, best first) and, when __withKin__ is __TRUE__,
-`groupKin`; see `?groupAddAssign` for their descriptions.
+Below are the principal function parameters, as its help page describes
+them. The function has further parameters (`maxCandidates`, __exhaustive__,
+`maxExhaustiveCandidates`, `exhaustiveTimeLimit`, and __ancestryRules__, which
+takes the same rules table as the _Ancestry Rules_ sections below), and it
+returns a list with the items __group__, __score__, __candidates__ (up to
+`maxCandidates` distinct candidate solutions, best first) and, when
+__withKin__ is __TRUE__, `groupKin`; see `?groupAddAssign` for their
+descriptions.
 
 - __candidates__ Character vector of IDs of the animals available for use in 
 forming the groups. The animals that may be present in currentGroups are not 
 included within candidates.
 
-- __currentGroups__ List of character vectors of IDs of animals currently 
-assigned to groups. Defaults to a list with character(0) in each sub-list 
-element (one for each group being formed) assuming no groups are 
-pre-populated.
+- __currentGroups__ List of character vectors of IDs of animals currently
+assigned to groups. Defaults to a list with a single empty element, whatever
+the number of groups, assuming no groups are pre-populated.
 
 - __kmat__ Numeric matrix of pairwise kinship values. Rows and columns are 
 named with animal IDs.
@@ -1182,16 +1211,17 @@ including the IDs listed in candidates.
 
 - __threshold__ Numeric value indicating the minimum kinship level to be 
 considered in group formation. Pairwise kinship below this level will be 
-ignored. The default values is 0.015625.
+ignored. The default value is 0.015625.
 
 - __ignore__ List of character vectors representing the sex combinations to be
 ignored. If provided, the vectors in the list specify if pairwise kinship 
 should be ignored between certain sexes. Default is to ignore all pairwise 
 kinship between females.
 
-- __minAge__ Integer value indicating the minimum age to consider in group 
-formation. Pairwise kinships involving an animal of this age or younger will
-be ignored. Default is 1 year.
+- __minAge__ Integer value indicating the minimum age to consider in group
+formation. Pairwise kinships involving an animal younger than this age (by
+the _age_ column of _ped_) are ignored; an animal exactly this old is not
+ignored. Default is 1 year.
 
 - __iter__ Integer indicating the number of times to perform the random group 
 formation process. Default value is 1000 iterations.
@@ -1203,10 +1233,15 @@ from the list of IDs. Default is 1.
 called during each iteration to update a shiny::Progress object.
 
 - __harem__ Logical variable when set to TRUE, the formed groups have a single
-male at least minAge old.
+male at least minAge old, and animals related to him at or above
+__threshold__ are not placed in his group. It cannot be combined with a
+non-zero __sexRatio__.
 
-- __sexRatio__ Numeric value indicating the ratio of females to males x from 
-0.5 to 20 by increments of 0.5.
+- __sexRatio__ Numeric value indicating the number of non-males (females and
+animals of other or unknown sex) per male; values from 0.5 to 20 in steps of
+0.5 are typical. A male is placed only if he is at least __minAge__ years old,
+and a group stops filling when no such male is left, so it can end with fewer
+females than the ratio asks for.
 
 - __withKin__ Logical variable when set to TRUE, the kinship matrix for the 
 group is returned along with the group and score. Defaults to not return the
@@ -1240,8 +1275,8 @@ below. The default __sexRatio__ of 0 means that no sex ratio is imposed.
 ### Harems
 
 The following group assignments will be forming harem groups.
-This is done by setting __harem__ to \code{TRUE}. Setting `iter` to 100 or more
-will increase optimal composition of breeding groups
+This is done by setting __harem__ to `TRUE`. Setting `iter` to 100 or more
+gives a better chance of finding the best groups.
 
 ```{r create-harem-groups}
 haremGrp <- groupAddAssign(
@@ -1608,7 +1643,7 @@ with __qcStudbook__ is to examine all errors found and correcting them
 before proceeding.
 This is done by explicitly requesting that all aspects inconsistent with the 
 studbook format be identified by setting _reportChanges_ and _reportErrors_ to
-\code{TRUE}.
+`TRUE`.
 
 ```{r look-for-errors}
 errorList <- qcStudbook(pedOne,
@@ -1618,12 +1653,10 @@ errorList <- qcStudbook(pedOne,
 summary(errorList)
 ```
 
-We will discuss each of these newly identified errors in a moment, however,
-let's look at shortening this report, because often you will not be 
-interested in the more trivial changes to the column names
-made by __qcStudbook__ and in those cases you simply choose not to report 
-changes to the column names as is shown here by setting _reportChanges_ to 
-\code{FALSE}. 
+Let's look at shortening this report, because often you will not be
+interested in the more trivial changes to the column names made by
+__qcStudbook__; in those cases you simply choose not to report them by setting
+_reportChanges_ to `FALSE`, as shown here.
 For this illustration, we are going to bring back the original copy of 
 __pedOne__ to see how the suspicious parents are reported by the 
 __summary__ function.
@@ -1641,7 +1674,13 @@ summary(errorList)
 The first two errors mentioned are of particular interest.
 Currently __qcStudbook__ automatically changes the sex of dams to 
 _F_ (female) and sires to _M_ (male) when __reportErrors__ is set
-to \code{FALSE}.
+to `FALSE`.
+
+__runQcStudbook__, which the Input tab of the Shiny application calls, runs
+__qcStudbook__ and also reports notices that leave the pedigree usable. When
+the pedigree has no errors and _reportChanges_ is `TRUE`, the _warnings_
+element of its _qcResult_ says how many animals have no birth date and how
+many have a death or departure date earlier than their birth date.
 
 ## Genetic Loops 
 
@@ -1738,12 +1777,14 @@ this section instead estimate relatedness, heterozygosity, parentage
 consistency, and between-center differentiation directly from a marker
 genotype panel (e.g. a SNP or STR panel), independent of any known pedigree.
 This is the same functionality behind the Shiny application's __Marker
-Genetics__ tab -- see the "Marker Genetics" section of the
-_colony-manager-guide_ article for the equivalent point-and-click workflow
-and screenshots. Several of the small example genotypes below (kinship,
-heterozygosity, exclusion, and Fst) match the ones used there, so those numbers
-are the same ones shown in that article's tables; the candidate-parent
-likelihood example here differs from the article's.
+Genetics__ tab -- see the "Marker Genetics" section of the Colony Manager's
+Guide on the package website,
+<https://rmsharp.github.io/nprcgenekeepr/articles/colony-manager-guide.html>,
+for the equivalent point-and-click workflow and screenshots. Several of the
+small example genotypes below (kinship, heterozygosity, exclusion, and Fst)
+match the ones used there, so those numbers are the same ones shown in the
+guide's tables; the candidate-parent likelihood example here differs from the
+guide's.
 
 ### Preparing a Marker Genotype File
 

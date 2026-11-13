@@ -2,7 +2,7 @@
 title: "Quick Example of Simulated Kinships with Partial Parentage"
 subtitle: "nprcgenekeepr: an R Package for the Genetic Management of Colonies"
 author: "R. Mark Sharp, Ph.D."
-date: "8/29/2021"
+date: "2026-11-12"
 output:
   rmarkdown::html_vignette:
     df_print: kable
@@ -16,10 +16,9 @@ vignette: >
 ## Introduction
 
 This vignette provides a quick example of how to estimate kinship coefficients
-using simulation. One simulation uses 100 iterations and the other uses the 
-same setup with 500 simulations to illustrate the type of kinship coefficient
-estimate variance you can expect with a simple pedigree exhibiting partial 
-parentage for some of the members.
+using simulation. The same setup is run with 10, 100 and 500 simulations to
+illustrate the type of kinship coefficient estimate variance you can expect
+with a simple pedigree exhibiting partial parentage for some of the members.
 
 ### Anticipation of further uses of this kinship estimation method
 
@@ -28,53 +27,52 @@ utilities. This example is intentionally overly simplistic to clearly illustrate
 this one aspect of the methodology used with realistic pedigrees. 
 
 In this example, some of the potential parents are not members of the example
-pedigree and thus, by definition, have a kinship coeficient of 0.0 with all 
+pedigree and thus, by definition, have a kinship coefficient of 0.0 with all
 other pedigree members.
 
 In practice most or all of the potential parents will be members of the same
-pedigree and will potentially have nonzero kinship coeficients with other 
+pedigree and will potentially have nonzero kinship coefficients with other
 pedigree members.
 
 #### Identification of potential parents
 
-This tutorial assumes knowledge of potential parents and does not present 
-methods for identifying potential parents.
+This example writes its lists of potential parents by hand.
+__getPotentialParents__ builds them from a pedigree: for each animal born at
+the center that has a birth date and a missing sire or dam, it lists the
+animals old enough, and present at the right time, to be that parent, from
+the birth and exit dates and the species' breeding ages and gestation length.
+Each element of its result holds _id_, _sires_ and _dams_, as the lists in
+_allSimParents_ below do, so the result can be passed to
+__createSimKinships__ as it is. The Potential Parents tab of the Shiny
+application shows the same lists.
 
-<!-- RMS TODO: Add a link to a tutorial on this topic. -->
-
-Planned capabilities[^location] will provide
-users the ability to fully automate the identification of potential parents.
-However, prior to that capability being available, users can use other methods
-to identify potential parents.
-
-[^location]: A planned capability will use timestamped transactional location data to identify potential parents for animals with a missing parent.
+A planned capability will also use timestamped transactional location data to
+identify potential parents for animals with a missing parent.
 
 ### Creation of example pedigree[^not-realistic]
 
-[^not-realistic]: This example is not realistic and particularly unrealistic
-with regard to potential dams. While it is possible for two animals to be 
-switched near the time of birth so that dam and sire are not know with certainty
-and still have a limited number of potential parents. This is not a common
-occurrence in colonies of which we are aware.
+[^not-realistic]: This example is not realistic, particularly with regard to
+potential dams. Two infants can be switched near the time of birth, so that
+neither dam nor sire is known with certainty while the potential parents are
+still few, but this is not a common occurrence in colonies of which we are
+aware.
 
-The example is based on the following simple pedigree setup. In the pedigree 
-given below, all of the original animals have identifiers that are single
-letters of the alphabet.:
+The example uses the package's small pedigree, __smallPed__, which is shown
+after the setup code below. All of its animals have identifiers that are
+single letters of the alphabet.
 
-Only those IDs that have unknown parents are included in the \code{simParent_n}
-lists. For those IDs with one known parent, the known parent is included in the 
-\code{simParent_n}. See \code{simParent_1} for ID \code{A}. 
-Note also that potential parents
-can either come from the pedigree being augmented by simulation or from outside
-the pedigree. See \code{simParent_3}, \code{simParent_4}, \code{simParent_5},
-and \code{simParent_6} for examples of this.
+Each `simParent_n` list names one animal (_id_) and the animals that could be
+its sire (_sires_) and its dam (_dams_). In each simulated pedigree, a parent
+that is not recorded is drawn at random from the animal's list, and a recorded
+parent is always kept. This example gives lists to _B_, _E_, _J_, _K_ and _N_,
+which have neither parent recorded, and to _A_, which has no recorded dam.
+_A_'s sire, _Q_, is recorded, so the _Q_ in `simParent_1` changes nothing.
+_O_ and _Q_ have no list and stay founders. Potential parents can come from the
+pedigree itself or from outside it: the identifiers with an underscore, such as
+`s1_1` and `d3_1`, are not in __smallPed__.
 
-Currently, if you want to provide differential weights for the different 
-potential parents, you will need to do this directly by modifying the
-number of times each parent is included in the \code{simParent_n} list.
-
-Animals \code{E}, \code{J}, and \code{N}
-<!-- TODO explain the use of the simParent_n lists -->
+To give some potential parents more weight than others, list them more than
+once: each is drawn in proportion to the number of times it is listed.
 
 ```{r setup}
 knitr::opts_chunk$set(echo = TRUE)
@@ -124,34 +122,35 @@ allSimParents <- list(
   simParent_4, simParent_5, simParent_6
 )
 
-extractKinship <- function(simKinships, id1, id2, simulation) {
-  ids <- dimnames(simKinships[[simulation]])[[1L]]
-  simKinships[[simulation]][
-    seq_along(ids)[ids == id1],
-    seq_along(ids)[ids == id2]
-  ]
-}
-
 extractKValue <- function(kValue, id1, id2, simulation) {
-  kValue[kValue$id_1 == id1 & kValue$id_2 == id2, paste0("sim_", simulation)]
+  row <- kValue$id_1 == id1 & kValue$id_2 == id2
+  vapply(paste0("sim_", simulation), function(column) kValue[[column]][row],
+         numeric(1L))
 }
+```
+
+```{r show-pedigree}
+ped[, c("id", "sire", "dam", "sex")]
 ```
 
 
 ### Small Example
 
-This is the simulation. I am only printing out rows with kinship values that
-vary.
+This is the simulation. Only the pairs whose kinship varies between the
+simulated pedigrees are counted, and the first 10 of them are printed.
 
-Before running these simulations, take time to look at the included function
-descriptions to see what they are expecting as arguments and what they return.
+Before running these simulations, take time to look at the help pages of the
+package functions used here to see what they expect as arguments and what
+they return. (_extractKValue_ is defined in the setup code above, not in the
+package.)
 
 ```{r show-function-help}
 #| eval: FALSE
 
 ?createSimKinships
 ?kinshipMatricesToKValues
-?extractKValue
+?countKinshipValues
+?summarizeKinshipValues
 ```
 ```{r small-simulation}
 # Only set this seed if you want to get the same simulation results each time.
@@ -161,14 +160,14 @@ simKinships <- createSimKinships(ped, allSimParents, pop = ped$id, n = n)
 kValues <- kinshipMatricesToKValues(simKinships)
 extractKValue(kValues, id1 = "A", id2 = "F", simulation = 1L:n)
 counts <- countKinshipValues(kValues)
-counts$kinshipIds[1L:3L]
-counts$kinshipValues[1L:3L]
-counts$kinshipCounts[1L:3L]
+counts$kIds[1L:3L]
+counts$kValues[1L:3L]
+counts$kCounts[1L:3L]
 
 stats_10 <- summarizeKinshipValues(counts)
 nrow(stats_10[stats_10$sd > 0.0, ])
 
-kable(stats_10[stats_10$sd > 0.0, ], longtable = TRUE) |>
+kable(head(stats_10[stats_10$sd > 0.0, ], 10L), longtable = TRUE) |>
   kable_styling(
     latex_options = c("striped", "repeat_header"),
     repeat_header_method = "replace",
@@ -184,14 +183,14 @@ simKinships <- createSimKinships(ped, allSimParents, pop = ped$id, n = n)
 kValues <- kinshipMatricesToKValues(simKinships)
 extractKValue(kValues, id1 = "A", id2 = "F", simulation = 1L:10L)
 counts <- countKinshipValues(kValues)
-counts$kinshipIds[1L:3L]
-counts$kinshipValues[1L:3L]
-counts$kinshipCounts[1L:3L]
+counts$kIds[1L:3L]
+counts$kValues[1L:3L]
+counts$kCounts[1L:3L]
 
 stats_100 <- summarizeKinshipValues(counts)
 nrow(stats_100[stats_100$sd > 0.0, ])
 
-kable(stats_100[stats_100$sd > 0.0, ], longtable = TRUE) |>
+kable(head(stats_100[stats_100$sd > 0.0, ], 10L), longtable = TRUE) |>
   kable_styling(
     latex_options = c("striped", "repeat_header"),
     repeat_header_method = "replace",
@@ -209,14 +208,14 @@ simKinships <- createSimKinships(ped, allSimParents, pop = ped$id, n = n)
 kValues <- kinshipMatricesToKValues(simKinships)
 extractKValue(kValues, id1 = "A", id2 = "F", simulation = 1L:10L)
 counts <- countKinshipValues(kValues)
-counts$kinshipIds[1L:3L]
-counts$kinshipValues[1L:3L]
-counts$kinshipCounts[1L:3L]
+counts$kIds[1L:3L]
+counts$kValues[1L:3L]
+counts$kCounts[1L:3L]
 
 stats_500 <- summarizeKinshipValues(counts)
 nrow(stats_500[stats_500$sd > 0.0, ])
 
-kable(stats_500[stats_500$sd > 0.0, ], longtable = TRUE) |>
+kable(head(stats_500[stats_500$sd > 0.0, ], 10L), longtable = TRUE) |>
   kable_styling(
     latex_options = c("striped", "repeat_header"),
     repeat_header_method = "replace",
@@ -227,7 +226,7 @@ kable(stats_500[stats_500$sd > 0.0, ], longtable = TRUE) |>
 
 Comparing the values and variation found for the various kinship values:
 
-```{r comparison-10-1000}
+```{r comparison-10-500}
 stats_short <- stats_10[stats_10$sd > 0.0, ]
 stats_long <- stats_500[stats_500$sd > 0.0, ]
 
@@ -237,7 +236,7 @@ stats_long <- stats_500[stats_500$sd > 0.0, ]
 merged <- merge(stats_short, stats_long, by = c("id_1", "id_2"),
                 suffixes = c("_short", "_long"))
 
-comprison <- data.frame(
+comparison <- data.frame(
   id_1 = merged$id_1,
   id_2 = merged$id_2,
   meanKin_short = merged$mean_short,
@@ -248,11 +247,11 @@ comprison <- data.frame(
   sdKinDelta = abs(merged$sd_short - merged$sd_long)
 )
 
-kable(comprison,
+kable(comparison,
   longtable = TRUE,
   digits = c(0L, 0L, 4L, 4L, 4L, 4L, 4L, 4L),
   caption = stri_c(
-    "Comparision of estimated kinships between simulations ",
+    "Comparison of estimated kinships between simulations ",
     "of 10 (short) and 500 (long)"
   )
 ) |>
@@ -264,7 +263,7 @@ kable(comprison,
   )
 ```
 
-```{r comparison-100-1000}
+```{r comparison-100-500}
 stats_short <- stats_100[stats_100$sd > 0.0, ]
 stats_long <- stats_500[stats_500$sd > 0.0, ]
 
@@ -274,7 +273,7 @@ stats_long <- stats_500[stats_500$sd > 0.0, ]
 merged <- merge(stats_short, stats_long, by = c("id_1", "id_2"),
                 suffixes = c("_short", "_long"))
 
-comprison <- data.frame(
+comparison <- data.frame(
   id_1 = merged$id_1,
   id_2 = merged$id_2,
   meanKin_short = merged$mean_short,
@@ -285,11 +284,11 @@ comprison <- data.frame(
   sdKinDelta = abs(merged$sd_short - merged$sd_long)
 )
 
-kable(comprison,
+kable(comparison,
   longtable = TRUE,
   digits = c(0L, 0L, 4L, 4L, 4L, 4L, 4L, 4L),
   caption = stri_c(
-    "Comparision of estimated kinships between simulations ",
+    "Comparison of estimated kinships between simulations ",
     "of 100 (short) and 500 (long)"
   )
 ) |>
@@ -300,3 +299,12 @@ kable(comprison,
     font_size = 10L
   )
 ```
+
+### Other ways to run the simulation
+
+__cumulateSimKinships__ runs the same simulation but returns only the mean,
+standard deviation, minimum and maximum of each kinship coefficient across the
+simulations, not every simulated kinship matrix. It and __createSimKinships__
+both take a _twinRelations_ table (see `?reportGV`), so animals declared
+identical (MZ) twins have their kinship corrected to genetic identity in every
+simulated pedigree.

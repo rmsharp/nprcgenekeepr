@@ -2,6 +2,7 @@ Acuna
 AlleleTable
 Allelic
 Allendorf
+allSimParents
 anonymization
 API's
 AppDriver
@@ -33,9 +34,11 @@ Codecov
 Codecov's
 ColonyManagerTutorial
 commit's
+conditionsNotDrawn
 corrigendum
 Cramer's
 CRAN's
+cumulateSimKinships
 Curation
 cutover
 DDR
@@ -58,6 +61,7 @@ errored
 ErrorTab
 ExamplePedigree
 Excoffier
+extractKValue
 facto
 Ferreira
 FG
@@ -198,6 +202,7 @@ Rmd
 Rouweler
 Roychoudhury
 runnable
+runQcStudbook
 scriptable
 sha
 shas
