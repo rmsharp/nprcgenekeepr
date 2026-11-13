@@ -6,7 +6,9 @@ file), trimming options, the Display Unknown IDs filter, and export. A
 Diagram tab draws the pedigree (rectilinear or direct edge style,
 optional names and twin connectors, PNG export, and click-to-focal),
 with a twin/zygosity sidecar upload; the diagram is drawn only up to 400
-animals (rectilinear) or 750 animals (direct).
+animals (rectilinear) or 750 animals (direct). Above that, the tab shows
+the colony's maternal lines as an overview, and clicking a line draws
+it.
 
 ## Usage
 

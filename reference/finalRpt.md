@@ -7,7 +7,7 @@ prior to calling `rankSubjects` inside `orderReport`.
 ## Usage
 
 ``` r
-data(finalRpt)
+finalRpt
 ```
 
 ## Format

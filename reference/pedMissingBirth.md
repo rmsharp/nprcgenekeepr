@@ -6,7 +6,7 @@ representing a full pedigree that is missing the birth_date column.
 ## Usage
 
 ``` r
-data(pedMissingBirth)
+pedMissingBirth
 ```
 
 ## Format

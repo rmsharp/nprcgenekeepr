@@ -15,7 +15,7 @@ class = "data.frame")
 ## Usage
 
 ``` r
-data(smallPed)
+smallPed
 ```
 
 ## Format

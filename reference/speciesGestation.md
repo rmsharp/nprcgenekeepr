@@ -43,7 +43,7 @@ edit `data-raw/speciesGestation.R` and re-run that script.
 ## Usage
 
 ``` r
-data(speciesGestation)
+speciesGestation
 ```
 
 ## Format

@@ -6,7 +6,7 @@ iterations.
 ## Usage
 
 ``` r
-data(lacy1989PedAlleles)
+lacy1989PedAlleles
 ```
 
 ## Format

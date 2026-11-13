@@ -7,7 +7,7 @@ sire labeled as female and a dam labeled as male.
 ## Usage
 
 ``` r
-data(pedFemaleSireMaleDam)
+pedFemaleSireMaleDam
 ```
 
 ## Format

@@ -6,7 +6,7 @@ birth_date) representing a full pedigree with no errors.
 ## Usage
 
 ``` r
-data(pedGood)
+pedGood
 ```
 
 ## Format

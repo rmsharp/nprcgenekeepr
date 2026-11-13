@@ -21946,3 +21946,1424 @@ would have sidestepped the same refusal. Mark those rows “not read”.
 **(5) A sentence a test pins is not free to cut,** even in a block being
 rewritten: run the tests that read the file before the commit, not
 after.
+
+#### Learning 1079
+
+**S1114 (2026-11-01), CRAN plan Phase 10: run a version move on a copy
+first, and when a fix keeps a test alive, ask whether the test still
+earns its place.** **(1) A version move can break tests that look
+unrelated.** A heading-only `3.0.0.9000` NEWS block made 30 tests in 6
+files fail, because they checked 3.0.0’s text through “the newest
+block”; others would have passed while reading nothing. A full suite on
+a scratch copy, run from the project folder so renv stays guarded, found
+it before RED. **(2) Mark asked why adding a NEWS entry was so
+complicated, and the answer exposed two faults of mine.** I had offered
+two ways to repoint the tests and not the third, retiring them now that
+CRAN has published the text; and “stays right through later releases”
+was too strong, since a test comparing old notes with current code can
+fail after a code change. Mark kept the repoint; retiring is a
+`BACKLOG.md` item. **(3) A release’s site build runs from the tag with
+`clean: true`.** It removed the contributor article, written after the
+tagged commit, until a dispatch from `master` rebuilt the site.
+`use_github_release()` also pushes by itself and reads the notes at the
+SHA, so one push can carry the version move. **(4) The plan’s “so CI
+runs it” was false.** R CMD check and coverage work on a build without
+`.github/` or `_pkgdown.yml`, as the coverage log’s skips show, so the
+moved guard runs only in a full local run. Read the log before repeating
+a plan’s reason. **(5) A probe’s own exclusions look like failures:**
+leaving `methodology/archive` out of the copy failed 3 pointer tests.
+
+#### Learning 1080
+
+**S1115 (2026-11-01), retiring the 3.0.0 notes tests: count a class by
+breaking what it depends on, and keep what a retired test also held.**
+**(1) A stored count covers only what its author looked for.** S1114’s
+“about 30 tests” counted the readers of the 3.0.0 block; 22 more search
+the whole file. Parsing test files for the string, then emptying the
+notes on a scratch copy, gave the true 53. **(2) Ask the owner’s
+question of the code.** Adding a correct note under every section failed
+8 tests, against S1114’s written “only the no-milestone rule reads it”.
+That one run turned a tidy-up into the fix for what Mark had complained
+about. **(3) A test retired for one reason can hold something else.**
+The notes tests were the only place stating two code facts (no straight
+residual on the 375-animal example, no `orderBySex`) and Mark’s three
+format rulings. Grep each assertion’s subject before deleting, then move
+the code facts and write the rulings down. **(4) A class that grew one
+test at a time needs a gate, not a sentence.** `filesNamingNews()`
+refuses a new one and was also the honest RED for a change that removes
+tests. Its first failure said only “Lengths differ”; the option had
+promised it would name the file, so read a RED’s message.
+
+#### Learning 1081
+
+**S1116 (2026-11-02), moving two root audits to `docs/audits/`: a file’s
+name count measures how often it was mentioned, not what a move
+breaks.** The two names appear in 31 tracked files (over 600 lines), yet
+only 3 lines needed a change: two `.Rbuildignore` lines that would match
+nothing after the move and one `ROADMAP.md` pointer. The rest are dated
+records or bare names that still find the file, so they stay as written.
+Sort hits into readers (code, tests, ignore lists, workflows), live
+pointers and dated records before sizing a move. `^docs$` already keeps
+anything under `docs/` out of the package; a tarball built from the
+staged tree (`git checkout-index -a --prefix=<scratch>/`, then
+`R CMD build --no-build-vignettes`) proved it with 0 audit files. Also,
+`echo == text` stopped a zsh command, a gotcha the session notes already
+named: use `printf -- '-- text\n'`.
+
+#### Learning 1082
+
+**S1117 (2026-11-02), skips for a missing browser or Quarto: a
+`pkg::fn()` call in a test file is a dependency R CMD check counts, and
+a skip check needs a test that it does not skip.** (1)
+[`quarto::quarto_path()`](https://quarto-dev.github.io/quarto-r/reference/quarto_path.html)
+in `test_pkgdown_reference_config.R` drew “checking for unstated
+dependencies in ‘tests’ … WARNING” although the file skips without
+quarto; `skip_if_not_installed("quarto")` and
+`local_mocked_bindings(.package = "quarto")` name it as text and are not
+counted. The fix looks where quarto looks (`QUARTO_PATH`, then
+`Sys.which("quarto")`), so `DESCRIPTION` stays as it was. Only
+`devtools::check()` caught it: the suite and lint were green, and the
+helper beside it already warned about this gate in its own comment. (2)
+`expect_no_condition(code, class = "skip")` let an always-skip mutant
+pass (why was not confirmed); `skip_outcome()`
+(`tests/testthat/helper-skipOutcome.R`) returns “ran” or “skipped”
+through `tryCatch(skip = )`. (3) A test that hides a package with
+[`withr::with_libpaths()`](https://withr.r-lib.org/reference/with_libpaths.html)
+must skip once that namespace is loaded, so run its mutants each in a
+fresh process: one mutant passed in a shared process and failed in a
+fresh one. (4) Check for a missing tool where it is used: two lines
+inside `getLiveRenderedPositions()` and `getPkgdownConfig()` gave all 7
+failing blocks their skip. CRAN’s arm64 container (`ngk-arm64-s1093`)
+showed 7 errors before and 0 after.
+
+#### Learning 1083
+
+**S1118 (2026-11-02), a retired BACKLOG-title pin: a `BACKLOG.md` item
+that exists only to keep a test green means the test should be offered
+for retirement, not just edited.** The contributor tutorial shipped at
+S1110, but SR3’s block “the other open items stay”
+(`test_docsAuditSixRulings.R`, S1027) required its title once in
+`BACKLOG.md`, so a bookkeeping item “Take the finished tutorial’s pin
+out…” held the phrase for eight sessions. The block guarded a one-time
+S1027 concern (removing the docs-audit item did not take its neighbors)
+and had been edited three times as pinned items finished (S1029, S1042
+for S1040’s removal, S1102), once only after a later full suite caught
+it stale. Mark took “Retire the block” over “pin it as gone” and “just
+drop the phrase”. A deletion has no test that can fail first: RED
+recorded a baseline (5 blocks, 22 checks) and predicted GREEN’s count
+(4, 15), which matched. Still pinned: SR3’s other block requires “the
+documentation audit is finished” in the papers item; offer retiring it
+when that item finishes.
+
+#### Learning 1084
+
+**S1119 (2026-11-02), CRAN’s linux-arm64 check of 3.0.0: a cleared
+special-check flag confirms only what that check’s tests ran; read the
+job’s log and settings before calling it a confirmation.** The
+r-devel/linux-arm64-checks job (run 41396547710, R 4.6.2) gave 3.0.0
+`Status: OK` and deleted the 2.0.0 entry, the confirmation the CRAN
+plan’s Phase 1 surface and `cran-comments.md` said CRAN’s run would
+give. But its `check.yml` runs `R CMD check` with no `NOT_CRAN`, so
+`tests/testthat.R`’s `cranTestFilter()` left out the 384 slow-listed
+files, among them `test_readWithFinalNewline.R` and
+`test_modInput_incomplete_final_line.R`. S1095 listed both: it kept a
+CRAN-run test calling each of the 236 exports, not one feeding a quoted
+last value with no final newline, and `readWithFinalNewline()` is
+internal. Tells: the arm64 tests took about 17 s against 2.0.0’s 83 s,
+and a passing check prints no test counts. Mark’s pick: a `BACKLOG.md`
+item to unlist both in the next release (0.32 s and 0.57 s in CRAN
+mode). When a CRAN skip list is cut by export coverage, keep the tests
+of any fix a CRAN surface is expected to confirm.
+
+#### Learning 1085
+
+**S1120 (2026-11-02), CRAN’s check page re-read the same day: compare
+the page’s “Last updated” stamp with the last read’s first, and read the
+package page’s binary rows too.** Read at 18:31 CET, the page still said
+“Last updated on 2026-11-02 17:53:53 CET”, the stamp S1119 had recorded,
+so it could not show anything new (6 of 13 flavors on 3.0.0, all OK).
+The one new fact came from a different page:
+<https://cran.r-project.org/package=nprcgenekeepr> (curl needs `-L`, it
+answers 303) offered 3.0.0 binaries for the four macOS builds but 2.0.0
+for all three Windows builds, so a Windows user installing from CRAN
+still got 2.0.0 the day after publication. Binary rows lag on their own
+schedule, separately from the check flavors, and they decide what an
+announcement’s reader actually installs: read them before an outreach
+send date, not only the check table.
+
+#### Learning 1086
+
+**S1121 (2026-11-02), planning the kinship2-like package: before a plan
+carries forward a dated “nothing else does this” claim or a backlog’s
+ratified scope, re-check both against today’s ecosystem and today’s
+code.** The S667 scoping doc (CRAN pages only) and the S741 gap analysis
+said nothing in R offered an interactive kinship2-parity drawing, and
+the BACKLOG item called a script-callable renderer “the one substantive
+new-work item”. A Bioconductor read found Pedixplorer 1.8.0 (in
+Bioconductor since 3.19, kinship2’s CRAN description nearly word for
+word, Sinnwell and Therneau in its citation, its own Shiny app and
+plotly drawing), and the code showed
+[`drawPedigreeDiagram()`](https://github.com/rmsharp/nprcgenekeepr/reference/drawPedigreeDiagram.md)
+had been that renderer since S1030. Both changed the plan: Pedixplorer
+became a comparator Mark picked, and the renderer moved from “build” to
+“copy”. Two counting slips were caught before the commit: the
+[`qcStudbook()`](https://github.com/rmsharp/nprcgenekeepr/reference/qcStudbook.md)
+call and dataset counts were first computed over all 123 files that call
+a core function, not the 43 that move (33 calls became 8), and a zsh
+`$p` holding two paths was not split, so the engine’s churn first read 0
+(29). Search Bioconductor and GitHub as well as CRAN for comparators;
+define the file set before counting over it.
+
+#### Learning 1087
+
+**S1122 (2026-11-02), plan Phase 1’s first session, comparing kinship2,
+Pedixplorer, ggpedigree/BGmisc and nprcgenekeepr: check each surprising
+difference against a hand-computed case or the tool’s own output before
+it goes into a doc, and run a function before writing that a package has
+none.** Four would-be findings were my own errors or gaps: lookups by
+position into BGmisc’s matrix (changed to lookups by id; the BGmisc
+difference held, and a 9-animal hand case showed K(X,X) 0.53125 where
+0.5 is right); a cycle case that made a female a sire, so kinship2
+refused it for sex, not for the cycle;
+[`qcStudbook()`](https://github.com/rmsharp/nprcgenekeepr/reference/qcStudbook.md)
+probed without a birth column; and “BGmisc has no per-animal generation”
+written from export names until `ped2gen()` was run (founders 1, agrees
+after subtracting 1). Two environment traps: under renv R’s own library
+is replaced by a sandbox, so comparators whose dependencies were met
+from R’s library at install need `R.home("library")` on the path after
+the scratch library; and
+[`testthat::test_file()`](https://testthat.r-lib.org/reference/test_file.html)
+sources any `setup*.R` in the test’s folder, so the tests went into
+`tools/pedigreeComparison/tests/`. A
+`Rscript ... | grep -v renv && git commit` chain committed “Lint 0”
+while lintr had stopped with an error (the grep succeeded); amended
+before any push. End such R calls with `quit(status = )` and check the R
+command’s own exit.
+
+#### Learning 1088
+
+**S1123 (2026-11-02), plan Phase 1’s timing session: on this Mac
+`uptime`’s load average cannot say whether the machine is quiet enough
+to time; read `top`’s idle share (two samples, use the second) and look
+for runaway processes by command line before blaming the load on
+anything.** The load average sat at 3-35 for the 77-minute run while
+55-89% of the CPU was idle (Spotlight indexing, Photos analysis, iCloud
+file sync, Docker’s virtual machine); a “load under 4” gate made the
+runner wait 10 minutes per run, and Mark ruled “at least half the CPU
+idle” instead. Earlier the load reached 314-347: 36
+`while :; do :; done` shells left by another Claude session’s CPU stress
+test (`ps -Ao pid,ppid,etime,pcpu,command`: parent 1, one shell-snapshot
+id), using 9 of 12 cores for 90 minutes; they were stopped outside this
+session. Three smaller traps: `Rscript` reads its script while it runs,
+so never edit a script a background run is executing (`runAgreement.R`’s
+one-line fix waited for its rerun); run a fixture for “every case runs”
+through every case before RED (`lacy1989Ped` broke only Pedixplorer’s
+`shrink()`, and RED was reopened for one test); and vary a refusal found
+on one pedigree before stating its rule (the RED-correction commit says
+Pedixplorer refuses “animals of unknown sex”; six variants showed it
+refuses only an available one, and that message stays wrong in history).
+The `runAgreement.R` rerun took 37 minutes against an estimate of “about
+10”: time its slowest block (5 seeds of Pedixplorer’s `shrink()`) before
+quoting a duration.
+
+#### Learning 1089
+
+**S1124 (2026-11-02), plan Phase 2’s first session: a reader that turns
+drawn lines into parent sets has to be checked against the pictures
+before its counts mean anything, and a threshold has to be chosen from
+the real failing case’s numbers.** The first run’s counts looked
+plausible and were wrong in three ways that only opening pictures and
+tracing single animals showed: ggpedigree gave an unplaced animal an
+`NA` position, which turned the slash check’s
+[`any()`](https://rdrr.io/r/base/any.html) to `NA` and the subset into
+NA rows, so all 39 samplePed children read “missing”; a long marriage
+line whose midpoint fell inside a third animal’s box was dropped as a
+deceased slash; and Pedixplorer’s 3-decimal rounding makes its branch
+lines cross a parent’s box corner, so parents read as their own children
+(45 of 70 “wrong”, all 6 “extra”). The corner fix took two cycles: a 5%
+chord rule built from a hand-made exact graze passed its test and
+changed 70 to 66, because the real case (KS2ZNP) ran 8% of a 10-pixel
+box inside the corner; measuring that case first would have pointed
+straight to the rule that worked, a line goes through an animal only
+near its centre. Two checks made the final figures trustworthy: every
+“wrong” row tested for one named pattern (the true parents’ marriage
+line runs through a third animal: 19 of 19 kinship2, 30 of 30
+Pedixplorer), and one row re-run from a fresh shell. Also: when offering
+where generated files go, include “nowhere”: Mark answered two “into
+git” options with “why do any of them need to go into git?” and ruled
+none, since `runDrawing.R` remakes all 25 in about a minute.
+
+#### Learning 1090
+
+**S1125 (2026-11-03), plan Phase 2’s second session: a number that goes
+into option text must come from the method the session will rule on,
+never from a two-point extrapolation or one ungated probe run, and a
+package’s refusal is not final until its warnings have been read.** Two
+option texts quoted wrong figures: the scope question estimated 2,000
+animals at “about 58-85 s” from two sizes, and all four packages went
+past 120 s there (growth steepened); the Pedixplorer question quoted “61
+s at 1,000” from one run with no idle gate, and the four gated runs took
+16.03-16.08 s. Mark’s picks were unchanged by either, but each could
+have been decided on a false number; label such figures “one ungated
+run” or “extrapolated” in the option text, or measure with the harness
+first. Separately, the probe that showed Pedixplorer refusing every
+synthetic colony printed its own advice (“You may want to try with
+`align_parents = FALSE`”) and the grep filter hid it; checking the doc’s
+sentence “even with `force = TRUE`” before commit found that the refusal
+was only its default alignment, which cost a second TDD cycle and an
+11-minute run. One technical trap: chromote’s
+`screenshot(selector = "html")` resizes the window to the page and
+visNetwork re-fits the diagram on resize, so a zoomed view is lost;
+`Page$captureScreenshot()` photographs the viewport as it is. And a
+`quality_ratchet.py --run` at close-out came back 6 of 12 while other
+work loaded the Mac (a `next-server`, a Playwright Chromium and the
+Docker VM; load average 163, 9.7% idle; all six fails timing gates,
+every memory gate passing); rerun at 64.8% idle it passed 12 of 12
+(results `d8e136c77636`), so read `top` before the run, as Learning 1088
+says for timing.
+
+#### Learning 1091
+
+**S1126 (2026-11-03), plan Phase 3, input-style prototypes: to measure
+what a converter loses, compare its output with the native path animal
+by animal on a pedigree built to carry every case, because a converter
+that runs without error can still be wrong; and find a test fixture the
+doc already names before building one.** Both prototype converters ran
+clean the first time and were wrong. kinship2’s `findex`/`mindex` use 0
+for an unknown parent, `id[index]` drops the zeros, and
+[`ifelse()`](https://rdrr.io/r/base/ifelse.html) then gave later animals
+the wrong parents (C came back as D x E, not A x B). A Pedixplorer
+object built with no condition still carries an all-`NA` `affection`
+column, which put “Affected (affection): Unknown” on every rhesus375
+animal. Only the per-animal comparison with style (a) (symbol, hover
+text, deceased mark, condition sections, position, kinship) showed
+either; both are now test cases in the comparison doc’s section 11.2.
+Separately, I built a test pedigree from `smallPed` before noticing that
+the doc’s section 8 names `featurePedigree()`
+(`tools/pedigreeComparison/drawingTrace.R:250`), richer and already the
+doc’s reference; switching cost three reruns. And probing a
+constructor’s default column renames before writing a user script for it
+would have saved two failed runs (Pedixplorer renames `status`, `birth`
+and `affected`). Mark picked the recommended option first try from a
+table in which every figure came from a script run, with the three
+pictures opened on his screen.
+
+#### Learning 1092
+
+**S1127 (2026-11-03), CRAN’s check page read for 3.0.0: a READY date in
+`BACKLOG.md` that waits on an external page is an estimate, so a read
+before it can still find movement; and record each read by replacing the
+item’s snapshot, not adding to it.** The item said “READY from about
+2026-11-04”; read a day early (23:22 CET on 2026-11-03), the page had
+been rebuilt at 22:58 CET and both debian flavors had moved to 3.0.0,
+OK. Three reads now give the order in which CRAN’s flavors picked up a
+release published 2026-11-01: fedora and the four macOS by 2026-11-02
+17:53 CET (S1119), both debian by 2026-11-03 22:58 CET (S1127), and the
+three windows, r-patched-linux and r-release-linux still on 2.0.0 then,
+with the package page’s Windows binaries still 2.0.0. That bears on the
+outreach send date and a later release’s timing; it is one release’s
+timeline, not a CRAN rule. The item now carries only the latest read;
+S1119’s and S1120’s figures stay in their `CHANGELOG.md` entries, so the
+block does not regrow (Learning 626). One shell slip: zsh treats an
+unquoted `--include=*.R` as a glob and stops with “no matches found”;
+quote it.
+
+#### Learning 1093
+
+**S1128 (2026-11-03), pedkindraw API contract: a license inventory built
+from a file’s own “ported from” comments undercounts; read the code
+against the source tarballs and search every copied file for credit
+wording before putting a license question.** The plan’s §1.3 (S1121)
+listed kinship2 ports from their comments (the shrink helpers,
+[`kinship()`](https://github.com/rmsharp/nprcgenekeepr/reference/kinship.md)’s
+X branch and MZ correction), and the first license box, built on that
+list, got “Need more investigation” from Mark. Reading the code against
+CRAN’s `kinship2_1.9.6.2` tarball and the archived `kinship_1.1.3` found
+that
+[`kinship()`](https://github.com/rmsharp/nprcgenekeepr/reference/kinship.md)’s
+base comes from Therneau’s 2003 `kinship.s`, not kinship2: its comments,
+“guarranteed” included, are absent from kinship2. A search of all 37
+copy-set files for port, credit and license wording found two more
+re-expressed parts (`.solveJointQP()` terms 1-2 from `alignped4`;
+`comparePedigreeStructure()`’s mate-pair step). “Copied” (the text
+matches) and “re-expressed” (same algorithm, structure and names in new
+statements) are different facts; the contract
+(`docs/planning/pedkindraw-api-contract.md` section 3) states each, with
+line numbers and no legal opinion. Mark then asked whether the functions
+could call kinship2 instead, an option Claude had not offered: on a
+license question about ported code, include “depend on the original
+package” with its measured costs (here memory, shrink speed, determinism
+and the cases kinship2 refuses, all from the comparison doc). Mark ruled
+R11 (rewrite from the published methods) and found nprcgenekeepr’s own
+MIT label on that code not appropriate, now its own `BACKLOG.md` item.
+
+#### Learning 1094
+
+**S1129 (2026-11-03), nprcgenekeepr’s license scoping: when a remedy’s
+weak point is a fact about Claude itself, offer the standard process
+that answers it as an option up front; and search the whole package, not
+the earlier session’s file set.** The scoping doc’s rewrite remedy
+stated, as S1128’s contract had, that Claude has read the originals, so
+its rewrite is not independent. The first picker offered “rewrite” with
+that caveat and no way round it; Mark answered with a question, “Is
+there a means where you could whiteroom the functionality?”, and then
+picked the clean-room option Claude added after answering. Two sessions
+running, Mark supplied the option he chose or weighed (S1128: call
+kinship2; S1129: clean room). On a remedy question, list what a
+practitioner would expect for that problem class (clean-room rewrite for
+a derivation problem, depend on the original, ask the authors,
+relicense) before posing it, and say each one’s limit (here: training
+exposure to public CRAN code cannot be ruled out, labelled an
+inference). A sealed implementer also needs the source-bearing packages
+absent from its R library, since `print(kinship2::kinship)` shows the
+code (the doc’s section 9). Separately, S1128 searched the 37 files
+pedkindraw will copy; a search of every tracked file found two more
+places that ship: frozen copies of
+[`kinship()`](https://github.com/rmsharp/nprcgenekeepr/reference/kinship.md)
+and the layout solver in `tests/testthat/helper-perfReference.R`, and
+[`dataframe2string()`](https://github.com/rmsharp/nprcgenekeepr/reference/dataframe2string.md)
+branches copied from base R’s
+[`print.data.frame()`](https://rdrr.io/r/base/print.dataframe.html) (R
+is GPL). Git history also showed the package began as GPL-2 with
+Therneau’s code inside and switched to MIT in 2017 (`953144d1d`). One
+count was wrong in the first draft: “26 `R/` files call
+[`kinship()`](https://github.com/rmsharp/nprcgenekeepr/reference/kinship.md)”
+counted files naming it; 8 call it in code. Count non-comment lines
+before writing “calls”.
+
+#### Learning 1095
+
+**S1130 (2026-11-04), clean-room rewrite plan: measure a plan’s line
+ranges, gate exposure and acceptance rule before writing them; and count
+what a sealed Claude session would inherit from the machine and the
+account.** The first draft gave
+[`kinship()`](https://github.com/rmsharp/nprcgenekeepr/reference/kinship.md)
+as `R/kinship.R:107-264` and `.extractKinship2Structure()` as `:56-136`,
+taking “next definition minus one”; the next function’s roxygen sits
+between, and the functions end at `:248` and `:83` (read the closing
+`}`). It listed four batch-B performance gates as exposed; tracing each
+scenario in `tools/perf/harness.R` to its `measure()` call showed two
+were not (`kinMatrix2LongForm` computes kinship outside the measured
+step; `R/backfillColonySnapshots.R` names
+[`kinship()`](https://github.com/rmsharp/nprcgenekeepr/reference/kinship.md)
+only in comments). Both were fixed before commit. The acceptance rule
+was measured, not assumed: every
+[`kinship()`](https://github.com/rmsharp/nprcgenekeepr/reference/kinship.md)
+value on `examplePedigree` times 2^20 is whole, so values are exact
+binary fractions and
+[`identical()`](https://rdrr.io/r/base/identical.html) is fair for any
+correct algorithm, while the layout solver’s `x` is used unrounded
+(`R/makePedigreeDiagramData.R:2035`), so it gets a tolerance. For the
+sealed implementer, a disk search found 8 readable copies of the
+originals on this Mac (renv cache and binary, three nprcgenekeepr
+libraries, two tarballs in `~/Development`, the repository), and this
+session’s own tool list showed web-capable user-level plugins and
+claude.ai connectors, which follow the account into any folder. Those
+two counts decided Mark’s container ruling (C1) in one box. Tooling
+slips: `git grep -E` ignores `\b` (use `-P`), macOS `grep` has no `-P`,
+and S1129’s zsh `=` gotcha was hit again (`echo ===X===`).
+
+#### Learning 1096
+
+**S1131 (2026-11-04), clean-room plan Phase 1: test a calibration’s
+premise before building a rule on it, and keep a control pool apart by
+an explicit list, not a text filter.** The plan said the positive
+controls (today’s derived parts) “should score high”. Measured, only 3
+of 7 did:
+[`kinship()`](https://github.com/rmsharp/nprcgenekeepr/reference/kinship.md)
+and `kinshipGeneral()` (raw containment 0.066 and 0.085, masked runs 83
+and 84) and
+[`shrinkPedigree()`](https://github.com/rmsharp/nprcgenekeepr/reference/shrinkPedigree.md)
+(raw 0.003). The four re-expressed parts (`mzTwinGroups()`,
+`.solveJointQP()`, `.extractKinship2Structure()`,
+[`dataframe2string()`](https://github.com/rmsharp/nprcgenekeepr/reference/dataframe2string.md))
+scored like unrelated code on every measure at k 10, 15 and 25, so the
+check finds copied text and cannot show independence. The C4 question
+said so before its options, and Mark ruled on the first try. The first
+calibration run let
+[`dataframe2string()`](https://github.com/rmsharp/nprcgenekeepr/reference/dataframe2string.md)
+be its own negative control: the pool filter dropped files that name
+kinship2 or Therneau, and that file’s origin is base R. It showed as
+duplicated rows and 13 negatives instead of 14; the pool now leaves out
+`fetchOriginals.R`’s `derivedFiles`. Before the ruling, the rule was
+also measured against the other originals the plan names (14 negatives
+against today’s 7 derived functions: 98 pairs, 0 fail). Tooling:
+[`testthat::test_file()`](https://testthat.r-lib.org/reference/test_file.html)
+loads helpers only from the test’s own folder
+(`tools/cleanroom/helper-cleanroom.R` sources
+`tools/helper-repoRoot.R`).
+[`getParseText()`](https://rdrr.io/r/utils/getParseData.html) needs the
+whole [`getParseData()`](https://rdrr.io/r/utils/getParseData.html)
+table, because subsetting drops its `srcfile` attribute. Rscript reads
+its script as it runs, so do not edit a running script. zsh’s no-match
+error on `rm -f x_*.tar.gz` stopped an `&&` chain before `R CMD build`
+ran, and the “0 entries” it printed meant nothing: run such chains in
+`bash -c`.
+
+#### Learning 1097
+
+**S1132 (2026-11-04/05), clean-room plan Phase 2: read every file the
+implementer can reach as the implementer would, and list a finding’s
+whole hit set before asking how to handle it.** The plan put the deny
+rules in `/work/.claude/settings.json`, inside the implementer’s own
+writable folder, and put the fingerprint list (85 internal names of the
+GPL originals) in the container so the self-check could search for it;
+both would have handed the implementer what the wall withholds. The
+Claude Code docs, read by a helper agent and then tested in the dry run,
+gave the fixes Mark ruled: managed settings in `/etc/claude-code/` (C5)
+and a SHA-256 of each name instead of the name (C6). The first real
+self-check found the names in the base image: `autohint` in fontconfig’s
+files, `coxme` and `bdsmatrix` in R’s extensions manual and two survival
+docs. The question offered “delete the 8 files”; deleting them exposed 4
+more, the font package’s dpkg records naming the deleted files. An
+exhaustive boundary grep over the image before the question would have
+shown 12. In the dry run itself: with the managed deny rules, WebSearch
+and WebFetch are absent from the tool list, not refused at use, and
+`/mcp` showed no server. The login screen’s 465-character URL broke when
+copied (`code_challenge_method` sits at character 389);
+`claude auth login` in the container’s shell prints it on one line. The
+session transcript holds the user’s email address, account and
+organization IDs, plan name and Claude Code’s own instructions, all in
+bookkeeping records; a copy of the 45 user and assistant records,
+signatures removed, holds none of them (Mark’s C8). Tooling: an inner
+`# nolint end` closes every open `# nolint start` range, including a
+file-level one (hit twice); use `# nolint next:`. Bare `run.sh` is not
+on the shell’s search path; give the full path to paste. The base image
+is Ubuntu 26.04 (`resolute`), not 24.04: read `/etc/os-release` before
+writing a repository URL.
+
+#### Learning 1098
+
+**S1133 (2026-11-05), clean-room plan Phase 3: measure a function’s edge
+cases before writing its specification, and print a test run’s failing
+blocks by name rather than reading its table.** Running today’s
+[`dataframe2string()`](https://github.com/rmsharp/nprcgenekeepr/reference/dataframe2string.md)
+on 37 inputs before RED found that a one-column table with row names
+left out runs every cell together on one line (`data.frame(a = 1:3)`
+gives `a123`) and that its two empty-table sentences are base R’s
+[`print()`](https://rdrr.io/r/base/print.html) wording word for word;
+both went to Mark before any test was written (C9, C10, first try). Its
+width counts characters (`stri_length()`) while its padding measures
+display width (`stri_width()`), so wide characters overflow their
+column, and a specification exact enough for
+[`identical()`](https://rdrr.io/r/base/identical.html) had to name both
+measures and base R’s
+[`format.data.frame()`](https://rdrr.io/r/base/format.html) call. A
+function whose name starts with a dot needs a delivered file without it:
+[`list.files()`](https://rdrr.io/r/base/list.files.html) without
+`all.files = TRUE`, which the tests’ loader and `lintr::lint_dir()` use,
+skips dot files, so a delivered `.extractKinship2Structure.R` would be
+neither loaded nor linted. An `.rds` file records the R version that
+wrote it, so a “made again” check compares values, not bytes. Two slips:
+a regular-expression rename of a test’s toy function also renamed a list
+key, a broken test that RED could not show because every block failed
+first on “could not find function” (found at GREEN; read the diff after
+any scripted rename); and the RED commit message said all 10 Z blocks
+passed when the printed table showed 2 failing: Mark’s S1132 dry-run
+container, still open, holds the name `cleanroom-Z` that `run.sh` gives
+every container of that batch (run `docker ps` before the Docker tests).
+Tooling: [`identical()`](https://rdrr.io/r/base/identical.html) treats a
+data frame’s compact automatic row names and an explicit `1:n` as equal;
+[`gettext()`](https://rdrr.io/r/base/gettext.html) returned both
+sentences in English under `LANGUAGE=de`.
+
+#### Learning 1099
+
+**S1134 (2026-11-05), clean-room plan Phase 5: measure C4 on the
+delivered code before RED and locate each match before asking Mark; and
+read `git status` after `devtools::document()`.** Measured before any
+test, the delivered `.extractKinship2Structure()` failed C4 (raw 0.075).
+Located token by token, the match was one 24-token stretch, the
+function’s last statement, every name in it fixed by SPEC.md, against
+only the cache’s copy of this package’s own old function and none
+against kinship2, kinship, Therneau or base R. Shown side by side, Mark
+cleared it first try under C4’s clearing clause. A re-run was no real
+alternative: telling the implementer which tokens to avoid would pass
+the old text through the wall. The clearance had to be machine-readable
+(`cleanroom/ledger/A-cleared.tsv`, tokens as `tokenizeCode()` gives
+them) for `test_cleanroomProvenance.R` to accept it, and that test
+checks every shared 15-gram, stricter than C4’s winnowed containment.
+Importing before RED (records, not package code) made RED fail on the
+text rather than on a missing file. A swap can break the tools’ own
+reference readers: `test_spec.R`’s `todaysCodeA()` took one function by
+name, and the delivered file brought a helper (`.padCells()`).
+`devtools::document()` with the renv library’s roxygen2 8.1.1, newer
+than `DESCRIPTION`’s `Config/roxygen2/version: 8.0.0`, re-laid out
+`NAMESPACE` and 25 unrelated help pages; restoring them, removing the
+one import line by hand and comparing
+[`parseNamespaceFile()`](https://rdrr.io/r/base/ns-internal.html)
+directives kept the change in scope. Re-fetching the originals cache at
+`HEAD` after a swap would put the clean-room code in it and fail the
+provenance test (plan Phase 6 note). Slips: the REFACTOR commit message
+says 26 pages (it was 25); a plan note named a `--commit` option
+`fetchOriginals.R` does not have (caught by reading the script before
+committing); zsh again did not split `$others` for `git restore` (use
+`xargs`). Tooling: `extractFunctionCode()` stops when a function is
+absent, so test for the definition first; `definedFunctionNames()`
+de-duplicates, so count definitions with `assignedFunctionName()`.
+
+#### Learning 1100
+
+**S1135 (2026-11-05), clean-room plan Phase 6: when a spec would keep
+something that breaks the project’s own style or rules, ask before
+writing a workaround; and measure an input’s real path before pinning
+its result.** Spec B first told the implementer to keep
+[`kinship()`](https://github.com/rmsharp/nprcgenekeepr/reference/kinship.md)’s
+`father.id`/`mother.id` and mark the line with `nolint`, although
+`spec/common/STYLE.md` says names are camelCase. Shown the full spec,
+Mark asked for `fatherId`/`motherId`, then asked whether the dots were
+for kinship2 compatibility. They were not: the originals cache showed
+Therneau’s 2003 signature (`6a05eeffd`), while kinship2’s
+[`kinship()`](https://github.com/rmsharp/nprcgenekeepr/reference/kinship.md)
+takes `dadid`/`momid`, and no call in `R/`, the tests or the vignettes
+used the names. He ruled C13, an exception to “exported arguments do not
+change”. A `nolint` line written into a spec is the cue to ask. Second:
+today’s
+[`kinship()`](https://github.com/rmsharp/nprcgenekeepr/reference/kinship.md)
+sent ten malformed inputs to its old fallback, which gave R’s internal
+messages or a wrong matrix (43 cells off in one). Pinning those would
+have described the old code’s steps through the wall, so they went to
+Mark first (C11: clear new errors, stated in the acceptance test, not
+saved data). Third: a probe that passed a length-1 `NA` for a parent
+vector took that same fallback, so several of its results were
+meaningless; build full-length `NA` vectors. The generic data tool
+stayed unchanged: errors and digests went through two small wrappers
+(`errorOf()`, `digestOf()`), and the C11 reference lives only in
+`test_spec.R`. Tooling: `is.atomic(NULL)` is `FALSE` in R 4.6;
+`tools::md5sum(bytes =)` exists, but a chunked file write keeps a 283.7
+MB matrix’s digest from needing a second copy; `test_file(desc =)` runs
+one Docker block while another batch’s container is up. \#### Learning
+1101 **S1136 (2026-11-06), clean-room plan Phase 8: before RED, run the
+whole suite on a scratch copy with the delivered code swapped in, and
+scan the dependency check and the cleaned transcript; the plan’s list of
+touched files was short.** The plan and S1135’s note named the two
+`kinshipGeneral()` tests, the equivalence repoint and
+`kinshipReference()`. A full read on a swapped scratch copy (17 failed,
+4 errors before any test change) also showed
+`test_kinshipHasBothParentsHelp.R`’s two blocks reading
+[`kinship()`](https://github.com/rmsharp/nprcgenekeepr/reference/kinship.md)’s
+roxygen block (kept through GREEN, its two pinned sentences kept in
+REFACTOR); a grep found `reportGVReference()` calling
+`kinshipReference()` and `tools/cleanroom/test_spec.R`’s “catch today’s
+code without C11’s checks” block reading `R/`, which the swap would have
+turned into a failure (it now reads the old code from git at the data
+commit, `22b1967d2`). `tools:::.check_packages_used(dir =)` on the
+swapped copy reported `methods::` undeclared, so `methods` joined
+Imports in GREEN. Second: batch B’s implementer set its git author to
+Mark’s login email (A’s used `implementer@cleanroom.invalid`), so the
+user and assistant records C8 keeps held it twice; the cleaned copy
+replaces it with `<email removed>`, while the hash-pinned
+`evidence/git-log.txt` stays as delivered. Search a cleaned transcript
+for `@` before committing it. Third: C4’s two raw stretches matched only
+the cache’s copies of this package’s own old
+[`kinship()`](https://github.com/rmsharp/nprcgenekeepr/reference/kinship.md),
+and SPEC.md fixes both (the signature, the
+[`casefold()`](https://rdrr.io/r/base/chartr.html)/[`match.arg()`](https://rdrr.io/r/base/match.arg.html)
+line); tracing each stretch to its SPEC.md sentence before the question
+let Mark clear them first try; `B-cleared.tsv` needs one row per
+original matched. Tooling: in zsh, `while read -r sum path` clobbers
+`PATH` (`path` is its array twin) and `echo ===` is an expansion;
+`lintr::lint()` on a file outside the project uses lintr’s defaults
+(copy `.lintr` beside it); roxygen2 attaches a `#'` block to its
+function across plain `#` comment lines
+(`parse_file(f, env = env_file(f))` shows it; `env = NULL` cannot).
+\#### Learning 1102 **S1137 (2026-11-06), clean-room plan Phase 9:
+before a spec names the exported API, scan its names against the
+fingerprint list, and run a sort in the container before stating a tie
+rule.**
+[`shrinkPedigree()`](https://github.com/rmsharp/nprcgenekeepr/reference/shrinkPedigree.md)’s
+result element `bitSize` is also kinship2’s internal function name, on
+list A since S1131, so the export check would have refused `SPEC.md` and
+self-check line 3 would have flagged the delivered code; checking every
+result name against `fingerprints.txt` before RED let Mark rule C17 (off
+the list, image rebuilt) first try, with the readers
+(`man/shrinkPedigree.Rd:42`, three test expectations, one `data-raw`
+script) and kinship2’s own result counted first. Second: today’s
+tie-break `sort(candidates[best])[1L]` follows the locale;
+`docker run --rm --network none --entrypoint Rscript nprc-cleanroom:latest -e ...`
+showed the container’s R sorts as the Mac’s (English, ICU), and an
+instrumented copy over nine runs of the package’s data found 310 ties, 0
+picked differently by byte order: those two measured facts made C16
+(byte order) a clear choice. Third, three figures and one helper went
+wrong on the way: an instrumented probe ran every trial twice, so the
+“76 s” told to Mark in prose was 36.4 s plain (time with the real code
+before quoting); a commit message said “84 hashes” before counting (77;
+amended);
+[`utils::modifyList()`](https://rdrr.io/r/utils/modifyList.html) merges
+recursively, so it turned a plain-list replacement back into the data
+frame and dropped a `NULL` argument (replace elements with
+`args[names(changes)] <- changes`); and a cycle case broke C15’s new
+sire-and-dam check, found only by running every saved case through the
+reference. Fourth, under C14 the approval of a spec that is not exported
+yet goes in the plan with each file’s SHA-256, since `exportBatch.R`
+requires `ledger/<batch>-approval.md` to name the final bundle’s digest.
+\#### Learning 1103 **S1138 (2026-11-06 to 07), clean-room plan Phase
+12: before a spec keeps a tolerance, run today’s code on every surface
+the tests will run on; and before a plan supplies a helper, run the
+export check on it.** C3’s 1e-7 for layout positions was ruled in S1130
+without a second machine: today’s `.solveJointQP()` itself, byte for
+byte, run in a throwaway copy of the test image
+(`docker run --rm --network none -v <box>:/box:ro --entrypoint Rscript nprc-cleanroom:test /box/compare.R`),
+missed the Mac’s positions by up to 1.55e-6 on 4 of 18 solves, because
+the container’s R uses OpenBLAS and the Mac’s R its own BLAS; and
+building the same objective in another order moved positions by up to
+3.5e-6 (penalty rows), 4.1e-6 (constraints), 2.25e-5 (both) and 4.4e-4
+(variables), which decided which orders the spec had to fix. Those
+measurements made Mark’s C18 (1e-4, every order fixed) a first-try pick.
+Second: the originals cache holds this package’s derived files whole, so
+a non-derived function from the same file fails C4 at raw containment
+1.00 against it (`.solveSeparationQP()`, `.nonAnchorNodeResolver()`),
+and the plan’s “supply them as helpers” could not have worked;
+`compareCode()` on each candidate against every cached original took a
+minute (C19: the spec states them instead). Third, the helper that
+passed still carried an original’s variable name, `pmat` (kinship2’s
+`alignped4()`), inherited through the derived code: grep the originals
+for each identifier of a supplied file and put what is found to the
+owner (C21, kept). Fourth, three slips, each caught by a run: an
+acceptance block listing the defaults in the signature’s order matched
+the old signature for 15 raw tokens and failed the export check (check
+defaults one by one); a test wrapper redefined as `function(...)` lost
+the function’s arguments (copy
+[`formals()`](https://rdrr.io/r/base/formals.html) and pass
+`as.list(environment())`); and a diagnostic R started in
+`tools/cleanroom` skipped the project’s renv, had no quadprog and
+reported a false “0 failing” (start R from the project root, then
+[`setwd()`](https://rdrr.io/r/base/getwd.html)).
+
+#### Learning 1104
+
+**S1139 (2026-11-07 to 08), clean-room plan Phases 11 and 14: make the
+swap on a scratch copy and run the whole suite before RED, so the RED
+inventory is a measurement; and force an argument before mocking what it
+calls.** With batch C’s delivered code spliced into an `rsync` copy of
+the repository (no `.git`, its `.Rprofile` deleted so no R started there
+can bootstrap renv; R always started from the project root with
+`pkgload::load_all(<copy>)`), the full suite gave 15 failures, all in
+the two blocks ruling C20 retires, and the grid’s positions identical to
+the last bit; that, plus a timing of the diagram gate on the copy (3.51
+s with the swap, 3.69 s today), set the RED and GREEN option text before
+either gate, and both went first try. The same splice script then made
+GREEN, checked with `cmp` against the measured copy. Second:
+`penaltyMatrixOf(diagramSolverCalls(ped)[[1L]])` counted two penalty
+tables, because R evaluated the argument (a whole layout, itself calling
+the solver) lazily inside `with_mocked_bindings()`; `force(args)` first
+fixed it. Third: C4’s run rule had never needed clearing (A’s and B’s
+runs stayed under 30); the solver’s signature plus its neighbouring
+tokens made a normalized run of 44, so the provenance test now masks the
+cleared stretches before measuring a run, and two probes (one cleared
+row deleted at a time) proved it still fails without them. Fourth: a
+transcript cleaner was trusted only after it reproduced A’s and B’s
+committed cleaned copies byte for byte from their originals.
+
+#### Learning 1105
+
+**S1140 (2026-11-09), clean-room plan Phase 15: a “run over N tokens”
+rule is a set lookup of (N + 1)-token runs, and an unchanged output
+proves nothing when its producer stopped first.** C4’s run rule (a
+normalized run over 40 tokens) holds exactly when two files share a
+41-token run, so hashing each file’s 41-token runs once and looking them
+up replaced `longestCommonRun()`’s row-by-row loop: 1,235 files against
+85 originals in about 50 s, the exact run measured only for the 18
+flagged files. Second: the REFACTOR gate promised `runCalibration.R`’s
+`calibration.tsv` byte-identical, and `git diff --quiet` agreed, but the
+script had stopped at its first step (“‘kinshipGeneral’ is not defined”,
+since S1136’s swap) before writing anything; the log showed it, and a
+direct comparison of the committed and refactored `similarity.R`
+(tokens, token lines and 6,480 fingerprint streams identical on 1,080
+files) took its place. Check a producer’s exit status before trusting an
+unchanged output, and run a driver once before naming it as a
+verification. Third: a sweep over `git ls-files` run before its own
+script is committed leaves that script out (994 `.R` files at GREEN, 995
+at REFACTOR). Fourth: against a cache that holds this package’s own old
+files whole, every unchanged line matches, so those count only as their
+derived functions; third-party files count whole. Fifth: Mark kept Terry
+Therneau an author for 3.x.x, against Claude’s `ctb` recommendation
+built on CRAN’s policy, because 3.0.0 shipped his code (C22): credit
+follows what a release line shipped, not today’s files.
+
+#### Learning 1106
+
+**S1141 (2026-11-09), 3.0.0 against the clean-room code: compare two
+versions as two installed libraries run in alternation, and treat a
+package’s bare-name data reads as a loaded-but-not-attached bug.**
+First: `git archive` each version, `R CMD INSTALL --no-docs` each into
+its own scratch library (both byte-compiled, dependencies from renv),
+and confirm each child loads its own copy by a symbol only one version
+has (`kinshipGeneral()`); then one warm-up per version and three
+measured runs alternating 3.0.0, new, 3.0.0, new, so load drift falls on
+both. Equal xxhash64 digests of the serialized results settle
+“identical” without keeping a 7 GB matrix; keep the result itself only
+when small, for a part-by-part difference. Second: package code that
+reads its own lazy-loaded data set by its bare name (`speciesGestation`
+in
+[`getSpeciesMinBreedingAge()`](https://github.com/rmsharp/nprcgenekeepr/reference/getSpeciesMinBreedingAge.md),
+[`getSpeciesGestation()`](https://github.com/rmsharp/nprcgenekeepr/reference/getSpeciesGestation.md),
+[`loadSpeciesOverrides()`](https://github.com/rmsharp/nprcgenekeepr/reference/loadSpeciesOverrides.md))
+works only when the package is attached; a harness that only calls
+[`loadNamespace()`](https://rdrr.io/r/base/ns-load.html), or a script
+that only uses `nprcgenekeepr::`, fails, and
+[`utils::globalVariables()`](https://rdrr.io/r/utils/globalVariables.html)
+hides it from the check (BACKLOG item). Third: peak resident memory and
+R’s [`gc()`](https://rdrr.io/r/base/gc.html) heap peak can disagree:
+sparse kinship’s footprint was 9-23% lower in every new run from 1,000
+animals with the heap peaks within 8 MB, so report both and say which
+one a saving is in. The same 3.0.0 code passed 32 GB at sparse 30,000 in
+S1123 and peaked near 26 GB tonight, so a resident-memory capacity
+verdict depends on the machine’s memory state. Fourth: in RED,
+`expect_error(f(), "version")` passed against the missing function
+`versionRunPlan()` because R’s “could not find function” message
+contains the pattern; match a phrase the missing-function message cannot
+contain. Fifth: `run_in_background` plus the driver’s own quiet check
+let the runs start by themselves whenever the machine went quiet (the
+first at 17:04, before Mark said his other sessions were idle); the 157
+runs’ processes took 30.7 minutes of the 6 hours from the first run
+(17:04) to the last (23:00); the rest was waiting.
+
+#### Learning 1107
+
+**S1142 (2026-11-10),
+[`qcStudbook()`](https://github.com/rmsharp/nprcgenekeepr/reference/qcStudbook.md)
+failed unless the package was attached: test a loaded-but-not-attached
+bug from an install, scan for bare data-set reads by parse data, and
+check a zsh loop before its answer reaches Mark.** First: under
+[`pkgload::load_all()`](https://pkgload.r-lib.org/reference/load_all.html)
+the package is attached and a fresh R loads some other installed copy,
+so the fresh-R block (`freshInstalledR()`,
+`tests/testthat/helper-freshR.R`) skips there; show its RED and GREEN by
+installing `git archive HEAD` into a scratch library
+(`R CMD INSTALL --no-docs --no-test-load`, run from the scratch folder
+with `RENV_CONFIG_AUTOLOADER_ENABLED=false` and
+`R_LIBS=<scratch>:<renv library>`) and running
+`testthat::test_file(<f>, package = "nprcgenekeepr", load_package = "installed")`,
+printing [`find.package()`](https://rdrr.io/r/base/find.package.html) to
+prove which copy ran; `devtools::check()` runs the block too (0 skips
+there). Second: 38 of the 41 bare-symbol uses of the 25 data-set names
+in `R/` were local variables sharing a name
+(`pedOne <- data.frame(...)`); a scan keys local definitions per
+top-level expression (an `<-`/`=` target not after `$`, `@` or `::`, a
+`->` target, a `for` variable, a formal) and indexes parents by integer
+id, because a named-vector lookup per token is quadratic. The package’s
+convention, `nprcgenekeepr::<name>` (19 reads), was the fix, and
+[`codetools::checkUsage()`](https://rdrr.io/pkg/codetools/man/checkUsage.html)
+in its default mode showed the
+[`globalVariables()`](https://rdrr.io/r/utils/globalVariables.html)
+lines unneeded. Third: zsh does not split an unquoted `$t` in
+`for x in $t`, so a loop over files reported every related test file as
+run on CRAN, and that wrong fact reached Mark before a later grep showed
+all seven on `slowTestFiles.txt`; print a loop’s items or use `bash -c`
+before quoting its answer. In zsh an unmatched glob also aborts the
+whole command (use `find`), and `echo ==` is an expansion. Fourth:
+`devtools::check(check_dir = "")` stops at the build with “zero-length
+‘path’ argument”; pass an existing folder. Fifth: each test failure
+writes `tests/testthat/_problems/<file>-<line>.R` (gitignored, older
+files there are not ours); remove only your own.
+
+#### Learning 1108
+
+**S1143 (2026-11-10), roxygen2 8.1.1 adopted with a guard test: measure
+a tooling version on scratch copies before asking, and run the
+spell-check test after the last text commit.** First: to compare two
+roxygen2 versions without touching the working tree, extract
+`git archive HEAD` into scratch folders and run `roxygen2::roxygenise()`
+in each with
+`RENV_CONFIG_AUTOLOADER_ENABLED=false R_LIBS=<scratch lib>:<renv library> Rscript --vanilla`;
+an older version installs into a scratch library from a dated Posit
+snapshot (`https://packagemanager.posit.co/cran/<date>`, whose
+`PACKAGES` file also dates when CRAN moved on) after a
+[`stopifnot()`](https://rdrr.io/r/base/stopifnot.html) that
+`.libPaths()[1]` is that library. Then `diff -r` against an untouched
+copy, and compare
+[`parseNamespaceFile()`](https://rdrr.io/r/base/ns-internal.html)
+results, not text, before saying a regrouped `NAMESPACE` imports the
+same. Second: `test_contributingGuide.R:172` ties the guide’s
+`roxygen2@<version>` (`vignettes/articles/contributing.qmd:61`) to
+`DESCRIPTION`, so a roxygen2 adoption changes that line in the same
+commit; `test_roxygenVersion.R` now fails a local run whenever the
+installed roxygen2 differs from `DESCRIPTION` (skips on CRAN and CI).
+Third: `test_wordlist_coverage.R` reads `NEWS.md`, help pages and
+vignettes through
+[`spelling::spell_check_package()`](https://docs.ropensci.org/spelling//reference/spell_check_package.html)
+without naming a file, so a grep for the tests that read a changed text
+file misses it; S1142 ran its suite before its NEWS commit and handed
+off a red test (a quoted `speciesGestation`), so run that test, or the
+suite, after the last text commit. Fourth: `devtools::check()` printed
+no “Updating documentation” line here, so a clean tree after it does not
+show `document()` ran; run `document()` itself and read `git status`.
+
+#### Learning 1109
+
+**S1144 (2026-11-10), CRAN’s check page for 3.0.0 read nine days after
+publication: the whole table and every binary had moved, so a release’s
+“read it a few days after” means about a week; and when an external-wait
+item finishes, grep for its “still to read” claims outside
+`BACKLOG.md`.** The page of 2026-11-10 18:51:18 CET showed all 13
+flavors on 3.0.0, all OK, no additional issues, and the package page
+offered 3.0.0 binaries for all three Windows and all four macOS builds.
+With S1119’s and S1127’s reads, one release’s timeline (not a CRAN
+rule): published 2026-11-01; fedora and the four macOS by 11-02 17:53
+CET; both debian by 11-03 22:58; the three windows, r-patched-linux,
+r-release-linux and the Windows binaries some time between 11-03 22:58
+and 11-10 18:51 (no read in between). The CRAN plan’s “after a few days”
+and the papers scoping’s “a few days after” were too short for the full
+table; time an outreach send or a paper’s citation to about a week after
+a release, and read the page then. The r-patched-linux row said OK with
+blank timing cells: a blank timing is not a missing check. Closing the
+item took six edits, not one: the BACKLOG block plus five “check page
+still to read” claims in two planning documents
+(`cran-3.0.0-submission-plan.md` status line, Phase 10 text and table
+row; `journal-papers-scoping.md` section 2 and Next step 1), all found
+by `git grep -i "check page"` outside the ledgers; no test reads either
+document. One slip: `echo ===PKG` stopped with “==PKG not found”, the
+zsh `=`-word expansion S1129 already recorded; quote any word that
+starts with `=`.
+
+#### Learning 1110
+
+**S1145 (2026-11-10), the read fix’s two test files taken off the CRAN
+skip list: a count of “files a CRAN check runs” is three classes, and a
+skip scan must match the `::` form.** Of the 115 files
+`slowTestFiles.txt` did not name, a CRAN-mode run (`NOT_CRAN` “false”,
+`test_dir(filter = cranTestFilter(dir, notCran = "false"), invert = TRUE)`
+after `load_all()`, 14 s) gave results from 81, rows with every block
+skipped from 2 (`test_cleanroomProvenance.R`, `test_roxygenVersion.R`)
+and no rows from 32 (31 call
+[`testthat::skip_on_cran()`](https://testthat.r-lib.org/reference/skip.html)
+at the top, `test_basic.R` is all comments); after the change, 83. The
+header’s “79” was S1095’s trace; S1104 counted 80 for 3.0.0, and
+`test_dataSetReads.R` came since, so a bare count drifts with every
+unlisted test file: Mark chose a dated count (“in a CRAN-mode run,
+S1145, 83 files”) over no number or a count pinned by a test. A first
+scan for a top-level skip tested
+`identical(e[[1]], as.name("skip_on_cran"))` and found 1 file, because
+[`testthat::skip_on_cran()`](https://testthat.r-lib.org/reference/skip.html)
+has the head `::`; the files missing from the run’s rows are the
+reliable list. Mid-session Mark asked for a BACKLOG item to mention the
+clean-room rewrite’s speed gain; its figures were copied from S1141’s
+report, not restated from memory, and a grep showed no app tab calls
+[`shrinkPedigree()`](https://github.com/rmsharp/nprcgenekeepr/reference/shrinkPedigree.md),
+so the gain is for scripts.
+
+#### Learning 1111
+
+**S1146 (2026-11-10), the clean-room speed gain in the release notes:
+quote a research report’s quiet-machine medians, not its one-off run,
+and put a short draft inside the question.** The BACKLOG item carried
+three figures from S1141’s report, among them “3,000 animals in 92 s
+where 3.0.0 took 548 s”; section 4.2 shows the 548 s is one run without
+the time limit, made after the timed runs and not under the quiet rule,
+so the note uses only the medians of three quiet runs
+([`shrinkPedigree()`](https://github.com/rmsharp/nprcgenekeepr/reference/shrinkPedigree.md)
+6.7 times faster at 300 animals, 5.6 at 1,000, 20.5 s against 3.7 s;
+memory 0.37 and 0.35 of 3.0.0’s): “five to seven times faster … about 4
+seconds instead of about 20”. The first wording box showed the draft in
+prose above it and in option previews; Mark answered “I do not see the
+proposed line”, and the re-ask with the line quoted in the question text
+was answered “As drafted” first try. Verification for a NEWS-only
+change: the diff of the re-knit `NEWS.md` is the new lines only, the two
+test files whose code reads the notes’ text (`test_newsReleaseState.R`,
+`test_wordlist_coverage.R`) pass with `NOT_CRAN` set, and
+`tools:::.build_news_db_from_package_NEWS_md("NEWS.md")` (what R CMD
+check reads) parses the bullet with 0 bad entries. At Phase 0 a BLOCKED
+item’s blocker had shipped five days earlier in the fork
+(`close_out_report.py` 1.2.1, `29bac609`):
+`git -C ../methodology log -- starter-kit/<script>` plus one read-only
+run against this ledger turned “BLOCKED” into a measured READY.
+
+#### Learning 1112
+
+**S1147 (2026-11-10), the held-back methodology sync: a report tool’s
+“not cited” was a field mismatch nobody recorded, a fork commit can land
+mid-sync, and an unchanged patch base makes the re-apply a no-op to
+prove, not a commit.** **(1) Count a ledger convention across the
+archive before blaming the tool.** `close_out_report.py` 1.2.1 searches
+only the receipt’s `runtime_smoke` for the ratchet’s summary line
+(`methodology/close_out_report.py:133`); the canonical seed’s “Citing
+the gate run” section says the same (plus `what_was_done`, which the
+script does not read). A count over every live and archived receipt
+found two forms: S719-S979 inside `runtime_smoke` (180 receipts),
+S981-S1146 on a `quality_ratchet:` key line of its own (165), with no
+learning or checklist recording the switch. Later sessions copied the
+newest receipt’s shape. Two scratch ledgers settled it before anything
+was changed: the S1146 receipt as written printed “gate run: not cited”,
+the same receipt with the line moved printed “12/12 pass · 0 fail · 0
+unmeasured”. The rule now sits in this ledger’s front matter
+(`methodology/HANDOFFS.md:66-74`), which had an older seed without it.
+**(2) `bin/status` was again the real scope.** The BACKLOG item and the
+picker named three held-back files; `bin/status` listed five behind plus
+one missing (`CLAUDE_TEMPLATE.md`, `BOOTSTRAP.md` and
+`context_budget.py` had moved since S1032). Before taking
+`context_budget.py` 1.4.1, whose per-line cap now counts bytes, the
+widest `SESSION_NOTES.md` line was measured in characters and bytes (269
+both, cap 280). **(3) The fork moved between the dry run and the real
+run.** Another session committed in `../methodology` (`34067813`, its
+own `CHANGELOG.md` only), so the sync printed a different version; each
+written file was compared with the fork’s committed `starter-kit/` blob
+(`git hash-object` against `git rev-parse <sha>:starter-kit/<f>`), not
+with the dry run. **(4) An unchanged base needs a proof, not a commit.**
+The project’s trimmer minus its patch hashed to the current canonical
+blob (`8db5e821`), so `git apply` of `e90a9b997`’s patch after `--force`
+gave a file identical to `HEAD` (`git diff --quiet`); the checklist’s
+“own commit” was empty and the `--check` output was compared line for
+line instead. **Gotchas:** Phase 3G now ends with the script’s output
+and it refuses while the newest receipt is pending, so complete the
+receipt before running it; each judgment text is at most 300 characters
+and the report at most 2,000 B.
+
+#### Learning 1113
+
+**S1148 (2026-11-10), `tools/cleanroom/runCalibration.R` retired: before
+a repoint-or-retire question, say what a run gives current work, and
+measure the repoint so both options’ costs are known.** **(1) Purpose
+before mechanism.** A scratch copy of the runner reading the six old
+files from `cleanroom/originals/nprcgenekeepr-6652419a7/`
+(byte-identical to `R/` at S1131) remade `calibration.tsv` (4,851 rows)
+and `fingerprints.txt` byte for byte, S1137’s hand edit included. The
+first question recommended Repoint because “no run could then remake the
+list”, without saying what remaking it is for; Mark asked “What is the
+benefit of running this code?” The honest answer was nothing current:
+the calibration set C4 and is done, three tools read the committed list
+without the script, and no clean-room batch is coming; only reproducible
+evidence. The recommendation flipped to Retire and Mark took it. **(2) A
+stored claim was wrong:** the BACKLOG item called `calibration.tsv`
+committed; `.gitignore:132` ignores it (`git ls-files` settles such
+claims). **(3) Retiring a tool means correcting the run steps a reader
+would copy:** the calibration doc’s Reproduce block ran
+`fetchOriginals.R`, whose `nprcCommit` defaults to `HEAD` and would add
+the clean-room code to the cache as a second old copy.
+
+#### Learning 1114
+
+**S1149 (2026-11-10), pedkindraw’s License line ruled MIT (R14): settle
+a ruling whose condition is another plan’s completion from that plan’s
+own final record, and check the notes file’s read limit before the claim
+commit.** **(1)** R11 said the license is “ruled once the rewrite
+exists”. The facts came from `docs/planning/cleanroom-rewrite-plan.md`’s
+Phase 15 Done record (the sweep: no tracked file matches kinship2,
+kinship 1.1.3 or Therneau’s 2003 code) and its ruling C2 (pedkindraw
+copies the rewrite, layout solver and mate-pair step included). C2 also
+answers `docs/planning/pedkindraw-api-contract.md` section 10 item 2
+(“Mark confirms before Phase 8 whether they are rewritten”), and L1
+(S1129) item 3 (nprcgenekeepr’s own license); both still read open
+there, left as found (not this deliverable). **(2)** Dependency licenses
+were measured from installed `DESCRIPTION`s before the option text
+(`Matrix` and `quadprog` GPL (\>= 2), `data.table` MPL-2.0, `visNetwork`
+MIT), with nprcgenekeepr’s own MIT-imports-GPL precedent (S671); the
+question, recommendation first, was answered first try. **(3)** S1148
+left `methodology/SESSION_NOTES.md` at 56,427 B against a ceiling of
+about 56,750 B (25,000 tokens at 2.27 B/token); a 450 B claim stub took
+it 127 B over, and the per-clone hook refuses growth of an over-ceiling
+file. Run `python3 methodology/context_budget.py` before the claim
+commit and keep the stub short; close-out’s fold of the previous
+session’s block makes the room.
+
+#### Learning 1115
+
+**S1150 (2026-11-10), pedkindraw Phase 5 set-up ruled (R15): read the
+methodology’s bootstrap guide before writing a new repository’s
+first-session prompt, and check whether a gate run can tell the session
+anything before waiting on an idle machine for it.** **(1)** The plan
+(S1121) counted Phase 5 as one session: methodology files, `CLAUDE.md`,
+then the R skeleton and CI. The methodology checkout’s
+`starter-kit/BOOTSTRAP.md` (First Session Checklist) says to start a new
+session after set-up, because Claude Code reads `CLAUDE.md` only when a
+session starts. Put to Mark, he took two sessions (5a set-up, 5b
+skeleton). `bin/sync --layout new --dry-run` was run from the
+methodology folder and again from the clone (31 files, all under
+`methodology/`) before the command went into the plan. **(2)** Claude
+started a waiter for `quality_ratchet.py --run` in a session that
+changed only notes, ledgers, `BACKLOG.md` and the plan. Mark asked “What
+is the purpose of these timing gates you are not able to run?” and then
+said “I have to stop other work for you to run the timing gates so we
+only want to run them when we need to run them.”
+`git diff --name-only 1adaf9457..HEAD` over `R`, `tests`, `tools`,
+`DESCRIPTION`, `NAMESPACE`, `inst`, `data`, `src`, `vignettes` and the
+gate settings listed 0 files, so S1149’s 12/12 run was cited instead.
+Run that diff first at Phase 3E; wait for an idle machine only when it
+lists a file. **(3)** `methodology/SESSION_NOTES.md` at 56,165 B read as
+25,454 tokens (2.21 B/token), over the Read tool’s 25,000-token cap,
+though S1149 put the limit at about 56,750 B. Keep it at or under about
+55,000 B; cut duplicate gotchas and result summaries `CHANGELOG.md`
+already holds (this session: 1,334 B).
+
+#### Learning 1116
+
+**S1151 (2026-11-10), \#138 scoped (Mark: “Design a colony overview”):
+before offering ways to show a pedigree too big to draw, measure the
+colony’s natural pieces and what the app can already reach.** **(1)**
+Families (connected components) do not split these colonies: one holds
+2,922 of 3,694 rows in the example and 3,262 of 4,055 in jmac. Maternal
+lines (traced to the earliest known dam, stand-ins left out) do: 28
+lines of 10+ hold 87-88% of real animals, and the largest with its sires
+(422, 473) is under the 750 Direct cap. **(2)** The existing focal trim
+on a line’s earliest dam already keeps 377-464 animals, so a “founder
+pick list” would only make reachable parts easier to find; the option
+text said that instead of selling it as new. **(3)** The probe drawing
+of the 422-animal line, fitted to the window, showed no readable ids;
+opening that picture for Mark before the question made the “faster
+layout” option’s limit plain, and the question was answered first try.
+**(4)** 185 and 208 line-to-line links among about 29 overview nodes
+suggest a node-link drawing may be too dense (an inference); the scoping
+doc asks the design session to measure link weights first.
+
+#### Learning 1117
+
+**S1152 (2026-11-10), \#138 designed (Mark’s D1-D4, all Claude’s
+recommendations, first try): draw the candidate pictures and count the
+data before a design question; count again before writing what a picture
+shows.** **(1)** The scoping doc asked for link weights before choosing
+a drawing. Measured on both colonies (115 and 126 linked pairs among 28
+lines; 42 and 54 with 5+ young; links of 10+ young leave 16 of 28 lines
+looking unlinked) and drawn as five scratch probes (force layout,
+threshold, circle, circle by size, one line selected), opened for Mark
+with `open`, the four-question box was answered first try. **(2)** Three
+figures first written from looking at the probes were wrong: 9 unlinked
+lines (8), a selected line linked to 20 others (15), the largest drawing
+on the largest line (422; the largest drawing is 423, another line).
+Counted in R before the commit. A picture shows a shape, not a count.
+**(3)** Reading the code first decided D2’s framing: today’s diagram
+click sets the focal animals, and
+[`setPopulation()`](https://github.com/rmsharp/nprcgenekeepr/reference/setPopulation.md)
+makes them the population every other tab analyzes
+(`R/modPedigree.R:371-375`), so a drill-down through focal animals would
+change the analyses. **(4)** `processedPedigree()` depends on the focal
+ids (the population column), so a drawn line cleared on any change of
+`pedigreeData()` would jump back to the overview on every animal click;
+the design clears it on a change of the animal-id set. **(5)** A probe
+of a saved visNetwork page finds the network with
+`HTMLWidgets.find('.visNetwork').network` (the element id is replaced by
+`saveWidget()`), then `getPositions()`, `canvasToDOM()` and
+`Input.dispatchMouseEvent` click a node.
+
+#### Learning 1118
+
+**S1153 (2026-11-10), \#138 slice 1 built under strict TDD (six
+questions to Mark, each Claude’s recommendation, first try): recount a
+design’s figures from the raw data before RED, and measure a picture’s
+text size instead of judging it.** **(1)** A scratch script remade every
+design section 4 count from its section 5.1 definitions (28 lines, 115
+and 126 links, 9 and 10 grey, smaller lines 294/255/4 and 314/270/1)
+before a test pinned them; all matched, so RED pinned measured numbers,
+not the design’s text. **(2)** Every RED error test named its message,
+and a pass over the failure messages showed all 42 blocks failed on the
+missing functions, not on a test mistake. **(3)** The first pictures
+looked fine, but `HTMLWidgets.find('.visNetwork').network.getScale()`
+times the font size gave 8 px labels at vis’s default 14; font 18 with
+ring spacing from the widest label gave 10 px, measured again before
+Mark saw them. **(4)** A two-export slice’s GREEN is 7 files (two R
+files, two help pages, `NAMESPACE`, `_pkgdown.yml`,
+`slowTestFiles.txt`), over the 5-file cap, so it went in as two commits.
+**(5)** The package spells “gray”: “grey” in a new help page failed
+`test_wordlist_coverage.R`, found only by the 8-minute suite; run that
+test right after `devtools::document()`. **(6)** A design line that
+makes sense only in the app (“Click to draw this line”) was a question
+for Mark on the scripted path (ruling D9). **(7)** A shared check keeps
+the caller’s call with `stop(simpleError(msg, call = sys.call(-1L)))`; a
+before/after record of messages and calls proved the refactor changed
+nothing.
+
+#### Learning 1119
+
+**S1154 (2026-11-11), \#138 slice 2 built under strict TDD (four
+questions to Mark, each Claude’s recommendation, first try): type an
+expected value’s all-NA columns, and promise only what a before/after
+record can show.** **(1)** RED’s G1 block built its expected rows with
+`dam = c(NA, NA)`, a logical column, while the function keeps `dam`
+character; RED could not show it (every block failed first on the
+missing function), so GREEN’s first run failed that one block. The fix
+was the expected value’s type only (`rep(NA_character_, 2L)`), in its
+own commit naming the mistake. Write all-NA columns of an expected data
+frame as `NA_character_` (or the column’s own type). **(2)** The
+REFACTOR gate promised unchanged messages and calls; moving the dam walk
+into one shared helper changed the dam-loop error’s internal call text
+(`.foundingDamRow(damRow, id)` to
+`.foundingDamRow(damRow, id, caller)`), since one call site cannot
+reproduce two different call texts. The record showed it (30 of 32
+identical) and the commit said so; promise “messages unchanged” when a
+raising helper moves. **(3)**
+[`makePedigreeMatingLayout()`](https://github.com/rmsharp/nprcgenekeepr/reference/makePedigreeMatingLayout.md)
+on rows whose parents are absent gave no warning (it reads `gen`);
+[`findGeneration()`](https://github.com/rmsharp/nprcgenekeepr/reference/findGeneration.md)
+does warn, so a test of rows that stand alone calls
+[`findGeneration()`](https://github.com/rmsharp/nprcgenekeepr/reference/findGeneration.md)
+directly. **(4)** The diagram widget adds its own nodes (`__union_`,
+`__dup_`, `__bar_`, `__drop_`): test that every row id is among the
+nodes, not set equality. **(5)** Rectilinear warns of 16 to 37
+unresolved edge collisions on the four line drawings over 400 (Direct
+gives none); the tab draws only Direct over 400, so the colony tests use
+Direct.
+
+#### Learning 1120
+
+**S1155 (2026-11-11), \#138 slice 3 built under strict TDD (six
+questions to Mark, each Claude’s recommendation, first try): a click
+input that can repeat needs `{priority: 'event'}`, and the real-app
+recipe in the design did not run as written.** **(1)**
+`Shiny.setInputValue(id, value)` is dropped by the browser when `value`
+equals the last one sent, so “click line L, Back, click L again” would
+draw nothing; the overview’s click sends `{priority: 'event'}`
+(`.clickToInput(inputId, resendSame = TRUE)`, `R/modPedigree.R`).
+`testServer()` cannot show this (its `setInputs()` runs no JavaScript),
+so the test pins the click string and the real-app run clicks twice. Ask
+of any new click input: can the same value be sent twice on purpose?
+**(2)** Design section 6’s recipe (scratch install, `R_LIBS`,
+`RENV_CONFIG_AUTOLOADER_ENABLED=false`) failed: shinytest2 treats an app
+folder with a `DESCRIPTION` above it (the installed package’s
+`shinytest/`) as a local package and `load_all()`s it, and without renv
+the user library lacks `quadprog`. What ran: copy `inst/shinytest/app.R`
+to a scratch folder, keep renv on,
+`.libPaths(c(<scratch lib>, .libPaths()))` before
+[`library(nprcgenekeepr)`](https://rmsharp.github.io/nprcgenekeepr/),
+and stop unless
+[`find.package()`](https://rdrr.io/r/base/find.package.html) is the
+scratch copy. **(3)** An element picture taken after `scrollIntoView()`
+caught the panels above it (the picture uses page coordinates from
+before the scroll); a 2,600 px tall viewport needed no scrolling, and
+`canvasToDOM()` plus the canvas’s `getBoundingClientRect()` gave click
+points. **(4)** The draft key line said “grey”; the condensed gotchas
+read at Phase 0 already said the package spells “gray”, but the first
+wording question did not check it, so a second question was needed
+(asked with the RED gate, no extra round trip). Before quoting draft
+text to Mark, check its spelling against the package’s own text. **(5)**
+In `testServer()`, Update Focal Animals reads `input$clearFocalAnimals`;
+leave it unset and `if (NULL)` kills the session, which reads as a
+destroyed-session error, not a test failure. Set it in the session
+helper.
+
+#### Learning 1121
+
+**S1156 (2026-11-11), \#138 slice 4 built and \#138 closed (Mark
+approved Claude’s five texts and the picture unchanged, first try): the
+session notes’ one-page Read limit is about 45,350 B, not 55,300 B, and
+the capture scripts have a call-form rule a test enforces.** **(1)** The
+Phase 0 Read of the 55,087 B `methodology/SESSION_NOTES.md` stopped at
+line 349 of 410: 45,352 B read as 25,004 tokens (about 1.81 B a token;
+the hashes, paths and backticks pack densely). S1155’s receipt said the
+file was “under the Read limit” from the S1061 figure (56,560 B as
+25,532 tokens), which this content no longer matches. Measure the cut on
+the file as it is (`head -<last line shown> | wc -c`), never from a
+stored ratio; filed as a `BACKLOG.md` DECISION NEEDED item, since the
+65,536 B ceiling is Mark’s S720 ruling. **(2)** `test_captureHarness.R`
+requires every `wait_for_element()` or `wait_for_module_ready()` call in
+the guide screenshot scripts to read `if (!wait_for_element(...))`; a
+bare call as a `do_step()` block’s last value works but fails the test.
+Grep that test file for the script’s name before adding a step. **(3)**
+Rendering the articles and the manual from scratch copies
+(`cp -R vignettes/articles`, a `git ls-files vignettes` copy for
+`a3manual.Rmd`) with a scratch install on `R_LIBS` left nothing in the
+working tree; `open` refuses a path with a `#anchor`, so open a
+`file://` URL instead.
+
+#### Learning 1122
+
+**S1157 (2026-11-12), the `SESSION_NOTES.md` size decision (Mark took
+Claude’s recommendation, first try): the notes fit one read again by
+moving the archive links out, not by cutting history, and the trimmer
+cannot make this file’s cut.** **(1)** The 23 archive-link paragraphs at
+the top of `methodology/SESSION_NOTES.md` were 10,944 B of a 55,450 B
+file and held no session content; they now live in
+`methodology/archive/SESSION_NOTES-index.md` (link targets re-pointed
+for that folder, the copy script-checked byte for byte), and the notes
+keep a two-line link: 44,722 B. **(2)** `methodology_trim.py` counts
+only `### What Session N Did` headings as records, so the
+condensed-history blocks ride inside the newest record: a dry run at
+`--budget-bytes 43000` would archive all of it (55,450 to 11,930 B). The
+notes’ alarm (`methodology/.context-budget.json`, now 45,000 B) and the
+trimmer’s budget (65,536 B) are therefore different numbers, and a red
+means condensing by hand. **(3)** The Read tool announces its cut
+(`PARTIAL view ... showing lines 1-352 of 416 (25097 tokens, cap 25000)`),
+so a whole-file Read measures a file’s tokens when it is over the cap;
+when it fits, the whole file comes back (about 25,000 tokens of
+context), so do it once, on the final file. **(4)** The size check’s
+2.27 B a token is the densest content measured elsewhere; this file
+reads at 1.81, so its 25,000-token estimate never fired: a byte ceiling
+measured on the file itself is what binds. **(5)** Counts read off line
+numbers by eye gave “22 links” (23) and “the other 13 pass” (12) in
+option text Mark answered; the script’s count assertion caught the first
+before any write. Put every count in option text through a script.
+
+#### Learning 1123
+
+**S1158 (2026-11-12), the `a2interactive.Rmd` pass for the colony
+overview (Mark’s scope pick and three gates, each first try, Claude’s
+recommendation): measure the pass’s scope by diffing against the last
+pass, and look at the rendered pictures, since Mark found a legend
+defect no test held.** **(1)** The checklist’s scope is exports and
+parameters added since the last pass, not every undemonstrated export
+(179 of 239 are never called in the script).
+`git diff <last pass> HEAD -- NAMESPACE` gave the three exports; parsing
+`R/` at both commits and comparing each called function’s formals gave
+one “new parameter”,
+[`kinship()`](https://github.com/rmsharp/nprcgenekeepr/reference/kinship.md)’s
+`fatherId`/`motherId`, which is the S1135 rename the script passes by
+position: read each hit before counting it. **(2)** Looking at the
+rendered tutorial, Mark saw the Diagram legend draw the five sex symbols
+filled light blue while unaffected animals are white outlines
+(`R/drawPedigreeDiagram.R:142`, `color = NA`); the S552/S569 fix gave
+the nodes explicit white but never reached the legend, and three tests
+pin the `NA`s. When a node style is fixed, check the legend’s matching
+row too. Filed as a BACKLOG item. **(3)**
+[`pkgbuild::build()`](https://pkgbuild.r-lib.org/reference/build.html)
+run from the scratchpad folder bypasses renv and fails on a missing
+dependency (`quadprog`); run `Rscript` from the project root with
+absolute scratch paths. A tarball built from a `git ls-files` tar of the
+working tree was 3,530,344 B against the gate’s `git archive HEAD`
+3,526,734 B, so cite only the gate’s method. **(4)** chromote’s
+`screenshot(selector = ...)` on the tall static tutorial returned the
+top of the page; `Page$captureScreenshot()` with a `clip` at the
+element’s page coordinates (`getBoundingClientRect()` plus `scrollY`)
+and `captureBeyondViewport = TRUE` took the widget. **(5)** A line
+number I quoted to Mark from a `sed` window (`.affectedColor()` at 181)
+was 179 by `grep -n`: take cited lines from `grep -n`.
+
+#### Learning 1124
+
+**S1159 (2026-11-12), the Diagram legend fill (Mark’s scope pick and
+three gates, each first try, Claude’s recommendation): a legend that
+should look like the diagram has to be compared in the browser, because
+vis.js computes the outline from the colour it is given.** **(1)**
+vis.js’s `parseColor` turns one hex colour string into a fill plus an
+outline 20% darker (`#FFFFFF` gets `#CCCCCC`, `#CC79A7` gets `#a3507e`),
+and a named colour such as `"white"` into an outline the same colour as
+the fill; an `NA` colour gives vis.js’s default `#97C2FC` fill. The
+diagram’s animals set only `color.background`, so their outline is the
+default `#2B7CE9`. To match them, the legend also sets only
+`color.background`: visNetwork’s legend accepts dotted columns
+(`visNetworkdataframeToD3()` nests `color.background`, and an `NA` cell
+is skipped). The R-side data cannot show the outline; read it in Chrome
+with `HTMLWidgets.find(sel).legend.body.nodes[*].options.color` (and
+`.network` for the diagram). `test-e2e-pedigree-module.R`’s legend test
+now does. **(2)** On a data frame, `$color` partially matches
+`color.background`, so a test that the `color` column is gone must use
+`[["color"]]`. **(3)** `testthat::test_file(desc = "...")` ran the one
+browser block in 26 s with `NPRC_RUN_E2E=true`. **(4)** For a REFACTOR
+of a widget builder, saving `htmlwidgets:::toJSON(w$x)` before and after
+for each case (here 0, 1, 2 and 5 conditions under both edge styles)
+proves no output change in seconds. **(5)**
+`vignettes/articles/pedigree-diagram-screenshots.R` took 86 s into
+`NPRC_SHOT_DIR`; the colony overview came out byte-identical, and the
+five legend pictures shrank 147-214 B each, which fits a legend-only
+change. Each picture was still read before copying (Learning 735).
+
+#### Learning 1125
+
+**S1160 (2026-11-12), the NPRC outreach drafts made ready to send
+(Mark’s scope pick “Text ready; contacts at send”, Claude’s
+recommendation; Mark then sent one himself): a text going to people
+outside the project is checked against what was published, shown as
+plain text Mark can paste, and a send Mark makes during the session goes
+into a send log.** **(1)** Check a release announcement against what
+CRAN serves, not only the repository: CRAN’s page gives `Published:`,
+and `curl -sL https://cran.r-project.org/src/contrib/<pkg>_<ver>.tar.gz`
+into its own scratch folder, `tar -xzf <file> <pkg>/NEWS.md` and a
+`diff` against `git show v<ver>:NEWS.md` proved the published notes are
+the tag’s (identical for 3.0.0;
+`Date/Publication: 2026-11-01 23:40:02 UTC`). **(2)** `_pkgdown.yml` has
+no `development:` mode, so the site’s root is built from `master`, and
+the news page opens on the `3.0.0.9000 (development version)` heading
+(empty online until the local commits are pushed). A link meant as “the
+3.0.0 release notes” names that version’s anchor
+(`news/index.html#nprcgenekeepr-300-20261030`). **(3)** “Accepted onto
+CRAN” reads as a first listing; the package has been on CRAN since at
+least 2019, so the email says “which CRAN published on 1 November 2026”.
+**(4)** Mark asked for the emails “without the left margin vertical
+bars” and what “\[new today\]” meant: show an email as plain paragraphs
+he can paste, with no `>` quote marks and no review markers inside the
+text, and list the changes after it. **(5)** Mark sent the
+colony-manager email, with his own opening, before the sign-off
+question; that question (“how should the close-out record the emails?”)
+came back as “clarify”, and the answer was the send. For a step only
+Mark takes, allow for it having happened already. The plan now keeps a
+send log at the end of its section 7 (date, draft, recipient, center,
+what was sent, reply), and Mark’s added wording is not copied into the
+public file.
+
+#### Learning 1126
+
+**S1161 (2026-11-12), the 2020 manual taken out of the CRAN package and
+kept on the website (Mark’s picks, each first try: option 1 of four
+after he asked why a vignette would be “written twice”, the other three
+vignettes a BACKLOG item for next session, a build-test item, and the
+three TDD gates): a release plan reads each CRAN vignette against what
+the release adds, and work a plan ties to a release becomes a BACKLOG
+item.** **(1)** Why the stale manual (dated “April 12, 2020”, sections
+for 6 of the tabs) shipped in both `v2.0.0` and `v3.0.0`: the 3.0.0 plan
+(`docs/planning/cran-3.0.0-submission-plan.md`, S1091) treated vignettes
+as build time only and took its inventory from `BACKLOG.md` and the
+code; the S824 docs audit
+(`docs/audits/DOCS_STALENESS_AUDIT_SLICE4_2026-09-30.md`) asked whether
+each sentence still held, which a missing section never fails;
+`methodology/ROADMAP.md` said from S1026 that Slice 4 “is not done …
+tied to a CRAN resubmission”, but no BACKLOG item was filed, so the plan
+never saw it; and each new tab’s plan said “`colony-manager-guide.qmd`
+and/or `manual_components`”, and the guide was always chosen. The next
+release plan needs a step listing each CRAN vignette’s title, date and
+sections against the release’s tabs and exports. **(2)** `.Rbuildignore`
+keeps a vignette out of the package while pkgdown, which reads
+`vignettes/` from the source tree, still builds it (pkgdown 2.2.1 listed
+`a3manual` and built its page, 14 sections). Exclude its knit leftovers
+too (`^vignettes/a3manual\.`): `vignettes/*.html`, `.md` and `.R` are
+git-ignored but sit in the working tree that `devtools::check()` and a
+submission build from. Verify with two tarballs, a clean export
+(`git ls-files -z | xargs -0 tar -cf -` into a scratch `src/`) and the
+working tree, and `tar -tzf` on each. **(3)** A test of `.Rbuildignore`
+uses `rbuildignoreExcludes()` (`tests/testthat/helper-rbuildignore.R`
+since S1161): R drops a path when a pattern matches it or a parent
+folder, case-insensitively (Writing R Extensions 1.3.2, read in R’s
+local `R-exts.html`). The RED test used a plain matcher and asked for a
+file inside `manual_components/` to match directly, so GREEN widened
+`manual_components$` to `manual_components(/|$)`; grep for an existing
+matcher before RED. **(4)**
+[`pkgdown::init_site()`](https://pkgdown.r-lib.org/reference/init_site.html)
+writes `pkgdown/favicon/` into the repository even with
+`override = list(destination = <scratch>)`; remove it after (it is
+untracked). **(5)** Option text “every future tab would need writing up
+twice” read as if CRAN forced two copies. Name the two documents (the
+2020 manual and the website guide) and say a CRAN vignette appears on
+the website without extra work. The measured reason the guide is not
+itself the CRAN vignette: 45 pictures, 15,255,304 B, against CRAN’s 5 MB
+guideline for documentation.
+
+#### Learning 1127
+
+**S1162 (2026-11-12), the three CRAN vignettes checked and corrected
+against 3.0.0 (Mark’s picks, each first try: fix 26 of 27 findings, new
+sections for the eight undemonstrated 3.0.0 features a BACKLOG item, the
+36 drafted places approved unchanged, one missed place approved by a
+second question, and the three TDD gates): read the page CRAN built, not
+only the source, and measure each claim on the population the app
+uses.** **(1)** The defects a reader sees were visible only in
+`inst/doc/*.html` of CRAN’s tarball (`curl -L` the `src/contrib` file
+into its own scratch folder; convert to text with Python’s
+`html.parser`): R-help markup in Markdown (`\code{TRUE}`) vanishes,
+since pandoc drops raw TeX from HTML (“setting harem to .”); a helper
+printed `"sim_1"` … `"sim_10"`; nine lines printed `NULL`. The audit is
+`docs/audits/CRAN_VIGNETTES_3.0.0_CHECK_2026-11-12.md`;
+`test_cranVignettesChecked.R` now refuses `\code{` in vignette prose.
+**(2)** `dt[rows, paste0("sim_", n)]` on a data.table returns the
+computed character vector; a test that evaluates vignette code must use
+`new.env(parent = globalenv())`, as knitr does, because a namespace
+without data.table gets data.frame indexing and hides the fault. **(3)**
+The app’s living population is status ALIVE, or no exit date when there
+is no status column (`isLivingAnimal()`, `R/modPedigree.R:374`): in the
+example colony 332 animals, not the 1,704 with no exit date (1,372 of
+those are stand-ins with status UNKNOWN). A first measurement on the
+1,704 put a wrong figure in the report; the re-measurement (195 of 332
+with `gu > 0`) turned a “minor” row into a wrong statement. **(4)**
+[`summary()`](https://rdrr.io/r/base/summary.html)’s “Live Offspring”
+sums `livingOffspring`, each analyzed animal’s offspring that are also
+in the analyzed population, alive or not (`R/offspringCounts.R:48-51`);
+the app’s rankings table shows it under its raw name, and “Living
+Offspring” is
+[`headerDisplayNames()`](https://github.com/rmsharp/nprcgenekeepr/reference/headerDisplayNames.md)’s
+label, used by the tutorial’s table (BACKLOG item at Mark’s word, after
+close-out). **(5)** Before showing a review file, check every finding’s
+places against it: A6 had two places and the file held one, which cost a
+second question. **(6)** Merging two copies of a test helper: compare
+old and new output on every page the callers read. Stripping inline R
+from paragraphs blanked lines and split `a2interactive`’s paragraphs
+(258 against 254), so the shared `proseParagraphs()`
+(`helper-pageText.R`) keeps inline code; then re-run the new tests on
+the RED-state files in a scratch tree (same 27 failures) to show the
+refactor kept them strong. **(7)** `spelling` checks names written in
+`_emphasis_` or `__bold__` but not in backticks: five names in the new
+text went into `inst/WORDLIST`.

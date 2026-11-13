@@ -100,13 +100,13 @@ suppressWarnings(getSiteInfo())
 #> [1] "Linux"
 #> 
 #> $release
-#> [1] "7.0.0-1017-azure"
+#> [1] "7.0.0-1019-azure"
 #> 
 #> $version
-#> [1] "#17-Ubuntu SMP PREEMPT Thu Sep 24 15:54:51 UTC 2026"
+#> [1] "#20-Ubuntu SMP PREEMPT Mon Oct 19 22:41:16 UTC 2026"
 #> 
 #> $nodename
-#> [1] "runnervmnwato"
+#> [1] "runnervmwuk1x"
 #> 
 #> $machine
 #> [1] "x86_64"
@@ -168,13 +168,13 @@ getSiteInfo(expectConfigFile = FALSE)
 #> [1] "Linux"
 #> 
 #> $release
-#> [1] "7.0.0-1017-azure"
+#> [1] "7.0.0-1019-azure"
 #> 
 #> $version
-#> [1] "#17-Ubuntu SMP PREEMPT Thu Sep 24 15:54:51 UTC 2026"
+#> [1] "#20-Ubuntu SMP PREEMPT Mon Oct 19 22:41:16 UTC 2026"
 #> 
 #> $nodename
-#> [1] "runnervmnwato"
+#> [1] "runnervmwuk1x"
 #> 
 #> $machine
 #> [1] "x86_64"

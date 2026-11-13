@@ -38,11 +38,10 @@ You can get help from the **R** console with
 
 ## Reading in a Pedigree
 
-A pedigrees can be imported using either Excel worksheets or text files
-that contain all of the pedigree information or using either Excel
-worksheets or text files that contain a list of focal animals with the
-remainder of the pedigree information is pulled in through the LabKey
-API.
+A pedigree can be imported from an Excel worksheet or a text file that
+holds all of the pedigree information, or from one that holds a list of
+focal animals, with the rest of the pedigree pulled in through the
+LabKey API.
 
 This tutorial will use a pedigree file that can be created using the
 **makeExamplePedigreeFile** function as shown below. The function
@@ -58,9 +57,6 @@ argument to choose a different location.
 library(nprcgenekeepr)
 pedigreeFile <- makeExamplePedigreeFile()
 ```
-
-This writes *examplePedigree.csv* to the session’s temporary directory
-unless you supply a *file* argument.
 
 You use the file name provided by the **makeExamplePedigreeFile**
 function to tell **read.table** what file to read.
@@ -85,6 +81,11 @@ breederPedCsv$fromCenter[
 ] <- "FALSE"
 ```
 
+The example file has no *fromCenter* column, so the code above adds one:
+every animal is marked as born at the center except a random 80% of the
+founders (animals with neither parent recorded), which are marked as
+brought in.
+
 Note the number of rows read. Each row represents an individual within
 the pedigree.
 
@@ -104,9 +105,10 @@ returning the empty error list with **getEmptyErrorLst()**. We are not
 showing the output of the function call now because later in this
 tutorial we will explore errors in more depth.
 
-**qcStudbook** can take five arguments *sb*, *minSireAge* and
-*minDamAge* (in years), *reportChanges*, and *reportErrors*. However,
-all but *sb* have default values and only the *sb* argument is required.
+**qcStudbook** takes six arguments: *sb*, *minSireAge* and *minDamAge*
+(in years), *minParentAge* (deprecated; use the two before it),
+*reportChanges* and *reportErrors*. All but *sb* have default values, so
+only *sb* is required.
 
 It is prudent to ensure that parents are at least of breeding age, which
 is species and sex specific. Leaving *minSireAge* and *minDamAge* blank
@@ -128,7 +130,7 @@ object. More on this is presented in the **Pedigree Errors** section.
 You may want to focus your work on a *focal* group of animals. This can
 be done by reading in a list of animal IDs that make up the *focal*
 group and use that list to update the pedigree. Alternatively you can
-created a list of animal IDs based on criteria you have selected.
+create a list of animal IDs based on criteria you have selected.
 
 For example, to select living animals at the facility with at least one
 parent, the following can be used.
@@ -310,10 +312,6 @@ getPyramidPlot(ped = trimmedPed[is.na(trimmedPed$exit), ])
 ![Age Sex Pyramid
 Plot.](a2interactive_files/figure-html/plot-focal-age-sex-pyramid-1.png)
 
-    ## 45 45
-
-    ## [1] 5.1 4.1 4.1 2.1
-
 ## Pedigree Diagram
 
 The Pedigree Browser’s Diagram tab in the Shiny application renders a
@@ -332,19 +330,20 @@ dependency of **nprcgenekeepr**); the Diagram tab itself calls
 **drawPedigreeDiagram**. (A simpler function,
 **makePedigreeDiagramData**, remains available for a plain
 one-node-per-animal diagram without this convention – it is no longer
-what the Shiny app itself uses.) See the *pedigree-diagram* article for
-the equivalent point-and-click workflow and screenshots of every feature
-– including affected-status shading, name labels, and twin/zygosity
-connectors, none of which this scripted walkthrough demonstrates.
+what the Shiny app itself uses.) See the Pedigree Diagram article on the
+package website,
+<https://rmsharp.github.io/nprcgenekeepr/articles/pedigree-diagram.html>,
+for the equivalent point-and-click workflow and screenshots of every
+feature, including affected-status shading and name labels, which this
+scripted walkthrough does not demonstrate.
 
 That parent-to-mating-to-child connector has two available routings,
 selected by **makePedigreeMatingLayout**’s *edgeStyle* argument:
-`"rectilinear"` (the default, Track 2, docs/planning/pedigree-diagram-
-kinship2-fidelity-remediation-plan.md – strict horizontal/vertical right
-angles throughout: a horizontal segment between the two parents, a
+`"rectilinear"` (the default), with strict horizontal and vertical right
+angles throughout – a horizontal segment between the two parents, a
 vertical drop to the mating dot, a horizontal sibship bar across the
 children, and a vertical drop into each one, matching the convention the
-**kinship2** R package uses) and `"direct"` (a single straight or
+**kinship2** R package uses – and `"direct"` (a single straight or
 lightly sloped line all the way from parent to mating dot to child). The
 Shiny app’s Diagram tab exposes the same choice live as a “Diagram Edge
 Style” toggle above the diagram; in a script it is just this one
@@ -422,10 +421,7 @@ across 4 generations and 33 animals.
 
 ``` r
 
-## edgeStyle is now explicit -- Track 2 flipped the package's own default
-## to "rectilinear", so this section's own "Direct Edge Style" labeling
-## needs edgeStyle = "direct" spelled out rather than relying on the
-## (now different) implicit default.
+## The default edgeStyle is "rectilinear", so the direct style is named here.
 diagramData <- makePedigreeMatingLayout(demoPed, edgeStyle = "direct")
 names(diagramData)
 ```
@@ -447,7 +443,7 @@ nrow(diagramData$edges)
 
     ## [1] 61
 
-**makePedigreeMatingLayout** returns a list of four elements: *nodes*
+**makePedigreeMatingLayout** returns a list of six elements: *nodes*
 (one row per real animal that has recorded parents, mates, or offspring
 – shaped by sex, dot = Female, square = Male, star = Hermaphrodite,
 triangle = Unknown, diamond = Other/Unrecorded, with an HTML
@@ -458,9 +454,13 @@ with a note that it is a duplicate occurrence), *edges*
 (parent-to-mating and mating-to-child edges, plus a dashed edge from
 each duplicate occurrence back to the real animal), *duplicateToReal* (a
 named lookup from each duplicate occurrence’s id back to the real animal
-it represents), and `isolatedIds` (the ids of animals with no recorded
+it represents), `isolatedIds` (the ids of animals with no recorded
 parents, mates, or offspring, which are left out of the diagram; the
-function also prints a message naming them).
+function also prints a message naming them), *conditions* (one row for
+each affected condition drawn, with its column, legend label and color;
+no rows when the pedigree has no affected column) and
+*conditionsNotDrawn* (the names of any affected columns past the fourth,
+which are not drawn).
 
 Each node already carries its own fixed **x**/**y** position (computed
 by **makePedigreeMatingLayout** itself), so rendering it turns vis.js’s
@@ -495,8 +495,7 @@ same animals, same parent/child/mating structure – with strict right
 angles: a horizontal line directly between mates, a vertical drop to
 their shared mating dot, a horizontal bar across their children, and a
 vertical drop into each child, matching the convention the **kinship2**
-R package uses, and matching **makePedigreeMatingLayout**’s own default
-(Track 2).
+R package uses, and matching **makePedigreeMatingLayout**’s own default.
 
 ``` r
 
@@ -634,12 +633,10 @@ twinDiagramData$edges
     ## 41               NA #2B7CE9    NA  <NA>
     ## 51               NA #2B7CE9    NA  <NA>
 
-Compare the *edges* table above to what **makePedigreeMatingLayout**
-returns for the same pedigree without *twinRelations*: the union/parent
--child edges are identical, but only the version above has the extra row
-connecting *S1* directly to *S2* (dashed, labeled `"?"` for the
-undetermined zygosity code) – that row exists only because a validated
-*twinRelations* table was supplied.
+One row of the *edges* table above connects *S1* directly to *S2*
+(dashed, labeled `"?"` for the undetermined zygosity code). Without
+*twinRelations*, **makePedigreeMatingLayout** returns the same parent
+and child edges and no such row.
 
 ### Kinship of Identical Twins
 
@@ -730,6 +727,91 @@ The layout built from the matrix has the same edges as the one that
 computed its own, and a matrix without ids is refused with a message
 that names *kinshipMatrix*.
 
+### Colonies Too Large to Draw
+
+The example colony this tutorial read at its start has 3694 animals,
+more than the Diagram tab draws. For a pedigree over its limit the tab
+shows a colony overview instead, and a script builds the same overview.
+The colony ships with the package as *examplePedigree*, with the same
+animals and parents, so this section uses it and needs nothing built
+earlier.
+
+**makeColonyOverview** puts each animal in its maternal line: the
+animals whose dams, followed back, lead to the same earliest dam, whose
+id names the line. A line of at least *minLineSize* animals is drawn,
+and the rest are counted together as the smaller lines.
+
+``` r
+
+colonyOverview <- makeColonyOverview(examplePedigree)
+nrow(colonyOverview$lines)
+```
+
+    ## [1] 28
+
+``` r
+
+head(colonyOverview$lines)
+```
+
+    ##     line animals living linkedLines
+    ## 1 08CF4C      25      0           0
+    ## 2 4Z1FJ6      99     24          17
+    ## 3 5D0XXP     176     27          15
+    ## 4 6CX836      15      1           8
+    ## 5 9G1M77      31      0           0
+    ## 6 BTWLYN      32      0           0
+
+``` r
+
+colonyOverview$smallerLines
+```
+
+    ##   lines animals noRelatives living
+    ## 1   270     294         255      4
+
+With the default *minLineSize* of 10, 28 lines are drawn, and the other
+270 lines hold 294 animals. The *lines* table gives each drawn line’s
+animals, its living animals and how many other drawn lines it is linked
+to. Two lines are linked when sires in one fathered young in the other;
+the *links* table counts those young.
+
+**drawColonyOverview** draws the overview as the tab does: one circle
+per drawn line, sized by its animals and gray when none of them is
+living, and thicker links for more young. Pointing at a circle shows its
+figures and fades the lines not linked to it; the **Export Overview
+(PNG)** button saves the picture.
+
+``` r
+
+drawColonyOverview(colonyOverview)
+```
+
+Clicking a circle in the app draws that line. In a script,
+**getMaternalLinePedigree** returns the same rows, the line’s animals
+and their sires, and **makePedigreeMatingLayout** and
+**drawPedigreeDiagram** draw them as in the sections above. Here they
+draw the smallest drawn line.
+
+``` r
+
+drawnLines <- colonyOverview$lines
+smallestLine <- drawnLines$line[which.min(drawnLines$animals)]
+lineRows <- getMaternalLinePedigree(examplePedigree, smallestLine)
+nrow(lineRows)
+```
+
+    ## [1] 21
+
+``` r
+
+lineLayout <- makePedigreeMatingLayout(lineRows)
+drawPedigreeDiagram(lineLayout)
+```
+
+The line of *TH7HTY* has 11 animals; with their sires, *lineRows* holds
+21.
+
 ## Genetic Value Analysis
 
 Your genetic value analysis must be carefully performed. The next three
@@ -744,6 +826,13 @@ ped <- setPopulation(breederPed, NULL)
 ```
 
 Note that a new pedigree object (**ped**) is being created.
+
+The Shiny application does not take every animal by default. Since
+version 3.0.0, with no focal animals entered, the Pedigree Browser takes
+the living animals as the population: those whose status is ALIVE, or,
+in a pedigree with no status column, those with no exit date.
+**setPopulation** still flags every animal when given no IDs, so to
+match the application give it the IDs of the living animals.
 
 ``` r
 
@@ -827,6 +916,20 @@ summary(trimmedGeneticValue)
     ## Live Offspring: 321 
     ## High Value Individuals: 233 
     ## Low Value Individuals: 94
+
+Three of the summary’s lines need a word of explanation. *Individuals in
+Pedigree* counts the animals analyzed: here the 327 focal animals, not
+the 704 animals of the trimmed pedigree. *Total Founders* counts only
+known founders, leaving out the stand-ins generated for unknown parents,
+while *Founder Equivalents* and *Founder Genome Equivalents* count every
+animal with both parents unknown as a founder, so they can exceed the
+founder count (see
+[`?reportGV`](https://github.com/rmsharp/nprcgenekeepr/reference/reportGV.md)).
+*Live Offspring* adds up, over the animals analyzed, each one’s
+offspring that are also among the animals analyzed, alive or not; an
+offspring whose sire and dam were both analyzed counts once for each,
+which is why the whole pedigree’s count above is larger than its number
+of animals.
 
 It is clear that limiting your analysis to the animals of interest
 reduces the effort required to examine the animals of interest.
@@ -938,7 +1041,7 @@ rpt$zScores <- round(rpt$zScores, 2L)
 rpt$gu <- round(rpt$gu, 5L)
 rpt <- toCharacter(rpt)
 names(rpt) <- headerDisplayNames(names(rpt))
-knitr::kable(rpt[1L:10L, ]) # needs more work for display purposes.
+knitr::kable(rpt[1L:10L, ])
 ```
 
 | Ego ID | Sex | Age (in years) | Birth Date | Exit Date | Breeding Colony Member | Origin | Sire ID | Dam ID | Individual Mean Kinship | Z-score (Mean Kinship) | Genome Uniqueness (%) | NA | Total Offspring | Living Offspring | NA | NA | Value Designation | Rank |
@@ -972,10 +1075,10 @@ fe <- trimmedGeneticValue[["fe"]]
 fg <- trimmedGeneticValue[["fg"]]
 ```
 
-It is informative to examine the distribution of *genetic uniqueness*,
+It is informative to examine the distribution of *genome uniqueness*,
 *mean kinship*, and *z-scores* (normalized *mean kinship* values).
 
-Creation of the boxplot for the *genetic uniqueness* values is shown
+Creation of the boxplot for the *genome uniqueness* values is shown
 below.
 
 ``` r
@@ -993,11 +1096,11 @@ guBox <- ggplot(data.frame(gu = gu), aes(x = "", y = gu)) +
   geom_jitter(width = 0.2) +
   coord_flip() +
   ylab("Score") +
-  ggtitle("Genetic Uniqueness")
+  ggtitle("Genome Uniqueness")
 print(guBox)
 ```
 
-![Genetic Uniqueness Box
+![Genome Uniqueness Box
 Plot.](a2interactive_files/figure-html/genetic-uniqueness-boxplot-1.png)
 
 Extraction of the individual *mean kinship* values and their
@@ -1281,42 +1384,50 @@ according to our best information regarding maintaining the genetic
 characteristics we desire and the realities associated with other animal
 husbandry needs.
 
-There are several options you must consider when forming groups using
-**nprcgenekeepr**, which we will examine using code below.
+There are several options you must consider when forming groups. The
+Breeding Groups tab of the Shiny application names them as follows.
 
-- Animals used to form groups
-  - *high-value*: Randomly select from only high-value animals in
-    genetic value analysis
-  - *all*: Randomly select from all animals in genetic value analysis
-  - *candidates*: Use candidate animals entered below to form groups
-- Sex ratio
-  - Randomly assign animals without regard to sex
-  - Use a harem structure with one breeding male per group
-  - Specify the sex ratio between 0.5 and 20 (F/M)
-- Whether or not to pre-populate (seed) groups with animals of your
-  choice
-- Number of groups to be formed
-- Whether or not to ignore females at or above the minimum parent age
-- Number of simulations used to search for the optimal group makeup
-- Whether or not kinship coefficients are to be included in results
+- **Source** of the animals: *Top ranked* (the best-ranked animals of
+  the genetic value analysis), *All available*, or *My own list* (animal
+  IDs you type or paste). Whatever the source, the tab forms groups from
+  living animals only.
+- **Include animals by**: *Top N ranked* (a number of the top animals)
+  or *Genetic-value floor* (every animal the genetic value analysis does
+  not rate Low Value).
+- **Number of groups** to be formed.
+- **Max kinship threshold**: two animals related at or above it are not
+  placed in the same group.
+- **Ancestry Guardrails**: an optional rules file that blocks or flags
+  the mixing of ancestry groups.
+- **Sex ratio**: *None* (animals assigned without regard to sex),
+  *Harem* (one breeding male per group), or *Custom* (a number of
+  females per male, from 0.5 to 20).
+- **Minimum breeding age** (years).
+- **Number of simulations** used to search for the best group makeup,
+  and **Candidates to retain**, the number of different groupings kept.
+- **Exhaustive enumeration mode**, which lists every maximal group
+  instead of simulating, when one group is formed with no sex ratio.
+- Whether to **Seed groups with specific animals**, and whether to
+  **Include kinship in display of groups**.
 
-You decisions regarding each of the above options are expressed in a
-call to the function **groupAddAssign**. A complete description of the
-function and its arguments is available using the code shown below.
+In a script you choose the candidate animals yourself, and the other
+decisions are arguments of the function **groupAddAssign**. A complete
+description of the function and its arguments is available using the
+code shown below.
 
 ``` r
 
 ?groupAddAssign
 ```
 
-Below are the descriptions of the principal function parameters
-extracted from the documentation near the time this tutorial was
-prepared. The function has further parameters (`maxCandidates`,
+Below are the principal function parameters, as its help page describes
+them. The function has further parameters (`maxCandidates`,
 **exhaustive**, `maxExhaustiveCandidates`, `exhaustiveTimeLimit`, and
-**ancestryRules**, which is used in the *Ancestry Rules* section below),
-and it returns a list with the items **group**, **score**,
-**candidates** (up to `maxCandidates` distinct candidate solutions, best
-first) and, when **withKin** is **TRUE**, `groupKin`; see
+**ancestryRules**, which takes the same rules table as the *Ancestry
+Rules* sections below), and it returns a list with the items **group**,
+**score**, **candidates** (up to `maxCandidates` distinct candidate
+solutions, best first) and, when **withKin** is **TRUE**, `groupKin`;
+see
 [`?groupAddAssign`](https://github.com/rmsharp/nprcgenekeepr/reference/groupAddAssign.md)
 for their descriptions.
 
@@ -1325,9 +1436,9 @@ for their descriptions.
   currentGroups are not included within candidates.
 
 - **currentGroups** List of character vectors of IDs of animals
-  currently assigned to groups. Defaults to a list with character(0) in
-  each sub-list element (one for each group being formed) assuming no
-  groups are pre-populated.
+  currently assigned to groups. Defaults to a list with a single empty
+  element, whatever the number of groups, assuming no groups are
+  pre-populated.
 
 - **kmat** Numeric matrix of pairwise kinship values. Rows and columns
   are named with animal IDs.
@@ -1337,7 +1448,7 @@ for their descriptions.
 
 - **threshold** Numeric value indicating the minimum kinship level to be
   considered in group formation. Pairwise kinship below this level will
-  be ignored. The default values is 0.015625.
+  be ignored. The default value is 0.015625.
 
 - **ignore** List of character vectors representing the sex combinations
   to be ignored. If provided, the vectors in the list specify if
@@ -1345,8 +1456,9 @@ for their descriptions.
   to ignore all pairwise kinship between females.
 
 - **minAge** Integer value indicating the minimum age to consider in
-  group formation. Pairwise kinships involving an animal of this age or
-  younger will be ignored. Default is 1 year.
+  group formation. Pairwise kinships involving an animal younger than
+  this age (by the *age* column of *ped*) are ignored; an animal exactly
+  this old is not ignored. Default is 1 year.
 
 - **iter** Integer indicating the number of times to perform the random
   group formation process. Default value is 1000 iterations.
@@ -1359,10 +1471,15 @@ for their descriptions.
   object.
 
 - **harem** Logical variable when set to TRUE, the formed groups have a
-  single male at least minAge old.
+  single male at least minAge old, and animals related to him at or
+  above **threshold** are not placed in his group. It cannot be combined
+  with a non-zero **sexRatio**.
 
-- **sexRatio** Numeric value indicating the ratio of females to males x
-  from 0.5 to 20 by increments of 0.5.
+- **sexRatio** Numeric value indicating the number of non-males (females
+  and animals of other or unknown sex) per male; values from 0.5 to 20
+  in steps of 0.5 are typical. A male is placed only if he is at least
+  **minAge** years old, and a group stops filling when no such male is
+  left, so it can end with fewer females than the ratio asks for.
 
 - **withKin** Logical variable when set to TRUE, the kinship matrix for
   the group is returned along with the group and score. Defaults to not
@@ -1399,8 +1516,8 @@ sex ratio is imposed.
 ### Harems
 
 The following group assignments will be forming harem groups. This is
-done by setting **harem** to . Setting `iter` to 100 or more will
-increase optimal composition of breeding groups
+done by setting **harem** to `TRUE`. Setting `iter` to 100 or more gives
+a better chance of finding the best groups.
 
 ``` r
 
@@ -2011,7 +2128,7 @@ ped <- qcStudbook(pedOne, minSireAge = 0.0, minDamAge = 0.0)
 ```
 
     ## Error in `qcStudbook()`:
-    ## ! Parents with low age at birth of offspring are listed in /tmp/RtmpIpxG8x/lowParentAge.csv.
+    ## ! Parents with low age at birth of offspring are listed in /tmp/RtmpVFCvRz/lowParentAge.csv.
 
 The contents of *lowParentAge.csv* is shown below.
 
@@ -2049,13 +2166,13 @@ ped[ped$id %in% c("s2", "d2", "o3", "o4"), ]
     ## 2 d2 <NA> <NA>   F   0 2006-04-13 <NA> 20.6     original       FALSE
     ## 4 s2 <NA> <NA>   M   0 2006-06-19 <NA> 20.4     original       FALSE
     ## 7 o3   s2   d2   F   1 2012-04-11 <NA> 14.6     original       FALSE
-    ## 8 o4   s2   d2   M   1 2015-09-16 <NA> 11.1     original       FALSE
+    ## 8 o4   s2   d2   M   1 2015-09-16 <NA> 11.2     original       FALSE
 
 However, the preferred method of creating the standardized studbook
 format with **qcStudbook** is to examine all errors found and correcting
 them before proceeding. This is done by explicitly requesting that all
 aspects inconsistent with the studbook format be identified by setting
-*reportChanges* and *reportErrors* to .
+*reportChanges* and *reportErrors* to `TRUE`.
 
 ``` r
 
@@ -2078,14 +2195,13 @@ summary(errorList)
     ## Please check and correct the pedigree file.
     ## 
 
-We will discuss each of these newly identified errors in a moment,
-however, let’s look at shortening this report, because often you will
-not be interested in the more trivial changes to the column names made
-by **qcStudbook** and in those cases you simply choose not to report
-changes to the column names as is shown here by setting *reportChanges*
-to . For this illustration, we are going to bring back the original copy
-of **pedOne** to see how the suspicious parents are reported by the
-**summary** function.
+Let’s look at shortening this report, because often you will not be
+interested in the more trivial changes to the column names made by
+**qcStudbook**; in those cases you simply choose not to report them by
+setting *reportChanges* to `FALSE`, as shown here. For this
+illustration, we are going to bring back the original copy of **pedOne**
+to see how the suspicious parents are reported by the **summary**
+function.
 
 ``` r
 
@@ -2116,7 +2232,14 @@ summary(errorList)
 
 The first two errors mentioned are of particular interest. Currently
 **qcStudbook** automatically changes the sex of dams to *F* (female) and
-sires to *M* (male) when **reportErrors** is set to .
+sires to *M* (male) when **reportErrors** is set to `FALSE`.
+
+**runQcStudbook**, which the Input tab of the Shiny application calls,
+runs **qcStudbook** and also reports notices that leave the pedigree
+usable. When the pedigree has no errors and *reportChanges* is `TRUE`,
+the *warnings* element of its *qcResult* says how many animals have no
+birth date and how many have a death or departure date earlier than
+their birth date.
 
 ## Genetic Loops
 
@@ -2261,12 +2384,13 @@ parentage consistency, and between-center differentiation directly from
 a marker genotype panel (e.g. a SNP or STR panel), independent of any
 known pedigree. This is the same functionality behind the Shiny
 application’s **Marker Genetics** tab – see the “Marker Genetics”
-section of the *colony-manager-guide* article for the equivalent
-point-and-click workflow and screenshots. Several of the small example
-genotypes below (kinship, heterozygosity, exclusion, and Fst) match the
-ones used there, so those numbers are the same ones shown in that
-article’s tables; the candidate-parent likelihood example here differs
-from the article’s.
+section of the Colony Manager’s Guide on the package website,
+<https://rmsharp.github.io/nprcgenekeepr/articles/colony-manager-guide.html>,
+for the equivalent point-and-click workflow and screenshots. Several of
+the small example genotypes below (kinship, heterozygosity, exclusion,
+and Fst) match the ones used there, so those numbers are the same ones
+shown in the guide’s tables; the candidate-parent likelihood example
+here differs from the guide’s.
 
 ### Preparing a Marker Genotype File
 
@@ -3047,8 +3171,8 @@ document.
 elapsed_time <- get_elapsed_time_str(start_time)
 ```
 
-The current date and time is 2026-11-02 03:06:36.457153. The processing
-time for this document was 14 seconds..
+The current date and time is 2026-11-13 06:16:32.061949. The processing
+time for this document was 17 seconds..
 
 ``` r
 

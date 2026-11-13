@@ -61,7 +61,7 @@ package, and answer yes when asked:
 ``` r
 
 renv::restore()
-renv::install(c("devtools", "lintr", "quarto", "roxygen2@8.0.0"))
+renv::install(c("devtools", "lintr", "quarto", "roxygen2@8.1.1"))
 devtools::install(upgrade = FALSE)
 ```
 

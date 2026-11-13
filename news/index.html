@@ -51,6 +51,34 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="3.0.0.9000" id="nprcgenekeepr-3009000-development-version">nprcgenekeepr 3.0.0.9000 (development version)<a class="anchor" aria-label="anchor" href="#nprcgenekeepr-3009000-development-version"></a></h2>
+<div class="section level3">
+<h3 id="pedigree-diagram-3-0-0-9000">Pedigree Diagram<a class="anchor" aria-label="anchor" href="#pedigree-diagram-3-0-0-9000"></a></h3>
+<ul><li>
+<code><a href="../reference/makeColonyOverview.html">makeColonyOverview()</a></code> and <code><a href="../reference/drawColonyOverview.html">drawColonyOverview()</a></code> draw a colony too large for the Diagram as its maternal lines: one circle per line, sized by its number of animals and gray when none is living, linked where one line’s sires fathered young in another. <code><a href="../reference/getMaternalLinePedigree.html">getMaternalLinePedigree()</a></code> returns one line and the sires of its young as a pedigree the Diagram’s functions can draw. When a pedigree is too large to draw, the Diagram tab shows this overview, and clicking a line draws that line and the sires of its young.</li>
+<li>The Diagram’s legend now draws the five sex symbols open (white), as the diagram draws an animal that is not affected, and gives each Affected row the diagram’s blue outline. Before, the sex symbols were filled light blue.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="kinship--pedigree-calculations-3-0-0-9000">Kinship &amp; Pedigree Calculations<a class="anchor" aria-label="anchor" href="#kinship--pedigree-calculations-3-0-0-9000"></a></h3>
+<ul><li>
+<code><a href="../reference/kinship.html">kinship()</a></code>, <code><a href="../reference/shrinkPedigree.html">shrinkPedigree()</a></code>, <code><a href="../reference/dataframe2string.html">dataframe2string()</a></code> and the Pedigree Diagram’s layout were rewritten so that they no longer contain code copied from the kinship and kinship2 packages, whose license is the GPL. Their results are unchanged, apart from the changes below.</li>
+<li>
+<code><a href="../reference/shrinkPedigree.html">shrinkPedigree()</a></code> is now five to seven times faster and uses about a third of the memory: 1,000 animals take about 4 seconds instead of about 20. Its results are the same. Script only.</li>
+<li>
+<code><a href="../reference/kinship.html">kinship()</a></code>’s parent arguments are now <code>fatherId</code> and <code>motherId</code> (they were <code>father.id</code> and <code>mother.id</code>). A script that names the old arguments must use the new names. Script only.</li>
+<li>
+<code><a href="../reference/kinship.html">kinship()</a></code> now stops with a plain message when its inputs do not fit together (for example, <code>id</code>, <code>fatherId</code>, <code>motherId</code> and <code>pdepth</code> of different lengths, or a missing generation number). Before, most such inputs stopped with a message from R’s internals, and three kinds returned a wrong kinship matrix. Script only.</li>
+<li>
+<code><a href="../reference/shrinkPedigree.html">shrinkPedigree()</a></code> now stops with a plain message for a pedigree it cannot use (for example, a missing or repeated id, or a sire or dam that is not in the pedigree). Before, some such inputs stopped with a message from R’s internals and some gave a result. Script only.</li>
+<li>When <code><a href="../reference/shrinkPedigree.html">shrinkPedigree()</a></code> must choose between animals that score the same, it now picks the first id in byte order (capital letters before lower case), whatever the computer’s language setting. Before, the choice could differ between computers. Ids made of capitals and digits, like the package’s example data, get the same choice as before. Script only.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="documentation-3-0-0-9000">Documentation<a class="anchor" aria-label="anchor" href="#documentation-3-0-0-9000"></a></h3>
+<ul><li>The Genetic Management Tools Manual, written in 2020 for the app’s first tabs, is no longer installed with the package; it stays on the website, where the Colony Manager’s Guide explains every tab.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="general-fixes-3-0-0-9000">General Fixes<a class="anchor" aria-label="anchor" href="#general-fixes-3-0-0-9000"></a></h3>
+<ul><li>A script that uses the package’s functions without first running <code><a href="https://rmsharp.github.io/nprcgenekeepr/" class="external-link">library(nprcgenekeepr)</a></code>, for example by calling <code><a href="../reference/qcStudbook.html">nprcgenekeepr::qcStudbook()</a></code>, no longer stops with “object ‘speciesGestation’ not found”. In 3.0.0 this happened in every function that looks up a species’ gestation length or minimum breeding ages: <code><a href="../reference/qcStudbook.html">qcStudbook()</a></code>, <code><a href="../reference/checkParentAge.html">checkParentAge()</a></code>, <code><a href="../reference/getPotentialParents.html">getPotentialParents()</a></code>, <code><a href="../reference/getSpeciesGestation.html">getSpeciesGestation()</a></code> and <code><a href="../reference/getSpeciesMinBreedingAge.html">getSpeciesMinBreedingAge()</a></code>.</li>
+</ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="3.0.0" id="nprcgenekeepr-300-20261030">nprcgenekeepr 3.0.0 (20261030)<a class="anchor" aria-label="anchor" href="#nprcgenekeepr-300-20261030"></a></h2><p class="text-muted">CRAN release: 2026-11-01</p>

@@ -6,18 +6,94 @@ inventory & future plans → `ROADMAP.md`. (Methodology file model — see
 
 ## Up Next
 
-**Prepare the 3.0.0 CRAN submission** (plan
-`docs/planning/cran-3.0.0-submission-plan.md`, S1091, DRAFT; Phases 1-8
-DONE S1093-S1105, recorded in the plan’s sections 3.4-3.6 and 5 and in
-`CHANGELOG.md`; Phase 9 DONE, the owner submitted 2026-10-31 from
-`fa1f2849e`; **CRAN accepted, its page shows 3.0.0 published
-2026-11-01**; READY, Phase 10 is the one session left, Effort S; all of
-D1-D6 ruled, the recommended option each) – **The tree stays frozen
-until Phase 10 starts.** `use_github_release()` tags the
-`CRAN-SUBMISSION` SHA, and 55 or more local notes commits sit ahead of
-`origin/master`, so push first. CRAN’s arm64 job confirms the Phase 1
-fix only on its check page, a few days after publication. The plan’s
-section 7 orders the phases; its Phase 10 lists the steps.
+**A build test that the CRAN package leaves out the manual** (Mark,
+S1161, 2026-11-12: “add test(s) to provide full test coverage”, scope
+“This change, end to end”; READY, Effort S) – S1161 took the 2020 manual
+off CRAN with two `.Rbuildignore` lines (`^vignettes/a3manual\.`,
+`^vignettes/manual_components(/|$)`).
+`tests/testthat/test_rbuildignore.R` checks only that the patterns
+match, as R’s rule reads them; what the built tarball holds was checked
+by hand (S1161: no manual file, exactly three vignettes in `inst/doc`).
+The test builds a clean export (as the `tarball_size_clean_export` gate
+in `methodology/.quality-gates.json` does), lists the tarball and checks
+both facts. A build takes about 2 minutes, so the test is opt-in (an
+environment variable, as the browser and perf tests are). It passes on
+arrival, so RED shows it can fail with a mutant (one `.Rbuildignore`
+line removed).
+
+**Demonstrate in the scripting tutorial the 3.0.0 script features no
+vignette shows** (Mark, S1162, 2026-11-12: scope pick “Fix 26; new
+sections later”; READY, Effort L, an estimate, likely more than one
+session) – S1162 checked the three CRAN vignettes against 3.0.0
+(`docs/audits/CRAN_VIGNETTES_3.0.0_CHECK_2026-11-12.md`, finding A12)
+and fixed the other 26 findings. These 3.0.0 features have script
+functions and no demonstration in `vignettes/a2interactive.Rmd` or the
+other two: the Ranking Scheme
+([`reportGV()`](https://github.com/rmsharp/nprcgenekeepr/reference/reportGV.md)’s
+`guCutoff`, `zScoreCutoff` and `axisPriority`, only listed); kinship
+overrides
+([`readKinshipOverrides()`](https://github.com/rmsharp/nprcgenekeepr/reference/readKinshipOverrides.md));
+Skewness and Kurtosis
+([`calcSkewness()`](https://github.com/rmsharp/nprcgenekeepr/reference/calcSkewness.md),
+[`calcKurtosis()`](https://github.com/rmsharp/nprcgenekeepr/reference/calcKurtosis.md));
+Genomic ROH
+([`checkSequenceGenotypeFile()`](https://github.com/rmsharp/nprcgenekeepr/reference/checkSequenceGenotypeFile.md),
+[`computeGenomicROH()`](https://github.com/rmsharp/nprcgenekeepr/reference/computeGenomicROH.md),
+[`obfuscateGenomicROH()`](https://github.com/rmsharp/nprcgenekeepr/reference/obfuscateGenomicROH.md));
+[`obfuscateGenotypeMatrix()`](https://github.com/rmsharp/nprcgenekeepr/reference/obfuscateGenotypeMatrix.md);
+[`groupAddAssign()`](https://github.com/rmsharp/nprcgenekeepr/reference/groupAddAssign.md)’s
+`candidates`, `exhaustive` and `ancestryRules`;
+[`getPotentialParents()`](https://github.com/rmsharp/nprcgenekeepr/reference/getPotentialParents.md)
+(named in `simulatedKValues.Rmd`, never run: it needs `birth`, `exit`
+and `fromCenter`, so not `smallPed`); and a pointer from the tutorial’s
+Genetic Value section to the convergence vignette for choosing `guIter`.
+A new tutorial section needs a place in
+`test_inventoryTutorialSections.R` (S1158). Fixes reach CRAN’s page only
+with the next release. **First step:** Mark picks the order and how many
+features go in each session.
+
+**What `livingOffspring` and “Live Offspring” count** (Mark, S1162,
+2026-11-12: “file”; DECISION NEEDED – rename the labels or count only
+living offspring, Effort S) –
+[`reportGV()`](https://github.com/rmsharp/nprcgenekeepr/reference/reportGV.md)’s
+`livingOffspring` column counts each analyzed animal’s offspring that
+are themselves in the analyzed population, alive or not
+(`offspringCounts(considerPop = TRUE)`, `R/offspringCounts.R:48-51`).
+That is a count of living offspring only when the population is the
+living animals, the app’s default since 3.0.0 when no focal animals are
+entered. With focal animals entered it counts offspring among the focal
+animals, and a script that flags every animal
+(`setPopulation(ped, NULL)`, as `vignettes/a2interactive.Rmd` does)
+counts all offspring. Three names say “living”: the column itself (shown
+as `livingOffspring` in the app’s rankings table,
+`R/modGeneticValue.R:424-431`),
+[`headerDisplayNames()`](https://github.com/rmsharp/nprcgenekeepr/reference/headerDisplayNames.md)’s
+“Living Offspring” (`R/headerDisplayNames.R:38`, used by the tutorial’s
+table) and [`summary()`](https://rdrr.io/r/base/summary.html)’s “Live
+Offspring” line (`R/summary.nprcgenekeeprErr.R:236`). That line sums the
+column, so an offspring with both parents analyzed counts twice: the
+tutorial’s whole-pedigree run prints 4,052 for 3,694 animals. S1162
+explained the count in the tutorial
+(`vignettes/a2interactive.Rmd:810-820`), which must change with any
+rename. **First step:** Mark decides between renaming and counting only
+living offspring, and whether the summary line should count each
+offspring once; a column rename also touches
+`tests/testthat/test_reportGV.R:16,41` and
+`tests/testthat/test_idsAsText.R`.
+
+**`simulatedKValues.Rmd` has two different titles** (Mark, S1162,
+2026-11-12: “file”; DECISION NEEDED – which title, Effort S) – the page
+is titled “Quick Example of Simulated Kinships with Partial Parentage”
+(`vignettes/simulatedKValues.Rmd:2`), while its `\VignetteIndexEntry` is
+“Simulated Kinships with Partial Parentage” (`:11`). CRAN’s package page
+lists the second (read 2026-11-12), and so does
+`vignette(package = "nprcgenekeepr")`.
+[`rmarkdown::html_vignette`](https://pkgs.rstudio.com/rmarkdown/reference/html_vignette.html)
+warns of the difference at every render; `devtools::check()` does not.
+The other two CRAN vignettes’ titles match. Shipped in 3.0.0. **First
+step:** Mark picks the title both lines use; a test can hold the two
+equal for every vignette in `cranVignettes`
+(`tests/testthat/helper-rbuildignore.R`).
 
 **Earlier-snapshots follow-up after \#170: build cost on a larger
 colony** (BLOCKED – needs a studbook above 3,694 rows from the owner,
@@ -61,38 +137,27 @@ which package changes follow and file each as its own item. Research
 base: `docs/research/labkey-integration-options-2026-06-19.md`.
 
 **Build a kinship2-similar standalone pedigree package from this
-repository’s code — committed, deferred** (disposition S742, 2026-09-20;
-BLOCKED – prep steps ALL DONE (S744-S746, `CHANGELOG.md`); the remaining
-blocker is the S738 revisit conditions only, scoping doc §6: engine
-churn calms + an accepted CRAN release; Effort L, its own planning
-session first when unblocked) – gap analysis:
-`docs/research/kinship2-feature-gap-analysis-2026-09-20.md`. **The
-package WILL be built; only the timing is deferred (“gates stand”).
-Purpose (owner-stated): a standalone near-equivalent of kinship2
-carrying nprcgenekeepr’s enhanced features — particularly the pedigree
-drawing, annotation ability, and interactivity; nprcgenekeepr may
-eventually consume it, but that is NOT the primary goal** (i.e. plan a
-sibling product first, not an extraction nprcgenekeepr must immediately
-depend on). **Ratified scope (S742, so the plan session doesn’t
-re-derive):** drawing surface IN — lift the module-bound decorations
-(`R/modPedigree.R`, about `:689-890`: legend, image export, tooltips)
-into a script-callable visNetwork renderer (the unique value per the gap
-doc’s ecosystem observation; the one substantive new-work item); parity
-closers IN — export the shrink helpers + `bitSize` (tested internals in
-`R/shrinkPedigree.R`: `.bitSizeOf`, `.findUnavailable`,
-`.findAvailAffected`), port `familycheck` + `ibdMatrix` (the two full
-absences), and user-suppliable layout hints (autohint’s override half —
-real engine-surface design); OUT — block-sparse `makekinship` (dense
-whole-colony matrices are current practice); API shape (data-frame-as-is
-vs kinship2-compat layer) DELIBERATELY OPEN — decide at plan time with a
-prototype in hand. When unblocked, the pickup is a planning session
-(package boundary/plan doc in `docs/planning/`, evidence-based
-inventory). **One prep claim has drifted (found S896):** D-2 took every
-test outside the layout core’s own files off `.buildMatingUnitForest()`,
-but `tests/testthat/test_newsReleaseState.R:198,212` calls it directly
-(NEWS release-state counts; it is not one of the scoping doc’s 9 core
-test files), so the planning session must re-run the grep and decide
-where that test lives.
+repository’s code** (RECURRING – the drift watch only, Effort S; the
+package’s own work is carried in `rmsharp/pedkindraw` from 2026-11-11,
+Mark’s direction, and its open work goes to that repository’s
+`methodology/BACKLOG.md`) – purpose (Mark, S742): a standalone
+near-equivalent of kinship2 carrying this package’s drawing, annotation
+and interactivity; nprcgenekeepr may use it later, not the primary goal.
+Phases 1-4 ran here (S1121-S1128); Phase 5 and Phase 6a ran in the clone
+at `/Users/rmsharp/Development/pedkindraw` (its S1-S3). The plan
+(`docs/planning/standalone-pedigree-package-plan.md`, rulings R1-R15 and
+C2), the contract and the comparison studies stay here, frozen;
+pedkindraw copies them and keeps its own copies up to date (its
+`docs/planning/planning-handover-plan.md`). **The one duty left here**
+(plan section 5): a fix to a function pedkindraw copied (its
+`tools/compareWithNprcgenekeepr.R` lists them) that is not yet mirrored
+there gets a line in this file naming it. **Not yet mirrored (S1159):**
+[`drawPedigreeDiagram()`](https://github.com/rmsharp/nprcgenekeepr/reference/drawPedigreeDiagram.md)’s
+legend fill, GREEN `a85311021` and REFACTOR `4283e3502`: the five sex
+rows open white and every outline vis.js’s blue, via `color.background`
+(pedkindraw’s `R/drawPedigreeDiagram.R:162` still has
+`color = c(NA, NA, NA, NA, NA, ...)`; its Phase 9 item renders this
+function).
 
 **`BACKLOG.md`’s own ledger-size housekeeping – editorial compression,
 not a `methodology_trim.py` config** (found S518, 2026-08-11, READY,
@@ -116,76 +181,29 @@ replace whole line ranges mechanically (Learning 537: a partial
 (5) cut only finished-work narrative, and leave what is still open in an
 item as written; (6) re-read the compressed result end to end.
 
-**Take the methodology files the S1032 sync held back (BLOCKED – on a
-fix to `close_out_report.py` in the methodology repo, Effort S once it
-ships)** (found S1032, 2026-10-22) – the sync copied 7 of 10 files and,
-at the owner’s word, held back `SESSION_RUNNER.md`, `SAFEGUARDS.md` and
-the new `close_out_report.py`. The newest runner (commit `8f63492b`)
-makes section 3G print that script’s output as the last message; v1.2.0
-reads the example box in `HANDOFFS.md`’s front matter as the newest
-receipt and refuses, here and on the blank seed (the fork’s copy still
-did on S1108’s test). The runner’s Oct 12 commit `95005e87` is held with
-it. Evidence, a tested 4-line fix and the draft upstream report, **not
-posted anywhere** (where to post it is the owner’s call):
-`docs/audits/CLOSE_OUT_REPORT_EXAMPLE_BOX_2026-10-22.md`. **What is
-left:** when the script reads this ledger, sync again
-(`bin/sync --force`, then the trimmer patch per
-`docs/conventions/CLOSEOUT_CHECKLISTS.md`) and, before keeping the
-script, print a report from a ledger whose newest receipt is complete.
-
-**Draw the full colony beyond the Diagram tab’s cap (issue \#138, low
-priority; READY – the pickup is a scoping session, not a build; Effort M
-for that session)** – the tab draws at most 750 animals (400 with
-Rectilinear edges), about 1,500 drawn nodes (`R/modPedigree.R:453,465`;
-the issue’s title still says “1,500-node cap”). Its source audit
-(`docs/audits/ISSUE_129_KINSHIP2_FEATURE_COMPARISON_2026-07-30.md`,
-Finding \#7) advised no action; the issue says a real need warrants a
-design session (for example a colony summary view), not a higher cap.
-
-**Two test files error instead of skipping when Chrome or Quarto is
-missing** (found S1103; READY once CRAN plan Phase 10 has run, CRAN
-having accepted 3.0.0; Effort S) – with `NOT_CRAN=true` on a machine
-that has neither, such as CRAN’s arm64 image:
-`test_positionMatingUnitForest.R:2012,2589,2627` stop with “Invalid path
-to Chrome” (their guards check for the `chromote` package, not a
-browser), and all four `test_pkgdown_reference_config.R` blocks stop
-because
-[`pkgdown::as_pkgdown()`](https://pkgdown.r-lib.org/reference/as_pkgdown.html)
-needs the `quarto` package for the `.qmd` articles. A CRAN check skips
-both files (`tests/testthat/slowTestFiles.txt`). Add a skip for the
-missing tool in each.
-
-**Take the finished tutorial’s pin out of `test_docsAuditSixRulings.R`**
-(found S1110; READY once CRAN plan Phase 10 has run, CRAN having
-accepted 3.0.0; Effort S) – SR3
-(`tests/testthat/test_docsAuditSixRulings.R:92` area) requires each open
-item’s phrase once in this file, and one of them is the item S1110
-finished: Create a tutorial for prospective contributors. This item
-holds that phrase, so the test stays green until then. Remove it from
-SR3’s list and this item together.
-
 ## Outreach
 
-**NPRC outreach & announcement plan** (DECISION NEEDED – CRAN listed
-3.0.0 on 2026-11-01; owner review/edit of drafts + send timing; Effort
-N/A, not a coding task) – plan complete, with ready-to-edit drafts:
-`docs/planning/nprc-outreach-announcement-plan.md` (S413; text moved to
-3.0.0 S1112, drafts at Appendices A and A2, “fine for now”, not signed
-off). **At send time:** fill the CRAN date, check the drafts against the
-version CRAN published, and re-check the contact list, still as of
-2026-07-28 (owner’s ruling S1112). The emails could also ask whether
-each center uses the package, which the papers need
-(`docs/planning/journal-papers-scoping.md` section 5; plan not changed).
-Two items remain genuinely unresolved after dedicated research, not just
-undone: the Working Group’s current (2026) chair could not be confirmed
-(recommended action: ask `support@nhprc.org` directly, see the plan’s
-§3/§8); and a colony-manager contact could not be named at 3 of 7
-centers (Southwest, Tulane, Washington – the role is undocumented by
-name on each center’s own site). **Next steps are owner-executed,
-real-world actions** (review/edit the drafts, confirm exact recipients,
-send) per the plan’s own §7 – pick this up in a future session only if
-the owner wants help drafting a specific follow-up, not as a general
-“send the emails” coding task.
+**NPRC outreach & announcement plan** (DECISION NEEDED – Mark’s review
+of the Working Group email and the send timing; Effort N/A, not a coding
+task) – plan with drafts:
+`docs/planning/nprc-outreach-announcement-plan.md` (S413; 3.0.0 text
+S1112; S1160 filled the CRAN date, 2026-11-01, checked the drafts
+against the published 3.0.0, and added a question asking each center
+whether it uses the package, which the papers need). **Sent:** Mark sent
+the first colony-manager email (A2) on 2026-11-12, to Texas Biomed (send
+log, end of the plan’s §7). **Still before each send:** Mark’s review of
+the Working Group email (A), the greeting and signature lines, and a
+re-check of the contact list, still as of 2026-07-28 (owner’s rulings
+S1112 and S1160). Two items remain genuinely unresolved after dedicated
+research, not just undone: the Working Group’s current (2026) chair
+could not be confirmed (recommended action: ask `support@nhprc.org`
+directly, see the plan’s §3/§8); and a colony-manager contact could not
+be named at 3 of 7 centers (Southwest, Tulane, Washington – the role is
+undocumented by name on each center’s own site). **Next steps are
+owner-executed, real-world actions** (review/edit the drafts, confirm
+exact recipients, send) per the plan’s own §7 – pick this up in a future
+session only if the owner wants help drafting a specific follow-up, not
+as a general “send the emails” coding task.
 
 **Develop paper(s) for peer-reviewed journals** (owner-requested
 2026-09-26; scoping DONE S1113; BLOCKED – on Mark finding out whether

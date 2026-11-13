@@ -5,7 +5,7 @@ A character vector of 29 baboon IDs that are potential breeders.
 ## Usage
 
 ``` r
-data(qcBreeders)
+qcBreeders
 ```
 
 ## Format

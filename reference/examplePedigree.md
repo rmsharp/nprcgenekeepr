@@ -75,7 +75,7 @@ A pedigree object created by `qcStudbook`. Represents pedigree from
 ## Usage
 
 ``` r
-data(examplePedigree)
+examplePedigree
 ```
 
 ## Format

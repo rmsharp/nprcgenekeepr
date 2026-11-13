@@ -13,7 +13,7 @@ was created using the following commands.
 ## Usage
 
 ``` r
-data(qcPedGvReport)
+qcPedGvReport
 ```
 
 ## Format

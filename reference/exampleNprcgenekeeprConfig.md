@@ -9,7 +9,7 @@ directory. Instructions are embedded as comments within the file.
 ## Usage
 
 ``` r
-data(exampleNprcgenekeeprConfig)
+exampleNprcgenekeeprConfig
 ```
 
 ## Format

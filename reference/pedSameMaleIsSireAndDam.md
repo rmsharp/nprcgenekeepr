@@ -7,7 +7,7 @@ is listed as both a sire and a dam.
 ## Usage
 
 ``` r
-data(pedSameMaleIsSireAndDam)
+pedSameMaleIsSireAndDam
 ```
 
 ## Format

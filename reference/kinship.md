@@ -1,17 +1,17 @@
 # Generate a kinship matrix
 
-The function previously had an internal call to the kindepth function in
-order to provide the parameter pdepth (the generation number). This
-version requires the generation number to be calculated elsewhere and
-passed into the function.
+The generation number of each animal (`pdepth`) is calculated elsewhere,
+for example with
+[`findGeneration()`](https://github.com/rmsharp/nprcgenekeepr/reference/findGeneration.md),
+and passed in.
 
 ## Usage
 
 ``` r
 kinship(
   id,
-  father.id,
-  mother.id,
+  fatherId,
+  motherId,
   pdepth,
   sparse = FALSE,
   twinRelations = NULL,
@@ -26,12 +26,12 @@ kinship(
 
   character vector of IDs for a set of animals.
 
-- father.id:
+- fatherId:
 
   character vector or NA for the IDs of the sires for the set of
   animals.
 
-- mother.id:
+- motherId:
 
   character vector or NA for the IDs of the dams for the set of animals.
 
@@ -80,10 +80,8 @@ kinship(
   in kinship2; an animal of unrecognized `sex` that has parents in the
   pedigree gets `NA` kinship with everyone, itself included. The MZ-twin
   correction (`twinRelations`) applies inside this branch identically to
-  the autosomal branch. Ported from kinship2's own `kinship.default()`
-  X-linked branch; see
-  `docs/planning/kinship2-supplement-full-reproduction-plan.md` §3 for
-  the full design rationale.
+  the autosomal branch. The method is that of Sinnwell, Therneau and
+  Schaid (2014), cited below.
 
 - sex:
 
@@ -103,39 +101,14 @@ processing is needed for them. Parents must be processed before their
 children, and then a child's kinship is just the average of the kinship
 values for his or her parents.
 
-The code for the kinship function was written by Terry Therneau at the
-Mayo clinic and taken from his website. This function is part of a
-package written in S (and later ported to R) for calculating kinship and
-other statistics.
-
 ## References
 
-<https://cran.r-project.org/package=kinship2>
-
-The `chrtype = "x"` branch is ported from kinship2's own X-chromosome
-kinship algorithm, described and worked (Table S2) in its supplementary
-material:
+Lange K (1997). *Mathematical and Statistical Methods for Genetic
+Analysis*. Springer, pp. 71-72: the kinship matrix.
 
 Sinnwell JP, Therneau TM, Schaid DJ (2014). "The kinship2 R Package for
-Pedigree Data." *Human Heredity*, 78(2), 91-93.
-
-\$Id: kinship.s,v 1.5 2003/01/04 19:07:53 therneau Exp \$
-
-Create the kinship matrix, using the algorithm of K Lange, Mathematical
-and Statistical Methods for Genetic Analysis, Springer, 1997, p 71-72.
-
-## Author
-
-Terry M. Therneau, Mayo Clinic (mayo.edu), original version
-
-All of the code on the original S-Plus kinship function (originally
-hosted on Terry Therneau's Mayo Clinic software page, offline since at
-least 2019) was stated to be released under the GNU General Public
-License (version 2 or later).
-
-The R version became the kinship2 package available on CRAN:
-
-as modified by M Raboin, 2014-09-08 14:44:26
+Pedigree Data." *Human Heredity*, 78(2), 91-93, and its supplementary
+material (Table S2): the X chromosome.
 
 ## Examples
 

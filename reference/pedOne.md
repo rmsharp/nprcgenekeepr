@@ -6,7 +6,7 @@ demonstration.
 ## Usage
 
 ``` r
-data(pedOne)
+pedOne
 ```
 
 ## Format

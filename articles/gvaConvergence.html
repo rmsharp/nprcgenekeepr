@@ -139,17 +139,18 @@ order?</p>
 <div class="section level2">
 <h2 id="a-pedigree-where-the-iteration-count-matters">A pedigree where the iteration count matters<a class="anchor" aria-label="anchor" href="#a-pedigree-where-the-iteration-count-matters"></a>
 </h2>
-<p>No bundled pedigree exercises the diagnostic well – after the
-<code>gu = 0</code> de-inflation the shipped pedigrees have no
-<code>gu</code> signal left to rank on, so their selection order is
-settled at the smallest iteration count. To show a pedigree where the
-count <em>does</em> matter, we build a small half-sib web in which the
-founders (the sources of the private alleles) are excluded from the
-analyzed population, so their alleles survive among the offspring only
-through descendants. Overlapping sire/dam mating windows give the
-offspring distinct true genome-uniqueness values that straddle the
-ranking boundary, so at low iteration counts the gene-drop estimate
-randomly crosses the boundary and the selection order churns.</p>
+<p>No bundled pedigree exercises the diagnostic well: in
+<code>examplePedigree</code> (its living animals) and
+<code>rhesusPedigree</code>, as in <code>qcPed</code> below, the
+selection order is settled at the smallest iteration count. To show a
+pedigree where the count <em>does</em> matter, we build a small half-sib
+web in which the founders (the sources of the private alleles) are
+excluded from the analyzed population, so their alleles survive among
+the offspring only through descendants. Overlapping sire/dam mating
+windows give the offspring distinct true genome-uniqueness values that
+straddle the ranking boundary, so at low iteration counts the gene-drop
+estimate randomly crosses the boundary and the selection order
+churns.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## A deterministic dense-mid-range pedigree: 14 founder sires, each mated to a</span></span>
 <span><span class="co">## wrapping window of 5 of 15 founder dams (one offspring per pair). Windows</span></span>
@@ -303,11 +304,12 @@ Kendall agreement
 <span><span class="va">conv</span><span class="op">$</span><span class="va">nUndetermined</span></span>
 <span><span class="co">#&gt; [1] 0</span></span></code></pre></div>
 <p>At the smallest counts the two independent half-runs disagree on both
-which animals are chosen and their order; both measures climb as
-<code>N</code> grows, and the selection order has settled by the higher
-counts and stays settled there. <code>recommendedIter</code> (printed
-below the table) reports the smallest count meeting both criteria. For
-this pedigree the default of 1000 iterations is in the right range, and
+which animals are chosen and their order. Agreement is higher at the
+larger counts, though not at every step: each count is measured on one
+pair of half-runs, so the measures carry sampling noise of their own.
+Both criteria first hold at 800 iterations, the
+<code>recommendedIter</code> printed below the table. For this pedigree
+the default of 1000 iterations is in the right range, and
 <code><a href="../reference/gvaConvergence.html">gvaConvergence()</a></code> is how you would confirm that rather than
 guess it.</p>
 </div>
@@ -420,6 +422,11 @@ pedigree is intrinsically near a ranking boundary and interpret the
 ranking with care. The thresholds <code>k</code>, <code>oMin</code>, and
 <code>rhoMin</code> are arguments, so you can make the definition of
 “reproducible” stricter or looser for your purpose.</p>
+<p>The check is for scripts: the Genetic Value Analysis tab of the Shiny
+application does not run it. It takes the same
+<code>kinshipOverrides</code> and <code>twinRelations</code> arguments
+as <code><a href="../reference/reportGV.html">reportGV()</a></code>, so it ranks on the kinship the report
+uses.</p>
 <p>Keep two ideas separate. The per-animal sampling standard error
 (<code>guSE</code>, reported beside <code>gu</code> in
 <code><a href="../reference/reportGV.html">reportGV()</a></code>) tells you how <em>precise the genome uniqueness
@@ -431,7 +438,8 @@ itself mean the order has settled, which is exactly why the convergence
 check exists.</p>
 <p>See also <code><a href="../reference/reportGV.html">reportGV()</a></code> (the analysis whose iterations this
 advises on), <code><a href="../reference/calcGUSE.html">calcGUSE()</a></code> (the per-animal standard error),
-and the <em>Colony Manager Tutorial</em> vignette.</p>
+and the “Genetic Value Analysis” section of the Colony Manager’s Guide
+on the package website, <a href="https://rmsharp.github.io/nprcgenekeepr/articles/colony-manager-guide.html" class="external-link uri">https://rmsharp.github.io/nprcgenekeepr/articles/colony-manager-guide.html</a>.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

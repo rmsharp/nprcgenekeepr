@@ -1,6 +1,8 @@
 # Convert a data frame to a character vector
 
-Adapted from print.data.frame
+Each column is formatted with
+[`format.data.frame()`](https://rdrr.io/r/base/format.html) and every
+cell is centered in its column.
 
 ## Usage
 

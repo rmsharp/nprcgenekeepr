@@ -126,7 +126,7 @@ flowchart LR
 
 **Two ways to use it.** Everything in this pipeline is available both
 through the Shiny application walked in [Section 5](#sec-practice) and
-as directly callable R functions – `NAMESPACE` exports 236 functions
+as directly callable R functions – `NAMESPACE` exports 239 functions
 (counted when this article is rendered). An open GitHub issue
 ([\#37](https://github.com/rmsharp/nprcgenekeepr/issues/37)) tracks,
 function by function, which exports the Shiny app itself exercises
@@ -480,8 +480,10 @@ diagram.](shiny_app_use/pb_diagram_legend.png)
 The Pedigree Browser Diagram tab with its shape-to-sex legend.
 
 Diagrams render up to **400 animals** under the default rectilinear
-style (**750** if switched to the straight-line style) – for larger
-populations, narrow the focal-animal selection first (see **Focal
+style (**750** if switched to the straight-line style). Above that, the
+tab shows the colony’s maternal lines as an overview, and clicking a
+line draws that line (see **The Pedigree Diagram Tab** article); to draw
+other animals, narrow the focal-animal selection first (see **Focal
 animals** above). Hovering any node shows its ID, sex, generation, sire,
 dam, and (when present) affected status without leaving the diagram.
 Clicking a node re-centers the population on that animal, the same as

@@ -74,7 +74,7 @@ Package for the Genetic Management of Colonies</h3>
                         <h4 data-toc-skip class="author">R. Mark Sharp,
 Ph.D.</h4>
             
-            <h4 data-toc-skip class="date">8/29/2021</h4>
+            <h4 data-toc-skip class="date">2026-11-12</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/rmsharp/nprcgenekeepr/blob/master/vignettes/simulatedKValues.Rmd"><code>vignettes/simulatedKValues.Rmd</code></a></small>
       <div class="d-none name"><code>simulatedKValues.Rmd</code></div>
@@ -86,11 +86,10 @@ Ph.D.</h4>
 <h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
 </h2>
 <p>This vignette provides a quick example of how to estimate kinship
-coefficients using simulation. One simulation uses 100 iterations and
-the other uses the same setup with 500 simulations to illustrate the
-type of kinship coefficient estimate variance you can expect with a
-simple pedigree exhibiting partial parentage for some of the
-members.</p>
+coefficients using simulation. The same setup is run with 10, 100 and
+500 simulations to illustrate the type of kinship coefficient estimate
+variance you can expect with a simple pedigree exhibiting partial
+parentage for some of the members.</p>
 <div class="section level3">
 <h3 id="anticipation-of-further-uses-of-this-kinship-estimation-method">Anticipation of further uses of this kinship estimation method<a class="anchor" aria-label="anchor" href="#anticipation-of-further-uses-of-this-kinship-estimation-method"></a>
 </h3>
@@ -99,46 +98,56 @@ package of utilities. This example is intentionally overly simplistic to
 clearly illustrate this one aspect of the methodology used with
 realistic pedigrees.</p>
 <p>In this example, some of the potential parents are not members of the
-example pedigree and thus, by definition, have a kinship coeficient of
+example pedigree and thus, by definition, have a kinship coefficient of
 0.0 with all other pedigree members.</p>
 <p>In practice most or all of the potential parents will be members of
-the same pedigree and will potentially have nonzero kinship coeficients
+the same pedigree and will potentially have nonzero kinship coefficients
 with other pedigree members.</p>
 <div class="section level4">
 <h4 id="identification-of-potential-parents">Identification of potential parents<a class="anchor" aria-label="anchor" href="#identification-of-potential-parents"></a>
 </h4>
-<p>This tutorial assumes knowledge of potential parents and does not
-present methods for identifying potential parents.</p>
-<!-- RMS TODO: Add a link to a tutorial on this topic. -->
-<p>Planned capabilities<a class="footnote-ref" tabindex="0" data-bs-toggle="popover" data-bs-content="&lt;p&gt;A planned capability will use timestamped transactional
-location data to identify potential parents for animals with a missing
-parent.&lt;/p&gt;"><sup>1</sup></a> will provide users the ability to fully
-automate the identification of potential parents. However, prior to that
-capability being available, users can use other methods to identify
-potential parents.</p>
+<p>This example writes its lists of potential parents by hand.
+<strong>getPotentialParents</strong> builds them from a pedigree: for
+each animal born at the center that has a birth date and a missing sire
+or dam, it lists the animals old enough, and present at the right time,
+to be that parent, from the birth and exit dates and the species’
+breeding ages and gestation length. Each element of its result holds
+<em>id</em>, <em>sires</em> and <em>dams</em>, as the lists in
+<em>allSimParents</em> below do, so the result can be passed to
+<strong>createSimKinships</strong> as it is. The Potential Parents tab
+of the Shiny application shows the same lists.</p>
+<p>A planned capability will also use timestamped transactional location
+data to identify potential parents for animals with a missing
+parent.</p>
 </div>
 </div>
 <div class="section level3">
-<h3 id="creation-of-example-pedigreenot-realistic">Creation of example pedigree<a class="footnote-ref" tabindex="0" data-bs-toggle="popover" data-bs-content="&lt;p&gt;This example is not realistic and particularly
-unrealistic with regard to potential dams. While it is possible for two
-animals to be switched near the time of birth so that dam and sire are
-not know with certainty and still have a limited number of potential
-parents. This is not a common occurrence in colonies of which we are
-aware.&lt;/p&gt;"><sup>2</sup></a><a class="anchor" aria-label="anchor" href="#creation-of-example-pedigreenot-realistic"></a>
+<h3 id="creation-of-example-pedigreenot-realistic">Creation of example pedigree<a class="footnote-ref" tabindex="0" data-bs-toggle="popover" data-bs-content="&lt;p&gt;This example is not realistic, particularly with regard
+to potential dams. Two infants can be switched near the time of birth,
+so that neither dam nor sire is known with certainty while the potential
+parents are still few, but this is not a common occurrence in colonies
+of which we are aware.&lt;/p&gt;"><sup>1</sup></a><a class="anchor" aria-label="anchor" href="#creation-of-example-pedigreenot-realistic"></a>
 </h3>
-<p>The example is based on the following simple pedigree setup. In the
-pedigree given below, all of the original animals have identifiers that
-are single letters of the alphabet.:</p>
-<p>Only those IDs that have unknown parents are included in the lists.
-For those IDs with one known parent, the known parent is included in the
-. See for ID . Note also that potential parents can either come from the
-pedigree being augmented by simulation or from outside the pedigree. See
-, , , and for examples of this.</p>
-<p>Currently, if you want to provide differential weights for the
-different potential parents, you will need to do this directly by
-modifying the number of times each parent is included in the list.</p>
-<p>Animals , , and
-<!-- TODO explain the use of the simParent_n lists --></p>
+<p>The example uses the package’s small pedigree,
+<strong>smallPed</strong>, which is shown after the setup code below.
+All of its animals have identifiers that are single letters of the
+alphabet.</p>
+<p>Each <code>simParent_n</code> list names one animal (<em>id</em>) and
+the animals that could be its sire (<em>sires</em>) and its dam
+(<em>dams</em>). In each simulated pedigree, a parent that is not
+recorded is drawn at random from the animal’s list, and a recorded
+parent is always kept. This example gives lists to <em>B</em>,
+<em>E</em>, <em>J</em>, <em>K</em> and <em>N</em>, which have neither
+parent recorded, and to <em>A</em>, which has no recorded dam.
+<em>A</em>’s sire, <em>Q</em>, is recorded, so the <em>Q</em> in
+<code>simParent_1</code> changes nothing. <em>O</em> and <em>Q</em> have
+no list and stay founders. Potential parents can come from the pedigree
+itself or from outside it: the identifiers with an underscore, such as
+<code>s1_1</code> and <code>d3_1</code>, are not in
+<strong>smallPed</strong>.</p>
+<p>To give some potential parents more weight than others, list them
+more than once: each is drawn in proportion to the number of times it is
+listed.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/knitr/man/opts_chunk.html" class="external-link">opts_chunk</a></span><span class="op">$</span><span class="fu">set</span><span class="op">(</span>echo <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://yihui.org/knitr/" class="external-link">knitr</a></span><span class="op">)</span> <span class="co"># nolint: undesirable_function_linter</span></span>
@@ -187,55 +196,93 @@ modifying the number of times each parent is included in the list.</p>
 <span>  <span class="va">simParent_4</span>, <span class="va">simParent_5</span>, <span class="va">simParent_6</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">extractKinship</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">simKinships</span>, <span class="va">id1</span>, <span class="va">id2</span>, <span class="va">simulation</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">ids</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/dimnames.html" class="external-link">dimnames</a></span><span class="op">(</span><span class="va">simKinships</span><span class="op">[[</span><span class="va">simulation</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">[[</span><span class="fl">1L</span><span class="op">]</span><span class="op">]</span></span>
-<span>  <span class="va">simKinships</span><span class="op">[[</span><span class="va">simulation</span><span class="op">]</span><span class="op">]</span><span class="op">[</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_along</a></span><span class="op">(</span><span class="va">ids</span><span class="op">)</span><span class="op">[</span><span class="va">ids</span> <span class="op">==</span> <span class="va">id1</span><span class="op">]</span>,</span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_along</a></span><span class="op">(</span><span class="va">ids</span><span class="op">)</span><span class="op">[</span><span class="va">ids</span> <span class="op">==</span> <span class="va">id2</span><span class="op">]</span></span>
-<span>  <span class="op">]</span></span>
-<span><span class="op">}</span></span>
-<span></span>
 <span><span class="va">extractKValue</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">kValue</span>, <span class="va">id1</span>, <span class="va">id2</span>, <span class="va">simulation</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">kValue</span><span class="op">[</span><span class="va">kValue</span><span class="op">$</span><span class="va">id_1</span> <span class="op">==</span> <span class="va">id1</span> <span class="op">&amp;</span> <span class="va">kValue</span><span class="op">$</span><span class="va">id_2</span> <span class="op">==</span> <span class="va">id2</span>, <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"sim_"</span>, <span class="va">simulation</span><span class="op">)</span><span class="op">]</span></span>
+<span>  <span class="va">row</span> <span class="op">&lt;-</span> <span class="va">kValue</span><span class="op">$</span><span class="va">id_1</span> <span class="op">==</span> <span class="va">id1</span> <span class="op">&amp;</span> <span class="va">kValue</span><span class="op">$</span><span class="va">id_2</span> <span class="op">==</span> <span class="va">id2</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"sim_"</span>, <span class="va">simulation</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">column</span><span class="op">)</span> <span class="va">kValue</span><span class="op">[[</span><span class="va">column</span><span class="op">]</span><span class="op">]</span><span class="op">[</span><span class="va">row</span><span class="op">]</span>,</span>
+<span>         <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">numeric</a></span><span class="op">(</span><span class="fl">1L</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">ped</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"id"</span>, <span class="st">"sire"</span>, <span class="st">"dam"</span>, <span class="st">"sex"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
+<pre><code><span><span class="co">##    id sire  dam sex</span></span>
+<span><span class="co">## 1   A    Q &lt;NA&gt;   M</span></span>
+<span><span class="co">## 2   B &lt;NA&gt; &lt;NA&gt;   F</span></span>
+<span><span class="co">## 3   C    A    B   M</span></span>
+<span><span class="co">## 4   D    A    B   M</span></span>
+<span><span class="co">## 5   E &lt;NA&gt; &lt;NA&gt;   F</span></span>
+<span><span class="co">## 6   F    D    E   F</span></span>
+<span><span class="co">## 7   G    D    E   F</span></span>
+<span><span class="co">## 8   H    A    B   M</span></span>
+<span><span class="co">## 9   I    A    J   F</span></span>
+<span><span class="co">## 10  J &lt;NA&gt; &lt;NA&gt;   F</span></span>
+<span><span class="co">## 11  K &lt;NA&gt; &lt;NA&gt;   F</span></span>
+<span><span class="co">## 12  L    C    K   F</span></span>
+<span><span class="co">## 13  M    A    N   M</span></span>
+<span><span class="co">## 14  N &lt;NA&gt; &lt;NA&gt;   F</span></span>
+<span><span class="co">## 15  O &lt;NA&gt; &lt;NA&gt;   F</span></span>
+<span><span class="co">## 16  P    M    O   F</span></span>
+<span><span class="co">## 17  Q &lt;NA&gt; &lt;NA&gt;   M</span></span></code></pre>
 </div>
 <div class="section level3">
 <h3 id="small-example">Small Example<a class="anchor" aria-label="anchor" href="#small-example"></a>
 </h3>
-<p>This is the simulation. I am only printing out rows with kinship
-values that vary.</p>
-<p>Before running these simulations, take time to look at the included
-function descriptions to see what they are expecting as arguments and
-what they return.</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<p>This is the simulation. Only the pairs whose kinship varies between
+the simulated pedigrees are counted, and the first 10 of them are
+printed.</p>
+<p>Before running these simulations, take time to look at the help pages
+of the package functions used here to see what they expect as arguments
+and what they return. (<em>extractKValue</em> is defined in the setup
+code above, not in the package.)</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="op">?</span><span class="va">createSimKinships</span></span>
 <span><span class="op">?</span><span class="va">kinshipMatricesToKValues</span></span>
-<span><span class="op">?</span><span class="va">extractKValue</span></span></code></pre></div>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<span><span class="op">?</span><span class="va">countKinshipValues</span></span>
+<span><span class="op">?</span><span class="va">summarizeKinshipValues</span></span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Only set this seed if you want to get the same simulation results each time.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1L</span><span class="op">)</span></span>
 <span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">10L</span></span>
 <span><span class="va">simKinships</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/createSimKinships.html">createSimKinships</a></span><span class="op">(</span><span class="va">ped</span>, <span class="va">allSimParents</span>, pop <span class="op">=</span> <span class="va">ped</span><span class="op">$</span><span class="va">id</span>, n <span class="op">=</span> <span class="va">n</span><span class="op">)</span></span>
 <span><span class="va">kValues</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/kinshipMatricesToKValues.html">kinshipMatricesToKValues</a></span><span class="op">(</span><span class="va">simKinships</span><span class="op">)</span></span>
 <span><span class="fu">extractKValue</span><span class="op">(</span><span class="va">kValues</span>, id1 <span class="op">=</span> <span class="st">"A"</span>, id2 <span class="op">=</span> <span class="st">"F"</span>, simulation <span class="op">=</span> <span class="fl">1L</span><span class="op">:</span><span class="va">n</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">##  [1] "sim_1"  "sim_2"  "sim_3"  "sim_4"  "sim_5"  "sim_6"  "sim_7"  "sim_8" </span></span>
-<span><span class="co">##  [9] "sim_9"  "sim_10"</span></span></code></pre>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">counts</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/countKinshipValues.html">countKinshipValues</a></span><span class="op">(</span><span class="va">kValues</span><span class="op">)</span></span>
-<span><span class="va">counts</span><span class="op">$</span><span class="va">kinshipIds</span><span class="op">[</span><span class="fl">1L</span><span class="op">:</span><span class="fl">3L</span><span class="op">]</span></span></code></pre></div>
-<pre><code><span><span class="co">## NULL</span></span></code></pre>
+<pre><code><span><span class="co">##  sim_1  sim_2  sim_3  sim_4  sim_5  sim_6  sim_7  sim_8  sim_9 sim_10 </span></span>
+<span><span class="co">##  0.125  0.125  0.125  0.125  0.250  0.125  0.125  0.250  0.250  0.125</span></span></code></pre>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">counts</span><span class="op">$</span><span class="va">kinshipValues</span><span class="op">[</span><span class="fl">1L</span><span class="op">:</span><span class="fl">3L</span><span class="op">]</span></span></code></pre></div>
-<pre><code><span><span class="co">## NULL</span></span></code></pre>
+<code class="sourceCode R"><span><span class="va">counts</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/countKinshipValues.html">countKinshipValues</a></span><span class="op">(</span><span class="va">kValues</span><span class="op">)</span></span>
+<span><span class="va">counts</span><span class="op">$</span><span class="va">kIds</span><span class="op">[</span><span class="fl">1L</span><span class="op">:</span><span class="fl">3L</span><span class="op">]</span></span></code></pre></div>
+<pre><code><span><span class="co">## [[1]]</span></span>
+<span><span class="co">## [1] "A" "A"</span></span>
+<span><span class="co">## </span></span>
+<span><span class="co">## [[2]]</span></span>
+<span><span class="co">## [1] "A" "B"</span></span>
+<span><span class="co">## </span></span>
+<span><span class="co">## [[3]]</span></span>
+<span><span class="co">## [1] "A" "C"</span></span></code></pre>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">counts</span><span class="op">$</span><span class="va">kinshipCounts</span><span class="op">[</span><span class="fl">1L</span><span class="op">:</span><span class="fl">3L</span><span class="op">]</span></span></code></pre></div>
-<pre><code><span><span class="co">## NULL</span></span></code></pre>
+<code class="sourceCode R"><span><span class="va">counts</span><span class="op">$</span><span class="va">kValues</span><span class="op">[</span><span class="fl">1L</span><span class="op">:</span><span class="fl">3L</span><span class="op">]</span></span></code></pre></div>
+<pre><code><span><span class="co">## [[1]]</span></span>
+<span><span class="co">## [1] 0.5</span></span>
+<span><span class="co">## </span></span>
+<span><span class="co">## [[2]]</span></span>
+<span><span class="co">## [1] 0</span></span>
+<span><span class="co">## </span></span>
+<span><span class="co">## [[3]]</span></span>
+<span><span class="co">## [1] 0.25</span></span></code></pre>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">counts</span><span class="op">$</span><span class="va">kCounts</span><span class="op">[</span><span class="fl">1L</span><span class="op">:</span><span class="fl">3L</span><span class="op">]</span></span></code></pre></div>
+<pre><code><span><span class="co">## [[1]]</span></span>
+<span><span class="co">## [1] 10</span></span>
+<span><span class="co">## </span></span>
+<span><span class="co">## [[2]]</span></span>
+<span><span class="co">## [1] 10</span></span>
+<span><span class="co">## </span></span>
+<span><span class="co">## [[3]]</span></span>
+<span><span class="co">## [1] 10</span></span></code></pre>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">stats_10</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/summarizeKinshipValues.html">summarizeKinshipValues</a></span><span class="op">(</span><span class="va">counts</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">stats_10</span><span class="op">[</span><span class="va">stats_10</span><span class="op">$</span><span class="va">sd</span> <span class="op">&gt;</span> <span class="fl">0.0</span>, <span class="op">]</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## [1] 78</span></span></code></pre>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">stats_10</span><span class="op">[</span><span class="va">stats_10</span><span class="op">$</span><span class="va">sd</span> <span class="op">&gt;</span> <span class="fl">0.0</span>, <span class="op">]</span>, longtable <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">stats_10</span><span class="op">[</span><span class="va">stats_10</span><span class="op">$</span><span class="va">sd</span> <span class="op">&gt;</span> <span class="fl">0.0</span>, <span class="op">]</span>, <span class="fl">10L</span><span class="op">)</span>, longtable <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">kable_styling</span><span class="op">(</span></span>
 <span>    latex_options <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"striped"</span>, <span class="st">"repeat_header"</span><span class="op">)</span>,</span>
 <span>    repeat_header_method <span class="op">=</span> <span class="st">"replace"</span>,</span>
@@ -285,22 +332,22 @@ A
 E
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.075000
+0.0750
 </td>
 <td style="text-align:right;">
-0.000000
+0.0000
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
 0.1207615
@@ -317,22 +364,22 @@ A
 F
 </td>
 <td style="text-align:right;">
-0.12500
+0.125
 </td>
 <td style="text-align:right;">
-0.12500
+0.125
 </td>
 <td style="text-align:right;">
-0.162500
+0.1625
 </td>
 <td style="text-align:right;">
-0.125000
+0.1250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
 0.0603807
@@ -349,22 +396,22 @@ A
 G
 </td>
 <td style="text-align:right;">
-0.12500
+0.125
 </td>
 <td style="text-align:right;">
-0.12500
+0.125
 </td>
 <td style="text-align:right;">
-0.162500
+0.1625
 </td>
 <td style="text-align:right;">
-0.125000
+0.1250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
 0.0603807
@@ -381,22 +428,22 @@ A
 I
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.312500
+0.3125
 </td>
 <td style="text-align:right;">
-0.312500
+0.3125
 </td>
 <td style="text-align:right;">
-0.37500
+0.375
 </td>
 <td style="text-align:right;">
-0.37500
+0.375
 </td>
 <td style="text-align:right;">
 0.0658808
@@ -413,22 +460,22 @@ A
 J
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.125000
+0.1250
 </td>
 <td style="text-align:right;">
-0.125000
+0.1250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
 0.1317616
@@ -445,22 +492,22 @@ A
 N
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.050000
+0.0500
 </td>
 <td style="text-align:right;">
-0.000000
+0.0000
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
 0.1054093
@@ -477,22 +524,22 @@ B
 E
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.150000
+0.1500
 </td>
 <td style="text-align:right;">
-0.250000
+0.2500
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
 0.1290994
@@ -509,22 +556,22 @@ B
 F
 </td>
 <td style="text-align:right;">
-0.12500
+0.125
 </td>
 <td style="text-align:right;">
-0.12500
+0.125
 </td>
 <td style="text-align:right;">
-0.200000
+0.2000
 </td>
 <td style="text-align:right;">
-0.250000
+0.2500
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
 0.0645497
@@ -541,22 +588,22 @@ B
 G
 </td>
 <td style="text-align:right;">
-0.12500
+0.125
 </td>
 <td style="text-align:right;">
-0.12500
+0.125
 </td>
 <td style="text-align:right;">
-0.200000
+0.2000
 </td>
 <td style="text-align:right;">
-0.250000
+0.2500
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
 0.0645497
@@ -573,2230 +620,75 @@ B
 I
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.075000
+0.0750
 </td>
 <td style="text-align:right;">
-0.125000
+0.1250
 </td>
 <td style="text-align:right;">
-0.12500
+0.125
 </td>
 <td style="text-align:right;">
-0.12500
+0.125
 </td>
 <td style="text-align:right;">
 0.0645497
 </td>
 </tr>
-<tr>
-<td style="text-align:left;">
-26
-</td>
-<td style="text-align:left;">
-B
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.150000
-</td>
-<td style="text-align:right;">
-0.250000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.1290994
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-30
-</td>
-<td style="text-align:left;">
-B
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.050000
-</td>
-<td style="text-align:right;">
-0.000000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.1054093
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-36
-</td>
-<td style="text-align:left;">
-C
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.112500
-</td>
-<td style="text-align:right;">
-0.125000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0922331
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-37
-</td>
-<td style="text-align:left;">
-C
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.181250
-</td>
-<td style="text-align:right;">
-0.187500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0461165
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-38
-</td>
-<td style="text-align:left;">
-C
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.181250
-</td>
-<td style="text-align:right;">
-0.187500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0461165
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-40
-</td>
-<td style="text-align:left;">
-C
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.193750
-</td>
-<td style="text-align:right;">
-0.187500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0354779
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-41
-</td>
-<td style="text-align:left;">
-C
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.137500
-</td>
-<td style="text-align:right;">
-0.125000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0709558
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-45
-</td>
-<td style="text-align:left;">
-C
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.050000
-</td>
-<td style="text-align:right;">
-0.000000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0874007
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-50
-</td>
-<td style="text-align:left;">
-D
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.112500
-</td>
-<td style="text-align:right;">
-0.125000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0922331
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-51
-</td>
-<td style="text-align:left;">
-D
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.306250
-</td>
-<td style="text-align:right;">
-0.312500
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.37500
-</td>
-<td style="text-align:right;">
-0.0461165
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-52
-</td>
-<td style="text-align:left;">
-D
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.306250
-</td>
-<td style="text-align:right;">
-0.312500
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.37500
-</td>
-<td style="text-align:right;">
-0.0461165
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-54
-</td>
-<td style="text-align:left;">
-D
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.193750
-</td>
-<td style="text-align:right;">
-0.187500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0354779
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-55
-</td>
-<td style="text-align:left;">
-D
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.137500
-</td>
-<td style="text-align:right;">
-0.125000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0709558
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-59
-</td>
-<td style="text-align:left;">
-D
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.050000
-</td>
-<td style="text-align:right;">
-0.000000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0874007
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-64
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.306250
-</td>
-<td style="text-align:right;">
-0.312500
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.37500
-</td>
-<td style="text-align:right;">
-0.0461165
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-65
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.306250
-</td>
-<td style="text-align:right;">
-0.312500
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.37500
-</td>
-<td style="text-align:right;">
-0.0461165
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-66
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-H
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.112500
-</td>
-<td style="text-align:right;">
-0.125000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0922331
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-67
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.087500
-</td>
-<td style="text-align:right;">
-0.062500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.0790569
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-68
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.100000
-</td>
-<td style="text-align:right;">
-0.125000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0790569
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-69
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-K
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.062500
-</td>
-<td style="text-align:right;">
-0.062500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0658808
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-70
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.087500
-</td>
-<td style="text-align:right;">
-0.062500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0322749
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-71
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-M
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.037500
-</td>
-<td style="text-align:right;">
-0.000000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0603807
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-72
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.037500
-</td>
-<td style="text-align:right;">
-0.000000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0603807
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-74
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-P
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.018750
-</td>
-<td style="text-align:right;">
-0.000000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0301904
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-75
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-Q
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.037500
-</td>
-<td style="text-align:right;">
-0.000000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0603807
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-76
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:right;">
-0.50000
-</td>
-<td style="text-align:right;">
-0.50000
-</td>
-<td style="text-align:right;">
-0.556250
-</td>
-<td style="text-align:right;">
-0.562500
-</td>
-<td style="text-align:right;">
-0.56250
-</td>
-<td style="text-align:right;">
-0.62500
-</td>
-<td style="text-align:right;">
-0.0461165
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-77
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.306250
-</td>
-<td style="text-align:right;">
-0.312500
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.37500
-</td>
-<td style="text-align:right;">
-0.0461165
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-78
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-H
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.181250
-</td>
-<td style="text-align:right;">
-0.187500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0461165
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-79
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.140625
-</td>
-<td style="text-align:right;">
-0.140625
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.0423127
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-80
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.118750
-</td>
-<td style="text-align:right;">
-0.125000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.0547247
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-81
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-K
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.031250
-</td>
-<td style="text-align:right;">
-0.031250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0329404
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-82
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:right;">
-0.09375
-</td>
-<td style="text-align:right;">
-0.09375
-</td>
-<td style="text-align:right;">
-0.106250
-</td>
-<td style="text-align:right;">
-0.093750
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0161374
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-83
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-M
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.081250
-</td>
-<td style="text-align:right;">
-0.062500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0301904
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-84
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.043750
-</td>
-<td style="text-align:right;">
-0.000000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0592927
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-86
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-P
-</td>
-<td style="text-align:right;">
-0.03125
-</td>
-<td style="text-align:right;">
-0.03125
-</td>
-<td style="text-align:right;">
-0.040625
-</td>
-<td style="text-align:right;">
-0.031250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0150952
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-87
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-Q
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.081250
-</td>
-<td style="text-align:right;">
-0.062500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0301904
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-88
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:right;">
-0.50000
-</td>
-<td style="text-align:right;">
-0.50000
-</td>
-<td style="text-align:right;">
-0.556250
-</td>
-<td style="text-align:right;">
-0.562500
-</td>
-<td style="text-align:right;">
-0.56250
-</td>
-<td style="text-align:right;">
-0.62500
-</td>
-<td style="text-align:right;">
-0.0461165
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-89
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:left;">
-H
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.181250
-</td>
-<td style="text-align:right;">
-0.187500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0461165
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-90
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.140625
-</td>
-<td style="text-align:right;">
-0.140625
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.0423127
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-91
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.118750
-</td>
-<td style="text-align:right;">
-0.125000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.0547247
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-92
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:left;">
-K
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.031250
-</td>
-<td style="text-align:right;">
-0.031250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0329404
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-93
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:right;">
-0.09375
-</td>
-<td style="text-align:right;">
-0.09375
-</td>
-<td style="text-align:right;">
-0.106250
-</td>
-<td style="text-align:right;">
-0.093750
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0161374
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-94
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:left;">
-M
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.081250
-</td>
-<td style="text-align:right;">
-0.062500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0301904
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-95
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.043750
-</td>
-<td style="text-align:right;">
-0.000000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0592927
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-97
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:left;">
-P
-</td>
-<td style="text-align:right;">
-0.03125
-</td>
-<td style="text-align:right;">
-0.03125
-</td>
-<td style="text-align:right;">
-0.040625
-</td>
-<td style="text-align:right;">
-0.031250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0150952
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-98
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:left;">
-Q
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.081250
-</td>
-<td style="text-align:right;">
-0.062500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0301904
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-100
-</td>
-<td style="text-align:left;">
-H
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.193750
-</td>
-<td style="text-align:right;">
-0.187500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0354779
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-101
-</td>
-<td style="text-align:left;">
-H
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.137500
-</td>
-<td style="text-align:right;">
-0.125000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0709558
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-105
-</td>
-<td style="text-align:left;">
-H
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.050000
-</td>
-<td style="text-align:right;">
-0.000000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0874007
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-109
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:right;">
-0.50000
-</td>
-<td style="text-align:right;">
-0.50000
-</td>
-<td style="text-align:right;">
-0.562500
-</td>
-<td style="text-align:right;">
-0.562500
-</td>
-<td style="text-align:right;">
-0.62500
-</td>
-<td style="text-align:right;">
-0.62500
-</td>
-<td style="text-align:right;">
-0.0658808
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-110
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.312500
-</td>
-<td style="text-align:right;">
-0.312500
-</td>
-<td style="text-align:right;">
-0.37500
-</td>
-<td style="text-align:right;">
-0.37500
-</td>
-<td style="text-align:right;">
-0.0658808
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-111
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:left;">
-K
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.006250
-</td>
-<td style="text-align:right;">
-0.000000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0197642
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-112
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.09375
-</td>
-<td style="text-align:right;">
-0.100000
-</td>
-<td style="text-align:right;">
-0.093750
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0197642
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-113
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:left;">
-M
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.156250
-</td>
-<td style="text-align:right;">
-0.156250
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.0329404
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-114
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.056250
-</td>
-<td style="text-align:right;">
-0.000000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0952427
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-116
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:left;">
-P
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.078125
-</td>
-<td style="text-align:right;">
-0.078125
-</td>
-<td style="text-align:right;">
-0.09375
-</td>
-<td style="text-align:right;">
-0.09375
-</td>
-<td style="text-align:right;">
-0.0164702
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-117
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:left;">
-Q
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.156250
-</td>
-<td style="text-align:right;">
-0.156250
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.0329404
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-119
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:left;">
-K
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.012500
-</td>
-<td style="text-align:right;">
-0.000000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0395285
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-120
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.075000
-</td>
-<td style="text-align:right;">
-0.062500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0395285
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-121
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:left;">
-M
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.062500
-</td>
-<td style="text-align:right;">
-0.062500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0658808
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-122
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.062500
-</td>
-<td style="text-align:right;">
-0.000000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.1062296
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-124
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:left;">
-P
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.031250
-</td>
-<td style="text-align:right;">
-0.031250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0329404
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-125
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:left;">
-Q
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.062500
-</td>
-<td style="text-align:right;">
-0.062500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0658808
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-129
-</td>
-<td style="text-align:left;">
-K
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.025000
-</td>
-<td style="text-align:right;">
-0.000000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0527046
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-135
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.037500
-</td>
-<td style="text-align:right;">
-0.000000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0527046
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-140
-</td>
-<td style="text-align:left;">
-M
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.025000
-</td>
-<td style="text-align:right;">
-0.000000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0527046
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-146
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:left;">
-P
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.012500
-</td>
-<td style="text-align:right;">
-0.000000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0263523
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-147
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:left;">
-Q
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.025000
-</td>
-<td style="text-align:right;">
-0.000000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0527046
-</td>
-</tr>
 </tbody>
 </table>
 <p>A larger simulation</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1L</span><span class="op">)</span></span>
 <span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">100L</span></span>
 <span><span class="va">simKinships</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/createSimKinships.html">createSimKinships</a></span><span class="op">(</span><span class="va">ped</span>, <span class="va">allSimParents</span>, pop <span class="op">=</span> <span class="va">ped</span><span class="op">$</span><span class="va">id</span>, n <span class="op">=</span> <span class="va">n</span><span class="op">)</span></span>
 <span><span class="va">kValues</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/kinshipMatricesToKValues.html">kinshipMatricesToKValues</a></span><span class="op">(</span><span class="va">simKinships</span><span class="op">)</span></span>
 <span><span class="fu">extractKValue</span><span class="op">(</span><span class="va">kValues</span>, id1 <span class="op">=</span> <span class="st">"A"</span>, id2 <span class="op">=</span> <span class="st">"F"</span>, simulation <span class="op">=</span> <span class="fl">1L</span><span class="op">:</span><span class="fl">10L</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">##  [1] "sim_1"  "sim_2"  "sim_3"  "sim_4"  "sim_5"  "sim_6"  "sim_7"  "sim_8" </span></span>
-<span><span class="co">##  [9] "sim_9"  "sim_10"</span></span></code></pre>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">counts</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/countKinshipValues.html">countKinshipValues</a></span><span class="op">(</span><span class="va">kValues</span><span class="op">)</span></span>
-<span><span class="va">counts</span><span class="op">$</span><span class="va">kinshipIds</span><span class="op">[</span><span class="fl">1L</span><span class="op">:</span><span class="fl">3L</span><span class="op">]</span></span></code></pre></div>
-<pre><code><span><span class="co">## NULL</span></span></code></pre>
+<pre><code><span><span class="co">##  sim_1  sim_2  sim_3  sim_4  sim_5  sim_6  sim_7  sim_8  sim_9 sim_10 </span></span>
+<span><span class="co">##  0.125  0.125  0.125  0.125  0.250  0.125  0.125  0.250  0.250  0.125</span></span></code></pre>
 <div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">counts</span><span class="op">$</span><span class="va">kinshipValues</span><span class="op">[</span><span class="fl">1L</span><span class="op">:</span><span class="fl">3L</span><span class="op">]</span></span></code></pre></div>
-<pre><code><span><span class="co">## NULL</span></span></code></pre>
+<code class="sourceCode R"><span><span class="va">counts</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/countKinshipValues.html">countKinshipValues</a></span><span class="op">(</span><span class="va">kValues</span><span class="op">)</span></span>
+<span><span class="va">counts</span><span class="op">$</span><span class="va">kIds</span><span class="op">[</span><span class="fl">1L</span><span class="op">:</span><span class="fl">3L</span><span class="op">]</span></span></code></pre></div>
+<pre><code><span><span class="co">## [[1]]</span></span>
+<span><span class="co">## [1] "A" "A"</span></span>
+<span><span class="co">## </span></span>
+<span><span class="co">## [[2]]</span></span>
+<span><span class="co">## [1] "A" "B"</span></span>
+<span><span class="co">## </span></span>
+<span><span class="co">## [[3]]</span></span>
+<span><span class="co">## [1] "A" "C"</span></span></code></pre>
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">counts</span><span class="op">$</span><span class="va">kinshipCounts</span><span class="op">[</span><span class="fl">1L</span><span class="op">:</span><span class="fl">3L</span><span class="op">]</span></span></code></pre></div>
-<pre><code><span><span class="co">## NULL</span></span></code></pre>
+<code class="sourceCode R"><span><span class="va">counts</span><span class="op">$</span><span class="va">kValues</span><span class="op">[</span><span class="fl">1L</span><span class="op">:</span><span class="fl">3L</span><span class="op">]</span></span></code></pre></div>
+<pre><code><span><span class="co">## [[1]]</span></span>
+<span><span class="co">## [1] 0.5</span></span>
+<span><span class="co">## </span></span>
+<span><span class="co">## [[2]]</span></span>
+<span><span class="co">## [1] 0</span></span>
+<span><span class="co">## </span></span>
+<span><span class="co">## [[3]]</span></span>
+<span><span class="co">## [1] 0.25</span></span></code></pre>
 <div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">counts</span><span class="op">$</span><span class="va">kCounts</span><span class="op">[</span><span class="fl">1L</span><span class="op">:</span><span class="fl">3L</span><span class="op">]</span></span></code></pre></div>
+<pre><code><span><span class="co">## [[1]]</span></span>
+<span><span class="co">## [1] 100</span></span>
+<span><span class="co">## </span></span>
+<span><span class="co">## [[2]]</span></span>
+<span><span class="co">## [1] 100</span></span>
+<span><span class="co">## </span></span>
+<span><span class="co">## [[3]]</span></span>
+<span><span class="co">## [1] 100</span></span></code></pre>
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">stats_100</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/summarizeKinshipValues.html">summarizeKinshipValues</a></span><span class="op">(</span><span class="va">counts</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">stats_100</span><span class="op">[</span><span class="va">stats_100</span><span class="op">$</span><span class="va">sd</span> <span class="op">&gt;</span> <span class="fl">0.0</span>, <span class="op">]</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## [1] 94</span></span></code></pre>
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">stats_100</span><span class="op">[</span><span class="va">stats_100</span><span class="op">$</span><span class="va">sd</span> <span class="op">&gt;</span> <span class="fl">0.0</span>, <span class="op">]</span>, longtable <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">stats_100</span><span class="op">[</span><span class="va">stats_100</span><span class="op">$</span><span class="va">sd</span> <span class="op">&gt;</span> <span class="fl">0.0</span>, <span class="op">]</span>, <span class="fl">10L</span><span class="op">)</span>, longtable <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">kable_styling</span><span class="op">(</span></span>
 <span>    latex_options <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"striped"</span>, <span class="st">"repeat_header"</span><span class="op">)</span>,</span>
 <span>    repeat_header_method <span class="op">=</span> <span class="st">"replace"</span>,</span>
@@ -2846,22 +738,22 @@ A
 E
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.0825000
+0.08250
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
 0.1181454
@@ -2878,22 +770,22 @@ A
 F
 </td>
 <td style="text-align:right;">
-0.12500
+0.125
 </td>
 <td style="text-align:right;">
-0.12500
+0.125
 </td>
 <td style="text-align:right;">
-0.1662500
+0.16625
 </td>
 <td style="text-align:right;">
-0.12500
+0.125
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
 0.0590727
@@ -2910,22 +802,22 @@ A
 G
 </td>
 <td style="text-align:right;">
-0.12500
+0.125
 </td>
 <td style="text-align:right;">
-0.12500
+0.125
 </td>
 <td style="text-align:right;">
-0.1662500
+0.16625
 </td>
 <td style="text-align:right;">
-0.12500
+0.125
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
 0.0590727
@@ -2942,22 +834,22 @@ A
 I
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.2987500
+0.29875
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.37500
+0.375
 </td>
 <td style="text-align:right;">
-0.37500
+0.375
 </td>
 <td style="text-align:right;">
 0.0612759
@@ -2974,22 +866,22 @@ A
 J
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.0975000
+0.09750
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
 0.1225518
@@ -3006,22 +898,22 @@ A
 K
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.0700000
+0.07000
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
 0.1128152
@@ -3038,22 +930,22 @@ A
 L
 </td>
 <td style="text-align:right;">
-0.12500
+0.125
 </td>
 <td style="text-align:right;">
-0.12500
+0.125
 </td>
 <td style="text-align:right;">
-0.1600000
+0.16000
 </td>
 <td style="text-align:right;">
-0.12500
+0.125
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
 0.0564076
@@ -3070,22 +962,22 @@ A
 N
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.0800000
+0.08000
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
 0.1172065
@@ -3102,22 +994,22 @@ B
 E
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.1325000
+0.13250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
 0.1254034
@@ -3134,2742 +1026,75 @@ B
 F
 </td>
 <td style="text-align:right;">
-0.12500
+0.125
 </td>
 <td style="text-align:right;">
-0.12500
+0.125
 </td>
 <td style="text-align:right;">
-0.1912500
+0.19125
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0627017
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-23
-</td>
-<td style="text-align:left;">
-B
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.1912500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
 0.0627017
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-25
-</td>
-<td style="text-align:left;">
-B
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0625000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0628149
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-26
-</td>
-<td style="text-align:left;">
-B
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.1250000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.1256297
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-30
-</td>
-<td style="text-align:left;">
-B
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.1100000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.1247219
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-36
-</td>
-<td style="text-align:left;">
-C
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.1075000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0870751
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-37
-</td>
-<td style="text-align:left;">
-C
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.1787500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0435375
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-38
-</td>
-<td style="text-align:left;">
-C
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.1787500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0435375
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-40
-</td>
-<td style="text-align:left;">
-C
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.15625
-</td>
-<td style="text-align:right;">
-0.1806250
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0386145
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-41
-</td>
-<td style="text-align:left;">
-C
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.1112500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0772291
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-42
-</td>
-<td style="text-align:left;">
-C
-</td>
-<td style="text-align:left;">
-K
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0350000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0564076
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-43
-</td>
-<td style="text-align:left;">
-C
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.2675000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.0282038
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-45
-</td>
-<td style="text-align:left;">
-C
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0950000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0925235
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-50
-</td>
-<td style="text-align:left;">
-D
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.1075000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0870751
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-51
-</td>
-<td style="text-align:left;">
-D
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.3037500
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.37500
-</td>
-<td style="text-align:right;">
-0.0435375
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-52
-</td>
-<td style="text-align:left;">
-D
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.3037500
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.37500
-</td>
-<td style="text-align:right;">
-0.0435375
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-54
-</td>
-<td style="text-align:left;">
-D
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.15625
-</td>
-<td style="text-align:right;">
-0.1806250
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0386145
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-55
-</td>
-<td style="text-align:left;">
-D
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.1112500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0772291
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-56
-</td>
-<td style="text-align:left;">
-D
-</td>
-<td style="text-align:left;">
-K
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0350000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0564076
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-57
-</td>
-<td style="text-align:left;">
-D
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.1425000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.0282038
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-59
-</td>
-<td style="text-align:left;">
-D
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0950000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0925235
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-64
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.3037500
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.37500
-</td>
-<td style="text-align:right;">
-0.0435375
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-65
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.3037500
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.37500
-</td>
-<td style="text-align:right;">
-0.0435375
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-66
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-H
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.1075000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0870751
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-67
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0762500
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0730275
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-68
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0700000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0800883
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-69
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-K
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0387500
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0581029
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-70
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0731250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.0533409
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-71
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-M
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0412500
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0590727
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-72
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0625000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0743235
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-74
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-P
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0206250
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0295363
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-75
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-Q
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0412500
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0590727
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-76
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:right;">
-0.50000
-</td>
-<td style="text-align:right;">
-0.50000
-</td>
-<td style="text-align:right;">
-0.5537500
-</td>
-<td style="text-align:right;">
-0.56250
-</td>
-<td style="text-align:right;">
-0.56250
-</td>
-<td style="text-align:right;">
-0.62500
-</td>
-<td style="text-align:right;">
-0.0435375
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-77
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.3037500
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.37500
-</td>
-<td style="text-align:right;">
-0.0435375
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-78
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-H
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.1787500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0435375
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-79
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.09375
-</td>
-<td style="text-align:right;">
-0.1284375
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.15625
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0425788
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-80
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0906250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0636727
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-81
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-K
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0368750
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0436055
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-82
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.09375
-</td>
-<td style="text-align:right;">
-0.1078125
-</td>
-<td style="text-align:right;">
-0.09375
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.0321447
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-83
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-M
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0831250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0295363
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-84
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0787500
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0719607
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-86
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-P
-</td>
-<td style="text-align:right;">
-0.03125
-</td>
-<td style="text-align:right;">
-0.03125
-</td>
-<td style="text-align:right;">
-0.0415625
-</td>
-<td style="text-align:right;">
-0.03125
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0147682
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-87
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-Q
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0831250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0295363
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-88
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:right;">
-0.50000
-</td>
-<td style="text-align:right;">
-0.50000
-</td>
-<td style="text-align:right;">
-0.5537500
-</td>
-<td style="text-align:right;">
-0.56250
-</td>
-<td style="text-align:right;">
-0.56250
-</td>
-<td style="text-align:right;">
-0.62500
-</td>
-<td style="text-align:right;">
-0.0435375
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-89
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:left;">
-H
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.1787500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0435375
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-90
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.09375
-</td>
-<td style="text-align:right;">
-0.1284375
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.15625
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0425788
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-91
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0906250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0636727
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-92
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:left;">
-K
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0368750
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0436055
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-93
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.09375
-</td>
-<td style="text-align:right;">
-0.1078125
-</td>
-<td style="text-align:right;">
-0.09375
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.0321447
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-94
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:left;">
-M
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0831250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0295363
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-95
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0787500
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0719607
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-97
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:left;">
-P
-</td>
-<td style="text-align:right;">
-0.03125
-</td>
-<td style="text-align:right;">
-0.03125
-</td>
-<td style="text-align:right;">
-0.0415625
-</td>
-<td style="text-align:right;">
-0.03125
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0147682
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-98
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:left;">
-Q
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0831250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0295363
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-100
-</td>
-<td style="text-align:left;">
-H
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.15625
-</td>
-<td style="text-align:right;">
-0.1806250
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0386145
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-101
-</td>
-<td style="text-align:left;">
-H
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.1112500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0772291
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-102
-</td>
-<td style="text-align:left;">
-H
-</td>
-<td style="text-align:left;">
-K
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0350000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0564076
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-103
-</td>
-<td style="text-align:left;">
-H
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.1425000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.0282038
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-105
-</td>
-<td style="text-align:left;">
-H
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0950000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0925235
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-109
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:right;">
-0.50000
-</td>
-<td style="text-align:right;">
-0.50000
-</td>
-<td style="text-align:right;">
-0.5487500
-</td>
-<td style="text-align:right;">
-0.50000
-</td>
-<td style="text-align:right;">
-0.62500
-</td>
-<td style="text-align:right;">
-0.62500
-</td>
-<td style="text-align:right;">
-0.0612759
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-110
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.2987500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.37500
-</td>
-<td style="text-align:right;">
-0.37500
-</td>
-<td style="text-align:right;">
-0.0612759
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-111
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:left;">
-K
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0468750
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.0649002
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-112
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.09375
-</td>
-<td style="text-align:right;">
-0.1137500
-</td>
-<td style="text-align:right;">
-0.09375
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.21875
-</td>
-<td style="text-align:right;">
-0.0359529
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-113
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:left;">
-M
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.1493750
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.0306379
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-114
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0637500
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0794453
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-116
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:left;">
-P
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0746875
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.09375
-</td>
-<td style="text-align:right;">
-0.09375
-</td>
-<td style="text-align:right;">
-0.0153190
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-117
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:left;">
-Q
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.1493750
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.0306379
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-119
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:left;">
-K
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0237500
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0492847
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-120
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0675000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.0467370
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-121
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:left;">
-M
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0487500
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0612759
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-122
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0475000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0727785
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-124
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:left;">
-P
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0243750
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0306379
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-125
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:left;">
-Q
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0487500
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0612759
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-127
-</td>
-<td style="text-align:left;">
-K
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.2675000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.0282038
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-128
-</td>
-<td style="text-align:left;">
-K
-</td>
-<td style="text-align:left;">
-M
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0350000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0564076
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-129
-</td>
-<td style="text-align:left;">
-K
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0287500
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0528691
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-131
-</td>
-<td style="text-align:left;">
-K
-</td>
-<td style="text-align:left;">
-P
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0175000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0282038
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-132
-</td>
-<td style="text-align:left;">
-K
-</td>
-<td style="text-align:left;">
-Q
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0350000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0564076
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-133
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:right;">
-0.50000
-</td>
-<td style="text-align:right;">
-0.50000
-</td>
-<td style="text-align:right;">
-0.5175000
-</td>
-<td style="text-align:right;">
-0.50000
-</td>
-<td style="text-align:right;">
-0.56250
-</td>
-<td style="text-align:right;">
-0.56250
-</td>
-<td style="text-align:right;">
-0.0282038
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-134
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:left;">
-M
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0800000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0282038
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-135
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0618750
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.0536654
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-137
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:left;">
-P
-</td>
-<td style="text-align:right;">
-0.03125
-</td>
-<td style="text-align:right;">
-0.03125
-</td>
-<td style="text-align:right;">
-0.0400000
-</td>
-<td style="text-align:right;">
-0.03125
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0141019
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-138
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:left;">
-Q
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0800000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0282038
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-140
-</td>
-<td style="text-align:left;">
-M
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0400000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0586033
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-146
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:left;">
-P
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0200000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0293016
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-147
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:left;">
-Q
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0400000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0586033
 </td>
 </tr>
 </tbody>
 </table>
 <p>A much larger simulation</p>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1L</span><span class="op">)</span></span>
 <span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">500L</span></span>
 <span><span class="va">simKinships</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/createSimKinships.html">createSimKinships</a></span><span class="op">(</span><span class="va">ped</span>, <span class="va">allSimParents</span>, pop <span class="op">=</span> <span class="va">ped</span><span class="op">$</span><span class="va">id</span>, n <span class="op">=</span> <span class="va">n</span><span class="op">)</span></span>
 <span><span class="va">kValues</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/kinshipMatricesToKValues.html">kinshipMatricesToKValues</a></span><span class="op">(</span><span class="va">simKinships</span><span class="op">)</span></span>
 <span><span class="fu">extractKValue</span><span class="op">(</span><span class="va">kValues</span>, id1 <span class="op">=</span> <span class="st">"A"</span>, id2 <span class="op">=</span> <span class="st">"F"</span>, simulation <span class="op">=</span> <span class="fl">1L</span><span class="op">:</span><span class="fl">10L</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">##  [1] "sim_1"  "sim_2"  "sim_3"  "sim_4"  "sim_5"  "sim_6"  "sim_7"  "sim_8" </span></span>
-<span><span class="co">##  [9] "sim_9"  "sim_10"</span></span></code></pre>
-<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">counts</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/countKinshipValues.html">countKinshipValues</a></span><span class="op">(</span><span class="va">kValues</span><span class="op">)</span></span>
-<span><span class="va">counts</span><span class="op">$</span><span class="va">kinshipIds</span><span class="op">[</span><span class="fl">1L</span><span class="op">:</span><span class="fl">3L</span><span class="op">]</span></span></code></pre></div>
-<pre><code><span><span class="co">## NULL</span></span></code></pre>
+<pre><code><span><span class="co">##  sim_1  sim_2  sim_3  sim_4  sim_5  sim_6  sim_7  sim_8  sim_9 sim_10 </span></span>
+<span><span class="co">##  0.125  0.125  0.125  0.125  0.250  0.125  0.125  0.250  0.250  0.125</span></span></code></pre>
 <div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">counts</span><span class="op">$</span><span class="va">kinshipValues</span><span class="op">[</span><span class="fl">1L</span><span class="op">:</span><span class="fl">3L</span><span class="op">]</span></span></code></pre></div>
-<pre><code><span><span class="co">## NULL</span></span></code></pre>
+<code class="sourceCode R"><span><span class="va">counts</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/countKinshipValues.html">countKinshipValues</a></span><span class="op">(</span><span class="va">kValues</span><span class="op">)</span></span>
+<span><span class="va">counts</span><span class="op">$</span><span class="va">kIds</span><span class="op">[</span><span class="fl">1L</span><span class="op">:</span><span class="fl">3L</span><span class="op">]</span></span></code></pre></div>
+<pre><code><span><span class="co">## [[1]]</span></span>
+<span><span class="co">## [1] "A" "A"</span></span>
+<span><span class="co">## </span></span>
+<span><span class="co">## [[2]]</span></span>
+<span><span class="co">## [1] "A" "B"</span></span>
+<span><span class="co">## </span></span>
+<span><span class="co">## [[3]]</span></span>
+<span><span class="co">## [1] "A" "C"</span></span></code></pre>
 <div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">counts</span><span class="op">$</span><span class="va">kinshipCounts</span><span class="op">[</span><span class="fl">1L</span><span class="op">:</span><span class="fl">3L</span><span class="op">]</span></span></code></pre></div>
-<pre><code><span><span class="co">## NULL</span></span></code></pre>
+<code class="sourceCode R"><span><span class="va">counts</span><span class="op">$</span><span class="va">kValues</span><span class="op">[</span><span class="fl">1L</span><span class="op">:</span><span class="fl">3L</span><span class="op">]</span></span></code></pre></div>
+<pre><code><span><span class="co">## [[1]]</span></span>
+<span><span class="co">## [1] 0.5</span></span>
+<span><span class="co">## </span></span>
+<span><span class="co">## [[2]]</span></span>
+<span><span class="co">## [1] 0</span></span>
+<span><span class="co">## </span></span>
+<span><span class="co">## [[3]]</span></span>
+<span><span class="co">## [1] 0.25</span></span></code></pre>
 <div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">counts</span><span class="op">$</span><span class="va">kCounts</span><span class="op">[</span><span class="fl">1L</span><span class="op">:</span><span class="fl">3L</span><span class="op">]</span></span></code></pre></div>
+<pre><code><span><span class="co">## [[1]]</span></span>
+<span><span class="co">## [1] 500</span></span>
+<span><span class="co">## </span></span>
+<span><span class="co">## [[2]]</span></span>
+<span><span class="co">## [1] 500</span></span>
+<span><span class="co">## </span></span>
+<span><span class="co">## [[3]]</span></span>
+<span><span class="co">## [1] 500</span></span></code></pre>
+<div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">stats_500</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/summarizeKinshipValues.html">summarizeKinshipValues</a></span><span class="op">(</span><span class="va">counts</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">stats_500</span><span class="op">[</span><span class="va">stats_500</span><span class="op">$</span><span class="va">sd</span> <span class="op">&gt;</span> <span class="fl">0.0</span>, <span class="op">]</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## [1] 94</span></span></code></pre>
-<div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">stats_500</span><span class="op">[</span><span class="va">stats_500</span><span class="op">$</span><span class="va">sd</span> <span class="op">&gt;</span> <span class="fl">0.0</span>, <span class="op">]</span>, longtable <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<div class="sourceCode" id="cb37"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">stats_500</span><span class="op">[</span><span class="va">stats_500</span><span class="op">$</span><span class="va">sd</span> <span class="op">&gt;</span> <span class="fl">0.0</span>, <span class="op">]</span>, <span class="fl">10L</span><span class="op">)</span>, longtable <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">kable_styling</span><span class="op">(</span></span>
 <span>    latex_options <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"striped"</span>, <span class="st">"repeat_header"</span><span class="op">)</span>,</span>
 <span>    repeat_header_method <span class="op">=</span> <span class="st">"replace"</span>,</span>
@@ -5919,22 +1144,22 @@ A
 E
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.0865000
+0.08650
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
 0.1190424
@@ -5951,22 +1176,22 @@ A
 F
 </td>
 <td style="text-align:right;">
-0.12500
+0.125
 </td>
 <td style="text-align:right;">
-0.12500
+0.125
 </td>
 <td style="text-align:right;">
-0.1682500
+0.16825
 </td>
 <td style="text-align:right;">
-0.12500
+0.125
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
 0.0595212
@@ -5983,22 +1208,22 @@ A
 G
 </td>
 <td style="text-align:right;">
-0.12500
+0.125
 </td>
 <td style="text-align:right;">
-0.12500
+0.125
 </td>
 <td style="text-align:right;">
-0.1682500
+0.16825
 </td>
 <td style="text-align:right;">
-0.12500
+0.125
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
 0.0595212
@@ -6015,22 +1240,22 @@ A
 I
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.2920000
+0.29200
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.37500
+0.375
 </td>
 <td style="text-align:right;">
-0.37500
+0.375
 </td>
 <td style="text-align:right;">
 0.0591015
@@ -6047,22 +1272,22 @@ A
 J
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.0840000
+0.08400
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
 0.1182030
@@ -6079,22 +1304,22 @@ A
 K
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.0800000
+0.08000
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
 0.1167358
@@ -6111,22 +1336,22 @@ A
 L
 </td>
 <td style="text-align:right;">
-0.12500
+0.125
 </td>
 <td style="text-align:right;">
-0.12500
+0.125
 </td>
 <td style="text-align:right;">
-0.1650000
+0.16500
 </td>
 <td style="text-align:right;">
-0.12500
+0.125
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
 0.0583679
@@ -6143,22 +1368,22 @@ A
 N
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.0820000
+0.08200
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
 0.1174888
@@ -6175,22 +1400,22 @@ B
 E
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.00000
+0.000
 </td>
 <td style="text-align:right;">
-0.1255000
+0.12550
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
 0.1251242
@@ -6207,2720 +1432,32 @@ B
 F
 </td>
 <td style="text-align:right;">
-0.12500
+0.125
 </td>
 <td style="text-align:right;">
-0.12500
+0.125
 </td>
 <td style="text-align:right;">
-0.1877500
+0.18775
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0625621
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-23
-</td>
-<td style="text-align:left;">
-B
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.1877500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.25000
+0.250
 </td>
 <td style="text-align:right;">
 0.0625621
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-25
-</td>
-<td style="text-align:left;">
-B
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0582500
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0624178
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-26
-</td>
-<td style="text-align:left;">
-B
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.1165000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.1248356
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-30
-</td>
-<td style="text-align:left;">
-B
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.1205000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.1250441
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-36
-</td>
-<td style="text-align:left;">
-C
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.1060000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0845772
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-37
-</td>
-<td style="text-align:left;">
-C
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.1780000
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0422886
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-38
-</td>
-<td style="text-align:left;">
-C
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.1780000
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0422886
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-40
-</td>
-<td style="text-align:left;">
-C
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.1751250
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0406799
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-41
-</td>
-<td style="text-align:left;">
-C
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.1002500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0813599
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-42
-</td>
-<td style="text-align:left;">
-C
-</td>
-<td style="text-align:left;">
-K
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0400000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0583679
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-43
-</td>
-<td style="text-align:left;">
-C
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.2700000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.0291840
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-45
-</td>
-<td style="text-align:left;">
-C
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.1012500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0875787
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-50
-</td>
-<td style="text-align:left;">
-D
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.1060000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0845772
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-51
-</td>
-<td style="text-align:left;">
-D
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.3030000
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.37500
-</td>
-<td style="text-align:right;">
-0.0422886
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-52
-</td>
-<td style="text-align:left;">
-D
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.3030000
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.37500
-</td>
-<td style="text-align:right;">
-0.0422886
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-54
-</td>
-<td style="text-align:left;">
-D
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.1751250
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0406799
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-55
-</td>
-<td style="text-align:left;">
-D
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.1002500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0813599
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-56
-</td>
-<td style="text-align:left;">
-D
-</td>
-<td style="text-align:left;">
-K
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0400000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0583679
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-57
-</td>
-<td style="text-align:left;">
-D
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.1450000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.0291840
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-59
-</td>
-<td style="text-align:left;">
-D
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.1012500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0875787
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-64
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.3030000
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.37500
-</td>
-<td style="text-align:right;">
-0.0422886
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-65
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.3030000
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.37500
-</td>
-<td style="text-align:right;">
-0.0422886
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-66
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-H
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.1060000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0845772
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-67
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0740000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0751310
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-68
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0615000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0761041
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-69
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-K
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0290000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0528165
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-70
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0675000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.0529976
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-71
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-M
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0432500
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0595212
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-72
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0562500
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0716062
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-74
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-P
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0216250
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0297606
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-75
-</td>
-<td style="text-align:left;">
-E
-</td>
-<td style="text-align:left;">
-Q
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0432500
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0595212
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-76
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:right;">
-0.50000
-</td>
-<td style="text-align:right;">
-0.50000
-</td>
-<td style="text-align:right;">
-0.5530000
-</td>
-<td style="text-align:right;">
-0.56250
-</td>
-<td style="text-align:right;">
-0.56250
-</td>
-<td style="text-align:right;">
-0.62500
-</td>
-<td style="text-align:right;">
-0.0422886
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-77
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.3030000
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.37500
-</td>
-<td style="text-align:right;">
-0.0422886
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-78
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-H
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.1780000
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0422886
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-79
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.09375
-</td>
-<td style="text-align:right;">
-0.1245625
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.15625
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0473352
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-80
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0808750
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0654838
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-81
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-K
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0345000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0443840
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-82
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.09375
-</td>
-<td style="text-align:right;">
-0.1062500
-</td>
-<td style="text-align:right;">
-0.09375
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.0322061
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-83
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-M
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0841250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0297606
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-84
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0787500
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0675096
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-86
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-P
-</td>
-<td style="text-align:right;">
-0.03125
-</td>
-<td style="text-align:right;">
-0.03125
-</td>
-<td style="text-align:right;">
-0.0420625
-</td>
-<td style="text-align:right;">
-0.03125
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0148803
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-87
-</td>
-<td style="text-align:left;">
-F
-</td>
-<td style="text-align:left;">
-Q
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0841250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0297606
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-88
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:right;">
-0.50000
-</td>
-<td style="text-align:right;">
-0.50000
-</td>
-<td style="text-align:right;">
-0.5530000
-</td>
-<td style="text-align:right;">
-0.56250
-</td>
-<td style="text-align:right;">
-0.56250
-</td>
-<td style="text-align:right;">
-0.62500
-</td>
-<td style="text-align:right;">
-0.0422886
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-89
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:left;">
-H
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.1780000
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0422886
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-90
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.09375
-</td>
-<td style="text-align:right;">
-0.1245625
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.15625
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0473352
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-91
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0808750
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0654838
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-92
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:left;">
-K
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0345000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0443840
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-93
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.09375
-</td>
-<td style="text-align:right;">
-0.1062500
-</td>
-<td style="text-align:right;">
-0.09375
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.0322061
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-94
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:left;">
-M
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0841250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0297606
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-95
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0787500
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0675096
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-97
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:left;">
-P
-</td>
-<td style="text-align:right;">
-0.03125
-</td>
-<td style="text-align:right;">
-0.03125
-</td>
-<td style="text-align:right;">
-0.0420625
-</td>
-<td style="text-align:right;">
-0.03125
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0148803
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-98
-</td>
-<td style="text-align:left;">
-G
-</td>
-<td style="text-align:left;">
-Q
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0841250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0297606
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-100
-</td>
-<td style="text-align:left;">
-H
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.1751250
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0406799
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-101
-</td>
-<td style="text-align:left;">
-H
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.1002500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0813599
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-102
-</td>
-<td style="text-align:left;">
-H
-</td>
-<td style="text-align:left;">
-K
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0400000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0583679
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-103
-</td>
-<td style="text-align:left;">
-H
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.1450000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.0291840
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-105
-</td>
-<td style="text-align:left;">
-H
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.1012500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0875787
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-109
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:right;">
-0.50000
-</td>
-<td style="text-align:right;">
-0.50000
-</td>
-<td style="text-align:right;">
-0.5420000
-</td>
-<td style="text-align:right;">
-0.50000
-</td>
-<td style="text-align:right;">
-0.62500
-</td>
-<td style="text-align:right;">
-0.62500
-</td>
-<td style="text-align:right;">
-0.0591015
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-110
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.2920000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.37500
-</td>
-<td style="text-align:right;">
-0.37500
-</td>
-<td style="text-align:right;">
-0.0591015
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-111
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:left;">
-K
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0523750
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.0671421
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-112
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.09375
-</td>
-<td style="text-align:right;">
-0.1137500
-</td>
-<td style="text-align:right;">
-0.09375
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.21875
-</td>
-<td style="text-align:right;">
-0.0393995
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-113
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:left;">
-M
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.1460000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.0295507
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-114
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0670000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0734629
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-116
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:left;">
-P
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0730000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.09375
-</td>
-<td style="text-align:right;">
-0.09375
-</td>
-<td style="text-align:right;">
-0.0147754
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-117
-</td>
-<td style="text-align:left;">
-I
-</td>
-<td style="text-align:left;">
-Q
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.1460000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.0295507
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-119
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:left;">
-K
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0247500
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0498614
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-120
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0625000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.09375
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.0498934
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-121
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:left;">
-M
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0420000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0591015
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-122
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0520000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.0728465
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-124
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:left;">
-P
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0210000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0295507
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-125
-</td>
-<td style="text-align:left;">
-J
-</td>
-<td style="text-align:left;">
-Q
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0420000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0591015
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-127
-</td>
-<td style="text-align:left;">
-K
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.2700000
-</td>
-<td style="text-align:right;">
-0.25000
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.31250
-</td>
-<td style="text-align:right;">
-0.0291840
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-128
-</td>
-<td style="text-align:left;">
-K
-</td>
-<td style="text-align:left;">
-M
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0400000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0583679
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-129
-</td>
-<td style="text-align:left;">
-K
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0275000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0518326
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-131
-</td>
-<td style="text-align:left;">
-K
-</td>
-<td style="text-align:left;">
-P
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0200000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0291840
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-132
-</td>
-<td style="text-align:left;">
-K
-</td>
-<td style="text-align:left;">
-Q
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0400000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0583679
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-133
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:right;">
-0.50000
-</td>
-<td style="text-align:right;">
-0.50000
-</td>
-<td style="text-align:right;">
-0.5200000
-</td>
-<td style="text-align:right;">
-0.50000
-</td>
-<td style="text-align:right;">
-0.56250
-</td>
-<td style="text-align:right;">
-0.56250
-</td>
-<td style="text-align:right;">
-0.0291840
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-134
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:left;">
-M
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0825000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0291840
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-135
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0643750
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.18750
-</td>
-<td style="text-align:right;">
-0.0540035
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-137
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:left;">
-P
-</td>
-<td style="text-align:right;">
-0.03125
-</td>
-<td style="text-align:right;">
-0.03125
-</td>
-<td style="text-align:right;">
-0.0412500
-</td>
-<td style="text-align:right;">
-0.03125
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0145920
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-138
-</td>
-<td style="text-align:left;">
-L
-</td>
-<td style="text-align:left;">
-Q
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0825000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0291840
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-140
-</td>
-<td style="text-align:left;">
-M
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0410000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0587444
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-146
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:left;">
-P
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0205000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.06250
-</td>
-<td style="text-align:right;">
-0.0293722
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-147
-</td>
-<td style="text-align:left;">
-N
-</td>
-<td style="text-align:left;">
-Q
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.0410000
-</td>
-<td style="text-align:right;">
-0.00000
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.12500
-</td>
-<td style="text-align:right;">
-0.0587444
 </td>
 </tr>
 </tbody>
 </table>
 <p>Comparing the values and variation found for the various kinship
 values:</p>
-<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">stats_short</span> <span class="op">&lt;-</span> <span class="va">stats_10</span><span class="op">[</span><span class="va">stats_10</span><span class="op">$</span><span class="va">sd</span> <span class="op">&gt;</span> <span class="fl">0.0</span>, <span class="op">]</span></span>
 <span><span class="va">stats_long</span> <span class="op">&lt;-</span> <span class="va">stats_500</span><span class="op">[</span><span class="va">stats_500</span><span class="op">$</span><span class="va">sd</span> <span class="op">&gt;</span> <span class="fl">0.0</span>, <span class="op">]</span></span>
 <span></span>
@@ -8930,7 +1467,7 @@ values:</p>
 <span><span class="va">merged</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/merge.html" class="external-link">merge</a></span><span class="op">(</span><span class="va">stats_short</span>, <span class="va">stats_long</span>, by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"id_1"</span>, <span class="st">"id_2"</span><span class="op">)</span>,</span>
 <span>                suffixes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"_short"</span>, <span class="st">"_long"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">comprison</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span><span class="va">comparison</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  id_1 <span class="op">=</span> <span class="va">merged</span><span class="op">$</span><span class="va">id_1</span>,</span>
 <span>  id_2 <span class="op">=</span> <span class="va">merged</span><span class="op">$</span><span class="va">id_2</span>,</span>
 <span>  meanKin_short <span class="op">=</span> <span class="va">merged</span><span class="op">$</span><span class="va">mean_short</span>,</span>
@@ -8941,11 +1478,11 @@ values:</p>
 <span>  sdKinDelta <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="va">merged</span><span class="op">$</span><span class="va">sd_short</span> <span class="op">-</span> <span class="va">merged</span><span class="op">$</span><span class="va">sd_long</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">comprison</span>,</span>
+<span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">comparison</span>,</span>
 <span>  longtable <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  digits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0L</span>, <span class="fl">0L</span>, <span class="fl">4L</span>, <span class="fl">4L</span>, <span class="fl">4L</span>, <span class="fl">4L</span>, <span class="fl">4L</span>, <span class="fl">4L</span><span class="op">)</span>,</span>
 <span>  caption <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/stringi/man/stri_join.html" class="external-link">stri_c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"Comparision of estimated kinships between simulations "</span>,</span>
+<span>    <span class="st">"Comparison of estimated kinships between simulations "</span>,</span>
 <span>    <span class="st">"of 10 (short) and 500 (long)"</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -8957,7 +1494,7 @@ values:</p>
 <span>  <span class="op">)</span></span></code></pre></div>
 <table class="table table" style="font-size: 10px; margin-left: auto; margin-right: auto;">
 <caption style="font-size: initial !important;">
-Comparision of estimated kinships between simulations of 10 (short) and
+Comparison of estimated kinships between simulations of 10 (short) and
 500 (long)
 </caption>
 <thead><tr>
@@ -11017,7 +3554,7 @@ Q
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb37"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">stats_short</span> <span class="op">&lt;-</span> <span class="va">stats_100</span><span class="op">[</span><span class="va">stats_100</span><span class="op">$</span><span class="va">sd</span> <span class="op">&gt;</span> <span class="fl">0.0</span>, <span class="op">]</span></span>
 <span><span class="va">stats_long</span> <span class="op">&lt;-</span> <span class="va">stats_500</span><span class="op">[</span><span class="va">stats_500</span><span class="op">$</span><span class="va">sd</span> <span class="op">&gt;</span> <span class="fl">0.0</span>, <span class="op">]</span></span>
 <span></span>
@@ -11027,7 +3564,7 @@ Q
 <span><span class="va">merged</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/merge.html" class="external-link">merge</a></span><span class="op">(</span><span class="va">stats_short</span>, <span class="va">stats_long</span>, by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"id_1"</span>, <span class="st">"id_2"</span><span class="op">)</span>,</span>
 <span>                suffixes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"_short"</span>, <span class="st">"_long"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">comprison</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span><span class="va">comparison</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  id_1 <span class="op">=</span> <span class="va">merged</span><span class="op">$</span><span class="va">id_1</span>,</span>
 <span>  id_2 <span class="op">=</span> <span class="va">merged</span><span class="op">$</span><span class="va">id_2</span>,</span>
 <span>  meanKin_short <span class="op">=</span> <span class="va">merged</span><span class="op">$</span><span class="va">mean_short</span>,</span>
@@ -11038,11 +3575,11 @@ Q
 <span>  sdKinDelta <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="va">merged</span><span class="op">$</span><span class="va">sd_short</span> <span class="op">-</span> <span class="va">merged</span><span class="op">$</span><span class="va">sd_long</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">comprison</span>,</span>
+<span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">comparison</span>,</span>
 <span>  longtable <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  digits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0L</span>, <span class="fl">0L</span>, <span class="fl">4L</span>, <span class="fl">4L</span>, <span class="fl">4L</span>, <span class="fl">4L</span>, <span class="fl">4L</span>, <span class="fl">4L</span><span class="op">)</span>,</span>
 <span>  caption <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/stringi/man/stri_join.html" class="external-link">stri_c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"Comparision of estimated kinships between simulations "</span>,</span>
+<span>    <span class="st">"Comparison of estimated kinships between simulations "</span>,</span>
 <span>    <span class="st">"of 100 (short) and 500 (long)"</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -11054,7 +3591,7 @@ Q
 <span>  <span class="op">)</span></span></code></pre></div>
 <table class="table table" style="font-size: 10px; margin-left: auto; margin-right: auto;">
 <caption style="font-size: initial !important;">
-Comparision of estimated kinships between simulations of 100 (short) and
+Comparison of estimated kinships between simulations of 100 (short) and
 500 (long)
 </caption>
 <thead><tr>
@@ -13530,6 +6067,17 @@ Q
 </tr>
 </tbody>
 </table>
+</div>
+<div class="section level3">
+<h3 id="other-ways-to-run-the-simulation">Other ways to run the simulation<a class="anchor" aria-label="anchor" href="#other-ways-to-run-the-simulation"></a>
+</h3>
+<p><strong>cumulateSimKinships</strong> runs the same simulation but
+returns only the mean, standard deviation, minimum and maximum of each
+kinship coefficient across the simulations, not every simulated kinship
+matrix. It and <strong>createSimKinships</strong> both take a
+<em>twinRelations</em> table (see <code><a href="../reference/reportGV.html">?reportGV</a></code>), so animals
+declared identical (MZ) twins have their kinship corrected to genetic
+identity in every simulated pedigree.</p>
 </div>
 </div>
 

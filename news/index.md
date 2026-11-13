@@ -2,6 +2,82 @@
 
 ## nprcgenekeepr 3.0.0.9000 (development version)
 
+### Pedigree Diagram
+
+- [`makeColonyOverview()`](https://github.com/rmsharp/nprcgenekeepr/reference/makeColonyOverview.md)
+  and
+  [`drawColonyOverview()`](https://github.com/rmsharp/nprcgenekeepr/reference/drawColonyOverview.md)
+  draw a colony too large for the Diagram as its maternal lines: one
+  circle per line, sized by its number of animals and gray when none is
+  living, linked where one line’s sires fathered young in another.
+  [`getMaternalLinePedigree()`](https://github.com/rmsharp/nprcgenekeepr/reference/getMaternalLinePedigree.md)
+  returns one line and the sires of its young as a pedigree the
+  Diagram’s functions can draw. When a pedigree is too large to draw,
+  the Diagram tab shows this overview, and clicking a line draws that
+  line and the sires of its young.
+- The Diagram’s legend now draws the five sex symbols open (white), as
+  the diagram draws an animal that is not affected, and gives each
+  Affected row the diagram’s blue outline. Before, the sex symbols were
+  filled light blue.
+
+### Kinship & Pedigree Calculations
+
+- [`kinship()`](https://github.com/rmsharp/nprcgenekeepr/reference/kinship.md),
+  [`shrinkPedigree()`](https://github.com/rmsharp/nprcgenekeepr/reference/shrinkPedigree.md),
+  [`dataframe2string()`](https://github.com/rmsharp/nprcgenekeepr/reference/dataframe2string.md)
+  and the Pedigree Diagram’s layout were rewritten so that they no
+  longer contain code copied from the kinship and kinship2 packages,
+  whose license is the GPL. Their results are unchanged, apart from the
+  changes below.
+- [`shrinkPedigree()`](https://github.com/rmsharp/nprcgenekeepr/reference/shrinkPedigree.md)
+  is now five to seven times faster and uses about a third of the
+  memory: 1,000 animals take about 4 seconds instead of about 20. Its
+  results are the same. Script only.
+- [`kinship()`](https://github.com/rmsharp/nprcgenekeepr/reference/kinship.md)’s
+  parent arguments are now `fatherId` and `motherId` (they were
+  `father.id` and `mother.id`). A script that names the old arguments
+  must use the new names. Script only.
+- [`kinship()`](https://github.com/rmsharp/nprcgenekeepr/reference/kinship.md)
+  now stops with a plain message when its inputs do not fit together
+  (for example, `id`, `fatherId`, `motherId` and `pdepth` of different
+  lengths, or a missing generation number). Before, most such inputs
+  stopped with a message from R’s internals, and three kinds returned a
+  wrong kinship matrix. Script only.
+- [`shrinkPedigree()`](https://github.com/rmsharp/nprcgenekeepr/reference/shrinkPedigree.md)
+  now stops with a plain message for a pedigree it cannot use (for
+  example, a missing or repeated id, or a sire or dam that is not in the
+  pedigree). Before, some such inputs stopped with a message from R’s
+  internals and some gave a result. Script only.
+- When
+  [`shrinkPedigree()`](https://github.com/rmsharp/nprcgenekeepr/reference/shrinkPedigree.md)
+  must choose between animals that score the same, it now picks the
+  first id in byte order (capital letters before lower case), whatever
+  the computer’s language setting. Before, the choice could differ
+  between computers. Ids made of capitals and digits, like the package’s
+  example data, get the same choice as before. Script only.
+
+### Documentation
+
+- The Genetic Management Tools Manual, written in 2020 for the app’s
+  first tabs, is no longer installed with the package; it stays on the
+  website, where the Colony Manager’s Guide explains every tab.
+
+### General Fixes
+
+- A script that uses the package’s functions without first running
+  [`library(nprcgenekeepr)`](https://rmsharp.github.io/nprcgenekeepr/),
+  for example by calling
+  [`nprcgenekeepr::qcStudbook()`](https://github.com/rmsharp/nprcgenekeepr/reference/qcStudbook.md),
+  no longer stops with “object ‘speciesGestation’ not found”. In 3.0.0
+  this happened in every function that looks up a species’ gestation
+  length or minimum breeding ages:
+  [`qcStudbook()`](https://github.com/rmsharp/nprcgenekeepr/reference/qcStudbook.md),
+  [`checkParentAge()`](https://github.com/rmsharp/nprcgenekeepr/reference/checkParentAge.md),
+  [`getPotentialParents()`](https://github.com/rmsharp/nprcgenekeepr/reference/getPotentialParents.md),
+  [`getSpeciesGestation()`](https://github.com/rmsharp/nprcgenekeepr/reference/getSpeciesGestation.md)
+  and
+  [`getSpeciesMinBreedingAge()`](https://github.com/rmsharp/nprcgenekeepr/reference/getSpeciesMinBreedingAge.md).
+
 ## nprcgenekeepr 3.0.0 (20261030)
 
 CRAN release: 2026-11-01

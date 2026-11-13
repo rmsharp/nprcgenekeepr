@@ -5,7 +5,7 @@ Small hypothetical pedigree (Lacy 1989)
 ## Usage
 
 ``` r
-data(lacy1989Ped)
+lacy1989Ped
 ```
 
 ## Format

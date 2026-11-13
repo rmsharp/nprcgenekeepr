@@ -10,7 +10,7 @@ the two need the same type.
 ## Usage
 
 ``` r
-data(focalAnimals)
+focalAnimals
 ```
 
 ## Format

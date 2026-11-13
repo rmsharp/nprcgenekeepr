@@ -5,7 +5,7 @@ A list containing the output of `reportGV`.
 ## Usage
 
 ``` r
-data(pedWithGenotypeReport)
+pedWithGenotypeReport
 ```
 
 ## Format

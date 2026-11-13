@@ -43,7 +43,7 @@ modified to de-identify the data.
 ## Usage
 
 ``` r
-data(rhesusPedigree)
+rhesusPedigree
 ```
 
 ## Format

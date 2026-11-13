@@ -53,16 +53,16 @@ order?
 
 ## A pedigree where the iteration count matters
 
-No bundled pedigree exercises the diagnostic well – after the `gu = 0`
-de-inflation the shipped pedigrees have no `gu` signal left to rank on,
-so their selection order is settled at the smallest iteration count. To
-show a pedigree where the count *does* matter, we build a small half-sib
-web in which the founders (the sources of the private alleles) are
-excluded from the analyzed population, so their alleles survive among
-the offspring only through descendants. Overlapping sire/dam mating
-windows give the offspring distinct true genome-uniqueness values that
-straddle the ranking boundary, so at low iteration counts the gene-drop
-estimate randomly crosses the boundary and the selection order churns.
+No bundled pedigree exercises the diagnostic well: in `examplePedigree`
+(its living animals) and `rhesusPedigree`, as in `qcPed` below, the
+selection order is settled at the smallest iteration count. To show a
+pedigree where the count *does* matter, we build a small half-sib web in
+which the founders (the sources of the private alleles) are excluded
+from the analyzed population, so their alleles survive among the
+offspring only through descendants. Overlapping sire/dam mating windows
+give the offspring distinct true genome-uniqueness values that straddle
+the ranking boundary, so at low iteration counts the gene-drop estimate
+randomly crosses the boundary and the selection order churns.
 
 ``` r
 
@@ -156,11 +156,12 @@ conv$nUndetermined
 ```
 
 At the smallest counts the two independent half-runs disagree on both
-which animals are chosen and their order; both measures climb as `N`
-grows, and the selection order has settled by the higher counts and
-stays settled there. `recommendedIter` (printed below the table) reports
-the smallest count meeting both criteria. For this pedigree the default
-of 1000 iterations is in the right range, and
+which animals are chosen and their order. Agreement is higher at the
+larger counts, though not at every step: each count is measured on one
+pair of half-runs, so the measures carry sampling noise of their own.
+Both criteria first hold at 800 iterations, the `recommendedIter`
+printed below the table. For this pedigree the default of 1000
+iterations is in the right range, and
 [`gvaConvergence()`](https://github.com/rmsharp/nprcgenekeepr/reference/gvaConvergence.md)
 is how you would confirm that rather than guess it.
 
@@ -227,6 +228,12 @@ interpret the ranking with care. The thresholds `k`, `oMin`, and
 `rhoMin` are arguments, so you can make the definition of “reproducible”
 stricter or looser for your purpose.
 
+The check is for scripts: the Genetic Value Analysis tab of the Shiny
+application does not run it. It takes the same `kinshipOverrides` and
+`twinRelations` arguments as
+[`reportGV()`](https://github.com/rmsharp/nprcgenekeepr/reference/reportGV.md),
+so it ranks on the kinship the report uses.
+
 Keep two ideas separate. The per-animal sampling standard error (`guSE`,
 reported beside `gu` in
 [`reportGV()`](https://github.com/rmsharp/nprcgenekeepr/reference/reportGV.md))
@@ -242,5 +249,6 @@ See also
 [`reportGV()`](https://github.com/rmsharp/nprcgenekeepr/reference/reportGV.md)
 (the analysis whose iterations this advises on),
 [`calcGUSE()`](https://github.com/rmsharp/nprcgenekeepr/reference/calcGUSE.md)
-(the per-animal standard error), and the *Colony Manager Tutorial*
-vignette.
+(the per-animal standard error), and the “Genetic Value Analysis”
+section of the Colony Manager’s Guide on the package website,
+<https://rmsharp.github.io/nprcgenekeepr/articles/colony-manager-guide.html>.

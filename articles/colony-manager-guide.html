@@ -158,6 +158,7 @@ Table 1: Function groups, the app tabs that expose them, and the companion arti
 <p></p>
 <figure class=""><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">flowchart LR
   A["Raw studbook&lt;br/&gt;Excel or CSV"] --&gt; B["Quality Control&lt;br/&gt;(Input tab)"]
   B --&gt; C["Pedigree&lt;br/&gt;(Pedigree Browser tab)"]
@@ -174,7 +175,7 @@ Table 1: Function groups, the app tabs that expose them, and the companion arti
 </div>
 </div>
 </div>
-<p><strong>Two ways to use it.</strong> Everything in this pipeline is available both through the Shiny application walked in <a href="#sec-practice" class="quarto-xref">Section 5</a> and as directly callable R functions – <code>NAMESPACE</code> exports 236 functions (counted when this article is rendered). An open GitHub issue (<a href="https://github.com/rmsharp/nprcgenekeepr/issues/37">#37</a>) tracks, function by function, which exports the Shiny app itself exercises versus which exist primarily for scripted or batch workflows; its own most recent re-verification (2026-06-16) predates the current export count, so treat its exact split as directional rather than a precise current figure. The practical takeaway for this article’s audience: if a task in <a href="#sec-practice" class="quarto-xref">Section 5</a> feels like it should be scriptable – batch-processing several pedigrees, or running a workflow without a browser – it very likely already is; the feature articles in <a href="#tbl-function-groups" class="quarto-xref">Table 1</a> are worked examples of exactly that.</p>
+<p><strong>Two ways to use it.</strong> Everything in this pipeline is available both through the Shiny application walked in <a href="#sec-practice" class="quarto-xref">Section 5</a> and as directly callable R functions – <code>NAMESPACE</code> exports 239 functions (counted when this article is rendered). An open GitHub issue (<a href="https://github.com/rmsharp/nprcgenekeepr/issues/37">#37</a>) tracks, function by function, which exports the Shiny app itself exercises versus which exist primarily for scripted or batch workflows; its own most recent re-verification (2026-06-16) predates the current export count, so treat its exact split as directional rather than a precise current figure. The practical takeaway for this article’s audience: if a task in <a href="#sec-practice" class="quarto-xref">Section 5</a> feels like it should be scriptable – batch-processing several pedigrees, or running a workflow without a browser – it very likely already is; the feature articles in <a href="#tbl-function-groups" class="quarto-xref">Table 1</a> are worked examples of exactly that.</p>
 </section><section class="level2"><h2 id="sec-practice">Section 3 – Practice: A Colony Manager’s Walkthrough<a class="anchor" aria-label="anchor" href="#sec-practice"></a>
 </h2>
 <p>This section walks every tab of the Shiny application in order (except the ONPRC-only <strong>ORIP Reporting</strong> tab, which appears only on ONPRC installations), using the package’s own shipped example data (<code>data(examplePedigree)</code>, <code>data(focalAnimals)</code>) throughout so every step below is reproducible. Start the application with:</p>
@@ -347,7 +348,7 @@ Table 1: Function groups, the app tabs that expose them, and the companion arti
 <figure><p><img src="shiny_app_use/pb_diagram_legend.png" alt="Pedigree Browser Diagram tab showing an interactive pedigree diagram with sex-shaped nodes and a shape-to-sex legend panel (dot=Female, square=Male, star=Hermaphrodite, triangle=Unknown, diamond=Other/Unrecorded, hexagon=Affected) to the right of the diagram."></p>
 <figcaption>The Pedigree Browser Diagram tab with its shape-to-sex legend.</figcaption></figure>
 </div>
-<p>Diagrams render up to <strong>400 animals</strong> under the default rectilinear style (<strong>750</strong> if switched to the straight-line style) – for larger populations, narrow the focal-animal selection first (see <strong>Focal animals</strong> above). Hovering any node shows its ID, sex, generation, sire, dam, and (when present) affected status without leaving the diagram. Clicking a node re-centers the population on that animal, the same as typing its ID into the focal-animals text area above – a quick way to explore a different branch of the pedigree. A <strong>Select by id</strong> dropdown above the diagram lets you jump straight to one animal by ID, dimming every other node except it and its direct connections – useful for finding one animal in a large, busy diagram. An <strong>Export Diagram (PNG)</strong> button in the diagram’s own corner saves the current view as an image file, useful for husbandry reports, IACUC documents, or presentations.</p>
+<p>Diagrams render up to <strong>400 animals</strong> under the default rectilinear style (<strong>750</strong> if switched to the straight-line style). Above that, the tab shows the colony’s maternal lines as an overview, and clicking a line draws that line (see <strong>The Pedigree Diagram Tab</strong> article); to draw other animals, narrow the focal-animal selection first (see <strong>Focal animals</strong> above). Hovering any node shows its ID, sex, generation, sire, dam, and (when present) affected status without leaving the diagram. Clicking a node re-centers the population on that animal, the same as typing its ID into the focal-animals text area above – a quick way to explore a different branch of the pedigree. A <strong>Select by id</strong> dropdown above the diagram lets you jump straight to one animal by ID, dimming every other node except it and its direct connections – useful for finding one animal in a large, busy diagram. An <strong>Export Diagram (PNG)</strong> button in the diagram’s own corner saves the current view as an image file, useful for husbandry reports, IACUC documents, or presentations.</p>
 </section><section class="level3"><h3 id="age-sex-pyramid">Age-Sex Pyramid<a class="anchor" aria-label="anchor" href="#age-sex-pyramid"></a>
 </h3>
 <p>The <strong>Age-Sex Pyramid</strong> tab displays a standard population pyramid for whichever pedigree population is currently selected in Pedigree Browser, with options for age units, color scheme, and whether to show counts. For the full example pedigree, it shows <strong>332 living animals</strong> (123 male, 209 female).</p>
@@ -1021,7 +1022,8 @@ Table 1: Function groups, the app tabs that expose them, and the companion arti
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1030,8 +1032,69 @@ Table 1: Function groups, the app tabs that expose them, and the companion arti
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1045,6 +1108,7 @@ Table 1: Function groups, the app tabs that expose them, and the companion arti
         interactiveBorder: 10,
         theme: 'light-border',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;

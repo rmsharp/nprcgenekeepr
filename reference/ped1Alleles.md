@@ -5,7 +5,7 @@ A dataframe created by the `geneDrop` function.
 ## Usage
 
 ``` r
-data(ped1Alleles)
+ped1Alleles
 ```
 
 ## Format

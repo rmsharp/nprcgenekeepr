@@ -6,7 +6,7 @@ birth_date) representing a full pedigree with a duplicated record.
 ## Usage
 
 ``` r
-data(pedDuplicateIds)
+pedDuplicateIds
 ```
 
 ## Format

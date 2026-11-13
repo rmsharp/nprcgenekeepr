@@ -96,7 +96,7 @@
 <figure><p><img src="shiny_app_use/pb_diagram_legend.png" alt="Pedigree Browser Diagram tab showing a small interactive pedigree diagram with sex-shaped nodes and a shape-to-sex legend panel (dot=Female, square=Male, star=Hermaphrodite, triangle=Unknown, diamond=Other/Unrecorded, hexagon=Affected) to the right of the diagram."></p>
 <figcaption>The Diagram tab on a small, real 21-animal pedigree, with its shape-to-sex legend. The two connector lines joining <code>8LKBV9</code> to his daughter <code>FJIB3R</code> (third row from the top) render thicker and in a distinct vermillion color – see “Consanguineous mating marker” below.</figcaption></figure>
 </div>
-<p>Diagrams render up to <strong>400 animals</strong> under the default Rectilinear edge style (<strong>750</strong> if switched to Direct, below) – for a larger population, narrow the focal-animal selection first (the <strong>Focal Animals</strong> panel above the diagram; see the Colony Manager’s Guide article for the full trimming workflow). Rectilinear’s lower cap reflects it rendering more total diagram nodes per animal (invisible routing waypoints, described below) for the same visual complexity.</p>
+<p>Diagrams render up to <strong>400 animals</strong> under the default Rectilinear edge style (<strong>750</strong> if switched to Direct, below). A larger population shows the colony overview instead (“Colonies too large to draw” below); to draw other animals, narrow the focal-animal selection first (the <strong>Focal Animals</strong> panel above the diagram; see the Colony Manager’s Guide article for the full trimming workflow). Rectilinear’s lower cap reflects it rendering more total diagram nodes per animal (invisible routing waypoints, described below) for the same visual complexity.</p>
 <p>An animal that mates more than once, or whose lineage loops back on itself (e.g. a consanguineous mating), appears once per mating; each occurrence after the first is joined back to its main occurrence by a curved, dashed line – visible near the top of the screenshot above, where <code>8LKBV9</code> appears twice. The legend’s <strong>Same animal, again</strong> entry shows this line’s style. Hovering, clicking, or searching any occurrence behaves identically to the animal’s main occurrence (“Interacting with the diagram” below).</p>
 </section><section class="level2"><h2 id="sec-edgestyle">Diagram Edge Style: Direct vs. Rectilinear<a class="anchor" aria-label="anchor" href="#sec-edgestyle"></a>
 </h2>
@@ -197,9 +197,18 @@
 <strong>Select by id</strong> – the dropdown above the diagram – jumps straight to one animal by ID, dimming every other node except it and its close connections (a few hops out under the default Rectilinear style, whose waypoint nodes sit between visible animals; direct neighbors only under the Direct style), useful for finding one animal in a large, busy diagram.</li>
 <li>
 <strong>Export Diagram (PNG)</strong> – the button in the diagram’s own corner – saves the current view as an image file, useful for husbandry reports, IACUC documents, or presentations.</li>
-</ul></section><section class="level2"><h2 id="sec-scripting">Script-callable equivalent<a class="anchor" aria-label="anchor" href="#sec-scripting"></a>
+</ul></section><section class="level2"><h2 id="sec-colony-overview">Colonies too large to draw<a class="anchor" aria-label="anchor" href="#sec-colony-overview"></a>
 </h2>
-<p>Everything this tab renders is built on two exported, script-callable functions that work identically outside the Shiny application: <code><a href="../reference/makePedigreeMatingLayout.html">makePedigreeMatingLayout()</a></code> prepares a pedigree’s node/edge data in the mating-unit convention this whole article describes (including the <code>edgeStyle</code>, <code>twinRelations</code>, and consanguineous-marker behavior above), and <code><a href="../reference/drawPedigreeDiagram.html">drawPedigreeDiagram()</a></code> draws it, with the same legend, deceased slash, condition sections, Export button and id search as this tab, which calls it too. A simpler function, <code><a href="../reference/makePedigreeDiagramData.html">makePedigreeDiagramData()</a></code>, remains available for a plain one-node-per- animal diagram without the mating-unit convention – it is no longer what the Shiny app itself uses.</p>
+<p>When a pedigree is over the limit, the tab keeps its “Diagram not shown” message and shows the colony overview below it. Each circle is a maternal line: the animals whose dams, followed back, lead to the same earliest dam, whose id names the line. A line of 10 or more animals gets a circle, sized by its number of animals and gray when none of them is living. A link joins two lines when sires in one fathered young in the other; thicker links mean more young. A note under the overview counts the animals in the smaller lines, which the Table tab lists.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="shiny_app_use/diagram_colony_overview.png" alt="Pedigree Browser Diagram tab for the 3,694-animal example colony: a 'Diagram not shown' warning, a key line, then 28 circles in a ring, blue for lines with a living animal and gray for lines with none, each labeled with its founding dam id, number of animals and number living, joined by gray links of varying thickness; an Export Overview (PNG) button and a note counting the animals in smaller lines below."></p>
+<figcaption>The example colony (3,694 animals): 28 maternal lines of 10 or more animals, 9 of them gray.</figcaption></figure>
+</div>
+<p>Hovering over a circle shows its line’s animals, living animals and linked lines, and fades the lines not linked to it. Clicking a circle draws that line’s animals and the sires of their young, under a heading such as “Maternal line of <code>VF5TA6</code>: 49 animals and the sires of their young (96 animals in all).”; the <strong>Back to the colony overview</strong> button returns to the overview. Choosing a line changes nothing else: the focal animals, the Table tab and the other tabs stay as they were. <strong>Export Overview (PNG)</strong> saves the overview as an image.</p>
+<p>A script builds the same overview with <code><a href="../reference/makeColonyOverview.html">makeColonyOverview()</a></code> and <code><a href="../reference/drawColonyOverview.html">drawColonyOverview()</a></code>, and gets the animals a click draws with <code><a href="../reference/getMaternalLinePedigree.html">getMaternalLinePedigree()</a></code>.</p>
+</section><section class="level2"><h2 id="sec-scripting">Script-callable equivalent<a class="anchor" aria-label="anchor" href="#sec-scripting"></a>
+</h2>
+<p>Every diagram this tab draws is built on two exported, script-callable functions that work identically outside the Shiny application: <code><a href="../reference/makePedigreeMatingLayout.html">makePedigreeMatingLayout()</a></code> prepares a pedigree’s node/edge data in the mating-unit convention this whole article describes (including the <code>edgeStyle</code>, <code>twinRelations</code>, and consanguineous-marker behavior above), and <code><a href="../reference/drawPedigreeDiagram.html">drawPedigreeDiagram()</a></code> draws it, with the same legend, deceased slash, condition sections, Export button and id search as this tab, which calls it too. A simpler function, <code><a href="../reference/makePedigreeDiagramData.html">makePedigreeDiagramData()</a></code>, remains available for a plain one-node-per- animal diagram without the mating-unit convention – it is no longer what the Shiny app itself uses.</p>
 <p>See the “Pedigree Diagram” section of the <strong>Interactive Use of nprcgenekeepr</strong> vignette for a full, runnable walkthrough – both edge styles drawn with <code><a href="../reference/drawPedigreeDiagram.html">drawPedigreeDiagram()</a></code>, the node/edge data structure, and the twin-relations argument, all reproducing this tab’s rendering exactly (including a genuinely working Export Diagram (PNG) button). Only click-to-navigate needs the app, because it needs a live Shiny session.</p>
 </section><section class="level2"><h2 id="sec-seealso">See also<a class="anchor" aria-label="anchor" href="#sec-seealso"></a>
 </h2>
@@ -226,7 +235,8 @@
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -235,8 +245,69 @@
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -250,6 +321,7 @@
         interactiveBorder: 10,
         theme: 'light-border',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;

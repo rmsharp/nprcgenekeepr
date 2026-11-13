@@ -5,7 +5,7 @@ A dataframe produced from qcPed by adding made up genotypes.
 ## Usage
 
 ``` r
-data(pedWithGenotype)
+pedWithGenotype
 ```
 
 ## Format

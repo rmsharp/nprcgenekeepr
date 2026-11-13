@@ -7,7 +7,7 @@ not valid dates.
 ## Usage
 
 ``` r
-data(pedInvalidDates)
+pedInvalidDates
 ```
 
 ## Format

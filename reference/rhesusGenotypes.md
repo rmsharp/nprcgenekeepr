@@ -5,7 +5,7 @@ A dataframe with two haplotypes per animal.
 ## Usage
 
 ``` r
-data(rhesusGenotypes)
+rhesusGenotypes
 ```
 
 ## Format

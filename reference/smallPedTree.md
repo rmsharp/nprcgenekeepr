@@ -8,7 +8,7 @@ animal's parents (`NA` when a parent is unknown).
 ## Usage
 
 ``` r
-data(smallPedTree)
+smallPedTree
 ```
 
 ## Format

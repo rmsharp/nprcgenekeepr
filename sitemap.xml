@@ -6,9 +6,7 @@
 <url><loc>https://github.com/rmsharp/nprcgenekeepr/CONTRIBUTING.html</loc></url>
 <url><loc>https://github.com/rmsharp/nprcgenekeepr/LICENSE-text.html</loc></url>
 <url><loc>https://github.com/rmsharp/nprcgenekeepr/LICENSE.html</loc></url>
-<url><loc>https://github.com/rmsharp/nprcgenekeepr/PED_GV_AUDIT_2026-05-30.html</loc></url>
 <url><loc>https://github.com/rmsharp/nprcgenekeepr/PROJECT_LEARNINGS.html</loc></url>
-<url><loc>https://github.com/rmsharp/nprcgenekeepr/TECH_DEBT_AUDIT_2026-05-30.html</loc></url>
 <url><loc>https://github.com/rmsharp/nprcgenekeepr/articles/a2interactive.html</loc></url>
 <url><loc>https://github.com/rmsharp/nprcgenekeepr/articles/a3manual.html</loc></url>
 <url><loc>https://github.com/rmsharp/nprcgenekeepr/articles/age-sex-pyramid.html</loc></url>
@@ -100,6 +98,7 @@
 <url><loc>https://github.com/rmsharp/nprcgenekeepr/reference/dot-markerTransmissionProbability.html</loc></url>
 <url><loc>https://github.com/rmsharp/nprcgenekeepr/reference/dot-markerTwoSourceGenotypeProbability.html</loc></url>
 <url><loc>https://github.com/rmsharp/nprcgenekeepr/reference/dot-parseMhcHaplotypeCalls.html</loc></url>
+<url><loc>https://github.com/rmsharp/nprcgenekeepr/reference/drawColonyOverview.html</loc></url>
 <url><loc>https://github.com/rmsharp/nprcgenekeepr/reference/drawPedigreeDiagram.html</loc></url>
 <url><loc>https://github.com/rmsharp/nprcgenekeepr/reference/exampleNprcgenekeeprConfig.html</loc></url>
 <url><loc>https://github.com/rmsharp/nprcgenekeepr/reference/examplePedigree.html</loc></url>
@@ -141,6 +140,7 @@
 <url><loc>https://github.com/rmsharp/nprcgenekeepr/reference/getIncludeColumns.html</loc></url>
 <url><loc>https://github.com/rmsharp/nprcgenekeepr/reference/getLkDirectAncestors.html</loc></url>
 <url><loc>https://github.com/rmsharp/nprcgenekeepr/reference/getLkDirectRelatives.html</loc></url>
+<url><loc>https://github.com/rmsharp/nprcgenekeepr/reference/getMaternalLinePedigree.html</loc></url>
 <url><loc>https://github.com/rmsharp/nprcgenekeepr/reference/getOffspring.html</loc></url>
 <url><loc>https://github.com/rmsharp/nprcgenekeepr/reference/getParents.html</loc></url>
 <url><loc>https://github.com/rmsharp/nprcgenekeepr/reference/getPedDirectRelatives.html</loc></url>
@@ -178,6 +178,7 @@
 <url><loc>https://github.com/rmsharp/nprcgenekeepr/reference/loadSpeciesOverrides.html</loc></url>
 <url><loc>https://github.com/rmsharp/nprcgenekeepr/reference/logModuleEvent.html</loc></url>
 <url><loc>https://github.com/rmsharp/nprcgenekeepr/reference/makeCEPH.html</loc></url>
+<url><loc>https://github.com/rmsharp/nprcgenekeepr/reference/makeColonyOverview.html</loc></url>
 <url><loc>https://github.com/rmsharp/nprcgenekeepr/reference/makeExamplePedigreeFile.html</loc></url>
 <url><loc>https://github.com/rmsharp/nprcgenekeepr/reference/makeFounderStatsTable.html</loc></url>
 <url><loc>https://github.com/rmsharp/nprcgenekeepr/reference/makeGeneticDiversityHeatmap.html</loc></url>

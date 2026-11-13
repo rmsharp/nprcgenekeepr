@@ -330,6 +330,8 @@ Funtions designed for interactive use
   : Compute kinship summary statistics across simulations
 - [`dataframe2string()`](https://github.com/rmsharp/nprcgenekeepr/reference/dataframe2string.md)
   : Convert a data frame to a character vector
+- [`drawColonyOverview()`](https://github.com/rmsharp/nprcgenekeepr/reference/drawColonyOverview.md)
+  : Draw a colony's maternal lines and the links between them
 - [`drawPedigreeDiagram()`](https://github.com/rmsharp/nprcgenekeepr/reference/drawPedigreeDiagram.md)
   : Draw the Pedigree Browser's Diagram from a mating layout
 - [`fillGroupMembersWithSexRatio()`](https://github.com/rmsharp/nprcgenekeepr/reference/fillGroupMembersWithSexRatio.md)
@@ -408,6 +410,8 @@ Funtions designed for interactive use
   : Get the direct ancestors of selected animals
 - [`getLkDirectRelatives()`](https://github.com/rmsharp/nprcgenekeepr/reference/getLkDirectRelatives.md)
   : Get the direct relatives of selected animals from the LabKey EHR
+- [`getMaternalLinePedigree()`](https://github.com/rmsharp/nprcgenekeepr/reference/getMaternalLinePedigree.md)
+  : The pedigree of one maternal line and the sires of its young
 - [`getOffspring()`](https://github.com/rmsharp/nprcgenekeepr/reference/getOffspring.md)
   : Get offspring to corresponding animal IDs provided
 - [`getParents()`](https://github.com/rmsharp/nprcgenekeepr/reference/getParents.md)
@@ -474,6 +478,8 @@ Funtions designed for interactive use
   : Log module events
 - [`makeCEPH()`](https://github.com/rmsharp/nprcgenekeepr/reference/makeCEPH.md)
   : Make a CEPH-style pedigree for each id
+- [`makeColonyOverview()`](https://github.com/rmsharp/nprcgenekeepr/reference/makeColonyOverview.md)
+  : Group a colony into maternal lines and the links between them
 - [`makeExamplePedigreeFile()`](https://github.com/rmsharp/nprcgenekeepr/reference/makeExamplePedigreeFile.md)
   : Write copy of nprcgenekeepr::examplePedigree into a file
 - [`makeFounderStatsTable()`](https://github.com/rmsharp/nprcgenekeepr/reference/makeFounderStatsTable.md)
