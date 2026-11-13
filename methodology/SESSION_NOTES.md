@@ -9,6 +9,10 @@
 
 ## ACTIVE TASK
 
+### What Session 1165 Did
+**Deliverable:** tutorial: breeding-group features and `getPotentialParents()` (BACKLOG item; IN PROGRESS; option 1).
+**Started:** 2026-11-13. **Status:** claimed; strict TDD. **Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1164 Did
 **Deliverable: the first four of the eight 3.0.0 script features in the scripting tutorial, DONE** (BACKLOG item kept; option 1; Mark's picks first try).
 Claim `0566ed39c`; RED `28ccd9245`, fix `7bf65aba0`; GREEN `c645a1fde`; REFACTOR `f4f6a89d4`; DONE `b218baa95`. Learning 1129.
