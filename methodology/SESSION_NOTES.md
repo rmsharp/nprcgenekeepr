@@ -9,6 +9,11 @@
 
 ## ACTIVE TASK
 
+### What Session 1163 Did
+**Deliverable:** a build test that the CRAN package leaves out the manual (BACKLOG item; IN PROGRESS; Mark's pick).
+**Started:** 2026-11-13. **Status:** Session claimed; strict TDD.
+**Ledger:** `CHANGELOG: pending` (the claim's entry says in progress).
+
 ### What Session 1162 Did
 **Deliverable: the three CRAN vignettes checked and corrected against 3.0.0, DONE** (BACKLOG item; option 1; Mark's picks, each first try).
 Claim `99de65f97`; report `bfbb0707e`, `55ab283e7`; RED `de8c4f1f5`; GREEN `d3b54e964`; REFACTOR `2ec7928e5`; DONE `069d3b9be`. Learning 1127.
@@ -193,8 +198,7 @@ column (`R/modSnapshotTrends.R:69-72`); S1068, two empty `@inheritParams` delete
 never cut an inventory grep with a per-file `head`; the guide chunk reads the installed package (scratch install on `R_LIBS`); a panel
 added to `trendDefaultMetrics` fails `test_snapshotTrendsGuidance.R` until the page explains it; a `.well` element picture: an id by `app$get_js()`, then
 `app$get_screenshot(file, selector = "#<id>")`; roxygen2 is not on CI's test machines; a `helper-*.R` loads for every test file.
-S1067 (the nightly deceased-slash failure: CI's Chrome paints the canvas on the CPU; the pixel reader blends onto white; Learning
-1033). **Gotchas kept:** run pixel tests also with `--disable-accelerated-2d-canvas` in `chromote::set_chrome_args()`.
+S1067 (the nightly deceased-slash failure: CI's Chrome paints the canvas on the CPU; Learning 1033; both drawings tested since S1076).
 S1066: Phase 11 of the campaign, consolidation (no code; the campaign is complete): `docs/audits/PERF_CAMPAIGN_REPORT_2026-10-26.md`, 20
 scenarios x 3 at `c4fb07453` against Phase 0 (the example's analysis 3.28 to 0.23 s, 1,000 trials 23.04 to 5.54 s, the app's upload + QC
 696.6 to 516.0 MB); NEWS "Speed and Memory"; gates `reportGV` 0.3 s, relationships 0.1 s, backfill 1.3 s; `helper-perfReference.R` kept, D2
@@ -218,9 +222,7 @@ directory; to find the tests an edit can reach, drop `#` lines from `git grep -n
 S1049: the trend chart drops a blank metric value without a console warning (`na.rm = TRUE`, `R/plotSnapshotTrends.R:125,131,134`) and three
 tests pin the panel notice's 200-character cut (`R/modSnapshotTrends.R:427`); strict TDD (Learning 1015). **Gotchas kept:** wrap the whole `testServer()` call to catch a warning raised while a plot renders; a "draws
 quietly" test must draw (`plotGrob()`).
-S1046-S1047: the 2026-10-23 `shinytest2` cancel was slow `apt` downloads, not a test (`docs/audits/SHINYTEST2_TIMEOUT_DIAGNOSIS_2026-10-23.md`);
-the limit is 75 minutes (`test_shinytest2_workflow_timeout.R:36`, `.github/workflows/shinytest2.yaml:46`); hashes in `CHANGELOG.md` (Learnings 1012-1013).
-**Gotchas kept:** the test proves the number in the file, not that 75 minutes is enough; `gh run view <id> --json jobs` gives each step's times.
+S1046-S1047: the `shinytest2` cancel was slow `apt` downloads; the limit is 75 minutes (`test_shinytest2_workflow_timeout.R`; Learnings 1012-1013).
 S1040-S1045 (Learnings 1006-1011; hashes in `CHANGELOG.md`): #170 Slice 4 and closed, #36 closed, the tutorial's snapshot section and inventory, the trend chart's footnote and layout (`trendPlotLayout()`).
 **Gotchas kept:** re-measure the layout constants (115, 150, 130, 80) for a longer title or another legend; `testServer()`'s
 client data is a fixed 600-px box (real windows: `test-e2e-snapshot-trends-module.R:177`); run `devtools::document()` after any roxygen

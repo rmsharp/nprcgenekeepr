@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-13 · [ad hoc] S1163 claim (in progress): a build test that the CRAN package leaves out the manual (BACKLOG item, READY, Effort S; Mark's pick, picker option 1). An opt-in test builds a clean export, lists the tarball and checks it holds no manual file and exactly three vignettes; strict TDD, RED by a mutant. Phase 0 reconcile: nothing to backfill.
+
 ### 2026-11-13 · [ad hoc] S1162 push (Mark: "push", after close-out): `git push origin master`, `ddf248c44..9d47c7ecb`, once, after the session's last commit; 355 commits, S1114's GREEN through S1162's addendum, nothing behind on `origin`. CI started on `9d47c7ecb`: `R-CMD-check.yaml` 43376847448, `test-coverage.yaml` 43376847328, `lint.yaml` 43376847298, `pkgdown.yaml` 43376847445 (in progress when recorded). This entry's commit is notes-only and rides with the next push.
 
 ### 2026-11-12 · [ad hoc] S1162 addendum (Mark, after close-out: "file" the two things noticed): two BACKLOG items, both DECISION NEEDED, Effort S. "What `livingOffspring` and 'Live Offspring' count": the column counts each analyzed animal's offspring in the analyzed population, alive or not (`R/offspringCounts.R:48-51`); it is living offspring only under the app's default living population. "`simulatedKValues.Rmd` has two different titles": CRAN's page lists the `\VignetteIndexEntry` title, not the page's. Corrected this session's record: the app's rankings table shows the raw `livingOffspring` name; "Living Offspring" is `headerDisplayNames()`'s label (Learning 1127 (4), receipt, notes).

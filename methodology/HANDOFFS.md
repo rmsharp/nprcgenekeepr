@@ -226,6 +226,14 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-09.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1163
+date: 2026-11-13
+status: pending
+active_task: a build test that the CRAN package leaves out the manual (BACKLOG item, READY, Effort S; Mark's pick, picker option 1; his S1161 request "add test(s) to provide full test coverage"): an opt-in test builds a clean export of the tracked files, lists the tarball and checks it holds no manual file and exactly the three vignettes in inst/doc; strict TDD, RED shown by a mutant (one .Rbuildignore line removed).
+what_was_done: pending
+```
+
+```handoff
 session: S1162
 date: 2026-11-12
 status: complete
