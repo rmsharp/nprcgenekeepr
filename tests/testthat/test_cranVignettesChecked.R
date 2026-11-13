@@ -10,32 +10,11 @@
 ## they were checked by reading the rebuilt pages (Mark's pick at the RED gate).
 ##
 ## The vignettes sit outside an installed package, so each block skips there
-## and runs from the source tree (sourceLines(), helper-pageText.R).
+## and runs from the source tree (sourceLines(), helper-pageText.R, which also
+## holds proseLinesOf(), codeLinesOf() and proseParagraphs()).
 
 vignetteLines <- function(name) {
   sourceLines("vignettes", paste0(name, ".Rmd"))
-}
-
-## The lines of a page outside its code chunks, inline R code removed.
-proseLinesOf <- function(lines) {
-  prose <- lines
-  prose[insideChunk(lines) | grepl("^```", lines)] <- ""
-  gsub("`r [^`]*`", "", prose)
-}
-
-## The lines of a page inside its code chunks, fences and "#|" lines removed.
-codeLinesOf <- function(lines) {
-  code <- lines[insideChunk(lines) & !grepl("^```", lines)]
-  code[!startsWith(trimws(code), "#|")]
-}
-
-## The prose paragraphs of a page as plain text, one string each (a code chunk
-## is never a paragraph).
-paragraphsOf <- function(lines) {
-  prose <- proseLinesOf(lines)
-  blank <- !nzchar(trimws(prose))
-  pieces <- split(prose[!blank], cumsum(blank)[!blank])
-  unname(vapply(pieces, plainText, character(1L)))
 }
 
 ## A small run of simulated kinships on smallPed, as simulatedKValues makes.
@@ -195,7 +174,7 @@ test_that("G1: gvaConvergence sends the reader to the guide by its address,
 test_that("A6: each paragraph that sends the reader to a website article gives
            its address", {
   for (name in cranVignettes) {
-    paragraphs <- paragraphsOf(vignetteLines(name))
+    paragraphs <- proseParagraphs(vignetteLines(name))
     for (paragraph in paragraphs[grepl("\\barticles?\\b", paragraphs)]) {
       expect_true(grepl(guideUrl, paragraph, fixed = TRUE),
                   info = paste0(name, ".Rmd: ", substr(paragraph, 1L, 120L)))
@@ -216,7 +195,7 @@ test_that("A5: the CRAN vignettes name no file the package leaves out and no
 
 test_that("A2: the paragraph that lists qcStudbook()'s arguments names every
            one", {
-  paragraphs <- paragraphsOf(vignetteLines("a2interactive"))
+  paragraphs <- proseParagraphs(vignetteLines("a2interactive"))
   listing <- paragraphs[grepl("qcStudbook", paragraphs, fixed = TRUE) &
                           grepl("\\barguments\\b", paragraphs)]
   expect_length(listing, 1L)
@@ -227,7 +206,7 @@ test_that("A2: the paragraph that lists qcStudbook()'s arguments names every
 
 test_that("A3: the paragraph that describes makePedigreeMatingLayout()'s
            result names every element it returns", {
-  paragraphs <- paragraphsOf(vignetteLines("a2interactive"))
+  paragraphs <- proseParagraphs(vignetteLines("a2interactive"))
   describing <- paragraphs[grepl("makePedigreeMatingLayout", paragraphs,
                                  fixed = TRUE) &
                              grepl("returns a list", paragraphs, fixed = TRUE)]
@@ -246,7 +225,7 @@ test_that("A4: a2interactive does not say it leaves out the twin connectors it
            demonstrates", {
   lines <- vignetteLines("a2interactive")
   expect_true(any(trimws(lines) == "### Twin/Zygosity Connectors"))
-  paragraphs <- paragraphsOf(lines)
+  paragraphs <- proseParagraphs(lines)
   disclaimers <- paragraphs[grepl("none of which|not demonstrate", paragraphs)]
   for (paragraph in disclaimers) {
     expect_false(grepl("twin", paragraph, ignore.case = TRUE),
@@ -257,7 +236,7 @@ test_that("A4: a2interactive does not say it leaves out the twin connectors it
 test_that("A9: a2interactive points to an ancestryRules demonstration of
            groupAddAssign() only if it has one", {
   lines <- vignetteLines("a2interactive")
-  claims <- grepl("ancestryRules.{0,80}used in", paragraphsOf(lines))
+  claims <- grepl("ancestryRules.{0,80}used in", proseParagraphs(lines))
   code <- paste(codeLinesOf(lines), collapse = "\n")
   calls <- regmatches(code, gregexpr("groupAddAssign\\([^)]*\\)", code))[[1L]]
   demonstrated <- any(grepl("ancestryRules", calls, fixed = TRUE))

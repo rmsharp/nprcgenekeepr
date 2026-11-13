@@ -21,24 +21,7 @@
 ## pages sit outside a built package, so these blocks skip there and run from
 ## the source tree (sourceLines(), helper-pageText.R).
 
-## The prose paragraphs of `lines` as plain text (see plainText()), one string
-## each: a fenced chunk is blanked first, so its code is never a paragraph.
-## A function is named bare: the vignette writes __name__, the article `name()`.
-proseParagraphs <- function(lines) {
-  inChunk <- FALSE
-  for (i in seq_along(lines)) {
-    if (startsWith(trimws(lines[[i]]), "```")) {
-      inChunk <- !inChunk
-      lines[[i]] <- ""
-    } else if (inChunk) {
-      lines[[i]] <- ""
-    }
-  }
-  blank <- !nzchar(trimws(lines))
-  paragraph <- cumsum(blank)
-  pieces <- split(lines[!blank], paragraph[!blank])
-  unname(vapply(pieces, plainText, character(1L)))
-}
+## The pages' prose paragraphs come from proseParagraphs() (helper-pageText.R).
 
 ## Each sentence that says a script draws what the tab draws, by page.
 matchClaims <- list(

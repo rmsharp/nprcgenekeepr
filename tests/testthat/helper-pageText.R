@@ -14,7 +14,9 @@
 ## test_getGeneticDiversityStatsExample.R), and tell a section of a tutorial's code
 ## chunks from its prose and read a chunk's option lines (insideChunk(),
 ## sectionProse(), chunkOptionText(); test_snapshotTutorialSection.R and
-## test_inventoryTutorialSections.R), and find a tutorial's headings and the
+## test_inventoryTutorialSections.R), split a page into its prose lines, code
+## lines and prose paragraphs (proseLinesOf(), codeLinesOf(), proseParagraphs();
+## test_drawPedigreeDiagramDocs.R and test_cranVignettesChecked.R), and find a tutorial's headings and the
 ## lines of one of its sections (headingLines(), placeLines(); the same two
 ## files), and read the column headings of a DT table the app shows (dtHeadings();
 ## test_modGeneticValue.R and test_modMarkerGenetics.R).
@@ -161,6 +163,39 @@ collapseSpace <- function(x) trimws(gsub("\\s+", " ", x))
 ## included (test_snapshotTutorialSection.R, test_inventoryTutorialSections.R).
 insideChunk <- function(lines) {
   cumsum(grepl("^```", lines)) %% 2L == 1L
+}
+
+## The lines of a .qmd or .Rmd with its code chunks blanked, fences included,
+## line for line.
+chunksBlanked <- function(lines) {
+  lines[insideChunk(lines) | grepl("^```", lines)] <- ""
+  lines
+}
+
+## The lines of a .qmd or .Rmd outside its code chunks, line for line, inline R
+## code removed (test_cranVignettesChecked.R).
+proseLinesOf <- function(lines) {
+  gsub("`r [^`]*`", "", chunksBlanked(lines))
+}
+
+## The lines inside the code chunks of a .qmd or .Rmd, without the fences and
+## the "#|" option lines (test_cranVignettesChecked.R).
+codeLinesOf <- function(lines) {
+  code <- lines[insideChunk(lines) & !grepl("^```", lines)]
+  code[!startsWith(trimws(code), "#|")]
+}
+
+## The prose paragraphs of a .qmd or .Rmd as plain text (see plainText()), one
+## string each: a code chunk is never a paragraph. Inline R code stays, as its
+## value stays in the rendered paragraph; removing it could blank a line and
+## split a paragraph in two. A function is named bare: the vignettes write
+## __name__, the articles `name()`
+## (test_drawPedigreeDiagramDocs.R, test_cranVignettesChecked.R).
+proseParagraphs <- function(lines) {
+  prose <- chunksBlanked(lines)
+  blank <- !nzchar(trimws(prose))
+  pieces <- split(prose[!blank], cumsum(blank)[!blank])
+  unname(vapply(pieces, plainText, character(1L)))
 }
 
 ## A section's text outside its code chunks and without its inline R code.
