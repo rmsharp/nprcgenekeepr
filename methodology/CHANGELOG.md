@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-13 · [ad hoc] S1163 DONE: a build test that the CRAN package leaves out the 2020 manual (claim `09db712f5`; RED `36af5b259`; REFACTOR `0b9d17a39`; GREEN changed no file; Mark's picks each first try). `tests/testthat/test_cranTarball.R` builds a copy of the tracked files and the working tree with `R CMD build` when `NPRC_RUN_BUILD=true` (about 55 s) and checks for no manual path and exactly the three vignettes; mutants A, B and C fail it. REFACTOR: `isGitTopLevel()` moved to `helper-gitSource.R`; `localChildLibraries()` in `helper-freshR.R`. Suite 506 files, 0 failed; check 0/0/0; lint 0. BACKLOG item removed. Learning 1128.
+
 ### 2026-11-13 · [ad hoc] S1163 claim (in progress): a build test that the CRAN package leaves out the manual (BACKLOG item, READY, Effort S; Mark's pick, picker option 1). An opt-in test builds a clean export, lists the tarball and checks it holds no manual file and exactly three vignettes; strict TDD, RED by a mutant. Phase 0 reconcile: nothing to backfill.
 
 ### 2026-11-13 · [ad hoc] S1162 push (Mark: "push", after close-out): `git push origin master`, `ddf248c44..9d47c7ecb`, once, after the session's last commit; 355 commits, S1114's GREEN through S1162's addendum, nothing behind on `origin`. CI started on `9d47c7ecb`: `R-CMD-check.yaml` 43376847448, `test-coverage.yaml` 43376847328, `lint.yaml` 43376847298, `pkgdown.yaml` 43376847445 (in progress when recorded). This entry's commit is notes-only and rides with the next push.
