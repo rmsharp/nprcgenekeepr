@@ -10,26 +10,24 @@
 ## ACTIVE TASK
 
 ### What Session 1163 Did
-**Deliverable:** a build test that the CRAN package leaves out the manual (BACKLOG item; IN PROGRESS; Mark's pick).
-**Started:** 2026-11-13. **Status:** Session claimed; strict TDD.
-**Ledger:** `CHANGELOG: pending` (the claim's entry says in progress).
+**Deliverable: a build test that the CRAN package leaves out the 2020 manual, DONE** (BACKLOG item; option 1; Mark's picks, each first try).
+Claim `09db712f5`; RED `36af5b259`; REFACTOR `0b9d17a39`; DONE `1cd40094b`; GREEN changed no file. Learning 1128.
+**Result:** `tests/testthat/test_cranTarball.R` builds a copy of the tracked files and the working tree with `R CMD build` (about 55 s),
+only when `NPRC_RUN_BUILD=true`, and checks for no manual path and exactly the three vignettes. Mutants A, B and C fail it.
+**Handoff evaluation of S1162: 9/10.** Helped: the build test first, "opt-in, RED by a mutant"; `cranVignettes` located (S1161 gotcha).
+Missing: the notes sat 133 B under the 45,000 B alarm, less than a stub, so the claim condensed two summaries. Wrong: none found.
+**Self: 8/10.** + measured a build (25-27 s, not the guessed 2 min) before quoting it; mutant C tested the scope option's claim;
+`freshInstalledR()` run from an install; minus: mutant C was outside the gate's text (reported); one output cut by `tail`, rerun.
+**Gotchas:** run it with `Sys.setenv(NOT_CRAN = "true", NPRC_RUN_BUILD = "true")`; it builds uncommitted edits too (a `git ls-files` copy);
+`isGitTopLevel()` is in `helper-gitSource.R`, `localChildLibraries()` in `helper-freshR.R`; check's 0/0/0 hides `freshInstalledR()` skips.
+**Next:** the tutorial sections (READY, L; Mark picks the order); two DECISION NEEDED items (Live Offspring, simulatedKValues titles).
 
-### What Session 1162 Did
-**Deliverable: the three CRAN vignettes checked and corrected against 3.0.0, DONE** (BACKLOG item; option 1; Mark's picks, each first try).
-Claim `99de65f97`; report `bfbb0707e`, `55ab283e7`; RED `de8c4f1f5`; GREEN `d3b54e964`; REFACTOR `2ec7928e5`; DONE `069d3b9be`. Learning 1127.
-**Result:** 27 findings (`docs/audits/CRAN_VIGNETTES_3.0.0_CHECK_2026-11-12.md`), 26 fixed in the three `.Rmd` files under gate
-`test_cranVignettesChecked.R`; the 27th, eight undemonstrated 3.0.0 features, is `BACKLOG.md:19`. CRAN sees the fixes next release.
-**Handoff evaluation of S1161: 9/10.** Helped: the item first, with sizes and "missing as well as wrong"; `cranVignettes` located.
-Missing: the defects show only on CRAN's built pages (its tarball's `inst/doc`); tests already pin tutorial phrases. Wrong: none found.
-**Self: 7/10.** + read CRAN's pages and measured each claim; a RED-state re-run proved the refactor; minus: one place missing from the
-review file (a second question); the report's first draft had a duplicate row and a wrong count; G3 first measured on the wrong animals.
-**Gotchas:** run vignette code in `new.env(parent = globalenv())` (data.table); the app's living animals are `isLivingAnimal()` (332 in
-the example, not 1,704); `proseParagraphs()` keeps inline R; "Live Offspring" counts in-population offspring (BACKLOG, filed after close-out).
-**Next:** the build test (READY, S); the tutorial sections (READY, L; Mark picks the order); outreach (DECISION NEEDED); papers (BLOCKED).
-
-### Sessions 947-1161 (condensed S950 to S1162; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1162 (condensed S950 to S1163; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1162 (the three CRAN vignettes checked against 3.0.0, 26 of 27 findings fixed; Learning 1127; hashes in `CHANGELOG.md`).
+**Gotchas kept:** run vignette code in `new.env(parent = globalenv())` (data.table); the app's living animals are `isLivingAnimal()`
+(332 in the example, not 1,704); `proseParagraphs()` keeps inline R.
 S1161 (the 2020 manual out of the CRAN package, kept on the website, `.Rbuildignore:53-57`; Learning 1126; hashes in `CHANGELOG.md`).
-**Gotchas kept:** `test_rbuildignore.R` reads patterns, not the tarball (BACKLOG build-test item); `rbuildignoreExcludes()` and
+**Gotchas kept:** `test_rbuildignore.R` reads patterns, `test_cranTarball.R` the tarball (S1163); `rbuildignoreExcludes()` and
 `cranVignettes` are in `tests/testthat/helper-rbuildignore.R`; `pkgdown::init_site()` writes `pkgdown/favicon/` into the repo.
 S1160 (the NPRC outreach drafts ready to send; Mark sent A2 to Texas Biomed on 2026-11-12, logged in the plan's §7; Learning 1125;
 hashes in `CHANGELOG.md`). **Gotchas kept:** the Working Group email (A) is unreviewed; contacts as of 2026-07-28; Mark's own wording
@@ -219,9 +217,8 @@ S1050-S1055 (the campaign's plan, rulings and Phases 0-3; Learnings 1016-1021; h
 drop and the relationship table made fast. **Gotchas kept:** frozen copies live in `helper-perfReference.R` and shared inputs in `helper-perfCampaign.R`; budget tests
 need `NPRC_RUN_PERF=true`; `lint_package()` never reads `tools/`; R 4.6's `gc()` has a "limit (Mb)" column (find "max used" by name); `test_file()` changes the working
 directory; to find the tests an edit can reach, drop `#` lines from `git grep -n '<file>' -- tests/testthat` and open each hit.
-S1049: the trend chart drops a blank metric value without a console warning (`na.rm = TRUE`, `R/plotSnapshotTrends.R:125,131,134`) and three
-tests pin the panel notice's 200-character cut (`R/modSnapshotTrends.R:427`); strict TDD (Learning 1015). **Gotchas kept:** wrap the whole `testServer()` call to catch a warning raised while a plot renders; a "draws
-quietly" test must draw (`plotGrob()`).
+S1049: the trend chart drops a blank metric value quietly (Learning 1015). **Gotchas kept:** wrap the whole `testServer()` call to
+catch a warning raised while a plot renders; a "draws quietly" test must draw (`plotGrob()`).
 S1046-S1047: the `shinytest2` cancel was slow `apt` downloads; the limit is 75 minutes (`test_shinytest2_workflow_timeout.R`; Learnings 1012-1013).
 S1040-S1045 (Learnings 1006-1011; hashes in `CHANGELOG.md`): #170 Slice 4 and closed, #36 closed, the tutorial's snapshot section and inventory, the trend chart's footnote and layout (`trendPlotLayout()`).
 **Gotchas kept:** re-measure the layout constants (115, 150, 130, 80) for a longer title or another legend; `testServer()`'s
