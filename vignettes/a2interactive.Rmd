@@ -1350,7 +1350,10 @@ takes the same rules table as the _Ancestry Rules_ sections below), and it
 returns a list with the items __group__, __score__, __candidates__ (up to
 `maxCandidates` distinct candidate solutions, best first) and, when
 __withKin__ is __TRUE__, `groupKin`; see `?groupAddAssign` for their
-descriptions.
+descriptions. The parts _Comparing the Groupings Kept_ and _Exhaustive
+Enumeration_, at the end of this section, show __candidates__ and
+__exhaustive__; _Ancestry Rules While Forming Groups_, after the mate-pair
+section, shows __ancestryRules__.
 
 - __candidates__ Character vector of IDs of the animals available for use in 
 forming the groups. The animals that may be present in currentGroups are not 
@@ -1528,6 +1531,94 @@ Examination of this table shows that of the
 `r sum(unlist(sexRatioGrp$group[1:6]) %in% trimmedPed$id[trimmedPed$sex == "F"])`
 are included in the six groups.
 
+### Comparing the Groupings Kept
+
+Each call of __groupAddAssign__ keeps more than one grouping. The
+__candidates__ item of its result (not the argument of the same name, which
+lists the animals to place) holds up to `maxCandidates` different groupings,
+`r formals(groupAddAssign)$maxCandidates` unless you ask for another number;
+the app's __Candidates to retain__ is the same setting. They are listed best
+first. A grouping's __score__ is the size of its smallest group, so two
+groupings can have the same score and still place different animals. The
+__group__ and __score__ items used above are those of the first grouping, so
+a colony manager can look past it to another that suits the animals' housing
+or history better.
+
+The call below repeats the sex-ratio call with `maxCandidates` raised above
+its default. It sets the seed first, so the tutorial shows the same groupings
+each time it is built.
+
+```{r groupings-kept}
+set.seed(1L)
+keptGrp <- groupAddAssign(
+  kmat = trimmedGeneticValue[["kinship"]],
+  ped = trimmedPed,
+  candidates = candidates,
+  iter = 10L,
+  numGp = 6L,
+  sexRatio = 9.0,
+  maxCandidates = 10L
+)
+keptScores <- vapply(keptGrp$candidates, function(kept) kept$score,
+                     numeric(1L))
+keptScores
+```
+
+`r length(keptGrp$candidates)` groupings were kept, and
+`r sum(keptScores == keptGrp$score)` of them share the best score. The table
+below gives the size of each group in the first two groupings; its last row
+counts the animals each left unused. The last line confirms that __group__ is
+the first grouping.
+
+```{r groupings-kept-sizes}
+groupSizes <- sapply(head(keptGrp$candidates, 2L),
+                     function(kept) lengths(kept$group))
+colnames(groupSizes) <- c("first", "second")
+groupSizes
+identical(keptGrp$group, keptGrp$candidates[[1L]]$group)
+```
+
+### Exhaustive Enumeration
+
+A random search can miss the largest group when there are few candidates and
+many of them are related. With __exhaustive__ set to `TRUE`,
+__groupAddAssign__ instead lists every maximal group: every group of animals
+the random search would accept together, to which no other candidate can be
+added. It draws nothing at random, so it needs no seed. The app's
+__Exhaustive enumeration mode__ is the same search.
+
+It forms a single group, so __numGp__ stays at its default, __harem__ at
+`FALSE` and __sexRatio__ at its default of none. It refuses more candidates
+than `maxExhaustiveCandidates`
+(`r formals(groupAddAssign)$maxExhaustiveCandidates` by default) and stops
+after `exhaustiveTimeLimit` seconds
+(`r formals(groupAddAssign)$exhaustiveTimeLimit` by default). The time it
+needs grows quickly with the number of candidates, so the call below uses
+only the first few of the tutorial's candidates.
+
+```{r exhaustive-groups}
+fewCandidates <- head(candidates, 12L)
+exhaustiveGrp <- groupAddAssign(
+  kmat = trimmedGeneticValue[["kinship"]],
+  ped = trimmedPed,
+  candidates = fewCandidates,
+  exhaustive = TRUE
+)
+exhaustiveGrp$exhaustive
+exhaustiveGrp$examined
+exhaustiveGrp$retentionRule
+vapply(exhaustiveGrp$candidates, function(kept) kept$score, numeric(1L))
+```
+
+The result has three more items than a random search gives:
+__exhaustive__ is `TRUE` when the search finished inside its time limit,
+__examined__ is the number of maximal groups found, and `retentionRule` says
+which of them __candidates__ keeps, the best `maxCandidates` by score. Here
+the search finished, found `r exhaustiveGrp$examined` maximal groups among
+`r length(fewCandidates)` candidates, and the largest holds
+`r exhaustiveGrp$score` animals. A random search of the same candidates can
+match that size but never exceed it.
+
 ## Individual Mate-Pair Analysis
 
 __groupAddAssign__, used throughout the previous section, forms whole
@@ -1700,6 +1791,112 @@ ancViolationsOverridden <- reportAncestryViolations(
   overriddenRules = data.frame(ancestry1 = "CHINESE", ancestry2 = "INDIAN"))
 ancViolationsOverridden$violations
 ```
+
+### Ancestry Rules While Forming Groups
+
+__reportAncestryViolations__ checks groups that already exist.
+__groupAddAssign__ can apply the same rules while it forms groups: given
+__ancestryRules__, it never places the two animals of a _block_ rule in one
+group, just as it keeps related animals apart. A _flag_ rule does not change
+the search, so a flagged pair can still share a group, and the report lists
+it. The pedigree must carry an _ancestry_ column.
+
+The calls below form two groups from the `r nrow(ancPed)` animals of the
+ancestry pedigree, first without the rules and then with them. Each call
+starts from the same seed, so the rules are the only difference between the
+two.
+
+```{r ancestry-group-formation}
+set.seed(1L)
+ancGroupsNoRules <- groupAddAssign(
+  candidates = ancPed$id,
+  kmat = ancKmat,
+  ped = ancPed,
+  iter = 100L,
+  numGp = 2L
+)
+set.seed(1L)
+ancGroups <- groupAddAssign(
+  candidates = ancPed$id,
+  kmat = ancKmat,
+  ped = ancPed,
+  iter = 100L,
+  numGp = 2L,
+  ancestryRules = ancestryRules
+)
+ancGroupsNoRules$group
+ancGroups$group
+```
+
+As before, the last element of each list holds the animals left unused, so
+the checks below leave it out.
+
+```{r ancestry-group-formation-check}
+ancGroupCheckNoRules <- reportAncestryViolations(
+  head(ancGroupsNoRules$group, -1L), ancPed, ancestryRules)
+ancGroupCheck <- reportAncestryViolations(
+  head(ancGroups$group, -1L), ancPed, ancestryRules)
+table(ancGroupCheckNoRules$violations$severity)
+ancGroupCheck$violations
+```
+
+Without the rules,
+`r sum(ancGroupCheckNoRules$violations$severity == "block")` pairs named by
+a _block_ rule share a group. With them none does; any pair the second
+report lists, `r nrow(ancGroupCheck$violations)` here, is one a _flag_ rule
+names.
+
+## Potential Parents
+
+Some animals born at the center have a sire or a dam that was never
+recorded. __getPotentialParents__ lists, for each of them, the animals that
+could be the missing parent, as the app's __Potential Parents__ tab does. A
+possible sire is a male old enough to breed who had not left the colony
+before the animal was conceived. A possible dam is a female old enough to
+breed who was present at the birth and did not deliver another offspring
+within a gestation period of it; when some such females gave birth near that
+time, only they are listed. The breeding ages and the gestation period come
+from the pedigree's _species_ column when it has one, with fallbacks when it
+does not (see `?getPotentialParents`).
+
+The function looks only at animals marked as born at the center, those whose
+_fromCenter_ value is `TRUE`, and a pedigree without that column gives
+`NULL`. It needs birth dates as dates: __qcStudbook__ converts them, while a
+pedigree read by __read.csv__ alone holds them as text, which the function
+cannot use. The package ships its rhesus example pedigree with a
+_fromCenter_ column, so the code below reads that file through
+__qcStudbook__.
+
+```{r potential-parents-read}
+fcPed <- qcStudbook(
+  read.csv(system.file("extdata", "examples", "rhesusPedigree_fromCenter.csv",
+                       package = "nprcgenekeepr"),
+           stringsAsFactors = FALSE),
+  minSireAge = 2, minDamAge = 2, reportChanges = FALSE, reportErrors = FALSE)
+table(fcPed$fromCenter)
+```
+
+```{r potential-parents}
+potentialParents <- getPotentialParents(fcPed)
+length(potentialParents)
+potentialParents[[1L]]
+table(vapply(potentialParents, function(entry) entry$damBasis, character(1L)),
+      useNA = "ifany")
+```
+
+`r length(potentialParents)` animals get an entry. Each gives the animal's
+_id_, its possible _sires_ and _dams_ (empty for a parent already recorded)
+and `damBasis`: `"provenBreeder"` when the dams are females who gave birth
+near that time, `"eligibleFemale"` when there were none and every eligible
+female is listed, and `NA` when no dam is listed. A parent recorded under a
+stand-in ID for an unknown animal, one __qcStudbook__ marks in its
+_placeholder_ column, counts as missing. An animal without a birth date gets
+no entry and is never listed as a parent; `r sum(is.na(fcPed$birth))` of the
+file's animals have none.
+
+The list is the form __createSimKinships__ takes. It simulates the kinships
+the possible parents could give, and the vignette _Simulated Kinships with
+Partial Parentage_ shows that next step.
 
 ## Pedigree Errors
 
