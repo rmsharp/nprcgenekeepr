@@ -761,14 +761,18 @@ ped <- trimPedigree(probands, ped,
 The arguments to __reportGV__ are all optional except for _ped_, but
 you may often want to use non-default values. The principal arguments are
 described below. Further arguments (__updateProgress__, `breedingTable`,
-`gestationTable`, `breedingAgeDefault`, `gestationDefault`,
-`kinshipOverrides`, __twinRelations__, `guCutoff`, `zScoreCutoff` and
-`axisPriority`) are described in `?reportGV`.
+`gestationTable`, `breedingAgeDefault`, `gestationDefault` and
+__twinRelations__) are described in `?reportGV`. The tutorial shows
+`guCutoff`, `zScoreCutoff` and `axisPriority` under _Ranking Scheme_ and
+`kinshipOverrides` under _Kinship Overrides_, both below.
 
 - __ped__ Pedigree information in data.frame format
 
 - __guIter__  Integer indicating the number of iterations for the gene-drop
-analysis. Default is 1000 iterations
+analysis. Default is 1000 iterations. How many iterations are enough depends
+on the pedigree: the vignette _Gene-Drop Iteration Convergence_
+(`vignette("gvaConvergence", package = "nprcgenekeepr")`) shows how
+__gvaConvergence__ finds the number for yours.
 
 - __guThresh__ Integer indicating the threshold number of animals for 
 defining a unique allele. Default considers an allele "unique" if it is found
@@ -951,6 +955,159 @@ zs <- rpt[, "zScores"]
 
 Creation of boxplots for the _mean kinship_ and _z-scores_ is left
 as an exercise.
+
+### Ranking Scheme
+
+__reportGV__ ranks the animals it analyzes in tiers. That is the order the
+Genetic Value Analysis tab shows when its _Ranking Scheme_ is set to
+_Categorical (priority order)_. The tab's default, _Combined (kinship -
+uniqueness)_, ranks each animal by its mean kinship minus its genome
+uniqueness and puts founders of unknown origin last; no script function gives
+that order yet.
+
+In the tiered order, founders with a recorded _origin_ (animals brought in)
+come first. Next come the animals whose genome uniqueness is above
+`guCutoff`, and then, of the animals left, those whose mean-kinship z-score
+is at or below `zScoreCutoff`. All of these are rated _High Value_. The rest
+are _Low Value_, ranked by z-score, while founders with no recorded origin
+are _Undetermined_ and get no rank. `axisPriority = "mk"` lets the
+low-kinship tier take its animals before the high-uniqueness tier, so an
+animal that qualifies for both is placed by its mean kinship.
+
+The example uses the colony the tutorial reads at its start, shipped with the
+package as __examplePedigree__, and the same focal animals: living animals
+with at least one recorded parent. None of them is a founder, so every one is
+ranked. Genome uniqueness comes from a gene drop, a random simulation, so each
+call below first sets the same seed with __set.seed__. The runs then share one
+gene drop and differ only in how they rank. The first call spells out the
+three arguments at the values __reportGV__ uses when they are left out.
+
+```{r ranking-scheme-colony}
+rankPed <- nprcgenekeepr::examplePedigree
+rankFocal <- rankPed$id[!(is.na(rankPed$sire) & is.na(rankPed$dam)) &
+  is.na(rankPed$exit)]
+rankPed <- trimPedigree(rankFocal, setPopulation(rankPed, rankFocal))
+set.seed(1L)
+rankGV <- reportGV(rankPed,
+  guIter = 200L,
+  guThresh = 3L,
+  byID = TRUE,
+  updateProgress = NULL,
+  guCutoff = 10.0,
+  zScoreCutoff = 0.25,
+  axisPriority = "gu"
+)
+head(rankGV$report[, c("id", "gu", "zScores", "value", "rank")])
+```
+
+With mean kinship first, the same animals are ranked by z-score instead.
+
+```{r ranking-scheme-mk-first}
+set.seed(1L)
+rankGVMkFirst <- reportGV(rankPed,
+  guIter = 200L,
+  guThresh = 3L,
+  byID = TRUE,
+  updateProgress = NULL,
+  axisPriority = "mk"
+)
+head(rankGVMkFirst$report[, c("id", "gu", "zScores", "value", "rank")])
+```
+
+Of the `r nrow(rankGV$report)` animals, only
+`r sum(rankGV$report$id == rankGVMkFirst$report$id)` keep their place.
+Raising `guCutoff` and lowering `zScoreCutoff` narrows both tiers, so fewer
+animals are rated _High Value_.
+
+```{r ranking-scheme-cutoffs}
+set.seed(1L)
+rankGVStrict <- reportGV(rankPed,
+  guIter = 200L,
+  guThresh = 3L,
+  byID = TRUE,
+  updateProgress = NULL,
+  guCutoff = 30.0,
+  zScoreCutoff = -0.5
+)
+rbind(
+  default = table(rankGV$report$value),
+  stricter = table(rankGVStrict$report$value)
+)
+```
+
+### Kinship Overrides
+
+Outside information, such as genotyping, can show that two animals are more
+closely related than the pedigree records. __readKinshipOverrides__ reads such
+values from a CSV or Excel file with the columns _id1_, _id2_ and _kinship_,
+where _kinship_ is the kinship coefficient, not the relatedness (twice the
+kinship). The table goes to __reportGV__ as `kinshipOverrides`, which puts each
+value into the kinship matrix before mean kinship is worked out; the Genetic
+Value Analysis tab takes the same file. The example says that the two
+top-ranked animals above, which the pedigree gives no common ancestor, are half
+siblings, writes that to a temporary file, and runs the analysis again with
+the same seed.
+
+```{r kinship-overrides}
+overridePair <- rankGV$report$id[1L:2L]
+overrideFile <- tempfile(fileext = ".csv")
+write.csv(
+  data.frame(id1 = overridePair[1L], id2 = overridePair[2L], kinship = 0.125),
+  overrideFile,
+  row.names = FALSE
+)
+overrides <- readKinshipOverrides(overrideFile)
+overrides
+set.seed(1L)
+overriddenGV <- reportGV(rankPed,
+  guIter = 200L,
+  guThresh = 3L,
+  byID = TRUE,
+  updateProgress = NULL,
+  kinshipOverrides = overrides
+)
+unlink(overrideFile)
+data.frame(
+  id = overridePair,
+  meanKinshipBefore = rankGV$report$indivMeanKin[
+    match(overridePair, rankGV$report$id)
+  ],
+  meanKinshipAfter = overriddenGV$report$indivMeanKin[
+    match(overridePair, overriddenGV$report$id)
+  ]
+)
+```
+
+The pair's kinship is now `r overrides$kinship` where the pedigree gave none,
+and each animal's mean kinship rises. Every other kinship value is unchanged.
+
+### Skewness and Kurtosis
+
+Beside the usual summary of mean kinship and of genome uniqueness, the Summary
+Statistics tab gives two numbers for the shape of each spread across the
+analyzed animals: skewness (__calcSkewness__), which is positive when a few
+animals with unusually high values stretch the upper tail, and excess kurtosis
+(__calcKurtosis__), which is above zero when the tails are heavier than those
+of a normal distribution. They describe the spread, not the colony's genetic
+health. The next chunk gives both for the first run above.
+
+```{r skewness-kurtosis}
+distributionShape <- data.frame(
+  measure = c("Mean kinship", "Genome uniqueness"),
+  skewness = c(
+    calcSkewness(rankGV$report$indivMeanKin),
+    calcSkewness(rankGV$report$gu)
+  ),
+  kurtosis = c(
+    calcKurtosis(rankGV$report$indivMeanKin),
+    calcKurtosis(rankGV$report$gu)
+  )
+)
+distributionShape
+```
+
+Genome uniqueness is the more skewed of the two: a minority of animals with
+high genome uniqueness stretches its upper tail.
 
 ### X-Chromosome Kinship
 

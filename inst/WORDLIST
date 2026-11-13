@@ -679,3 +679,7 @@ getMaternalLinePedigree
 lineRows
 makeColonyOverview
 minLineSize
+calcKurtosis
+calcSkewness
+gvaConvergence
+readKinshipOverrides
