@@ -67,6 +67,16 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       picks the title both lines use; a test can hold the two equal for every vignette in
       `cranVignettes` (`tests/testthat/helper-rbuildignore.R`).
 
+- [ ] **The scheduled `shinytest2` run failed one check on 2026-11-13** (found S1164 at Phase 0,
+      reported and deferred here by the CI-break convention, not fixed; READY, Effort S) -- run
+      43383618502 on `9d47c7ecb`, the first scheduled run after S1162's 355-commit push:
+      `test-e2e-genetic-value-tutorial.R:129` expected "High Value" in the rankings table, and the
+      saved page held the table still loading (no rows, its processing spinner on). The other 21
+      files of its group and every other group passed; the earlier passing runs tested `ddf248c44`.
+      Whether this was a one-off timing miss or something those commits made slower is unknown.
+      **First step:** read the scheduled runs since (`gh run list --workflow shinytest2`); if the
+      check fails again, find why the test reads the table before its rows arrive.
+
 - [ ] **Earlier-snapshots follow-up after #170: build cost on a larger colony** (BLOCKED --
       needs a studbook above 3,694 rows from the owner, Effort S; #170 is closed and its other
       follow-ups shipped S1042, S1049, S1085 and S1086, see `CHANGELOG.md`) -- the cost line's

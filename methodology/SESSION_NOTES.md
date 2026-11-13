@@ -10,24 +10,21 @@
 ## ACTIVE TASK
 
 ### What Session 1164 Did
-**Deliverable:** tutorial sections for 3.0.0 script features, the first batch (BACKLOG item; IN PROGRESS; Mark's pick).
-**Started:** 2026-11-13. **Status:** Session claimed; Mark picks order and count first; strict TDD.
-**Ledger:** `CHANGELOG: pending` (the claim's entry says in progress).
+**Deliverable: the first four of the eight 3.0.0 script features in the scripting tutorial, DONE** (BACKLOG item kept; option 1; Mark's picks first try).
+Claim `0566ed39c`; RED `28ccd9245`, fix `7bf65aba0`; GREEN `c645a1fde`; REFACTOR `f4f6a89d4`; DONE `b218baa95`. Learning 1129.
+**Result:** `vignettes/a2interactive.Rmd` gains Ranking Scheme, Kinship Overrides, and Skewness and Kurtosis after "Detailed look", on
+`examplePedigree`'s focal animals, `set.seed(1L)`, 200 iterations; `guIter` points to the convergence vignette. Combined ranking: BACKLOG item.
+**Handoff evaluation of S1163: 9/10.** Helped: the tutorial item as next, "Mark picks the order"; the 438 B of room fit the claim stub.
+Missing: nothing this session needed. Wrong: none found.
+**Self: 8/10.** + measured the data, timings, warning rate and the ranking gap before asking; mutants for the RED fix and REFACTOR;
+minus: two RED tests contradicted (id1 against no digits), found at GREEN; `expect_length(info =)` errored once; a probe left `Rplots.pdf`.
+**Gotchas:** the new `set.seed(1L)` calls change every later random chunk's draws (inline R keeps the prose right); the example's living
+animals are mostly Undetermined founders (1,372 of 1,704), so use the focal rule; probe chunks under `pdf(NULL)`, never in `vignettes/`.
+**Next:** the tutorial item's breeding-group part (READY, M; `BACKLOG.md:8`); the failed `shinytest2` check (READY, S); three DECISION NEEDED items.
 
-### What Session 1163 Did
-**Deliverable: a build test that the CRAN package leaves out the 2020 manual, DONE** (BACKLOG item; option 1; Mark's picks, each first try).
-Claim `09db712f5`; RED `36af5b259`; REFACTOR `0b9d17a39`; DONE `1cd40094b`; GREEN changed no file. Learning 1128.
-**Result:** `tests/testthat/test_cranTarball.R` builds a copy of the tracked files and the working tree with `R CMD build` (about 55 s),
-only when `NPRC_RUN_BUILD=true`, and checks for no manual path and exactly the three vignettes. Mutants A, B and C fail it.
-**Handoff evaluation of S1162: 9/10.** Helped: the build test first, "opt-in, RED by a mutant"; `cranVignettes` located (S1161 gotcha).
-Missing: the notes sat 133 B under the 45,000 B alarm, less than a stub, so the claim condensed two summaries. Wrong: none found.
-**Self: 8/10.** + measured a build (25-27 s, not the guessed 2 min) before quoting it; mutant C tested the scope option's claim;
-`freshInstalledR()` run from an install; minus: mutant C was outside the gate's text (reported); one output cut by `tail`, rerun.
-**Gotchas:** run it with `Sys.setenv(NOT_CRAN = "true", NPRC_RUN_BUILD = "true")`; it builds uncommitted edits too (a `git ls-files` copy);
-`isGitTopLevel()` is in `helper-gitSource.R`, `localChildLibraries()` in `helper-freshR.R`; check's 0/0/0 hides `freshInstalledR()` skips.
-**Next:** the tutorial sections (READY, L; Mark picks the order); two DECISION NEEDED items (Live Offspring, simulatedKValues titles).
-
-### Sessions 947-1162 (condensed S950 to S1163; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1163 (condensed S950 to S1164; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1163 (the opt-in build test that the CRAN package leaves out the manual, `tests/testthat/test_cranTarball.R`; Learning 1128; hashes in
+`CHANGELOG.md`). **Gotchas kept:** run it with `NPRC_RUN_BUILD=true`; it builds uncommitted edits too; check's 0/0/0 hides `freshInstalledR()` skips.
 S1162 (the three CRAN vignettes checked against 3.0.0, 26 of 27 findings fixed; Learning 1127; hashes in `CHANGELOG.md`).
 **Gotchas kept:** run vignette code in `new.env(parent = globalenv())` (data.table); the app's living animals are `isLivingAnimal()`
 (332 in the example, not 1,704); `proseParagraphs()` keeps inline R.
@@ -68,11 +65,8 @@ receipt is pending; the ratchet's summary line goes inside `runtime_smoke`, neve
 S1146 (the clean-room speed gain in NEWS: `shrinkPedigree()` five to seven times faster; Learning 1111; hashes in
 `CHANGELOG.md`). **Gotchas kept:** quote a short draft inside the question text; `rmarkdown::render()` of `NEWS.Rmd` can
 leave `NEWS.html`, delete it.
-S1145 (CRAN's linux-arm64 job runs the read fix's tests: two files off `slowTestFiles.txt`, header's dated count 83;
-Learning 1110; hashes in `CHANGELOG.md`). **Gotchas kept:** a top-level skip scan must match the `testthat::skip_on_cran()`
-form; `test_dataSetReads.R` took 0.53 s in one CRAN-mode run under load 6, over the guide's 0.5 s: Mark's call, not filed.
-S1144 (CRAN's check page for 3.0.0 read: all 13 flavors OK, every binary 3.0.0; Learning 1109; hashes in `CHANGELOG.md`).
-**Gotchas kept:** a blank timing on the check page is not a missing check; time an outreach send or a citation about a week after a release.
+S1144-S1145 (CRAN's check page for 3.0.0, all 13 flavors OK; linux-arm64 runs the read fix's tests; Learnings 1109-1110; hashes in
+`CHANGELOG.md`). **Gotchas kept:** a top-level skip scan must match the `testthat::skip_on_cran()` form.
 S1143 (roxygen2 8.1.1 adopted for the generated files, guard test `test_roxygenVersion.R`; Learning 1108; hashes in
 `CHANGELOG.md`). **Gotchas kept:** `test_wordlist_coverage.R` reads `NEWS.md` and help through `spell_check_package()`,
 so run it after the last text commit; a roxygen2 update fails `test_roxygenVersion.R` locally: adopt it in its own commit.
