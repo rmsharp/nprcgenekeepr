@@ -6,21 +6,37 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 ## Up Next
 
 - [ ] **Demonstrate in the scripting tutorial the 3.0.0 script features no vignette shows** (Mark,
-      S1162, 2026-11-12: scope pick "Fix 26; new sections later"; READY, Effort L, an estimate,
-      likely more than one session) -- S1162 checked the three CRAN vignettes against 3.0.0
-      (`docs/audits/CRAN_VIGNETTES_3.0.0_CHECK_2026-11-12.md`, finding A12) and fixed the other 26
-      findings. These 3.0.0 features have script functions and no demonstration in
-      `vignettes/a2interactive.Rmd` or the other two: the Ranking Scheme (`reportGV()`'s
-      `guCutoff`, `zScoreCutoff` and `axisPriority`, only listed); kinship overrides
-      (`readKinshipOverrides()`); Skewness and Kurtosis (`calcSkewness()`, `calcKurtosis()`);
-      Genomic ROH (`checkSequenceGenotypeFile()`, `computeGenomicROH()`, `obfuscateGenomicROH()`);
-      `obfuscateGenotypeMatrix()`; `groupAddAssign()`'s `candidates`, `exhaustive` and
-      `ancestryRules`; `getPotentialParents()` (named in `simulatedKValues.Rmd`, never run: it
-      needs `birth`, `exit` and `fromCenter`, so not `smallPed`); and a pointer from the
-      tutorial's Genetic Value section to the convergence vignette for choosing `guIter`. A new
-      tutorial section needs a place in `test_inventoryTutorialSections.R` (S1158). Fixes reach
-      CRAN's page only with the next release. **First step:** Mark picks the order and how many
-      features go in each session.
+      S1162, 2026-11-12: scope pick "Fix 26; new sections later"; READY, Effort M, two sessions in
+      Mark's order, an estimate) -- from S1162's check of the three CRAN vignettes
+      (`docs/audits/CRAN_VIGNETTES_3.0.0_CHECK_2026-11-12.md`, finding A12). S1164 added four of
+      the eight to `vignettes/a2interactive.Rmd` (Ranking Scheme, Kinship Overrides, Skewness and
+      Kurtosis, and the `guIter` pointer to the convergence vignette; `CHANGELOG.md`). Mark's order
+      for the rest (S1164): **next**, in Breeding Group Formation, the groupings `groupAddAssign()`
+      returns in `candidates` (up to `maxCandidates`), `exhaustive` (measured S1164: 12 of the
+      tutorial's candidates gave 3 groupings in 0.25 s; at most `maxExhaustiveCandidates`, 20,
+      animals) and `ancestryRules` on formed groups (the `mate-pairs-ancestry-setup` chunk's
+      `ancPed` has an `ancestry` column), plus `getPotentialParents()`, which needs `birth`, `exit`
+      and `fromCenter` (the shipped `rhesusPedigree_fromCenter.csv` gave 50 animals with candidates
+      in 0.11 s); **then** Genomic ROH (`checkSequenceGenotypeFile()`, `computeGenomicROH()`,
+      `obfuscateGenomicROH()`) and `obfuscateGenotypeMatrix()`: the shipped
+      `example_sequence_genotypes.csv` (50 animals, 1,000 SNPs) finds no runs at the default
+      `minSnp` and `minBp`, and no shipped pedigree holds its ids S001-S050, so the place needs
+      lower settings and a small made-up pedigree (`test-e2e-marker-genetics-genomic-roh-module.R:78`
+      builds one). Each new place goes in `test_inventoryTutorialSections.R`; a chunk that draws at
+      random sets a seed (`expectChunkSeeded()`, `tests/testthat/helper-pageText.R`). Fixes reach
+      CRAN's page only with the next release.
+
+- [ ] **A script function for the app's default "Combined" ranking** (Mark, S1164, 2026-11-13:
+      "Say so; file a function"; DECISION NEEDED -- the function's form and name, Effort M) -- the
+      Genetic Value tab's default Ranking Scheme, Combined (kinship - uniqueness), ranks animals by
+      `indivMeanKin - gu` with Undetermined founders last, inside the module only
+      (`R/modGeneticValue.R:386-393`); `reportGV()` gives the Categorical tiers, so no script can
+      ask for the app's default order. The tutorial's Ranking Scheme section says so
+      (`vignettes/a2interactive.Rmd`) and must change with the function. Measured S1164 on the
+      tutorial's 327 focal animals (50 iterations): both orders pick the same top 50, and 187
+      animals hold the same place. **First step:** Mark picks the form (an exported function the
+      module also calls, or a `reportGV()` argument) and its name (camelCase, no dots); then strict
+      TDD, a NEWS line, `_pkgdown.yml`, and the tutorial's sentence.
 
 - [ ] **What `livingOffspring` and "Live Offspring" count** (Mark, S1162, 2026-11-12: "file";
       DECISION NEEDED -- rename the labels or count only living offspring, Effort S) --
