@@ -226,6 +226,14 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-09.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1164
+date: 2026-11-13
+status: pending
+active_task: demonstrate in the scripting tutorial (vignettes/a2interactive.Rmd) the 3.0.0 script features no vignette shows, the first batch (BACKLOG item, READY, Effort L, several sessions; Mark's pick, picker option 1). First step: Mark picks the order and how many features go in this session; then strict TDD, each new section with a place in test_inventoryTutorialSections.R.
+what_was_done: pending
+```
+
+```handoff
 session: S1163
 date: 2026-11-13
 status: complete

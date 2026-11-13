@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-13 · [ad hoc] S1164 claim (in progress): tutorial sections for the 3.0.0 script features no vignette shows, the first batch (BACKLOG item, READY, Effort L; Mark's pick, picker option 1). Mark picks the order and how many features this session; strict TDD in `vignettes/a2interactive.Rmd`. Phase 0 reconcile: nothing to backfill (`15879eebd` is S1163's close-out, receipt complete; the cited ratchet results 6d752f82abdf match). CI: the scheduled `shinytest2` run 43383618502 failed one check (reported, not fixed).
+
 ### 2026-11-13 · [ad hoc] S1163 DONE: a build test that the CRAN package leaves out the 2020 manual (claim `09db712f5`; RED `36af5b259`; REFACTOR `0b9d17a39`; GREEN changed no file; Mark's picks each first try). `tests/testthat/test_cranTarball.R` builds a copy of the tracked files and the working tree with `R CMD build` when `NPRC_RUN_BUILD=true` (about 55 s) and checks for no manual path and exactly the three vignettes; mutants A, B and C fail it. REFACTOR: `isGitTopLevel()` moved to `helper-gitSource.R`; `localChildLibraries()` in `helper-freshR.R`. Suite 506 files, 0 failed; check 0/0/0; lint 0. BACKLOG item removed. Learning 1128.
 
 ### 2026-11-13 · [ad hoc] S1163 claim (in progress): a build test that the CRAN package leaves out the manual (BACKLOG item, READY, Effort S; Mark's pick, picker option 1). An opt-in test builds a clean export, lists the tarball and checks it holds no manual file and exactly three vignettes; strict TDD, RED by a mutant. Phase 0 reconcile: nothing to backfill.

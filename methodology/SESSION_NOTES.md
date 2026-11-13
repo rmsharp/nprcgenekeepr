@@ -9,6 +9,11 @@
 
 ## ACTIVE TASK
 
+### What Session 1164 Did
+**Deliverable:** tutorial sections for 3.0.0 script features, the first batch (BACKLOG item; IN PROGRESS; Mark's pick).
+**Started:** 2026-11-13. **Status:** Session claimed; Mark picks order and count first; strict TDD.
+**Ledger:** `CHANGELOG: pending` (the claim's entry says in progress).
+
 ### What Session 1163 Did
 **Deliverable: a build test that the CRAN package leaves out the 2020 manual, DONE** (BACKLOG item; option 1; Mark's picks, each first try).
 Claim `09db712f5`; RED `36af5b259`; REFACTOR `0b9d17a39`; DONE `1cd40094b`; GREEN changed no file. Learning 1128.
