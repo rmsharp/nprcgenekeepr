@@ -138,8 +138,7 @@ test_that("the chunks hide no warning, read no clock and fix the seed where a ge
                  info = label)
   }
   for (label in c("snapshot-record", "snapshot-backfill")) {
-    expect_true(any(grepl("set\\.seed\\(", chunkCode(section, label))),
-                info = paste(label, "sets no seed"))
+    expectChunkSeeded(section, label)
   }
 })
 

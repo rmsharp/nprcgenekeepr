@@ -324,10 +324,8 @@ test_that("the chunks hide no warning, read no clock and fix the seed where alia
                    info = label)
     }
   }
-  code <- chunkCode(placeLines(places$mhc$title, tutorialLines()),
+  expectChunkSeeded(placeLines(places$mhc$title, tutorialLines()),
                     "mhc-obfuscate")
-  expect_true(any(grepl("set\\.seed\\(", code)),
-              info = "mhc-obfuscate sets no seed")
 })
 
 ## A name made of letters and then digits (a column such as id1 or allele_1)
@@ -517,13 +515,7 @@ test_that("every new chunk that runs reportGV() sets the seed first, so the runs
     section <- placeLines(places[[key]]$title, tutorialLines())
     expect_gt(length(section), 0L)
     for (label in chunks[[key]]) {
-      code <- chunkCode(section, label)
-      expect_false(is.null(code), info = paste("no chunk labelled", label))
-      gvAt <- grep("reportGV(", code, fixed = TRUE)
-      seedAt <- grep("set.seed(", code, fixed = TRUE)
-      expect_gt(length(gvAt), 0L)
-      expect_true(length(seedAt) > 0L && length(gvAt) > 0L &&
-                    min(seedAt) < min(gvAt), info = label)
+      expectChunkSeeded(section, label, before = "reportGV")
     }
   }
 })

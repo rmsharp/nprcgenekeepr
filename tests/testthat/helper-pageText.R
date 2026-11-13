@@ -77,6 +77,25 @@ chunkCode <- function(lines, label) {
   NULL
 }
 
+## The chunk labelled `label` in `section` sets a random seed with set.seed();
+## when `before` names a function, the chunk calls it and the seed comes first,
+## so the chunk's random draws are the same at every run (S1164: one check for
+## the three that test_inventoryTutorialSections.R and
+## test_snapshotTutorialSection.R each wrote).
+expectChunkSeeded <- function(section, label, before = NULL) {
+  code <- chunkCode(section, label)
+  expect_false(is.null(code), info = paste("no chunk labelled", label))
+  seedAt <- grep("set.seed(", code, fixed = TRUE)
+  expect_true(length(seedAt) > 0L, info = paste(label, "sets no seed"))
+  if (!is.null(before)) {
+    callAt <- grep(paste0(before, "("), code, fixed = TRUE)
+    expect_true(length(callAt) > 0L, info = paste(label, "calls no", before))
+    expect_true(length(seedAt) > 0L && length(callAt) > 0L &&
+                  min(seedAt) < min(callAt),
+                info = paste(label, "sets no seed before", before))
+  }
+}
+
 ## Each phrase stands in `text` (`where` names the page in a failure).
 expectNames <- function(text, phrases, where = "") {
   for (phrase in phrases) {
