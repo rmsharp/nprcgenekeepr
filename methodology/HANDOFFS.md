@@ -226,6 +226,14 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-09.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1162
+date: 2026-11-12
+status: pending
+active_task: check and correct the other three CRAN vignettes against 3.0.0 (BACKLOG item, READY, Effort M; Mark's pick, picker option 1, the item he named for next at S1161): read vignettes/a2interactive.Rmd, gvaConvergence.Rmd and simulatedKValues.Rmd against 3.0.0, list what is wrong or missing, Mark rules the fixes, then make the fixes he rules. Fixes reach CRAN's page only with the next release.
+what_was_done: pending
+```
+
+```handoff
 session: S1161
 date: 2026-11-12
 status: complete

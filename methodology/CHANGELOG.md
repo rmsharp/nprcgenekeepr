@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-12 · [ad hoc] S1162 claim (in progress): check and correct the other three CRAN vignettes against 3.0.0 (BACKLOG item, READY; Mark's pick, picker option 1). Read `vignettes/a2interactive.Rmd`, `gvaConvergence.Rmd` and `simulatedKValues.Rmd` against 3.0.0 and list what is wrong or missing; Mark rules the fixes. Phase 0 reconcile: nothing to backfill.
+
 ### 2026-11-12 · [ad hoc] S1161 DONE: the 2020 manual leaves the CRAN package and stays on the website (claim `ec56cb02e`; RED `6521539b8`; GREEN `caefeadb5`; REFACTOR `0b2d8f3bd`; Mark's pick, option 1; `methodology/ROADMAP.md` Slice 4). `.Rbuildignore` drops `vignettes/a3manual.*` and `manual_components/`; NEWS has a Documentation line. Both tarballs hold three vignettes and no manual file (3,476,854 B, was 3,527,522 B); pkgdown still builds the manual. Suite 0 failed, check 0/0/0. BACKLOG: the item now checks the other three vignettes (Mark: next); `39cc26e35` adds a build-test item (Mark). Learning 1126.
 
 ### 2026-11-12 · [ad hoc] S1161 claim (in progress): the CRAN page's vignettes are out of date (BACKLOG item, DECISION NEEDED; Mark's pick, picker option 1). A scope question first: update the 2020 manual (`vignettes/a3manual.Rmd`) for 3.0.0 or move it off CRAN as `methodology/ROADMAP.md` Slice 4 plans, and whether to check the other three vignettes; then the work Mark's pick names. Phase 0 reconcile: nothing to backfill.

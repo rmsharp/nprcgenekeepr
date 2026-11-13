@@ -9,6 +9,12 @@
 
 ## ACTIVE TASK
 
+### What Session 1162 Did
+**Deliverable:** check and correct the three CRAN vignettes against 3.0.0 (BACKLOG item; IN PROGRESS; Mark's pick).
+**Started:** 2026-11-12
+**Status:** Session claimed. Read the three, list what is wrong or missing; Mark rules the fixes.
+**Ledger:** `CHANGELOG: pending` (the claim's entry says in progress).
+
 ### What Session 1161 Did
 **Deliverable: the 2020 manual out of the CRAN package, kept on the website, DONE** (BACKLOG item; option 1; Mark's picks, each first try).
 Claim `ec56cb02e`; RED `6521539b8`; GREEN `caefeadb5`; BACKLOG item `39cc26e35`; REFACTOR `0b2d8f3bd`; DONE record `9784a8c97`. Learning 1126.
