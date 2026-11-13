@@ -10,26 +10,22 @@
 ## ACTIVE TASK
 
 ### What Session 1162 Did
-**Deliverable:** check and correct the three CRAN vignettes against 3.0.0 (BACKLOG item; IN PROGRESS; Mark's pick).
-**Started:** 2026-11-12
-**Status:** Session claimed. Read the three, list what is wrong or missing; Mark rules the fixes.
-**Ledger:** `CHANGELOG: pending` (the claim's entry says in progress).
+**Deliverable: the three CRAN vignettes checked and corrected against 3.0.0, DONE** (BACKLOG item; option 1; Mark's picks, each first try).
+Claim `99de65f97`; report `bfbb0707e`, `55ab283e7`; RED `de8c4f1f5`; GREEN `d3b54e964`; REFACTOR `2ec7928e5`; DONE `069d3b9be`. Learning 1127.
+**Result:** 27 findings (`docs/audits/CRAN_VIGNETTES_3.0.0_CHECK_2026-11-12.md`), 26 fixed in the three `.Rmd` files under gate
+`test_cranVignettesChecked.R`; the 27th, eight undemonstrated 3.0.0 features, is `BACKLOG.md:19`. CRAN sees the fixes next release.
+**Handoff evaluation of S1161: 9/10.** Helped: the item first, with sizes and "missing as well as wrong"; `cranVignettes` located.
+Missing: the defects show only on CRAN's built pages (its tarball's `inst/doc`); tests already pin tutorial phrases. Wrong: none found.
+**Self: 7/10.** + read CRAN's pages and measured each claim; a RED-state re-run proved the refactor; minus: one place missing from the
+review file (a second question); the report's first draft had a duplicate row and a wrong count; G3 first measured on the wrong animals.
+**Gotchas:** run vignette code in `new.env(parent = globalenv())` (data.table); the app's living animals are `isLivingAnimal()` (332 in
+the example, not 1,704); `proseParagraphs()` keeps inline R; "Live Offspring" counts in-population offspring (unfiled, Mark not asked).
+**Next:** the build test (READY, S); the tutorial sections (READY, L; Mark picks the order); outreach (DECISION NEEDED); papers (BLOCKED).
 
-### What Session 1161 Did
-**Deliverable: the 2020 manual out of the CRAN package, kept on the website, DONE** (BACKLOG item; option 1; Mark's picks, each first try).
-Claim `ec56cb02e`; RED `6521539b8`; GREEN `caefeadb5`; BACKLOG item `39cc26e35`; REFACTOR `0b2d8f3bd`; DONE record `9784a8c97`. Learning 1126.
-**Result:** `.Rbuildignore:53-57` drops `vignettes/a3manual.*` and `manual_components/` (`methodology/ROADMAP.md` Slice 4 done); NEWS has
-a Documentation line; both tarballs hold three vignettes and no manual file; pkgdown still builds the manual. CRAN sees it next release.
-**Handoff evaluation of S1160: 8/10.** Helped: the Next line named this item first, with the manual's date, sections and Slice 4.
-Missing: the guide covers 13 tabs, and the manual has text found nowhere else. Wrong: "13 `manual_components/` files" (14 of 15 are used).
-**Self: 7/10.** + measured before the scope question; caught the knit leftovers a working-tree build would ship; two tarballs listed;
-minus: "written twice" option text (Mark asked why); RED's plain matcher made GREEN widen a pattern; `init_site()` left a `pkgdown/` folder.
-**Gotchas:** `test_rbuildignore.R` reads patterns, not the tarball (BACKLOG item 2); `rbuildignoreExcludes()` and `cranVignettes` are in
-`tests/testthat/helper-rbuildignore.R:18,31`; `pkgdown::init_site()` writes `pkgdown/favicon/` into the repo; the website's manual still says 2020.
-**Next:** FIRST (Mark): "Check and correct the other three CRAN vignettes against 3.0.0" (READY, M); then the build test (READY, S);
-outreach follow-up (DECISION NEEDED); papers and larger-colony cost (BLOCKED); `BACKLOG.md` compression (READY, L).
-
-### Sessions 947-1160 (condensed S950 to S1161; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1161 (condensed S950 to S1162; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1161 (the 2020 manual out of the CRAN package, kept on the website, `.Rbuildignore:53-57`; Learning 1126; hashes in `CHANGELOG.md`).
+**Gotchas kept:** `test_rbuildignore.R` reads patterns, not the tarball (BACKLOG build-test item); `rbuildignoreExcludes()` and
+`cranVignettes` are in `tests/testthat/helper-rbuildignore.R`; `pkgdown::init_site()` writes `pkgdown/favicon/` into the repo.
 S1160 (the NPRC outreach drafts ready to send; Mark sent A2 to Texas Biomed on 2026-11-12, logged in the plan's §7; Learning 1125;
 hashes in `CHANGELOG.md`). **Gotchas kept:** the Working Group email (A) is unreviewed; contacts as of 2026-07-28; Mark's own wording
 stays out of the public plan; a Texas Biomed reply on LabKey could give the LabKey items their live server (Mark delayed them S1031).
