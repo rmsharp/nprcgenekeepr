@@ -113,11 +113,58 @@
 ## (R/modGeneticValue.R:386), so the Ranking Scheme place names both schemes
 ## and shows no copy of the app's code; a function both can call is a
 ## BACKLOG item.
+##
+## S1165 (the same BACKLOG item, the next part in Mark's order: the
+## breeding-group features and getPotentialParents(); Mark picked it at the
+## Phase 0 picker, and at the scope question gave getPotentialParents() its own
+## section). Four places:
+##   ### Comparing the Groupings Kept   (after Controlling Sex Ratios)
+##     groupings-kept         keptGrp   (sets a seed; maxCandidates above the
+##                                      default five)
+##     groupings-kept-sizes   (the group sizes of the two best groupings)
+##   ### Exhaustive Enumeration         (last part of Breeding Group Formation)
+##     exhaustive-groups      fewCandidates, exhaustiveGrp   (no random draw)
+##   ### Ancestry Rules While Forming Groups  (after Ancestry Rules for Formed
+##                                            Groups)
+##     ancestry-group-formation        ancGroupsNoRules, ancGroups (each run
+##                                     from the same seed; only ancestryRules
+##                                     differs)
+##     ancestry-group-formation-check  ancGroupCheckNoRules, ancGroupCheck
+##                             (need ancPed, ancKmat and ancestryRules, from
+##                             the mate-pairs-ancestry-setup chunk)
+##   ## Potential Parents               (before Pedigree Errors)
+##     potential-parents-read  fcPed   (the shipped
+##                                     rhesusPedigree_fromCenter.csv through
+##                                     qcStudbook(); read.csv() leaves birth as
+##                                     text, which getPotentialParents() cannot
+##                                     use)
+##     potential-parents       potentialParents
+## The first two places use the tutorial's own trimmedPed, the kinship matrix
+## of trimmedGeneticValue and candidates, so their earlier chunks
+## (breedingGroupPrereq) run first, from the tutorial's folder as knitr runs
+## them (get-file-name reads a path relative to it). Measured S1165: those
+## chunks take 0.1 to 0.4 s and give 280 candidates; with a seed of 1 they
+## give no warning, while a seed of 2 gave trimmed-genetic-value-analysis's
+## "Founder genome equivalents undefined" (50 iterations), so every place
+## runs from one pinned seed, as the render does from its setup chunk's
+## set_seed(1L). Measured S1165: 10 groupings kept in 0.16 s; the first 12
+## candidates give 3 groupings exhaustively in 0.28 s (18 took 6.5 s, and 20
+## reached the 10 s exhaustiveTimeLimit unfinished); with seed 1, two groups
+## of the ancestry pedigree hold 4 blocked pairs without the rules and none
+## with them; 50 of the file's 375 animals get candidate parents in 0.2 s.
 
 ## sourceLines(), plainText(), chunkCode(), expectNames(), insideChunk(),
 ## sectionProse(), chunkOptionText(), headingLines() and placeLines() are in
 ## helper-pageText.R.
 scriptPath <- file.path("vignettes", "a2interactive.Rmd")
+
+## The tutorial's chunks that make trimmedPed, trimmedGeneticValue and
+## candidates, in the order the tutorial runs them.
+breedingGroupPrereq <- c(
+  "get-file-name", "read-in-example-pedigree", "form-pedigree-object",
+  "select-focal-animals-from-pedigree", "set-population-flag",
+  "trim-pedigree", "trimmed-genetic-value-analysis", "get-candidates"
+)
 
 places <- list(
   twinKinship = list(
@@ -184,13 +231,50 @@ places <- list(
     prereq = character(0L),
     chunks = "kinship-x-chromosome"
   ),
+  groupingsKept = list(
+    title = "### Comparing the Groupings Kept",
+    before = "### Controlling Sex Ratios",
+    after = "### Exhaustive Enumeration",
+    names = c("groupAddAssign", "candidates", "maxCandidates", "score",
+              "Candidates to retain"),
+    prereq = breedingGroupPrereq,
+    chunks = c("groupings-kept", "groupings-kept-sizes")
+  ),
+  exhaustive = list(
+    title = "### Exhaustive Enumeration",
+    before = "### Comparing the Groupings Kept",
+    after = "## Individual Mate-Pair Analysis",
+    names = c("exhaustive", "numGp", "harem", "sexRatio",
+              "maxExhaustiveCandidates", "exhaustiveTimeLimit", "examined",
+              "retentionRule", "Exhaustive enumeration mode"),
+    prereq = breedingGroupPrereq,
+    chunks = "exhaustive-groups"
+  ),
   formedGroups = list(
     title = "### Ancestry Rules for Formed Groups",
     before = "### Ancestry Rules for Mate Pairs",
-    after = "## Pedigree Errors",
+    after = "### Ancestry Rules While Forming Groups",
     names = c("reportAncestryViolations", "overriddenRules", "coverage"),
     prereq = "mate-pairs-ancestry-setup",
     chunks = c("ancestry-violations", "ancestry-violations-overridden")
+  ),
+  ancestryFormation = list(
+    title = "### Ancestry Rules While Forming Groups",
+    before = "### Ancestry Rules for Formed Groups",
+    after = "## Potential Parents",
+    names = c("groupAddAssign", "ancestryRules", "reportAncestryViolations",
+              "block", "flag"),
+    prereq = "mate-pairs-ancestry-setup",
+    chunks = c("ancestry-group-formation", "ancestry-group-formation-check")
+  ),
+  potentialParents = list(
+    title = "## Potential Parents",
+    before = "### Ancestry Rules While Forming Groups",
+    after = "## Pedigree Errors",
+    names = c("getPotentialParents", "fromCenter", "qcStudbook", "sires",
+              "dams", "damBasis", "createSimKinships", "Potential Parents"),
+    prereq = character(0L),
+    chunks = c("potential-parents-read", "potential-parents")
   ),
   shrink = list(
     title = "## Shrinking a Pedigree to a Genotyping Budget",
@@ -216,7 +300,9 @@ tutorialLines <- function() sourceLines(scriptPath)
 
 ## One place's chunks run once, in order, in a fresh environment, after the
 ## earlier chunks of the script that it needs, with every warning and error
-## kept. NULL when the place is absent.
+## kept. NULL when the place is absent. The earlier chunks run from the
+## tutorial's folder, as knitr runs them, and the whole place from one pinned
+## seed, as the render runs from its setup chunk's set_seed().
 runPlace <- local({
   cache <- list()
   function(key) {
@@ -240,14 +326,21 @@ runPlace <- local({
           }
         )
       }
-      for (label in place$prereq) {
-        code <- chunkCode(lines, label)
-        if (!is.null(code)) keep(code)
-      }
-      for (label in place$chunks) {
-        code <- chunkCode(section, label)
-        if (!is.null(code)) keep(code)
-      }
+      tutorialDir <- file.path(testthat::test_path("..", ".."),
+                               dirname(scriptPath))
+      withr::with_seed(1L, {
+        withr::with_dir(tutorialDir, {
+          for (label in place$prereq) {
+            code <- chunkCode(lines, label)
+            if (!is.null(code)) keep(code)
+          }
+        })
+        for (label in place$chunks) {
+          code <- chunkCode(section, label)
+          if (!is.null(code)) keep(code)
+        }
+      }, .rng_kind = "Mersenne-Twister", .rng_normal_kind = "Inversion",
+      .rng_sample_kind = "Rejection")
       cache[[key]] <<- list(env = env, warnings = warned, errors = failed)
     }
     cache[[key]]
@@ -791,4 +884,217 @@ test_that("the MHC place checks, summarizes and lists carriers as the functions 
       expect_identical(env$hiddenCarriers$uncertain, env$rareCarriers$uncertain)
     }
   }
+})
+
+## The named arguments of the `target <- fun(...)` call in a chunk's code, as
+## written: a constant (10L, 9.0, TRUE) is its value, anything else its
+## expression. NULL when the chunk has no such call.
+callArguments <- function(code, target, fun) {
+  for (expr in as.list(parse(text = code))) {
+    if (is.call(expr) && identical(expr[[1L]], as.name("<-")) &&
+          identical(expr[[2L]], as.name(target)) && is.call(expr[[3L]]) &&
+          identical(expr[[3L]][[1L]], as.name(fun))) {
+      args <- as.list(expr[[3L]])[-1L]
+      return(args[nzchar(names(args))])
+    }
+  }
+  NULL
+}
+
+## A grouping's groups as one text, the same however its groups and ids are
+## ordered.
+groupingSignature <- function(groups) {
+  paste(sort(vapply(groups, function(ids) paste(sort(ids), collapse = ","),
+                    character(1L))), collapse = ";")
+}
+
+test_that("the paragraph that lists groupAddAssign()'s further parameters says where the tutorial shows them", {
+  section <- placeLines("## Breeding Group Formation", tutorialLines())
+  expect_gt(length(section), 0L)
+  firstPart <- grep("^### ", section)
+  intro <- if (length(firstPart) > 0L) section[seq_len(firstPart[1L] - 1L)] else section
+  expectNames(plainText(sectionProse(intro)), sub("^### ", "", c(
+    places$groupingsKept$title, places$exhaustive$title,
+    places$ancestryFormation$title
+  )), where = "Breeding Group Formation introduction")
+})
+
+test_that("each chunk that forms groups by random search sets the seed first", {
+  checks <- c(groupingsKept = "groupings-kept",
+              ancestryFormation = "ancestry-group-formation")
+  for (key in names(checks)) {
+    section <- placeLines(places[[key]]$title, tutorialLines())
+    expect_gt(length(section), 0L)
+    expectChunkSeeded(section, checks[[key]], before = "groupAddAssign")
+  }
+})
+
+test_that("the groupings kept are maxCandidates different groupings, best first, and group and score are the first one's", {
+  skip_on_cran()
+  section <- placeLines(places$groupingsKept$title, tutorialLines())
+  code <- chunkCode(section, "groupings-kept")
+  expect_false(is.null(code), info = "no chunk groupings-kept")
+  args <- if (is.null(code)) NULL else
+    callArguments(code, "keptGrp", "groupAddAssign")
+  expect_false(is.null(args), info = "no keptGrp <- groupAddAssign(...) call")
+  run <- runPlace("groupingsKept")
+  expect_false(is.null(run), info = "no 'Comparing the Groupings Kept' place")
+  if (!is.null(run) && !is.null(args)) {
+    kept <- run$env$keptGrp
+    expect_true(is.list(kept))
+    ## More than the default, so the argument the place is about shows.
+    expect_gt(args$maxCandidates, formals(groupAddAssign)$maxCandidates)
+    if (is.list(kept)) {
+      expect_length(kept$candidates, args$maxCandidates)
+      scores <- vapply(kept$candidates, function(k) k$score, numeric(1L))
+      ## Best first: no grouping scores above the one before it.
+      expect_false(is.unsorted(rev(scores)))
+      for (k in kept$candidates) {
+        ## The groups asked for, then the animals left unused.
+        expect_length(k$group, args$numGp + 1L)
+        ## A score is the size of the smallest group asked for.
+        expect_identical(as.numeric(k$score),
+                         as.numeric(min(lengths(k$group[seq_len(args$numGp)]))))
+      }
+      expect_identical(kept$group, kept$candidates[[1L]]$group)
+      expect_identical(kept$score, kept$candidates[[1L]]$score)
+      signatures <- vapply(kept$candidates, function(k) {
+        groupingSignature(k$group[seq_len(args$numGp)])
+      }, character(1L))
+      expect_false(anyDuplicated(signatures) > 0L)
+    }
+  }
+})
+
+test_that("exhaustive enumeration lists the maximal groups of a few candidates, and a sampled search finds none larger", {
+  skip_on_cran()
+  run <- runPlace("exhaustive")
+  expect_false(is.null(run), info = "no 'Exhaustive Enumeration' place")
+  if (!is.null(run)) {
+    env <- run$env
+    expect_true(all(c("fewCandidates", "exhaustiveGrp", "candidates",
+                      "trimmedPed", "trimmedGeneticValue") %in% ls(env)))
+    if (is.character(env$fewCandidates) && is.list(env$exhaustiveGrp)) {
+      few <- env$fewCandidates
+      found <- env$exhaustiveGrp
+      expect_true(all(few %in% env$candidates))
+      expect_lte(length(few), formals(groupAddAssign)$maxExhaustiveCandidates)
+      ## The search finished inside its time limit.
+      expect_true(isTRUE(found$exhaustive))
+      expect_length(found$candidates,
+                    min(found$examined, formals(groupAddAssign)$maxCandidates))
+      expect_type(found$retentionRule, "character")
+      for (k in found$candidates) {
+        ## One group, then the animals left out of it; each animal once.
+        expect_length(k$group, 2L)
+        placed <- unlist(k$group)
+        placed <- placed[!is.na(placed)]
+        expect_setequal(placed, few)
+        expect_false(anyDuplicated(placed) > 0L)
+      }
+      sampled <- withr::with_seed(
+        1L,
+        groupAddAssign(few, env$trimmedGeneticValue[["kinship"]],
+                       env$trimmedPed, iter = 100L),
+        .rng_kind = "Mersenne-Twister", .rng_normal_kind = "Inversion",
+        .rng_sample_kind = "Rejection"
+      )
+      expect_lte(sampled$score, found$score)
+    }
+  }
+})
+
+test_that("groups formed under the ancestry rules hold no blocked pair, and the same search without the rules does", {
+  skip_on_cran()
+  section <- placeLines(places$ancestryFormation$title, tutorialLines())
+  code <- chunkCode(section, "ancestry-group-formation")
+  expect_false(is.null(code), info = "no chunk ancestry-group-formation")
+  if (!is.null(code)) {
+    ## The two runs differ only in ancestryRules, and each starts from the
+    ## same seed.
+    withRules <- callArguments(code, "ancGroups", "groupAddAssign")
+    withoutRules <- callArguments(code, "ancGroupsNoRules", "groupAddAssign")
+    expect_false(is.null(withRules), info = "no ancGroups <- groupAddAssign(...)")
+    expect_false(is.null(withoutRules),
+                 info = "no ancGroupsNoRules <- groupAddAssign(...)")
+    expect_identical(setdiff(names(withRules), names(withoutRules)),
+                     "ancestryRules")
+    expect_identical(withRules[names(withoutRules)], withoutRules)
+    seeds <- grep("set.seed(", code, fixed = TRUE)
+    calls <- grep("groupAddAssign(", code, fixed = TRUE)
+    expect_length(seeds, 2L)
+    expect_length(unique(trimws(code[seeds])), 1L)
+    expect_true(length(seeds) == 2L && length(calls) == 2L &&
+                  seeds[1L] < calls[1L] && calls[1L] < seeds[2L] &&
+                  seeds[2L] < calls[2L])
+  }
+  run <- runPlace("ancestryFormation")
+  expect_false(is.null(run), info = "no 'Ancestry Rules While Forming Groups' place")
+  if (!is.null(run)) {
+    env <- run$env
+    expect_true(all(c("ancGroupsNoRules", "ancGroups", "ancGroupCheckNoRules",
+                      "ancGroupCheck") %in% ls(env)))
+    if (is.list(env$ancGroups) && is.list(env$ancGroupsNoRules)) {
+      ruled <- reportAncestryViolations(utils::head(env$ancGroups$group, -1L),
+                                        env$ancPed, env$ancestryRules)
+      unruled <- reportAncestryViolations(
+        utils::head(env$ancGroupsNoRules$group, -1L), env$ancPed,
+        env$ancestryRules
+      )
+      expect_equal(env$ancGroupCheck, ruled)
+      expect_equal(env$ancGroupCheckNoRules, unruled)
+      expect_false(any(ruled$violations$severity == "block"))
+      expect_true(any(unruled$violations$severity == "block"))
+      ## Every animal is placed once, in a group or among those left unused.
+      placed <- unlist(env$ancGroups$group)
+      placed <- placed[!is.na(placed)]
+      expect_setequal(placed, env$ancPed$id)
+      expect_false(anyDuplicated(placed) > 0L)
+    }
+  }
+})
+
+test_that("getPotentialParents() on the shipped file lists sires only for a missing sire and dams only for a missing dam, each of the right sex", {
+  skip_on_cran()
+  run <- runPlace("potentialParents")
+  expect_false(is.null(run), info = "no 'Potential Parents' place")
+  if (!is.null(run)) {
+    env <- run$env
+    expect_true(all(c("fcPed", "potentialParents") %in% ls(env)))
+    file <- system.file("extdata", "examples", "rhesusPedigree_fromCenter.csv",
+                        package = "nprcgenekeepr")
+    expect_true(nzchar(file))
+    if (is.data.frame(env$fcPed) && is.list(env$potentialParents)) {
+      ped <- env$fcPed
+      expect_setequal(ped$id, utils::read.csv(file)$id)
+      found <- env$potentialParents
+      expect_equal(found, getPotentialParents(ped))
+      expect_gt(length(found), 0L)
+      expect_true(all(vapply(found, function(p) {
+        identical(names(p), c("id", "sires", "dams", "damBasis"))
+      }, logical(1L))))
+      at <- match(vapply(found, function(p) p$id, character(1L)), ped$id)
+      hasSires <- lengths(lapply(found, function(p) p$sires)) > 0L
+      hasDams <- lengths(lapply(found, function(p) p$dams)) > 0L
+      expect_true(all(is.na(ped$sire[at[hasSires]])))
+      expect_true(all(is.na(ped$dam[at[hasDams]])))
+      sires <- unlist(lapply(found, function(p) p$sires))
+      dams <- unlist(lapply(found, function(p) p$dams))
+      expect_true(all(ped$sex[match(sires, ped$id)] == "M"))
+      expect_true(all(ped$sex[match(dams, ped$id)] == "F"))
+      noBasis <- vapply(found, function(p) is.na(p$damBasis), logical(1L))
+      expect_identical(noBasis, !hasDams)
+    }
+  }
+})
+
+test_that("the Potential Parents section points to the Simulated Kinships vignette, whose createSimKinships() takes the list", {
+  section <- placeLines(places$potentialParents$title, tutorialLines())
+  expect_gt(length(section), 0L)
+  vignette <- sourceLines("vignettes", "simulatedKValues.Rmd")
+  title <- sub("^.*\\\\VignetteIndexEntry\\{(.*)\\}.*$", "\\1",
+               grep("VignetteIndexEntry", vignette, value = TRUE))
+  expect_length(title, 1L)
+  expectNames(plainText(sectionProse(section)), c("createSimKinships", title),
+              where = "Potential Parents")
 })
