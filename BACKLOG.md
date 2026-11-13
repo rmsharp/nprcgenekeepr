@@ -5,19 +5,6 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 ## Up Next
 
-- [ ] **Check and correct the other three CRAN vignettes against 3.0.0** (Mark, S1161, 2026-11-12:
-      "make the checks and corrections a backlog item to be addressed next"; READY, Effort M, an
-      estimate) -- CRAN's 3.0.0 page lists four vignettes; S1161 took the fourth, the 2020 manual, out
-      of the package from the next release (it stays on the website; `CHANGELOG.md` S1161). The three
-      that ship are unchecked against 3.0.0: "Interactive Use of nprcgenekeepr"
-      (`vignettes/a2interactive.Rmd`, 2,317 lines, no date, last checklist pass S1158); "Gene-Drop
-      Iteration Convergence" (`vignettes/gvaConvergence.Rmd`, 203 lines, dated 2026-06-25); "Quick
-      Example of Simulated Kinships with Partial Parentage" (`vignettes/simulatedKValues.Rmd`, 302
-      lines, dated "8/29/2021"). Check each for what is missing as well as for wrong sentences: the
-      S824 docs audit asked only whether each sentence still held, and the manual's missing tabs failed
-      no such check (Learning 1126). Fixes reach CRAN's page only with the next CRAN release. **First
-      step:** read the three against 3.0.0 and list what is wrong or missing; Mark rules the fixes.
-
 - [ ] **A build test that the CRAN package leaves out the manual** (Mark, S1161, 2026-11-12: "add
       test(s) to provide full test coverage", scope "This change, end to end"; READY, Effort S) --
       S1161 took the 2020 manual off CRAN with two `.Rbuildignore` lines (`^vignettes/a3manual\.`,
@@ -28,6 +15,23 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       tarball and checks both facts. A build takes about 2 minutes, so the test is opt-in (an
       environment variable, as the browser and perf tests are). It passes on arrival, so RED shows
       it can fail with a mutant (one `.Rbuildignore` line removed).
+
+- [ ] **Demonstrate in the scripting tutorial the 3.0.0 script features no vignette shows** (Mark,
+      S1162, 2026-11-12: scope pick "Fix 26; new sections later"; READY, Effort L, an estimate,
+      likely more than one session) -- S1162 checked the three CRAN vignettes against 3.0.0
+      (`docs/audits/CRAN_VIGNETTES_3.0.0_CHECK_2026-11-12.md`, finding A12) and fixed the other 26
+      findings. These 3.0.0 features have script functions and no demonstration in
+      `vignettes/a2interactive.Rmd` or the other two: the Ranking Scheme (`reportGV()`'s
+      `guCutoff`, `zScoreCutoff` and `axisPriority`, only listed); kinship overrides
+      (`readKinshipOverrides()`); Skewness and Kurtosis (`calcSkewness()`, `calcKurtosis()`);
+      Genomic ROH (`checkSequenceGenotypeFile()`, `computeGenomicROH()`, `obfuscateGenomicROH()`);
+      `obfuscateGenotypeMatrix()`; `groupAddAssign()`'s `candidates`, `exhaustive` and
+      `ancestryRules`; `getPotentialParents()` (named in `simulatedKValues.Rmd`, never run: it
+      needs `birth`, `exit` and `fromCenter`, so not `smallPed`); and a pointer from the
+      tutorial's Genetic Value section to the convergence vignette for choosing `guIter`. A new
+      tutorial section needs a place in `test_inventoryTutorialSections.R` (S1158). Fixes reach
+      CRAN's page only with the next release. **First step:** Mark picks the order and how many
+      features go in each session.
 
 - [ ] **Earlier-snapshots follow-up after #170: build cost on a larger colony** (BLOCKED --
       needs a studbook above 3,694 rows from the owner, Effort S; #170 is closed and its other
