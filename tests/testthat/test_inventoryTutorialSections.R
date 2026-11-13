@@ -80,6 +80,39 @@
 ## sires; the three chunks take 0.28 s with no warning and no message. No
 ## function the script already calls gained a parameter since S1087
 ## (kinship()'s fatherId/motherId is a rename the script passes by position).
+##
+## S1164 (BACKLOG item "Demonstrate in the scripting tutorial the 3.0.0 script
+## features no vignette shows", from S1162's check of the CRAN vignettes,
+## finding A12; Mark picked it at the Phase 0 picker and chose the order at
+## the scope question: the four Genetic Value features first, then the
+## breeding-group features and getPotentialParents(), then Genomic ROH). Three
+## places, the last parts of the Genetic Value Analysis section before
+## X-Chromosome Kinship, and a pointer in the section's argument list:
+##   ### Ranking Scheme
+##     ranking-scheme-colony    rankPed, rankGV   (the default tiers, their
+##                                                three arguments spelled out)
+##     ranking-scheme-mk-first  rankGVMkFirst     (axisPriority = "mk")
+##     ranking-scheme-cutoffs   rankGVStrict      (higher guCutoff, lower
+##                                                zScoreCutoff)
+##   ### Kinship Overrides
+##     kinship-overrides        overridePair, overrideFile, overrides,
+##                              overriddenGV   (needs ranking-scheme-colony)
+##   ### Skewness and Kurtosis
+##     skewness-kurtosis        distributionShape (needs ranking-scheme-colony)
+##   guIter's entry in the argument list names gvaConvergence() and the title
+##   of the vignette about it.
+## They run on examplePedigree with the tutorial's own focal-animal rule
+## (living animals with at least one recorded parent: 327 analyzed animals of
+## a 704-row trimmed pedigree, measured S1164). Each reportGV() call sets the
+## same seed, so the runs share one gene drop and differ only in the argument
+## shown; at 200 iterations no seed of 30 gave the "Founder genome
+## equivalents undefined" warning that 6 of 30 gave at 50 (measured S1164).
+## Mark's ruling at the scope question: reportGV() gives the app's
+## "Categorical (priority order)" scheme, and the app's default "Combined
+## (kinship - uniqueness)" order has no script function
+## (R/modGeneticValue.R:386), so the Ranking Scheme place names both schemes
+## and shows no copy of the app's code; a function both can call is a
+## BACKLOG item.
 
 ## sourceLines(), plainText(), chunkCode(), expectNames(), insideChunk(),
 ## sectionProse(), chunkOptionText(), headingLines() and placeLines() are in
@@ -114,9 +147,38 @@ places <- list(
     chunks = c("colony-overview", "colony-overview-draw",
                "colony-overview-line")
   ),
+  rankingScheme = list(
+    title = "### Ranking Scheme",
+    before = "### Detailed look at the Genetic Value Report object",
+    after = "### Kinship Overrides",
+    names = c("reportGV", "guCutoff", "zScoreCutoff", "axisPriority",
+              "Categorical (priority order)",
+              "Combined (kinship - uniqueness)", "examplePedigree",
+              "set.seed"),
+    prereq = character(0L),
+    chunks = c("ranking-scheme-colony", "ranking-scheme-mk-first",
+               "ranking-scheme-cutoffs")
+  ),
+  kinshipOverrides = list(
+    title = "### Kinship Overrides",
+    before = "### Ranking Scheme",
+    after = "### Skewness and Kurtosis",
+    names = c("readKinshipOverrides", "kinshipOverrides", "id1", "id2",
+              "kinship"),
+    prereq = "ranking-scheme-colony",
+    chunks = "kinship-overrides"
+  ),
+  skewKurt = list(
+    title = "### Skewness and Kurtosis",
+    before = "### Kinship Overrides",
+    after = "### X-Chromosome Kinship",
+    names = c("calcSkewness", "calcKurtosis", "Summary Statistics"),
+    prereq = "ranking-scheme-colony",
+    chunks = "skewness-kurtosis"
+  ),
   xKinship = list(
     title = "### X-Chromosome Kinship",
-    before = "### Detailed look at the Genetic Value Report object",
+    before = "### Skewness and Kurtosis",
     after = "## Colony Snapshots Over Time",
     names = c("kinship", "chrtype = \"x\"", "sex", "mother"),
     prereq = character(0L),
@@ -192,7 +254,7 @@ runPlace <- local({
   }
 })
 
-test_that("the seven places stand where the inventory put them, ahead of the closing chunks", {
+test_that("the places stand where the inventory put them, ahead of the closing chunks", {
   lines <- tutorialLines()
   titles <- trimws(lines[headingLines(lines)])
   for (key in names(places)) {
@@ -268,7 +330,7 @@ test_that("the chunks hide no warning, read no clock and fix the seed where alia
               info = "mhc-obfuscate sets no seed")
 })
 
-test_that("the prose of the seven places gives no number as a literal", {
+test_that("the prose of the places gives no number as a literal", {
   for (key in names(places)) {
     section <- placeLines(places[[key]]$title, tutorialLines())
     expect_gt(length(section), 0L)
@@ -412,6 +474,209 @@ test_that("the colony overview's chunks draw the overview and the line with the 
   expect_false(is.null(line), info = "no chunk labelled colony-overview-line")
   expect_true(any(grepl("drawPedigreeDiagram(lineLayout)", line,
                         fixed = TRUE)))
+})
+
+## The arguments of the `target <- reportGV(...)` call in a chunk's code,
+## evaluated, by name; NULL when the chunk has no such call.
+reportGVArguments <- function(code, target) {
+  for (expr in as.list(parse(text = code))) {
+    if (is.call(expr) && identical(expr[[1L]], as.name("<-")) &&
+          identical(expr[[2L]], as.name(target)) && is.call(expr[[3L]]) &&
+          identical(expr[[3L]][[1L]], as.name("reportGV"))) {
+      args <- as.list(expr[[3L]])[-1L]
+      return(lapply(args[nzchar(names(args))], eval, envir = baseenv()))
+    }
+  }
+  NULL
+}
+
+rankingChunk <- function(label) {
+  chunkCode(placeLines(places$rankingScheme$title, tutorialLines()), label)
+}
+
+test_that("every new chunk that runs reportGV() sets the seed first, so the runs share one gene drop", {
+  chunks <- list(
+    rankingScheme = places$rankingScheme$chunks,
+    kinshipOverrides = places$kinshipOverrides$chunks
+  )
+  for (key in names(chunks)) {
+    section <- placeLines(places[[key]]$title, tutorialLines())
+    expect_gt(length(section), 0L)
+    for (label in chunks[[key]]) {
+      code <- chunkCode(section, label)
+      expect_false(is.null(code), info = paste("no chunk labelled", label))
+      gvAt <- grep("reportGV(", code, fixed = TRUE)
+      seedAt <- grep("set.seed(", code, fixed = TRUE)
+      expect_gt(length(gvAt), 0L)
+      expect_true(length(seedAt) > 0L && length(gvAt) > 0L &&
+                    min(seedAt) < min(gvAt), info = label)
+    }
+  }
+})
+
+test_that("the Ranking Scheme runs the tutorial's focal animals, spells out the default tiers and then changes one argument at a time", {
+  colony <- rankingChunk("ranking-scheme-colony")
+  mkFirst <- rankingChunk("ranking-scheme-mk-first")
+  strict <- rankingChunk("ranking-scheme-cutoffs")
+  expect_false(is.null(colony), info = "no chunk ranking-scheme-colony")
+  expect_false(is.null(mkFirst), info = "no chunk ranking-scheme-mk-first")
+  expect_false(is.null(strict), info = "no chunk ranking-scheme-cutoffs")
+  if (!is.null(colony) && !is.null(mkFirst) && !is.null(strict)) {
+    tiers <- c("guCutoff", "zScoreCutoff", "axisPriority")
+    defaults <- reportGVArguments(colony, "rankGV")
+    expect_true(all(tiers %in% names(defaults)))
+    ## The values spelled out are the ones reportGV() takes when given none.
+    rpt <- nprcgenekeepr::qcPedGvReport$report
+    ped <- nprcgenekeepr::qcPed
+    expect_identical(
+      orderReport(rpt, ped, guCutoff = defaults$guCutoff,
+                  zScoreCutoff = defaults$zScoreCutoff,
+                  axisPriority = defaults$axisPriority),
+      orderReport(rpt, ped)
+    )
+    ## The other two runs differ from it in the arguments the prose names.
+    shared <- setdiff(names(defaults), tiers)
+    mk <- reportGVArguments(mkFirst, "rankGVMkFirst")
+    expect_identical(mk[shared], defaults[shared])
+    expect_identical(mk$axisPriority, "mk")
+    cut <- reportGVArguments(strict, "rankGVStrict")
+    expect_identical(cut[shared], defaults[shared])
+    expect_gt(cut$guCutoff, defaults$guCutoff)
+    expect_lt(cut$zScoreCutoff, defaults$zScoreCutoff)
+  }
+})
+
+test_that("the Ranking Scheme's three runs share one gene drop, and each order follows the tiers its arguments set", {
+  skip_on_cran()
+  run <- runPlace("rankingScheme")
+  expect_false(is.null(run), info = "no 'Ranking Scheme' place")
+  if (!is.null(run)) {
+    env <- run$env
+    expect_true(all(c("rankPed", "rankGV", "rankGVMkFirst", "rankGVStrict") %in%
+                      ls(env)))
+    ped <- nprcgenekeepr::examplePedigree
+    focal <- ped$id[!(is.na(ped$sire) & is.na(ped$dam)) & is.na(ped$exit)]
+    expect_equal(env$rankPed, trimPedigree(focal, setPopulation(ped, focal)))
+    runs <- list(rankGV = env$rankGV, rankGVMkFirst = env$rankGVMkFirst,
+                 rankGVStrict = env$rankGVStrict)
+    if (all(vapply(runs, inherits, logical(1L), "nprcgenekeeprGV"))) {
+      reports <- lapply(runs, `[[`, "report")
+      base <- reports$rankGV
+      expect_setequal(base$id, focal)
+      ## Every analyzed animal has a recorded parent: no imports and no
+      ## Undetermined founders, so every animal is ranked.
+      expect_false(any(is.na(base$rank)))
+      ## One gene drop: each animal has the same genome uniqueness in all three.
+      for (other in reports[-1L]) {
+        expect_identical(other$gu[match(base$id, other$id)], base$gu)
+      }
+      args <- reportGVArguments(rankingChunk("ranking-scheme-colony"), "rankGV")
+      highGu <- base$gu > args$guCutoff
+      lowMk <- base$zScores <= args$zScoreCutoff
+      ## Genome uniqueness first: the high-uniqueness tier, then the
+      ## low-kinship tier of those left, then the rest (Low Value).
+      expect_lt(max(base$rank[highGu]), min(base$rank[!highGu]))
+      expect_lt(max(base$rank[!highGu & lowMk]),
+                min(base$rank[!highGu & !lowMk]))
+      expect_identical(base$value == "High Value", highGu | lowMk)
+      ## Mean kinship first: the low-kinship tier claims its animals first.
+      mk <- reports$rankGVMkFirst
+      mkLow <- mk$zScores <= args$zScoreCutoff
+      expect_lt(max(mk$rank[mkLow]), min(mk$rank[!mkLow]))
+      expect_false(identical(mk$id, base$id))
+      ## Stricter cutoffs leave fewer High Value animals.
+      expect_lt(sum(reports$rankGVStrict$value == "High Value"),
+                sum(base$value == "High Value"))
+    }
+  }
+})
+
+test_that("a kinship override sets the pair's kinship, changes no other cell and raises the pair's mean kinship", {
+  skip_on_cran()
+  run <- runPlace("kinshipOverrides")
+  expect_false(is.null(run), info = "no 'Kinship Overrides' place")
+  if (!is.null(run)) {
+    env <- run$env
+    expect_true(all(c("overridePair", "overrideFile", "overrides",
+                      "overriddenGV", "rankGV") %in% ls(env)))
+    if (is.character(env$overridePair) && is.data.frame(env$overrides) &&
+          inherits(env$overriddenGV, "nprcgenekeeprGV") &&
+          inherits(env$rankGV, "nprcgenekeeprGV")) {
+      pair <- env$overridePair
+      ## The two top-ranked animals of the default run.
+      expect_identical(pair, env$rankGV$report$id[1:2])
+      expect_identical(names(env$overrides), c("id1", "id2", "kinship"))
+      expect_identical(nrow(env$overrides), 1L)
+      expect_identical(c(env$overrides$id1, env$overrides$id2), pair)
+      ## The pedigree gives the pair no common ancestor.
+      before <- env$rankGV$kinship
+      after <- env$overriddenGV$kinship
+      expect_equal(before[pair[1L], pair[2L]], 0)
+      expect_equal(after[pair[1L], pair[2L]], env$overrides$kinship)
+      expect_equal(after[pair[2L], pair[1L]], env$overrides$kinship)
+      changed <- which(as.matrix(before) != as.matrix(after), arr.ind = TRUE)
+      expect_setequal(rownames(before)[changed[, 1L]], pair)
+      expect_setequal(colnames(before)[changed[, 2L]], pair)
+      mkBefore <- env$rankGV$report$indivMeanKin[
+        match(pair, env$rankGV$report$id)]
+      mkAfter <- env$overriddenGV$report$indivMeanKin[
+        match(pair, env$overriddenGV$report$id)]
+      expect_true(all(mkAfter > mkBefore))
+      ## The example leaves no file behind.
+      expect_false(file.exists(env$overrideFile))
+    }
+  }
+})
+
+test_that("the distribution shape is calcSkewness() and calcKurtosis() of mean kinship and genome uniqueness", {
+  skip_on_cran()
+  run <- runPlace("skewKurt")
+  expect_false(is.null(run), info = "no 'Skewness and Kurtosis' place")
+  if (!is.null(run)) {
+    env <- run$env
+    expect_true(all(c("distributionShape", "rankGV") %in% ls(env)))
+    if (is.data.frame(env$distributionShape) &&
+          inherits(env$rankGV, "nprcgenekeeprGV")) {
+      rpt <- env$rankGV$report
+      shape <- env$distributionShape
+      expect_identical(nrow(shape), 2L)
+      expect_identical(shape$skewness, c(calcSkewness(rpt$indivMeanKin),
+                                         calcSkewness(rpt$gu)))
+      expect_identical(shape$kurtosis, c(calcKurtosis(rpt$indivMeanKin),
+                                         calcKurtosis(rpt$gu)))
+      ## What the prose says of the two: genome uniqueness has the longer
+      ## upper tail.
+      expect_gt(shape$skewness[2L], 0)
+      expect_gt(shape$skewness[2L], shape$skewness[1L])
+    }
+  }
+})
+
+test_that("guIter's entry points to the convergence vignette, and the argument list points to the new places", {
+  section <- placeLines("## Genetic Value Analysis", tutorialLines())
+  expect_gt(length(section), 0L)
+  firstPart <- grep("^### ", section)
+  intro <- if (length(firstPart) > 0L) section[seq_len(firstPart[1L] - 1L)] else section
+  prose <- sectionProse(intro)
+  entryAt <- grep("^- __guIter__", prose)
+  expect_length(entryAt, 1L)
+  if (length(entryAt) == 1L) {
+    nextEntry <- grep("^- __", prose)
+    nextEntry <- nextEntry[nextEntry > entryAt]
+    end <- if (length(nextEntry) > 0L) nextEntry[1L] - 1L else length(prose)
+    entry <- plainText(prose[entryAt:end])
+    vignette <- sourceLines("vignettes", "gvaConvergence.Rmd")
+    title <- sub("^.*\\\\VignetteIndexEntry\\{(.*)\\}.*$", "\\1",
+                 grep("VignetteIndexEntry", vignette, value = TRUE))
+    expect_length(title, 1L)
+    expectNames(entry, c("gvaConvergence", title), where = "guIter entry")
+  }
+  ## The paragraph that lists the further arguments says where the tutorial
+  ## shows them.
+  expectNames(plainText(prose), c(
+    sub("^### ", "", places$rankingScheme$title),
+    sub("^### ", "", places$kinshipOverrides$title)
+  ), where = "Genetic Value introduction")
 })
 
 test_that("X-chromosome kinship gives males 1 and females one half on the diagonal, unlike the autosomal matrix", {
