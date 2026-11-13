@@ -330,13 +330,27 @@ test_that("the chunks hide no warning, read no clock and fix the seed where alia
               info = "mhc-obfuscate sets no seed")
 })
 
+## A name made of letters and then digits (a column such as id1 or allele_1)
+## is not a number; S1164, Mark's pick when the Kinship Overrides place had to
+## name its file's id1 and id2 columns.
+withoutNames <- function(prose) {
+  gsub("[A-Za-z][A-Za-z_]*[0-9][A-Za-z0-9_]*", "", prose)
+}
+
 test_that("the prose of the places gives no number as a literal", {
   for (key in names(places)) {
     section <- placeLines(places[[key]]$title, tutorialLines())
     expect_gt(length(section), 0L)
-    prose <- sectionProse(section)
+    prose <- withoutNames(sectionProse(section))
     withDigits <- prose[grepl("[0-9]", prose)]
-    expect_length(withDigits, 0L)
+    expect_identical(withDigits, character(0L), info = key)
+  }
+})
+
+test_that("a name such as id1 is not taken for a number, and a bare number still is", {
+  expect_false(grepl("[0-9]", withoutNames("the columns _id1_, _id2_ and allele_1")))
+  for (number in c("of 327 animals", "a cutoff of 0.25", "about 10", "x 2.5e3")) {
+    expect_true(grepl("[0-9]", withoutNames(number)), info = number)
   }
 })
 
