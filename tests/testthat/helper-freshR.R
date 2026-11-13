@@ -10,8 +10,16 @@ freshInstalledR <- function(lines) {
           "loaded by pkgload::load_all(); a fresh R would load another copy")
   script <- withr::local_tempfile(fileext = ".R")
   writeLines(lines, script)
-  withr::local_envvar(R_LIBS = paste(.libPaths(),
-                                     collapse = .Platform$path.sep))
+  localChildLibraries()
   system2(file.path(R.home("bin"), "Rscript"),
           c("--vanilla", shQuote(script)), stdout = TRUE, stderr = FALSE)
+}
+
+## Sets R_LIBS to this R's libraries until the calling function returns, so an
+## R it starts finds the same packages (renv's, in this repository). Used by
+## freshInstalledR() and test_cranTarball.R's R CMD build (S1163).
+localChildLibraries <- function(env = parent.frame()) {
+  withr::local_envvar(R_LIBS = paste(.libPaths(),
+                                     collapse = .Platform$path.sep),
+                      .local_envir = env)
 }

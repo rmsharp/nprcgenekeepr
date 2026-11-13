@@ -23,9 +23,7 @@ skipUnlessBuildRequested <- function() {
   skip_on_cran()
   skip_if_not(identical(Sys.getenv("NPRC_RUN_BUILD"), "true"),
               "set NPRC_RUN_BUILD=true to build the package")
-  skip_if_not(file.exists(file.path(pkgRoot, ".git")) &&
-                nzchar(Sys.which("git")),
-              "not run from the source git repository")
+  skip_if_not(isGitTopLevel(pkgRoot), "not run from the source git repository")
 }
 
 ## Copies the tracked files, as they are in the working tree, into `dest` and
@@ -51,12 +49,11 @@ trackedFilesCopy <- function(dest) {
 
 ## Builds the package in `src` with R CMD build and returns the paths inside
 ## the tarball. R CMD build installs the package to build its vignettes, so the
-## R it starts gets this R's libraries (renv's, in this repository).
+## R it starts gets this R's libraries (localChildLibraries(), helper-freshR.R).
 builtTarballFiles <- function(src) {
   out <- withr::local_tempdir()
   log <- file.path(out, "build.log")
-  withr::local_envvar(R_LIBS = paste(.libPaths(),
-                                     collapse = .Platform$path.sep))
+  localChildLibraries()
   withr::local_dir(out)
   status <- system2(file.path(R.home("bin"), "R"),
                     c("CMD", "build", shQuote(src)),

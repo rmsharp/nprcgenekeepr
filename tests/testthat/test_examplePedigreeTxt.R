@@ -45,16 +45,7 @@ test_that("ExamplePedigree.txt uses plain line endings and ends with one", {
 ## R-CMD-check's windows-latest leg came to fail the test above. `git cat-file
 ## --filters` prints the bytes a checkout under the given settings would
 ## write, without making one. It runs only from the source repository, so it
-## skips under R CMD check.
-isGitTopLevel <- function(dir) {
-  if (!nzchar(Sys.which("git"))) return(FALSE)
-  top <- suppressWarnings(system2("git", c("-C", shQuote(dir), "rev-parse",
-                                           "--show-toplevel"),
-                                  stdout = TRUE, stderr = FALSE))
-  is.null(attr(top, "status")) && length(top) == 1L &&
-    normalizePath(top) == normalizePath(dir)
-}
-
+## skips under R CMD check (isGitTopLevel() is in helper-gitSource.R).
 checkoutBytes <- function(root, gitConfig, path) {
   out <- tempfile()
   on.exit(unlink(out))
