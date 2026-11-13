@@ -317,7 +317,11 @@ runPlace <- local({
       keep <- function(code) {
         withCallingHandlers(
           tryCatch(
-            suppressMessages(eval(parse(text = code), envir = env)),
+            ## Output a chunk prints (an earlier chunk prints a count) stays
+            ## out of the test report.
+            utils::capture.output(
+              suppressMessages(eval(parse(text = code), envir = env))
+            ),
             error = function(e) failed <<- c(failed, conditionMessage(e))
           ),
           warning = function(w) {
@@ -1076,8 +1080,16 @@ test_that("getPotentialParents() on the shipped file lists sires only for a miss
       at <- match(vapply(found, function(p) p$id, character(1L)), ped$id)
       hasSires <- lengths(lapply(found, function(p) p$sires)) > 0L
       hasDams <- lengths(lapply(found, function(p) p$dams)) > 0L
-      expect_true(all(is.na(ped$sire[at[hasSires]])))
-      expect_true(all(is.na(ped$dam[at[hasDams]])))
+      ## A parent is missing when none is recorded or when the one recorded
+      ## is a stand-in for an unknown animal, a row qcStudbook() marks in its
+      ## placeholder column (S1165: 11 animals of the shipped file).
+      standIns <- ped$id[ped$placeholder]
+      sireMissing <- is.na(ped$sire) | ped$sire %in% standIns
+      damMissing <- is.na(ped$dam) | ped$dam %in% standIns
+      expect_true(all(sireMissing[at[hasSires]]))
+      expect_true(all(damMissing[at[hasDams]]))
+      ## The stand-in case, which the section names, is in the example.
+      expect_true(any((ped$sire %in% standIns | ped$dam %in% standIns)[at]))
       sires <- unlist(lapply(found, function(p) p$sires))
       dams <- unlist(lapply(found, function(p) p$dams))
       expect_true(all(ped$sex[match(sires, ped$id)] == "M"))
