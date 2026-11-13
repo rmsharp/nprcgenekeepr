@@ -19,7 +19,7 @@ Missing: the defects show only on CRAN's built pages (its tarball's `inst/doc`);
 **Self: 7/10.** + read CRAN's pages and measured each claim; a RED-state re-run proved the refactor; minus: one place missing from the
 review file (a second question); the report's first draft had a duplicate row and a wrong count; G3 first measured on the wrong animals.
 **Gotchas:** run vignette code in `new.env(parent = globalenv())` (data.table); the app's living animals are `isLivingAnimal()` (332 in
-the example, not 1,704); `proseParagraphs()` keeps inline R; "Live Offspring" counts in-population offspring (unfiled, Mark not asked).
+the example, not 1,704); `proseParagraphs()` keeps inline R; "Live Offspring" counts in-population offspring (BACKLOG, filed after close-out).
 **Next:** the build test (READY, S); the tutorial sections (READY, L; Mark picks the order); outreach (DECISION NEEDED); papers (BLOCKED).
 
 ### Sessions 947-1161 (condensed S950 to S1162; full record in `CHANGELOG.md` and `HANDOFFS.md`)

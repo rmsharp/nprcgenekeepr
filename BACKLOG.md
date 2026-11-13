@@ -33,6 +33,35 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       CRAN's page only with the next release. **First step:** Mark picks the order and how many
       features go in each session.
 
+- [ ] **What `livingOffspring` and "Live Offspring" count** (Mark, S1162, 2026-11-12: "file";
+      DECISION NEEDED -- rename the labels or count only living offspring, Effort S) --
+      `reportGV()`'s `livingOffspring` column counts each analyzed animal's offspring that are
+      themselves in the analyzed population, alive or not (`offspringCounts(considerPop = TRUE)`,
+      `R/offspringCounts.R:48-51`). That is a count of living offspring only when the population
+      is the living animals, the app's default since 3.0.0 when no focal animals are entered. With
+      focal animals entered it counts offspring among the focal animals, and a script that flags
+      every animal (`setPopulation(ped, NULL)`, as `vignettes/a2interactive.Rmd` does) counts all
+      offspring. Three names say "living": the column itself (shown as `livingOffspring` in the
+      app's rankings table, `R/modGeneticValue.R:424-431`), `headerDisplayNames()`'s "Living
+      Offspring" (`R/headerDisplayNames.R:38`, used by the tutorial's table) and `summary()`'s
+      "Live Offspring" line (`R/summary.nprcgenekeeprErr.R:236`). That line sums the column, so an
+      offspring with both parents analyzed counts twice: the tutorial's whole-pedigree run prints
+      4,052 for 3,694 animals. S1162 explained the count in the tutorial
+      (`vignettes/a2interactive.Rmd:810-820`), which must change with any rename. **First step:**
+      Mark decides between renaming and counting only living offspring, and whether the summary
+      line should count each offspring once; a column rename also touches
+      `tests/testthat/test_reportGV.R:16,41` and `tests/testthat/test_idsAsText.R`.
+
+- [ ] **`simulatedKValues.Rmd` has two different titles** (Mark, S1162, 2026-11-12: "file";
+      DECISION NEEDED -- which title, Effort S) -- the page is titled "Quick Example of Simulated
+      Kinships with Partial Parentage" (`vignettes/simulatedKValues.Rmd:2`), while its
+      `\VignetteIndexEntry` is "Simulated Kinships with Partial Parentage" (`:11`). CRAN's package
+      page lists the second (read 2026-11-12), and so does `vignette(package = "nprcgenekeepr")`.
+      `rmarkdown::html_vignette` warns of the difference at every render; `devtools::check()` does
+      not. The other two CRAN vignettes' titles match. Shipped in 3.0.0. **First step:** Mark
+      picks the title both lines use; a test can hold the two equal for every vignette in
+      `cranVignettes` (`tests/testthat/helper-rbuildignore.R`).
+
 - [ ] **Earlier-snapshots follow-up after #170: build cost on a larger colony** (BLOCKED --
       needs a studbook above 3,694 rows from the owner, Effort S; #170 is closed and its other
       follow-ups shipped S1042, S1049, S1085 and S1086, see `CHANGELOG.md`) -- the cost line's
