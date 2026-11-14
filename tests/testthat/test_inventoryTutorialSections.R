@@ -152,6 +152,34 @@
 ## reached the 10 s exhaustiveTimeLimit unfinished); with seed 1, two groups
 ## of the ancestry pedigree hold 4 blocked pairs without the rules and none
 ## with them; 50 of the file's 375 animals get candidate parents in 0.2 s.
+##
+## S1166 (the same BACKLOG item, its last part in Mark's order: Genomic ROH
+## and the two de-identification functions for sequence data; Mark picked it
+## at the Phase 0 picker, and at the scope question put it at the end of
+## Marker Genetics, the app's tab order: Genomic ROH is the seventh Marker
+## Genetics tab, MHC the eighth). Two places, after Aliasing Ids with a Known
+## Placeholder Status and before MHC Haplotype Reporting:
+##   ### Genomic Runs of Homozygosity
+##     genomic-roh-read      seqLocusMetadata, seqGenotype, seqMatrix  (the
+##                           shipped example_sequence_genotypes.csv, checked
+##                           with its locus file)
+##     genomic-roh-defaults  rohDefault   (computeGenomicROH() at its defaults)
+##     genomic-roh           rohTable     (minSnp lowered, as the guide's
+##                                        picture lowers it)
+##   ### De-identifying Sequence Genotypes and ROH Results
+##     sequence-deidentify-setup  seqPed, seqObfuscated   (a made-up pedigree
+##                                listing the genotyped animals as founders;
+##                                sets a seed, the aliases are drawn at random)
+##     sequence-deidentify        hiddenMatrix, hiddenRoh
+##                             (need seqMatrix and rohTable, from the
+##                             genomic-roh-read and genomic-roh chunks)
+## Measured S1166: the shipped file holds 50 made-up animals (S001-S050, in no
+## shipped pedigree) at 1,000 SNPs on 20 chromosomes, its genotypes drawn at
+## random locus by locus, so any run is chance; it reads, checks and pivots in
+## 0.2 s with no warning. At the defaults (minSnp 50, minBp 1e6) no animal has
+## a run; at minSnp 3, the guide's picture's setting, every animal has one (503
+## segments in all, fRoh 0.033 to 0.083; S001 has 9 segments, as in the
+## picture), in 0.13 s.
 
 ## sourceLines(), plainText(), chunkCode(), expectNames(), insideChunk(),
 ## sectionProse(), chunkOptionText(), headingLines() and placeLines() are in
@@ -284,9 +312,30 @@ places <- list(
     prereq = character(0L),
     chunks = c("shrink-pedigree", "shrink-pedigree-budget")
   ),
+  genomicRoh = list(
+    title = "### Genomic Runs of Homozygosity",
+    before = "### Aliasing Ids with a Known Placeholder Status",
+    after = "### De-identifying Sequence Genotypes and ROH Results",
+    names = c("checkSequenceGenotypeFile", "buildMarkerGenotypeMatrix",
+              "computeGenomicROH", "minSnp", "minBp", "fRoh",
+              "example_sequence_genotypes.csv",
+              "example_sequence_locus_metadata.csv", "Genomic ROH (F_ROH)",
+              "chance"),
+    prereq = character(0L),
+    chunks = c("genomic-roh-read", "genomic-roh-defaults", "genomic-roh")
+  ),
+  sequenceDeid = list(
+    title = "### De-identifying Sequence Genotypes and ROH Results",
+    before = "### Genomic Runs of Homozygosity",
+    after = "## MHC Haplotype Reporting",
+    names = c("obfuscateGenotypeMatrix", "obfuscateGenomicROH",
+              "obfuscatePed", "map", "founders"),
+    prereq = c("genomic-roh-read", "genomic-roh"),
+    chunks = c("sequence-deidentify-setup", "sequence-deidentify")
+  ),
   mhc = list(
     title = "## MHC Haplotype Reporting",
-    before = "### Aliasing Ids with a Known Placeholder Status",
+    before = "### De-identifying Sequence Genotypes and ROH Results",
     after = NA_character_,
     names = c("checkMhcHaplotypeFile", "mhcHaplotypeFrequency",
               "mhcHaplotypeCarriers", "obfuscateMhcHaplotypes",
@@ -430,6 +479,8 @@ test_that("the chunks hide no warning, read no clock and fix the seed where alia
   }
   expectChunkSeeded(placeLines(places$mhc$title, tutorialLines()),
                     "mhc-obfuscate")
+  expectChunkSeeded(placeLines(places$sequenceDeid$title, tutorialLines()),
+                    "sequence-deidentify-setup", before = "obfuscatePed")
 })
 
 ## A name made of letters and then digits (a column such as id1 or allele_1)
@@ -1101,4 +1152,142 @@ test_that("the Potential Parents section points to the Simulated Kinships vignet
   expect_length(title, 1L)
   expectNames(plainText(sectionProse(section)), c("createSimKinships", title),
               where = "Potential Parents")
+})
+
+rohChunk <- function(label) {
+  chunkCode(placeLines(places$genomicRoh$title, tutorialLines()), label)
+}
+
+## The value a chunk's `target <- fun(...)` call gives the argument `arg`, or
+## NA when the call or the argument is absent.
+callArgumentValue <- function(code, target, fun, arg) {
+  if (is.null(code)) return(NA)
+  args <- callArguments(code, target, fun)
+  if (is.null(args[[arg]])) NA else eval(args[[arg]], envir = baseenv())
+}
+
+test_that("the Genomic ROH place reads the shipped files, finds no run at the defaults and a run for every animal at a lower minSnp", {
+  skip_on_cran()
+  read <- rohChunk("genomic-roh-read")
+  defaults <- rohChunk("genomic-roh-defaults")
+  lowered <- rohChunk("genomic-roh")
+  expect_false(is.null(read), info = "no chunk genomic-roh-read")
+  expect_false(is.null(defaults), info = "no chunk genomic-roh-defaults")
+  expect_false(is.null(lowered), info = "no chunk genomic-roh")
+  lowSnp <- NA
+  if (!is.null(read) && !is.null(defaults) && !is.null(lowered)) {
+    ## The genotype file is checked together with its locus file.
+    checkArgs <- callArguments(read, "seqGenotype", "checkSequenceGenotypeFile")
+    expect_false(is.null(checkArgs),
+                 info = "no seqGenotype <- checkSequenceGenotypeFile(...)")
+    expect_true("locusMetadata" %in% names(checkArgs))
+    ## The first run passes no setting; the second changes minSnp alone, to
+    ## a value below the default.
+    defaultArgs <- callArguments(defaults, "rohDefault", "computeGenomicROH")
+    loweredArgs <- callArguments(lowered, "rohTable", "computeGenomicROH")
+    expect_false(is.null(defaultArgs),
+                 info = "no rohDefault <- computeGenomicROH(...)")
+    expect_false(is.null(loweredArgs),
+                 info = "no rohTable <- computeGenomicROH(...)")
+    expect_length(defaultArgs, 0L)
+    expect_identical(names(loweredArgs), "minSnp")
+    lowSnp <- callArgumentValue(lowered, "rohTable", "computeGenomicROH",
+                                "minSnp")
+    expect_true(isTRUE(lowSnp < formals(computeGenomicROH)$minSnp))
+  }
+  run <- runPlace("genomicRoh")
+  expect_false(is.null(run), info = "no 'Genomic Runs of Homozygosity' place")
+  if (!is.null(run)) {
+    env <- run$env
+    expect_true(all(c("seqLocusMetadata", "seqGenotype", "seqMatrix",
+                      "rohDefault", "rohTable") %in% ls(env)))
+    genoFile <- system.file("extdata", "examples",
+                            "example_sequence_genotypes.csv",
+                            package = "nprcgenekeepr")
+    metaFile <- system.file("extdata", "examples",
+                            "example_sequence_locus_metadata.csv",
+                            package = "nprcgenekeepr")
+    expect_true(nzchar(genoFile) && nzchar(metaFile))
+    meta <- utils::read.csv(metaFile, stringsAsFactors = FALSE)
+    shipped <- buildMarkerGenotypeMatrix(checkSequenceGenotypeFile(
+      utils::read.csv(genoFile, stringsAsFactors = FALSE),
+      locusMetadata = meta
+    ))
+    expect_identical(env$seqMatrix, shipped)
+    if (is.data.frame(env$rohDefault)) {
+      expect_equal(env$rohDefault, computeGenomicROH(shipped, meta))
+      expect_true(all(env$rohDefault$nSegments == 0L))
+    }
+    if (is.data.frame(env$rohTable) && !is.na(lowSnp)) {
+      expect_equal(env$rohTable,
+                   computeGenomicROH(shipped, meta, minSnp = lowSnp))
+      expect_identical(env$rohTable$id, rownames(shipped))
+      expect_true(all(env$rohTable$nSegments > 0L))
+    }
+  }
+})
+
+test_that("the lowered minSnp is the one the guide's Genomic ROH picture uses, and the picture's default is computeGenomicROH()'s", {
+  guide <- plainText(sourceLines("vignettes", "articles",
+                                 "colony-manager-guide.qmd"))
+  caption <- regmatches(guide, regexec(
+    "minimum-SNP threshold lowered from its default of ([0-9]+) to ([0-9]+)",
+    guide
+  ))[[1L]]
+  expect_length(caption, 3L)
+  lowSnp <- callArgumentValue(rohChunk("genomic-roh"), "rohTable",
+                              "computeGenomicROH", "minSnp")
+  expect_false(is.na(lowSnp), info = "no minSnp in rohTable's call")
+  if (length(caption) == 3L) {
+    expect_identical(as.integer(caption[[2L]]),
+                     as.integer(formals(computeGenomicROH)$minSnp))
+    expect_identical(as.integer(caption[[3L]]), as.integer(lowSnp))
+  }
+})
+
+test_that("the de-identified matrix and ROH table carry obfuscatePed()'s aliases for the made-up founders, and every other value is unchanged", {
+  skip_on_cran()
+  section <- placeLines(places$sequenceDeid$title, tutorialLines())
+  setup <- chunkCode(section, "sequence-deidentify-setup")
+  hide <- chunkCode(section, "sequence-deidentify")
+  expect_false(is.null(setup), info = "no chunk sequence-deidentify-setup")
+  expect_false(is.null(hide), info = "no chunk sequence-deidentify")
+  if (!is.null(setup) && !is.null(hide)) {
+    expect_true(isTRUE(callArgumentValue(setup, "seqObfuscated",
+                                         "obfuscatePed", "map")))
+    expect_false(is.null(callArguments(hide, "hiddenMatrix",
+                                       "obfuscateGenotypeMatrix")),
+                 info = "no hiddenMatrix <- obfuscateGenotypeMatrix(...)")
+    expect_false(is.null(callArguments(hide, "hiddenRoh",
+                                       "obfuscateGenomicROH")),
+                 info = "no hiddenRoh <- obfuscateGenomicROH(...)")
+  }
+  run <- runPlace("sequenceDeid")
+  expect_false(is.null(run), info = paste(
+    "no 'De-identifying Sequence Genotypes and ROH Results' place"))
+  if (!is.null(run)) {
+    env <- run$env
+    expect_true(all(c("seqMatrix", "rohTable", "seqPed", "seqObfuscated",
+                      "hiddenMatrix", "hiddenRoh") %in% ls(env)))
+    if (is.data.frame(env$seqPed) && is.matrix(env$seqMatrix) &&
+          is.data.frame(env$rohTable) && is.list(env$seqObfuscated) &&
+          is.matrix(env$hiddenMatrix) && is.data.frame(env$hiddenRoh)) {
+      ped <- env$seqPed
+      ## The made-up pedigree lists the genotyped animals, each a founder.
+      expect_setequal(ped$id, rownames(env$seqMatrix))
+      expect_false(anyDuplicated(ped$id) > 0L)
+      expect_true(all(is.na(ped$sire) & is.na(ped$dam)))
+      map <- env$seqObfuscated$map
+      expect_identical(rownames(env$hiddenMatrix),
+                       unname(map[rownames(env$seqMatrix)]))
+      expect_identical(colnames(env$hiddenMatrix), colnames(env$seqMatrix))
+      expect_identical(unname(env$hiddenMatrix), unname(env$seqMatrix))
+      expect_identical(env$hiddenRoh$id, unname(map[env$rohTable$id]))
+      others <- setdiff(names(env$rohTable), "id")
+      expect_identical(env$hiddenRoh[others], env$rohTable[others])
+      ## No real id is left in either table.
+      expect_false(any(rownames(env$hiddenMatrix) %in% ped$id))
+      expect_false(any(env$hiddenRoh$id %in% ped$id))
+    }
+  }
 })
