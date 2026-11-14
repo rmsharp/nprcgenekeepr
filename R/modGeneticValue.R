@@ -378,19 +378,11 @@ modGeneticValueServer <- function(id, pedigree,
           return(report)
         }
 
-        # Add rank based on genetic value (low kinship + high uniqueness).
-        # Issue #9 Slice 3 (D7): both-unknown founders lacking a recorded origin
-        # are flagged "Undetermined" by orderReport. Rank them LAST so the
-        # genome uniqueness inflation no longer pins them to the top of the
-        # displayed table; imports, one-unknown, known animals rank normally.
-        report$rank <- rank(report$indivMeanKin - report$gu)
-        demote <- if ("value" %in% names(report)) {
-          !is.na(report$value) & report$value == valueLabels[["undetermined"]]
-        } else {
-          rep(FALSE, nrow(report))
-        }
-        report <- report[order(demote, report$rank), ]
-        report$rank <- seq_len(nrow(report))
+        # The default "combined" scheme: mean kinship minus genome uniqueness,
+        # with the "Undetermined" founders (issue #9 Slice 3, D7) ranked last.
+        # S1167: the exported rankCombined() holds the rule, so a script gets
+        # the same order the tab shows.
+        report <- rankCombined(report)
 
         # Signal that genetic value analysis is complete (for E2E testing)
         session$sendCustomMessage("setDataReady", list(
