@@ -347,6 +347,12 @@ places <- list(
 
 tutorialLines <- function() sourceLines(scriptPath)
 
+## The code of the chunk labelled `label` in the place `key`; NULL when either
+## is absent.
+placeChunk <- function(key, label) {
+  chunkCode(placeLines(places[[key]]$title, tutorialLines()), label)
+}
+
 ## `code` run from a seed of 1, with the random-number kinds pinned, so the
 ## draws do not depend on the kinds the session happens to use.
 withTutorialSeed <- function(code) {
@@ -632,12 +638,11 @@ test_that("the colony overview is makeColonyOverview()'s, and the line drawn is 
 })
 
 test_that("the colony overview's chunks draw the overview and the line with the package's own functions", {
-  section <- placeLines(places$colonyOverview$title, tutorialLines())
-  draw <- chunkCode(section, "colony-overview-draw")
+  draw <- placeChunk("colonyOverview", "colony-overview-draw")
   expect_false(is.null(draw), info = "no chunk labelled colony-overview-draw")
   expect_true(any(grepl("drawColonyOverview(colonyOverview)", draw,
                         fixed = TRUE)))
-  line <- chunkCode(section, "colony-overview-line")
+  line <- placeChunk("colonyOverview", "colony-overview-line")
   expect_false(is.null(line), info = "no chunk labelled colony-overview-line")
   expect_true(any(grepl("drawPedigreeDiagram(lineLayout)", line,
                         fixed = TRUE)))
@@ -658,15 +663,11 @@ callArguments <- function(code, target, fun) {
   NULL
 }
 
-## The arguments of the `target <- reportGV(...)` call in a chunk's code,
+## The named arguments of the `target <- fun(...)` call in a chunk's code,
 ## evaluated, by name; NULL when the chunk has no such call.
-reportGVArguments <- function(code, target) {
-  args <- callArguments(code, target, "reportGV")
+evaluatedArguments <- function(code, target, fun) {
+  args <- callArguments(code, target, fun)
   if (is.null(args)) NULL else lapply(args, eval, envir = baseenv())
-}
-
-rankingChunk <- function(label) {
-  chunkCode(placeLines(places$rankingScheme$title, tutorialLines()), label)
 }
 
 test_that("every new chunk that runs reportGV() sets the seed first, so the runs share one gene drop", {
@@ -684,15 +685,15 @@ test_that("every new chunk that runs reportGV() sets the seed first, so the runs
 })
 
 test_that("the Ranking Scheme runs the tutorial's focal animals, spells out the default tiers and then changes one argument at a time", {
-  colony <- rankingChunk("ranking-scheme-colony")
-  mkFirst <- rankingChunk("ranking-scheme-mk-first")
-  strict <- rankingChunk("ranking-scheme-cutoffs")
+  colony <- placeChunk("rankingScheme", "ranking-scheme-colony")
+  mkFirst <- placeChunk("rankingScheme", "ranking-scheme-mk-first")
+  strict <- placeChunk("rankingScheme", "ranking-scheme-cutoffs")
   expect_false(is.null(colony), info = "no chunk ranking-scheme-colony")
   expect_false(is.null(mkFirst), info = "no chunk ranking-scheme-mk-first")
   expect_false(is.null(strict), info = "no chunk ranking-scheme-cutoffs")
   if (!is.null(colony) && !is.null(mkFirst) && !is.null(strict)) {
     tiers <- c("guCutoff", "zScoreCutoff", "axisPriority")
-    defaults <- reportGVArguments(colony, "rankGV")
+    defaults <- evaluatedArguments(colony, "rankGV", "reportGV")
     expect_true(all(tiers %in% names(defaults)))
     ## The values spelled out are the ones reportGV() takes when given none.
     rpt <- nprcgenekeepr::qcPedGvReport$report
@@ -705,10 +706,10 @@ test_that("the Ranking Scheme runs the tutorial's focal animals, spells out the 
     )
     ## The other two runs differ from it in the arguments the prose names.
     shared <- setdiff(names(defaults), tiers)
-    mk <- reportGVArguments(mkFirst, "rankGVMkFirst")
+    mk <- evaluatedArguments(mkFirst, "rankGVMkFirst", "reportGV")
     expect_identical(mk[shared], defaults[shared])
     expect_identical(mk$axisPriority, "mk")
-    cut <- reportGVArguments(strict, "rankGVStrict")
+    cut <- evaluatedArguments(strict, "rankGVStrict", "reportGV")
     expect_identical(cut[shared], defaults[shared])
     expect_gt(cut$guCutoff, defaults$guCutoff)
     expect_lt(cut$zScoreCutoff, defaults$zScoreCutoff)
@@ -739,7 +740,8 @@ test_that("the Ranking Scheme's three runs share one gene drop, and each order f
       for (other in reports[-1L]) {
         expect_identical(other$gu[match(base$id, other$id)], base$gu)
       }
-      args <- reportGVArguments(rankingChunk("ranking-scheme-colony"), "rankGV")
+      colony <- placeChunk("rankingScheme", "ranking-scheme-colony")
+      args <- evaluatedArguments(colony, "rankGV", "reportGV")
       highGu <- base$gu > args$guCutoff
       lowMk <- base$zScores <= args$zScoreCutoff
       ## Genome uniqueness first: the high-uniqueness tier, then the
@@ -979,8 +981,7 @@ test_that("each chunk that forms groups by random search sets the seed first", {
 
 test_that("the groupings kept are maxCandidates different groupings, best first, and group and score are the first one's", {
   skip_on_cran()
-  section <- placeLines(places$groupingsKept$title, tutorialLines())
-  code <- chunkCode(section, "groupings-kept")
+  code <- placeChunk("groupingsKept", "groupings-kept")
   expect_false(is.null(code), info = "no chunk groupings-kept")
   args <- if (is.null(code)) NULL else
     callArguments(code, "keptGrp", "groupAddAssign")
@@ -1053,8 +1054,7 @@ test_that("exhaustive enumeration lists the maximal groups of a few candidates, 
 
 test_that("groups formed under the ancestry rules hold no blocked pair, and the same search without the rules does", {
   skip_on_cran()
-  section <- placeLines(places$ancestryFormation$title, tutorialLines())
-  code <- chunkCode(section, "ancestry-group-formation")
+  code <- placeChunk("ancestryFormation", "ancestry-group-formation")
   expect_false(is.null(code), info = "no chunk ancestry-group-formation")
   if (!is.null(code)) {
     ## The two runs differ only in ancestryRules, and each starts from the
@@ -1154,23 +1154,19 @@ test_that("the Potential Parents section points to the Simulated Kinships vignet
               where = "Potential Parents")
 })
 
-rohChunk <- function(label) {
-  chunkCode(placeLines(places$genomicRoh$title, tutorialLines()), label)
-}
-
 ## The value a chunk's `target <- fun(...)` call gives the argument `arg`, or
 ## NA when the call or the argument is absent.
 callArgumentValue <- function(code, target, fun, arg) {
-  if (is.null(code)) return(NA)
-  args <- callArguments(code, target, fun)
-  if (is.null(args[[arg]])) NA else eval(args[[arg]], envir = baseenv())
+  value <- if (is.null(code)) NULL else
+    evaluatedArguments(code, target, fun)[[arg]]
+  if (is.null(value)) NA else value
 }
 
 test_that("the Genomic ROH place reads the shipped files, finds no run at the defaults and a run for every animal at a lower minSnp", {
   skip_on_cran()
-  read <- rohChunk("genomic-roh-read")
-  defaults <- rohChunk("genomic-roh-defaults")
-  lowered <- rohChunk("genomic-roh")
+  read <- placeChunk("genomicRoh", "genomic-roh-read")
+  defaults <- placeChunk("genomicRoh", "genomic-roh-defaults")
+  lowered <- placeChunk("genomicRoh", "genomic-roh")
   expect_false(is.null(read), info = "no chunk genomic-roh-read")
   expect_false(is.null(defaults), info = "no chunk genomic-roh-defaults")
   expect_false(is.null(lowered), info = "no chunk genomic-roh")
@@ -1235,8 +1231,8 @@ test_that("the lowered minSnp is the one the guide's Genomic ROH picture uses, a
     guide
   ))[[1L]]
   expect_length(caption, 3L)
-  lowSnp <- callArgumentValue(rohChunk("genomic-roh"), "rohTable",
-                              "computeGenomicROH", "minSnp")
+  lowSnp <- callArgumentValue(placeChunk("genomicRoh", "genomic-roh"),
+                              "rohTable", "computeGenomicROH", "minSnp")
   expect_false(is.na(lowSnp), info = "no minSnp in rohTable's call")
   if (length(caption) == 3L) {
     expect_identical(as.integer(caption[[2L]]),
@@ -1247,9 +1243,8 @@ test_that("the lowered minSnp is the one the guide's Genomic ROH picture uses, a
 
 test_that("the de-identified matrix and ROH table carry obfuscatePed()'s aliases for the made-up founders, and every other value is unchanged", {
   skip_on_cran()
-  section <- placeLines(places$sequenceDeid$title, tutorialLines())
-  setup <- chunkCode(section, "sequence-deidentify-setup")
-  hide <- chunkCode(section, "sequence-deidentify")
+  setup <- placeChunk("sequenceDeid", "sequence-deidentify-setup")
+  hide <- placeChunk("sequenceDeid", "sequence-deidentify")
   expect_false(is.null(setup), info = "no chunk sequence-deidentify-setup")
   expect_false(is.null(hide), info = "no chunk sequence-deidentify")
   if (!is.null(setup) && !is.null(hide)) {
