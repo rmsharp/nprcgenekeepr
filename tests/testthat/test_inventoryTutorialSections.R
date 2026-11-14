@@ -109,10 +109,11 @@
 ## equivalents undefined" warning that 6 of 30 gave at 50 (measured S1164).
 ## Mark's ruling at the scope question: reportGV() gives the app's
 ## "Categorical (priority order)" scheme, and the app's default "Combined
-## (kinship - uniqueness)" order has no script function
+## (kinship - uniqueness)" order then had no script function
 ## (R/modGeneticValue.R:386), so the Ranking Scheme place names both schemes
-## and shows no copy of the app's code; a function both can call is a
-## BACKLOG item.
+## and shows no copy of the app's code; a function both can call was filed as
+## a BACKLOG item. S1167 built it, rankCombined() (Mark's pick of form and
+## name), which the tab also calls, so the place now names it too.
 ##
 ## S1165 (the same BACKLOG item, the next part in Mark's order: the
 ## breeding-group features and getPotentialParents(); Mark picked it at the
@@ -228,8 +229,8 @@ places <- list(
     after = "### Kinship Overrides",
     names = c("reportGV", "guCutoff", "zScoreCutoff", "axisPriority",
               "Categorical (priority order)",
-              "Combined (kinship - uniqueness)", "examplePedigree",
-              "set.seed"),
+              "Combined (kinship - uniqueness)", "rankCombined",
+              "examplePedigree", "set.seed"),
     prereq = character(0L),
     chunks = c("ranking-scheme-colony", "ranking-scheme-mk-first",
                "ranking-scheme-cutoffs")

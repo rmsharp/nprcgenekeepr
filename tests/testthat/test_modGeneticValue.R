@@ -281,6 +281,97 @@ test_that("modGeneticValueServer default rankScheme (unset) still produces today
   )
 })
 
+## S1167: the tab's default Combined order comes from the exported
+## rankCombined(), so a script and the app give the same table. The stand-in
+## below answers differently from the real rule (reversed order, a marker
+## column), so the tab can only return its answer by calling it.
+test_that("modGeneticValueServer's default Combined scheme returns rankCombined()'s answer for reportGV()'s report (S1167)", {
+  skip_if_not_installed("shiny")
+
+  test_ped <- makeValidTestPed(nFounders = 8, nOffspring = 16)
+  recorder <- new.env(parent = emptyenv())
+  recorder$calls <- 0L
+  recorder$input <- NULL
+  local_mocked_bindings(
+    rankCombined = function(report) {
+      recorder$calls <- recorder$calls + 1L
+      recorder$input <- report
+      out <- report[rev(seq_len(nrow(report))), ]
+      out$rank <- seq_len(nrow(out))
+      out$standIn <- TRUE
+      out
+    }
+  )
+
+  shiny::testServer(
+    modGeneticValueServer,
+    args = list(
+      pedigree = shiny::reactive({ test_ped })
+    ),
+    {
+      session$setInputs(nIterations = 100)
+      session$setInputs(runAnalysis = 1)
+
+      results <- gvResults()
+      native <- fullResults()$report
+
+      expect_identical(recorder$calls, 1L)
+      expect_identical(recorder$input, native)
+      expect_true(isTRUE(all(results$standIn)))
+      expect_identical(as.character(results$id),
+                       rev(as.character(native$id)))
+    }
+  )
+})
+
+test_that("modGeneticValueServer's Categorical scheme never calls rankCombined() (S1167)", {
+  skip_if_not_installed("shiny")
+
+  test_ped <- makeValidTestPed(nFounders = 8, nOffspring = 16)
+  recorder <- new.env(parent = emptyenv())
+  recorder$calls <- 0L
+  local_mocked_bindings(
+    rankCombined = function(report) {
+      recorder$calls <- recorder$calls + 1L
+      report
+    }
+  )
+
+  shiny::testServer(
+    modGeneticValueServer,
+    args = list(
+      pedigree = shiny::reactive({ test_ped })
+    ),
+    {
+      session$setInputs(nIterations = 100)
+      session$setInputs(rankScheme = "categorical")
+      session$setInputs(runAnalysis = 1)
+
+      gvResults()
+      expect_identical(recorder$calls, 0L)
+    }
+  )
+})
+
+test_that("modGeneticValueServer's Combined table is rankCombined() of reportGV()'s report (S1167)", {
+  skip_if_not_installed("shiny")
+
+  test_ped <- makeValidTestPed(nFounders = 8, nOffspring = 16)
+
+  shiny::testServer(
+    modGeneticValueServer,
+    args = list(
+      pedigree = shiny::reactive({ test_ped })
+    ),
+    {
+      session$setInputs(nIterations = 100)
+      session$setInputs(runAnalysis = 1)
+
+      expect_identical(gvResults(), rankCombined(fullResults()$report))
+    }
+  )
+})
+
 # ============================================================================
 # Server Tests - Return values after analysis
 # ============================================================================
