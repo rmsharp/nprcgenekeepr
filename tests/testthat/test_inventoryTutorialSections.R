@@ -298,6 +298,14 @@ places <- list(
 
 tutorialLines <- function() sourceLines(scriptPath)
 
+## `code` run from a seed of 1, with the random-number kinds pinned, so the
+## draws do not depend on the kinds the session happens to use.
+withTutorialSeed <- function(code) {
+  withr::with_seed(1L, code, .rng_kind = "Mersenne-Twister",
+                   .rng_normal_kind = "Inversion",
+                   .rng_sample_kind = "Rejection")
+}
+
 ## One place's chunks run once, in order, in a fresh environment, after the
 ## earlier chunks of the script that it needs, with every warning and error
 ## kept. NULL when the place is absent. The earlier chunks run from the
@@ -332,7 +340,7 @@ runPlace <- local({
       }
       tutorialDir <- file.path(testthat::test_path("..", ".."),
                                dirname(scriptPath))
-      withr::with_seed(1L, {
+      withTutorialSeed({
         withr::with_dir(tutorialDir, {
           for (label in place$prereq) {
             code <- chunkCode(lines, label)
@@ -343,8 +351,7 @@ runPlace <- local({
           code <- chunkCode(section, label)
           if (!is.null(code)) keep(code)
         }
-      }, .rng_kind = "Mersenne-Twister", .rng_normal_kind = "Inversion",
-      .rng_sample_kind = "Rejection")
+      })
       cache[[key]] <<- list(env = env, warnings = warned, errors = failed)
     }
     cache[[key]]
@@ -585,18 +592,26 @@ test_that("the colony overview's chunks draw the overview and the line with the 
                         fixed = TRUE)))
 })
 
-## The arguments of the `target <- reportGV(...)` call in a chunk's code,
-## evaluated, by name; NULL when the chunk has no such call.
-reportGVArguments <- function(code, target) {
+## The named arguments of the `target <- fun(...)` call in a chunk's code, as
+## written: a constant (10L, 9.0, TRUE) is its value, anything else its
+## expression. NULL when the chunk has no such call.
+callArguments <- function(code, target, fun) {
   for (expr in as.list(parse(text = code))) {
     if (is.call(expr) && identical(expr[[1L]], as.name("<-")) &&
           identical(expr[[2L]], as.name(target)) && is.call(expr[[3L]]) &&
-          identical(expr[[3L]][[1L]], as.name("reportGV"))) {
+          identical(expr[[3L]][[1L]], as.name(fun))) {
       args <- as.list(expr[[3L]])[-1L]
-      return(lapply(args[nzchar(names(args))], eval, envir = baseenv()))
+      return(args[nzchar(names(args))])
     }
   }
   NULL
+}
+
+## The arguments of the `target <- reportGV(...)` call in a chunk's code,
+## evaluated, by name; NULL when the chunk has no such call.
+reportGVArguments <- function(code, target) {
+  args <- callArguments(code, target, "reportGV")
+  if (is.null(args)) NULL else lapply(args, eval, envir = baseenv())
 }
 
 rankingChunk <- function(label) {
@@ -890,28 +905,6 @@ test_that("the MHC place checks, summarizes and lists carriers as the functions 
   }
 })
 
-## The named arguments of the `target <- fun(...)` call in a chunk's code, as
-## written: a constant (10L, 9.0, TRUE) is its value, anything else its
-## expression. NULL when the chunk has no such call.
-callArguments <- function(code, target, fun) {
-  for (expr in as.list(parse(text = code))) {
-    if (is.call(expr) && identical(expr[[1L]], as.name("<-")) &&
-          identical(expr[[2L]], as.name(target)) && is.call(expr[[3L]]) &&
-          identical(expr[[3L]][[1L]], as.name(fun))) {
-      args <- as.list(expr[[3L]])[-1L]
-      return(args[nzchar(names(args))])
-    }
-  }
-  NULL
-}
-
-## A grouping's groups as one text, the same however its groups and ids are
-## ordered.
-groupingSignature <- function(groups) {
-  paste(sort(vapply(groups, function(ids) paste(sort(ids), collapse = ","),
-                    character(1L))), collapse = ";")
-}
-
 test_that("the paragraph that lists groupAddAssign()'s further parameters says where the tutorial shows them", {
   section <- placeLines("## Breeding Group Formation", tutorialLines())
   expect_gt(length(section), 0L)
@@ -962,8 +955,10 @@ test_that("the groupings kept are maxCandidates different groupings, best first,
       }
       expect_identical(kept$group, kept$candidates[[1L]]$group)
       expect_identical(kept$score, kept$candidates[[1L]]$score)
+      ## The package's own test of two groupings being the same, however
+      ## their groups and ids are ordered.
       signatures <- vapply(kept$candidates, function(k) {
-        groupingSignature(k$group[seq_len(args$numGp)])
+        canonicalizePartition(k$group[seq_len(args$numGp)])
       }, character(1L))
       expect_false(anyDuplicated(signatures) > 0L)
     }
@@ -996,12 +991,9 @@ test_that("exhaustive enumeration lists the maximal groups of a few candidates, 
         expect_setequal(placed, few)
         expect_false(anyDuplicated(placed) > 0L)
       }
-      sampled <- withr::with_seed(
-        1L,
+      sampled <- withTutorialSeed(
         groupAddAssign(few, env$trimmedGeneticValue[["kinship"]],
-                       env$trimmedPed, iter = 100L),
-        .rng_kind = "Mersenne-Twister", .rng_normal_kind = "Inversion",
-        .rng_sample_kind = "Rejection"
+                       env$trimmedPed, iter = 100L)
       )
       expect_lte(sampled$score, found$score)
     }
