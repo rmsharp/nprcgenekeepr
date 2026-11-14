@@ -9,6 +9,10 @@
 
 ## ACTIVE TASK
 
+### What Session 1166 Did
+**Deliverable:** tutorial: Genomic ROH and `obfuscateGenotypeMatrix()` (BACKLOG item, last part; IN PROGRESS; option 1).
+**Started:** 2026-11-14. **Status:** claimed; strict TDD. **Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1165 Did
 **Deliverable: the tutorial's breeding-group parts and Potential Parents, DONE** (BACKLOG item kept; option 1; Mark's picks first try).
 Claim `acc8dd7bc`; RED `3a66d1bd0`, fix `228506a94`; GREEN `3c2a3aa45`; REFACTOR `427af4a6e`. Learning 1130.

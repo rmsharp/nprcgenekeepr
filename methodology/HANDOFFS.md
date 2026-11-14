@@ -226,6 +226,14 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-09.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1166
+date: 2026-11-14
+status: pending
+active_task: demonstrate in the scripting tutorial (vignettes/a2interactive.Rmd) Genomic ROH (checkSequenceGenotypeFile(), computeGenomicROH(), obfuscateGenomicROH()) and obfuscateGenotypeMatrix(), the last part in Mark's S1164 order (BACKLOG item, READY, Effort M; Mark's pick, picker option 1). Strict TDD, each new place in test_inventoryTutorialSections.R.
+what_was_done: pending
+```
+
+```handoff
 session: S1165
 date: 2026-11-14
 status: complete
