@@ -10,23 +10,21 @@
 ## ACTIVE TASK
 
 ### What Session 1165 Did
-**Deliverable:** tutorial: breeding-group features and `getPotentialParents()` (BACKLOG item; IN PROGRESS; option 1).
-**Started:** 2026-11-13. **Status:** claimed; strict TDD. **Ledger:** `CHANGELOG: pending`.
+**Deliverable: the tutorial's breeding-group parts and Potential Parents, DONE** (BACKLOG item kept; option 1; Mark's picks first try).
+Claim `acc8dd7bc`; RED `3a66d1bd0`, fix `228506a94`; GREEN `3c2a3aa45`; REFACTOR `427af4a6e`. Learning 1130.
+**Result:** `vignettes/a2interactive.Rmd` gains Comparing the Groupings Kept (`:1534`), Exhaustive Enumeration (`:1581`),
+Ancestry Rules While Forming Groups (`:1795`) and a Potential Parents section (`:1849`). Mark filed three findings as BACKLOG items.
+**Handoff evaluation of S1164: 9/10.** Helped: Mark's order and S1164's measurements in the item (12 animals, the fromCenter file).
+Missing: that file's 11 placeholder parents. Wrong: none found.
+**Self: 8/10.** + measured all four features before asking; mutants for the RED fix and REFACTOR; minus: one RED check wrong
+(placeholder parents), caught at GREEN; a first "born too early" reason was wrong, caught by measuring before writing.
+**Gotchas:** a place's earlier chunks run from `vignettes/` under `withTutorialSeed()`; the new seeds moved only the LD-block
+aliases; `qcPedGvReport`'s `gu` is 0 for all 280 animals; exhaustive mode: 18 candidates 6.5 s, 20 hit the 10 s limit.
+**Next:** the item's last part, Genomic ROH (READY, M; `BACKLOG.md:8`); shinytest2 (READY, S; 2026-11-14's run passed); six other items.
 
-### What Session 1164 Did
-**Deliverable: the first four of the eight 3.0.0 script features in the scripting tutorial, DONE** (BACKLOG item kept; option 1; Mark's picks first try).
-Claim `0566ed39c`; RED `28ccd9245`, fix `7bf65aba0`; GREEN `c645a1fde`; REFACTOR `f4f6a89d4`; DONE `b218baa95`. Learning 1129.
-**Result:** `vignettes/a2interactive.Rmd` gains Ranking Scheme, Kinship Overrides, and Skewness and Kurtosis after "Detailed look", on
-`examplePedigree`'s focal animals, `set.seed(1L)`, 200 iterations; `guIter` points to the convergence vignette. Combined ranking: BACKLOG item.
-**Handoff evaluation of S1163: 9/10.** Helped: the tutorial item as next, "Mark picks the order"; the 438 B of room fit the claim stub.
-Missing: nothing this session needed. Wrong: none found.
-**Self: 8/10.** + measured the data, timings, warning rate and the ranking gap before asking; mutants for the RED fix and REFACTOR;
-minus: two RED tests contradicted (id1 against no digits), found at GREEN; `expect_length(info =)` errored once; a probe left `Rplots.pdf`.
-**Gotchas:** the new `set.seed(1L)` calls change every later random chunk's draws (inline R keeps the prose right); the example's living
-animals are mostly Undetermined founders (1,372 of 1,704), so use the focal rule; probe chunks under `pdf(NULL)`, never in `vignettes/`.
-**Next:** the tutorial item's breeding-group part (READY, M; `BACKLOG.md:8`); the failed `shinytest2` check (READY, S); three DECISION NEEDED items.
-
-### Sessions 947-1163 (condensed S950 to S1164; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1164 (condensed S950 to S1165; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1164 (the tutorial's Genetic Value parts: Ranking Scheme, Kinship Overrides, Skewness and Kurtosis, the `guIter` pointer;
+Learning 1129; hashes in `CHANGELOG.md`). **Gotchas kept:** probe chunks under `pdf(NULL)`, never in `vignettes/`.
 S1163 (the opt-in build test that the CRAN package leaves out the manual, `tests/testthat/test_cranTarball.R`; Learning 1128; hashes in
 `CHANGELOG.md`). **Gotchas kept:** run it with `NPRC_RUN_BUILD=true`; it builds uncommitted edits too; check's 0/0/0 hides `freshInstalledR()` skips.
 S1162 (the three CRAN vignettes checked against 3.0.0, 26 of 27 findings fixed; Learning 1127; hashes in `CHANGELOG.md`).

@@ -6,25 +6,19 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 ## Up Next
 
 - [ ] **Demonstrate in the scripting tutorial the 3.0.0 script features no vignette shows** (Mark,
-      S1162, 2026-11-12: scope pick "Fix 26; new sections later"; READY, Effort M, two sessions in
-      Mark's order, an estimate) -- from S1162's check of the three CRAN vignettes
-      (`docs/audits/CRAN_VIGNETTES_3.0.0_CHECK_2026-11-12.md`, finding A12). S1164 added four of
-      the eight to `vignettes/a2interactive.Rmd` (Ranking Scheme, Kinship Overrides, Skewness and
-      Kurtosis, and the `guIter` pointer to the convergence vignette; `CHANGELOG.md`). Mark's order
-      for the rest (S1164): **next**, in Breeding Group Formation, the groupings `groupAddAssign()`
-      returns in `candidates` (up to `maxCandidates`), `exhaustive` (measured S1164: 12 of the
-      tutorial's candidates gave 3 groupings in 0.25 s; at most `maxExhaustiveCandidates`, 20,
-      animals) and `ancestryRules` on formed groups (the `mate-pairs-ancestry-setup` chunk's
-      `ancPed` has an `ancestry` column), plus `getPotentialParents()`, which needs `birth`, `exit`
-      and `fromCenter` (the shipped `rhesusPedigree_fromCenter.csv` gave 50 animals with candidates
-      in 0.11 s); **then** Genomic ROH (`checkSequenceGenotypeFile()`, `computeGenomicROH()`,
+      S1162, 2026-11-12: scope pick "Fix 26; new sections later"; READY, Effort M, one session
+      left, an estimate) -- from S1162's check of the three CRAN vignettes
+      (`docs/audits/CRAN_VIGNETTES_3.0.0_CHECK_2026-11-12.md`, finding A12). S1164 and S1165 added
+      six of the eight to `vignettes/a2interactive.Rmd` (`CHANGELOG.md`). **Left, the last part in
+      Mark's order:** Genomic ROH (`checkSequenceGenotypeFile()`, `computeGenomicROH()`,
       `obfuscateGenomicROH()`) and `obfuscateGenotypeMatrix()`: the shipped
       `example_sequence_genotypes.csv` (50 animals, 1,000 SNPs) finds no runs at the default
       `minSnp` and `minBp`, and no shipped pedigree holds its ids S001-S050, so the place needs
       lower settings and a small made-up pedigree (`test-e2e-marker-genetics-genomic-roh-module.R:78`
-      builds one). Each new place goes in `test_inventoryTutorialSections.R`; a chunk that draws at
-      random sets a seed (`expectChunkSeeded()`, `tests/testthat/helper-pageText.R`). Fixes reach
-      CRAN's page only with the next release.
+      builds one); its home, probably in Marker Genetics, is not decided. Each new place goes in
+      `test_inventoryTutorialSections.R` (a place's earlier chunks run from `vignettes/` under
+      `withTutorialSeed()`); a chunk that draws at random sets a seed (`expectChunkSeeded()`,
+      `tests/testthat/helper-pageText.R`). Fixes reach CRAN's page only with the next release.
 
 - [ ] **A script function for the app's default "Combined" ranking** (Mark, S1164, 2026-11-13:
       "Say so; file a function"; DECISION NEEDED -- the function's form and name, Effort M) -- the
@@ -76,6 +70,38 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       Whether this was a one-off timing miss or something those commits made slower is unknown.
       **First step:** read the scheduled runs since (`gh run list --workflow shinytest2`); if the
       check fails again, find why the test reads the table before its rows arrive.
+
+- [ ] **`getPotentialParents()` stops with R's own message when birth dates are text** (Mark,
+      S1165, 2026-11-14: "file"; DECISION NEEDED -- a clear stop or a date conversion, Effort S) --
+      given a pedigree read by `read.csv()` alone (the shipped `rhesusPedigree_fromCenter.csv`
+      read that way), the function stops with "non-numeric argument to binary operator" at
+      `R/getPotentialParents.R:145`, which does not say that `birth` must be a date. The
+      tutorial's Potential Parents section runs `qcStudbook()` first and says why
+      (`vignettes/a2interactive.Rmd:1849`). **First step:** Mark picks a stop that names the
+      column and the type it needs, or converting text dates as `qcStudbook()` does; then strict
+      TDD, and the tutorial's sentence changes with a conversion.
+
+- [ ] **The tutorial's Ranking Scheme defaults check cannot see a changed cutoff** (Mark, S1165,
+      2026-11-14: "file"; READY, Effort S, tests only) --
+      `tests/testthat/test_inventoryTutorialSections.R:646-655` checks that the `guCutoff`,
+      `zScoreCutoff` and `axisPriority` spelled out in the `ranking-scheme-colony` chunk are the
+      defaults by comparing two `orderReport()` orders of `qcPedGvReport`, whose 280 animals all
+      have genome uniqueness 0, so a `guCutoff` of 12 in place of 10 passes (S1165's mutant M2).
+      The defaults are `NULL` in `reportGV()` and filled in by `orderReport()`
+      (`R/orderReport.R:52`). **First step:** order a report whose `gu` spans each value (the
+      place's own `rankGV`, 327 animals, gives 234 High Value at the defaults), and keep a mutant
+      for each of the three values.
+
+- [ ] **The tutorial's 50-iteration trimmed analysis can warn under another seed** (Mark, S1165,
+      2026-11-14: "file"; DECISION NEEDED -- more iterations or a seed of its own, Effort S) --
+      the `trimmed-genetic-value-analysis` chunk (`vignettes/a2interactive.Rmd:804`,
+      `guIter = 50L`, no `set.seed()`) gave "Founder genome equivalents undefined" on 1 of 5
+      seeds when S1165 ran it alone (seed 2). The built tutorial shows no warning only because the
+      setup chunk's `set_seed(1L)` and the chunks before it fix its draws, so a random chunk added
+      earlier could bring the warning onto the page. On the same focal animals S1164 measured 6 of
+      30 seeds warning at 50 iterations and none at 200. **First step:** Mark picks raising
+      `guIter` (the render takes longer) or seeding the chunk; the inventory test runs this chunk
+      too (`breedingGroupPrereq`), under its own pinned seed.
 
 - [ ] **Earlier-snapshots follow-up after #170: build cost on a larger colony** (BLOCKED --
       needs a studbook above 3,694 rows from the owner, Effort S; #170 is closed and its other
