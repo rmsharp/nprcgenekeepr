@@ -5,21 +5,6 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 ## Up Next
 
-- [ ] **Demonstrate in the scripting tutorial the 3.0.0 script features no vignette shows** (Mark,
-      S1162, 2026-11-12: scope pick "Fix 26; new sections later"; READY, Effort M, one session
-      left, an estimate) -- from S1162's check of the three CRAN vignettes
-      (`docs/audits/CRAN_VIGNETTES_3.0.0_CHECK_2026-11-12.md`, finding A12). S1164 and S1165 added
-      six of the eight to `vignettes/a2interactive.Rmd` (`CHANGELOG.md`). **Left, the last part in
-      Mark's order:** Genomic ROH (`checkSequenceGenotypeFile()`, `computeGenomicROH()`,
-      `obfuscateGenomicROH()`) and `obfuscateGenotypeMatrix()`: the shipped
-      `example_sequence_genotypes.csv` (50 animals, 1,000 SNPs) finds no runs at the default
-      `minSnp` and `minBp`, and no shipped pedigree holds its ids S001-S050, so the place needs
-      lower settings and a small made-up pedigree (`test-e2e-marker-genetics-genomic-roh-module.R:78`
-      builds one); its home, probably in Marker Genetics, is not decided. Each new place goes in
-      `test_inventoryTutorialSections.R` (a place's earlier chunks run from `vignettes/` under
-      `withTutorialSeed()`); a chunk that draws at random sets a seed (`expectChunkSeeded()`,
-      `tests/testthat/helper-pageText.R`). Fixes reach CRAN's page only with the next release.
-
 - [ ] **A script function for the app's default "Combined" ranking** (Mark, S1164, 2026-11-13:
       "Say so; file a function"; DECISION NEEDED -- the function's form and name, Effort M) -- the
       Genetic Value tab's default Ranking Scheme, Combined (kinship - uniqueness), ranks animals by
@@ -83,7 +68,7 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 - [ ] **The tutorial's Ranking Scheme defaults check cannot see a changed cutoff** (Mark, S1165,
       2026-11-14: "file"; READY, Effort S, tests only) --
-      `tests/testthat/test_inventoryTutorialSections.R:646-655` checks that the `guCutoff`,
+      `tests/testthat/test_inventoryTutorialSections.R:698-706` checks that the `guCutoff`,
       `zScoreCutoff` and `axisPriority` spelled out in the `ranking-scheme-colony` chunk are the
       defaults by comparing two `orderReport()` orders of `qcPedGvReport`, whose 280 animals all
       have genome uniqueness 0, so a `guCutoff` of 12 in place of 10 passes (S1165's mutant M2).

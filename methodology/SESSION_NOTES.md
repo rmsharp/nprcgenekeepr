@@ -10,23 +10,21 @@
 ## ACTIVE TASK
 
 ### What Session 1166 Did
-**Deliverable:** tutorial: Genomic ROH and `obfuscateGenotypeMatrix()` (BACKLOG item, last part; IN PROGRESS; option 1).
-**Started:** 2026-11-14. **Status:** claimed; strict TDD. **Ledger:** `CHANGELOG: pending`.
+**Deliverable: the tutorial's last part, Genomic ROH and de-identifying sequence data, DONE** (option 1; Mark's picks first try).
+Claim `3e97f2594`; RED `c01696732`; GREEN `5f0ed3f11`; REFACTOR `e7b28e184`. Learning 1131. The BACKLOG item is finished and removed.
+**Result:** `vignettes/a2interactive.Rmd` ends Marker Genetics with Genomic Runs of Homozygosity (`:2630`) and De-identifying
+Sequence Genotypes and ROH Results (`:2704`); all eight features of finding A12 are now shown (S1164-S1166).
+**Handoff evaluation of S1165: 9/10.** Helped: the item's exact next part (no run at the defaults, ids in no pedigree, the
+browser test's made-up pedigree). Missing: the guide's picture already lowers `minSnp` to 3; the page's spelling convention. Wrong: none.
+**Self: 9/10.** + measured before asking; no back-to-RED; three mutants caught; render compared with HEAD's. minus: the GREEN
+draft failed spelling (convention unchecked); one wrong sentence caught on re-read; a mutant anchor not unique (stopped safely).
+**Gotchas:** a test holds the tutorial's `minSnp` equal to the guide caption's (`colony-manager-guide.qmd:1097`); function names
+go in `inst/WORDLIST`, argument names in backticks; Mark's other work kept load at 40-145 (no wall-clock failure).
+**Next:** shinytest2 (READY, S; `BACKLOG.md:49`; the 11-14 run passed); Ranking Scheme defaults check (READY, S); five DECISION items.
 
-### What Session 1165 Did
-**Deliverable: the tutorial's breeding-group parts and Potential Parents, DONE** (BACKLOG item kept; option 1; Mark's picks first try).
-Claim `acc8dd7bc`; RED `3a66d1bd0`, fix `228506a94`; GREEN `3c2a3aa45`; REFACTOR `427af4a6e`. Learning 1130.
-**Result:** `vignettes/a2interactive.Rmd` gains Comparing the Groupings Kept (`:1534`), Exhaustive Enumeration (`:1581`),
-Ancestry Rules While Forming Groups (`:1795`) and a Potential Parents section (`:1849`). Mark filed three findings as BACKLOG items.
-**Handoff evaluation of S1164: 9/10.** Helped: Mark's order and S1164's measurements in the item (12 animals, the fromCenter file).
-Missing: that file's 11 placeholder parents. Wrong: none found.
-**Self: 8/10.** + measured all four features before asking; mutants for the RED fix and REFACTOR; minus: one RED check wrong
-(placeholder parents), caught at GREEN; a first "born too early" reason was wrong, caught by measuring before writing.
-**Gotchas:** a place's earlier chunks run from `vignettes/` under `withTutorialSeed()`; the new seeds moved only the LD-block
-aliases; `qcPedGvReport`'s `gu` is 0 for all 280 animals; exhaustive mode: 18 candidates 6.5 s, 20 hit the 10 s limit.
-**Next:** the item's last part, Genomic ROH (READY, M; `BACKLOG.md:8`); shinytest2 (READY, S; 2026-11-14's run passed); six other items.
-
-### Sessions 947-1164 (condensed S950 to S1165; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1165 (condensed S950 to S1166; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1165 (the tutorial's breeding-group parts and Potential Parents; Learning 1130; hashes in `CHANGELOG.md`). **Gotchas kept:**
+a place's earlier chunks run from `vignettes/` under `withTutorialSeed()`; `qcPedGvReport`'s `gu` is 0 for all 280 animals.
 S1164 (the tutorial's Genetic Value parts: Ranking Scheme, Kinship Overrides, Skewness and Kurtosis, the `guIter` pointer;
 Learning 1129; hashes in `CHANGELOG.md`). **Gotchas kept:** probe chunks under `pdf(NULL)`, never in `vignettes/`.
 S1163 (the opt-in build test that the CRAN package leaves out the manual, `tests/testthat/test_cranTarball.R`; Learning 1128; hashes in
