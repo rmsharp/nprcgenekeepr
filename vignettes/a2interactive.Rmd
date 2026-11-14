@@ -2627,6 +2627,114 @@ de-identification. The second call marks it real, so it gets a plain alias
 while _U0007_, marked `TRUE`, keeps a placeholder-shaped one. The argument
 must be logical and the same length as _id_, or the call stops.
 
+### Genomic Runs of Homozygosity
+
+The Shiny application's __Genomic ROH (F_ROH)__ tab estimates inbreeding
+from a marker panel instead of the recorded pedigree. A run of homozygosity
+(ROH) is a stretch of consecutive loci, in order of position along a
+chromosome, at which an animal carries two copies of the same allele; a long
+run usually means that both copies came from one ancestor.
+__computeGenomicROH__ finds the runs of each animal and gives _fRoh_, the
+share of the genome they cover.
+
+The package ships a made-up sequence panel for this:
+`example_sequence_genotypes.csv`, in the long format described above, and
+its locus file `example_sequence_locus_metadata.csv`, which gives each locus
+a chromosome and a position. __checkSequenceGenotypeFile__ makes the checks
+of __checkMarkerGenotypeFile__ for a panel of sequence scale: it also rejects
+an allele written as a literal `"."` (the VCF mark for a missing call), and
+it warns, rather than stops, when the panel has more loci than `maxLoci`.
+Given the locus file as `locusMetadata`, it checks that file as well.
+__buildMarkerGenotypeMatrix__ then pivots the genotypes as before.
+
+```{r genomic-roh-read}
+seqGenotypeFile <- system.file("extdata", "examples",
+                               "example_sequence_genotypes.csv",
+                               package = "nprcgenekeepr")
+seqLocusFile <- system.file("extdata", "examples",
+                            "example_sequence_locus_metadata.csv",
+                            package = "nprcgenekeepr")
+seqLocusMetadata <- read.csv(seqLocusFile, stringsAsFactors = FALSE)
+seqGenotype <- checkSequenceGenotypeFile(
+  read.csv(seqGenotypeFile, stringsAsFactors = FALSE),
+  locusMetadata = seqLocusMetadata
+)
+seqMatrix <- buildMarkerGenotypeMatrix(seqGenotype)
+dim(seqMatrix)
+```
+
+The panel holds `r nrow(seqMatrix)` animals, _`r rownames(seqMatrix)[1L]`_
+to _`r rownames(seqMatrix)[nrow(seqMatrix)]`_, genotyped at
+`r format(ncol(seqMatrix), big.mark = ",")` SNPs on
+`r length(unique(seqLocusMetadata$chrom))`
+chromosomes. A run counts as an ROH segment only when it holds at least
+`minSnp` loci and spans at least `minBp` base pairs, the two thresholds PLINK
+uses; the defaults are `r formals(computeGenomicROH)$minSnp` loci and
+`r format(formals(computeGenomicROH)$minBp, big.mark = ",", scientific = FALSE)`
+base pairs.
+
+```{r genomic-roh-defaults}
+rohDefault <- computeGenomicROH(seqMatrix, seqLocusMetadata)
+head(rohDefault)
+```
+
+At the defaults, none of the `r nrow(rohDefault)` animals has a run. That is
+expected here: the example's
+genotypes were drawn at random, locus by locus, so any run in it is chance,
+and the defaults are set to pass over runs that short. The next call lowers
+`minSnp` to the value the Colony Manager's Guide uses for its picture of the
+tab, only to show what a filled table looks like; for a real panel, start
+from the defaults.
+
+```{r genomic-roh}
+rohTable <- computeGenomicROH(seqMatrix, seqLocusMetadata, minSnp = 3L)
+head(rohTable)
+```
+
+Now each of the `r nrow(rohTable)` animals has at least one segment, and the
+values match those in the guide's picture.
+_nSegments_ counts an animal's segments and _totalRohLength_ adds up their
+spans. _fRoh_ divides that sum by the length of genome the locus file covers,
+one length for every animal, so the values compare across the panel; here
+they run from `r round(min(rohTable$fRoh), 3L)` to
+`r round(max(rohTable$fRoh), 3L)`. A locus without both a chromosome and a
+position cannot be placed and is left out with a warning, as the part on
+locus metadata above says.
+
+### De-identifying Sequence Genotypes and ROH Results
+
+The genotype matrix and the ROH table both name real animals, so the
+application exports them only de-identified, as it does the LD-block results.
+__obfuscateGenotypeMatrix__ replaces the row names of the matrix, and
+__obfuscateGenomicROH__ the _id_ column of the table, with the aliases that
+__obfuscatePed__ gives the same animals (its _map_ output), so the exported
+files line up with an exported pedigree. The allele calls and the ROH values
+stay as they are: an allele call cannot be altered without making it wrong,
+so only the ids are hidden. An id missing from the map stops the call, so a
+real id cannot slip through.
+
+In a colony, the map comes from the colony's own pedigree. The example's
+animals are in no pedigree the package ships, so this one lists them as
+founders, with no sire or dam. The aliases are drawn at random, so the seed
+fixes them for this document.
+
+```{r sequence-deidentify-setup}
+seqPed <- data.frame(id = rownames(seqMatrix), sire = NA, dam = NA,
+                     stringsAsFactors = FALSE)
+set.seed(1L)
+seqObfuscated <- obfuscatePed(seqPed, map = TRUE)
+```
+
+```{r sequence-deidentify}
+hiddenMatrix <- obfuscateGenotypeMatrix(seqMatrix, seqObfuscated$map)
+hiddenRoh <- obfuscateGenomicROH(rohTable, seqObfuscated$map)
+hiddenMatrix[1L:3L, 1L:4L]
+head(hiddenRoh)
+```
+
+The row names and the _id_ column now hold aliases; the allele calls, the
+segment counts and _fRoh_ are the ones above.
+
 ## MHC Haplotype Reporting
 
 The MHC Haplotype Reporting tab of the Shiny application has four counterparts
