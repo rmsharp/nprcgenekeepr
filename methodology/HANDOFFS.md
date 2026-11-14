@@ -226,6 +226,14 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-09.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1167
+date: 2026-11-14
+status: pending
+active_task: a script function for the app's default "Combined" ranking (Genetic Value tab, kinship minus genome uniqueness, Undetermined founders last; R/modGeneticValue.R:386-393), the BACKLOG item filed S1164 (DECISION NEEDED, Effort M; Mark's pick, picker option 3). Mark picks the form and name first, then strict TDD, a NEWS line, _pkgdown.yml and the tutorial's sentence.
+what_was_done: pending
+```
+
+```handoff
 session: S1166
 date: 2026-11-14
 status: complete

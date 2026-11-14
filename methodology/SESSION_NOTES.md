@@ -9,6 +9,10 @@
 
 ## ACTIVE TASK
 
+### What Session 1167 Did
+**Deliverable:** a script function for the app's default "Combined" ranking (BACKLOG item; IN PROGRESS; option 3).
+**Started:** 2026-11-14. **Status:** claimed; Mark picks form and name, then strict TDD. **Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1166 Did
 **Deliverable: the tutorial's last part, Genomic ROH and de-identifying sequence data, DONE** (option 1; Mark's picks first try).
 Claim `3e97f2594`; RED `c01696732`; GREEN `5f0ed3f11`; REFACTOR `e7b28e184`. Learning 1131. The BACKLOG item is finished and removed.
@@ -241,12 +245,8 @@ S1035: the three long guides (`a2interactive`, `gvaConvergence`, `simulatedKValu
 vignette moved to it; `df_print: paged` is accepted under it but draws nothing; pkgdown ignores a vignette's YAML format; `wc -c`, not `stat -f%z` (GNU stat here).
 S1033-S1034 (hashes in `CHANGELOG.md`; Learnings 999-1000): the ten red archive-proof scripts re-derived, none a loss, and the owner ruled "leave them"
 (`docs/audits/SHARD_VERIFY_REVERIFY_2026-10-22.md`). **Gotchas kept:** a pick on a decision item is the item, not the ruling; zsh: `printf -- '---\n'`, never `echo "==="`.
-S1032: methodology sync, 7 of 10 files from checkout `515b3a7e` (trimmer patch re-applied, `e90a9b997`; Learning 998); `SESSION_RUNNER.md`,
-`SAFEGUARDS.md` and `close_out_report.py` held back at the owner's word (`docs/audits/CLOSE_OUT_REPORT_EXAMPLE_BOX_2026-10-22.md`, a BACKLOG item).
-**Gotchas kept:** restore a held-back file with `git checkout -- <file>` before the sync commit; the trimmer dry run needs two trimmable records.
-S1031: `methodology/HANDOFFS.md` trimmed from 207,726 B to 28,615 B, 41 of 44 receipts archived to `methodology/archive/HANDOFFS-through-2026-10-21.md` (owner pick, "Trim
-HANDOFFS.md"; the plain run was refused with `SRF_RED`, 1.0638, 178,760 B regrown in 8 days, and the owner took `--force`; housekeeping, no code).
-(Learning 997) **Gotchas kept:** the plain trim run is refused while the regrowth exceeds the last trim's drop; `--force` without `--write` is a
+S1032: methodology sync, 7 of 10 files (the other three synced S1147; Learning 998). **Gotchas kept:** restore a held-back file with `git checkout -- <file>` before the sync commit; the trimmer dry run needs two trimmable records.
+S1031: `methodology/HANDOFFS.md` trimmed 207,726 to 28,615 B (`--force` after `SRF_RED`; Learning 997). **Gotchas kept:** the plain trim run is refused while the regrowth exceeds the last trim's drop; `--force` without `--write` is a
 free preview; trim only with the claim in git and commit the trim alone; the trimmer adds a `## 2026-10` heading and its own entry at the top of `CHANGELOG.md`, so the DONE entry goes
 above it; the ratchet gate builds from `git archive HEAD` and its results file is gitignored.
 S1030 (`drawPedigreeDiagram()` exported, the app's render one call to it; Learning 996; condensed S1125, hashes in `CHANGELOG.md`). **Gotchas kept:** an
