@@ -686,3 +686,4 @@ readKinshipOverrides
 checkSequenceGenotypeFile
 obfuscateGenomicROH
 obfuscateGenotypeMatrix
+rankCombined

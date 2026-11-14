@@ -47,6 +47,12 @@ R. Mark Sharp, Ph.D.
   digits, like the package's example data, get the same choice as
   before. Script only.
 
+## Genetic Value Analysis
+
+- `rankCombined()` puts a genetic value report in the Genetic Value
+  tab's default Combined order (mean kinship minus genome uniqueness),
+  so a script ranks animals as the app does.
+
 ## Documentation
 
 - The Genetic Management Tools Manual, written in 2020 for the app's

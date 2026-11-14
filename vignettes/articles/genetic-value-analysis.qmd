@@ -186,7 +186,8 @@ table(rpt$value)
 > continuous ranking that also balances both metrics, but without discrete
 > cutoffs or tiers). Select "Categorical" from the app's Ranking Scheme
 > control -- with its Priority axis and cutoff sub-controls -- to reproduce
-> the tiered ordering shown here.
+> the tiered ordering shown here. In a script, `rankCombined(rpt)` puts the
+> report in that combined order.
 
 ## Colony-level diversity {#sec-diversity}
 
