@@ -137,6 +137,141 @@ test_that("getData surfaces a File Read Error for an unreadable file", {
   })
 })
 
+# --- getData: the "data ready" signal (S1171) -------------------------------
+
+## The tab tells the page its results are ready with
+## session$sendCustomMessage("setDataReady", ...), which the browser tests wait
+## on (inst/www/js/data-ready.js). Shiny's own test session drops custom
+## messages (sendCustomMessage is a no-op there), so these blocks run on a test
+## session that keeps them. recordingSession() and dataReadySignals() are
+## copies of test_modGeneticValue.R's (S1170).
+recordingSession <- function() {
+  session <- shiny::MockShinySession$new()
+  sent <- new.env(parent = emptyenv())
+  sent$messages <- list()
+  unlockBinding("sendCustomMessage", session)
+  session$sendCustomMessage <- function(type, message) {
+    sent$messages[[length(sent$messages) + 1L]] <-
+      list(type = type, message = message)
+    invisible()
+  }
+  lockBinding("sendCustomMessage", session)
+  list(session = session, sent = sent)
+}
+
+## The "data ready" messages a recording session has kept, oldest first.
+dataReadySignals <- function(sent) {
+  Filter(function(m) identical(m$type, "setDataReady"), sent$messages)
+}
+
+## One Get Data press each: the function sets the inputs for one outcome and
+## presses the button for the press-th time.
+pressUnreadable <- function(session, press) {
+  session$setInputs(fileContent = "pedFile", fileType = "fileTypeExcel",
+                    minSireAge = "2.0", minDamAge = "2.0")
+  session$setInputs(pedigreeFileOne = list(
+    name = "missing.csv", datapath = tempfile(fileext = ".csv")
+  ))
+  # read.csv warns that the file is missing before readDataFile()'s tryCatch
+  # turns the failure into a NULL rawData; suppress only that warning.
+  suppressWarnings(session$setInputs(getData = press))
+}
+
+pressGood <- function(session, press) {
+  session$setInputs(fileContent = "pedFile", fileType = "fileTypeExcel",
+                    minSireAge = "2.0", minDamAge = "2.0")
+  session$setInputs(pedigreeFileOne = list(
+    name = "pedGood.csv", datapath = write_pedgood_csv()
+  ))
+  session$setInputs(getData = press)
+}
+
+pressFocalBadPedigree <- function(session, press) {
+  focal <- tempfile(fileext = ".csv")
+  writeLines(c("id", nprcgenekeepr::pedGood$id[1:3]), focal)
+  session$setInputs(fileContent = "focalAnimals", fileType = "fileTypeExcel",
+                    separator = ",", minSireAge = "2.0", minDamAge = "2.0")
+  session$setInputs(breederFile = list(name = "focal.csv", datapath = focal))
+  session$setInputs(focalPedigreeFile = list(
+    name = "missing.csv", datapath = tempfile(fileext = ".csv")
+  ))
+  session$setInputs(getData = press)
+}
+
+pressNoFile <- function(session, press) {
+  session$setInputs(fileContent = "pedFile")
+  session$setInputs(getData = press)
+}
+
+## Runs the Input tab on a recording session, one Get Data press per element
+## of presses, in order. Returns the "data ready" messages sent, the one
+## message a finished press should send (to this tab's own container) and the
+## stored results after the last press.
+inputDataReadyAfter <- function(presses) {
+  rec <- recordingSession()
+  out <- new.env(parent = emptyenv())
+
+  shiny::testServer(modInputServer, session = rec$session, {
+    for (i in seq_along(presses)) {
+      presses[[i]](session, i)
+    }
+    out$results <- storedResults()
+    out$expected <- list(
+      type = "setDataReady",
+      message = list(selector = paste0("#", session$ns("moduleContainer")),
+                     ready = TRUE)
+    )
+  })
+
+  list(signals = dataReadySignals(rec$sent), expected = out$expected,
+       results = out$results)
+}
+
+test_that("getData sends the data-ready signal when the file cannot be read (S1171)", {
+  skip_if_not_installed("shiny")
+
+  seen <- inputDataReadyAfter(list(pressUnreadable))
+  # The generic read-error path ran, not another one.
+  expect_true(any(grepl("Could not read the uploaded file",
+                        seen$results$errors$Details, fixed = TRUE)))
+  expect_identical(seen$signals, list(seen$expected))
+})
+
+test_that("getData sends the data-ready signal after a good upload (S1171)", {
+  skip_if_not_installed("shiny")
+
+  seen <- inputDataReadyAfter(list(pressGood))
+  expect_false(is.null(seen$results$cleaned))
+  expect_identical(seen$signals, list(seen$expected))
+})
+
+test_that("getData sends the data-ready signal when the focal animals' pedigree file cannot be read (S1171)", {
+  skip_if_not_installed("shiny")
+
+  seen <- inputDataReadyAfter(list(pressFocalBadPedigree))
+  expect_true(any(grepl("File Read Error", seen$results$errors$Error,
+                        fixed = TRUE)))
+  expect_false(any(grepl("Could not read the uploaded file",
+                         seen$results$errors$Details, fixed = TRUE)))
+  expect_identical(seen$signals, list(seen$expected))
+})
+
+test_that("getData sends no data-ready signal when no file is chosen (S1171)", {
+  skip_if_not_installed("shiny")
+
+  # Nothing is read or stored, so there is nothing ready (Mark's ruling, S1171).
+  seen <- inputDataReadyAfter(list(pressNoFile))
+  expect_null(seen$results)
+  expect_length(seen$signals, 0L)
+})
+
+test_that("getData sends the data-ready signal after every press, a good upload then an unreadable file (S1171)", {
+  skip_if_not_installed("shiny")
+
+  seen <- inputDataReadyAfter(list(pressGood, pressUnreadable))
+  expect_identical(seen$signals, rep(list(seen$expected), 2L))
+})
+
 # --- getData: blank sire/dam floors fall back to the table default ----------
 
 test_that("getData maps blank sire/dam floors to the table default", {
