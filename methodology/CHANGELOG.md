@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-15 · [ad hoc] S1168 DONE: the 2026-11-13 scheduled `shinytest2` failure fixed at its cause; the BACKLOG item is finished and removed (claim `2156f2dc0`; RED `c1d57f650`; RED addendum `000b7a581`; GREEN `9c9affc88`; REFACTOR `a42add23c`; Mark's picks each first try). A DT table fetches its rows after its module's data-ready signal; `get_html_safe()` (`tests/testthat/helper-shinytest2.R`) now waits while a table in the element still shows its loading indicator (10 s at most), covering the 23 browser-test reads S623 (#163) left without a wait. The Value Designation block holds the rows request 3 s (failed 2 of 2 at RED). 18 browser files 114/114; suite 0 failed; check 0/0/0; lint 0. Learning 1133.
+
 ### 2026-11-14 · [ad hoc] S1168 claim (in progress): the 2026-11-13 scheduled `shinytest2` failure, `test-e2e-genetic-value-tutorial.R:129` read the rankings table before its rows arrived (BACKLOG item, READY, Effort S; Mark's pick, picker option 1); the 2026-11-14 run passed on the same commit `9d47c7ecb`. Phase 0 reconcile: nothing to backfill (`d96abcd42` is S1167's close-out, receipt complete; the cited ratchet results 6d752f82abdf match).
 
 ### 2026-11-14 · [ad hoc] S1167: three BACKLOG items filed at Mark's word (he picked all three): the Combined ranking is in practice genome uniqueness first, since `gu` is a percentage and mean kinship under 0.04 (DECISION NEEDED); the Genetic Value tab sends no "data ready" signal after a Categorical run (READY); `rankCombined()`'s help example shows no genome uniqueness (READY).

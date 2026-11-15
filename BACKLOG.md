@@ -34,16 +34,6 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       picks the title both lines use; a test can hold the two equal for every vignette in
       `cranVignettes` (`tests/testthat/helper-rbuildignore.R`).
 
-- [ ] **The scheduled `shinytest2` run failed one check on 2026-11-13** (found S1164 at Phase 0,
-      reported and deferred here by the CI-break convention, not fixed; READY, Effort S) -- run
-      43383618502 on `9d47c7ecb`, the first scheduled run after S1162's 355-commit push:
-      `test-e2e-genetic-value-tutorial.R:129` expected "High Value" in the rankings table, and the
-      saved page held the table still loading (no rows, its processing spinner on). The other 21
-      files of its group and every other group passed; the earlier passing runs tested `ddf248c44`.
-      Whether this was a one-off timing miss or something those commits made slower is unknown.
-      **First step:** read the scheduled runs since (`gh run list --workflow shinytest2`); if the
-      check fails again, find why the test reads the table before its rows arrive.
-
 - [ ] **`getPotentialParents()` stops with R's own message when birth dates are text** (Mark,
       S1165, 2026-11-14: "file"; DECISION NEEDED -- a clear stop or a date conversion, Effort S) --
       given a pedigree read by `read.csv()` alone (the shipped `rhesusPedigree_fromCenter.csv`

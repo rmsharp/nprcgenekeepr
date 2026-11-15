@@ -10,23 +10,21 @@
 ## ACTIVE TASK
 
 ### What Session 1168 Did
-**Deliverable:** the 2026-11-13 `shinytest2` failure, `test-e2e-genetic-value-tutorial.R:129` (BACKLOG item; IN PROGRESS; option 1).
-**Started:** 2026-11-14. **Status:** claimed; read the test's wait first, then strict TDD if code or tests change. **Ledger:** `CHANGELOG: pending`.
+**Deliverable: the 11-13 `shinytest2` failure fixed at its cause, DONE** (option 1; Mark's picks first try; one TDD defect, a RED addendum).
+Claim `2156f2dc0`; RED `c1d57f650`, addendum `000b7a581`; GREEN `9c9affc88`; REFACTOR `a42add23c`. Learning 1133. Item removed.
+**Result:** `get_html_safe()` (`tests/testthat/helper-shinytest2.R:281`) waits while a table in the element still shows its loading
+indicator (10 s at most), covering the 23 DT reads S623 left without a wait; the Value Designation block holds the rows request 3 s.
+**Handoff evaluation of S1167: 9/10.** Helped: the item's cite and first step; the 11-14 pass on the same commit; S1167's E2E recipe.
+Missing: that S623 (issue #163) had diagnosed this gap and left `wait_for_dt_rendered()` (S1164's filing, not S1167's). Wrong: none.
+**Self: 7/10.** + cause read from the CI log; a browser RED that fails every time; mutants. minus: an inventory cut with `head` missed
+`test_helper_shinytest2.R:167` (a kept gotcha), so GREEN stopped for a RED addendum; Claude told Mark the helpers had no tests.
+**Gotchas:** the browser tier's scratch-install recipe is in the S1168 receipt (18 files 720.7 s); `test_markerKinship.R`'s benchmark
+fails under load (passes alone); a read of an OLD table before a re-run replaces it is still possible (not filed).
+**Next:** three READY S items (Ranking defaults, Categorical signal, help example); five DECISION items; outreach; papers.
 
-### What Session 1167 Did
-**Deliverable: `rankCombined()`, the script function for the app's default Combined ranking, DONE** (option 3; Mark's picks first try).
-Claim `c98f93f26`; RED `5bfd9ead4`; GREEN `c5dc3cba3`, `0f8eda5ee`; REFACTOR `4cbb753f3`. Learning 1132. Item removed; three filed.
-**Result:** `R/rankCombined.R` (exported: input checks, then the tab's rule); the tab calls it (`R/modGeneticValue.R:385`); NEWS,
-`_pkgdown.yml`, the tutorial (`a2interactive.Rmd:965`) and the guide (`genetic-value-analysis.qmd:189`) name it. All gates clean.
-**Handoff evaluation of S1166: 9/10.** Helped: the item's line cite and first step; the kept gotcha that `qcPed`'s `gu` is 0.
-Missing: the guide's note also says scripts get only the tiers (S1164's filing, not S1166's). Wrong: none.
-**Self: 8/10.** + measured before asking; every pick first try; mutants found a blind real-data check, fixed in REFACTOR. minus:
-RED used `qcPed` despite the kept `gu` gotcha; two `paste_linter` findings; an inline Rscript with `\s` failed (known gotcha).
-**Gotchas:** `qcPed`'s and `pedWithGenotypeReport`'s `gu` are 0 throughout (use the tutorial's focal animals, 0.22 s at 20
-iterations); the tutorial's demonstration of `rankCombined()` is owed to a later `a2interactive.Rmd` pass (checklist).
-**Next:** four READY S items (shinytest2 `BACKLOG.md:37`, Ranking defaults, Categorical signal, help example); five DECISION items.
-
-### Sessions 947-1166 (condensed S950 to S1167; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1167 (condensed S950 to S1168; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1167 (`rankCombined()` exported, the tab's Combined order; Learning 1132; hashes in `CHANGELOG.md`). **Gotchas kept:** `qcPed`'s and
+`pedWithGenotypeReport`'s `gu` are 0 (use the tutorial's focal animals); `rankCombined()`'s tutorial demonstration is owed (checklist).
 S1166 (the tutorial's Genomic ROH and de-identification parts; A12 finished; Learning 1131; hashes in `CHANGELOG.md`).
 **Gotchas kept:** a test holds the tutorial's `minSnp` equal to the guide caption's (`colony-manager-guide.qmd:1097`).
 S1165 (the tutorial's breeding-group parts and Potential Parents; Learning 1130; hashes in `CHANGELOG.md`). **Gotchas kept:**
