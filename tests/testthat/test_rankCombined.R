@@ -150,9 +150,14 @@ test_that("rankCombined stops and points to $report when given reportGV()'s whol
   expect_error(rankCombined(NULL), "data frame")
 })
 
-test_that("rankCombined orders a real reportGV() report: Undetermined last, scores rising, ties as reportGV() left them", {
-  set.seed(1L)
-  report <- reportGV(nprcgenekeepr::qcPed, guIter = 20L)$report
+## The order rankCombined() must give a real report: every animal once, rank
+## 1 to n, the Undetermined animals last, the score rising within each part
+## and equal scores in the order reportGV() left them. These rules fix the
+## whole order, so two reports cover it: qcPed's has Undetermined founders but
+## a genome uniqueness of 0 for all 280 animals (so it cannot see the sign of
+## gu), and the tutorial's focal animals' has uniqueness from 0 to 77.5 at 20
+## iterations but no founder (measured S1167; 0.22 s).
+expectCombinedOrder <- function(report) {
   result <- rankCombined(report)
   expect_identical(nrow(result), nrow(report))
   expect_setequal(result$id, report$id)
@@ -161,9 +166,8 @@ test_that("rankCombined orders a real reportGV() report: Undetermined last, scor
   undetermined <- !is.na(result$value) & result$value == "Undetermined"
   nUndetermined <- sum(!is.na(report$value) &
                          report$value == "Undetermined")
-  expect_gt(nUndetermined, 0L)
   expect_identical(which(undetermined),
-                   (nrow(result) - nUndetermined + 1L):nrow(result))
+                   seq_len(nUndetermined) + (nrow(result) - nUndetermined))
 
   incoming <- match(result$id, report$id)
   for (block in list(!undetermined, undetermined)) {
@@ -173,6 +177,23 @@ test_that("rankCombined orders a real reportGV() report: Undetermined last, scor
     tied <- c(FALSE, diff(score) == 0)
     expect_true(all(diff(position)[tied[-1L]] > 0L))
   }
+}
+
+test_that("rankCombined orders a real reportGV() report: Undetermined last, scores rising, ties as reportGV() left them", {
+  set.seed(1L)
+  report <- reportGV(nprcgenekeepr::qcPed, guIter = 20L)$report
+  expect_gt(sum(!is.na(report$value) & report$value == "Undetermined"), 0L)
+  expectCombinedOrder(report)
+})
+
+test_that("rankCombined orders a real report whose genome uniqueness varies by mean kinship minus uniqueness", {
+  ped <- nprcgenekeepr::examplePedigree
+  focal <- ped$id[!(is.na(ped$sire) & is.na(ped$dam)) & is.na(ped$exit)]
+  ped <- trimPedigree(focal, setPopulation(ped, focal))
+  set.seed(1L)
+  report <- reportGV(ped, guIter = 20L)$report
+  expect_gt(length(unique(report$gu)), 1L)
+  expectCombinedOrder(report)
 })
 
 test_that("rankCombined is exported", {

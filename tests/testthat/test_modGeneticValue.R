@@ -255,32 +255,6 @@ test_that("modGeneticValueServer rankScheme = 'categorical' displays orderReport
   )
 })
 
-test_that("modGeneticValueServer default rankScheme (unset) still produces today's combined-score ordering (backward compat, #125 Slice 1)", {
-  skip_if_not_installed("shiny")
-
-  test_ped <- makeValidTestPed(nFounders = 8, nOffspring = 16)
-
-  shiny::testServer(
-    modGeneticValueServer,
-    args = list(
-      pedigree = shiny::reactive({ test_ped })
-    ),
-    {
-      session$setInputs(nIterations = 100)
-      session$setInputs(runAnalysis = 1)
-
-      results <- gvResults()
-      native <- fullResults()$report
-
-      combined <- rank(native$indivMeanKin - native$gu)
-      demote <- !is.na(native$value) & native$value == "Undetermined"
-      expectedOrder <- native$id[order(demote, combined)]
-
-      expect_identical(as.character(results$id), as.character(expectedOrder))
-    }
-  )
-})
-
 ## S1167: the tab's default Combined order comes from the exported
 ## rankCombined(), so a script and the app give the same table. The stand-in
 ## below answers differently from the real rule (reversed order, a marker
@@ -353,7 +327,10 @@ test_that("modGeneticValueServer's Categorical scheme never calls rankCombined()
   )
 })
 
-test_that("modGeneticValueServer's Combined table is rankCombined() of reportGV()'s report (S1167)", {
+## An unset Ranking Scheme still gives the Combined order (backward compat,
+## #125 Slice 1); since S1167 the rule itself is pinned in
+## test_rankCombined.R, so this block holds the tab to rankCombined().
+test_that("modGeneticValueServer's default rankScheme (unset) gives the Combined table, rankCombined() of reportGV()'s report (#125 Slice 1, S1167)", {
   skip_if_not_installed("shiny")
 
   test_ped <- makeValidTestPed(nFounders = 8, nOffspring = 16)

@@ -372,7 +372,7 @@ modGeneticValueServer <- function(id, pedigree,
         # Issue #125 Slice 1 (D1): "categorical" leaves reportGV()'s native
         # orderReport()/rankSubjects() tiered rank/value untouched -- it is
         # already correctly ordered and correctly NA-ranked (see #2B). Only
-        # the default "combined" scheme recomputes the continuous score below.
+        # the default "combined" scheme reorders it, through rankCombined().
         # nolint end
         if (identical(rankScheme(), "categorical")) {
           return(report)
