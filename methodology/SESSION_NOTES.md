@@ -10,23 +10,21 @@
 ## ACTIVE TASK
 
 ### What Session 1167 Did
-**Deliverable:** a script function for the app's default "Combined" ranking (BACKLOG item; IN PROGRESS; option 3).
-**Started:** 2026-11-14. **Status:** claimed; Mark picks form and name, then strict TDD. **Ledger:** `CHANGELOG: pending`.
+**Deliverable: `rankCombined()`, the script function for the app's default Combined ranking, DONE** (option 3; Mark's picks first try).
+Claim `c98f93f26`; RED `5bfd9ead4`; GREEN `c5dc3cba3`, `0f8eda5ee`; REFACTOR `4cbb753f3`. Learning 1132. Item removed; three filed.
+**Result:** `R/rankCombined.R` (exported: input checks, then the tab's rule); the tab calls it (`R/modGeneticValue.R:385`); NEWS,
+`_pkgdown.yml`, the tutorial (`a2interactive.Rmd:965`) and the guide (`genetic-value-analysis.qmd:189`) name it. All gates clean.
+**Handoff evaluation of S1166: 9/10.** Helped: the item's line cite and first step; the kept gotcha that `qcPed`'s `gu` is 0.
+Missing: the guide's note also says scripts get only the tiers (S1164's filing, not S1166's). Wrong: none.
+**Self: 8/10.** + measured before asking; every pick first try; mutants found a blind real-data check, fixed in REFACTOR. minus:
+RED used `qcPed` despite the kept `gu` gotcha; two `paste_linter` findings; an inline Rscript with `\s` failed (known gotcha).
+**Gotchas:** `qcPed`'s and `pedWithGenotypeReport`'s `gu` are 0 throughout (use the tutorial's focal animals, 0.22 s at 20
+iterations); the tutorial's demonstration of `rankCombined()` is owed to a later `a2interactive.Rmd` pass (checklist).
+**Next:** four READY S items (shinytest2 `BACKLOG.md:37`, Ranking defaults, Categorical signal, help example); five DECISION items.
 
-### What Session 1166 Did
-**Deliverable: the tutorial's last part, Genomic ROH and de-identifying sequence data, DONE** (option 1; Mark's picks first try).
-Claim `3e97f2594`; RED `c01696732`; GREEN `5f0ed3f11`; REFACTOR `e7b28e184`. Learning 1131. The BACKLOG item is finished and removed.
-**Result:** `vignettes/a2interactive.Rmd` ends Marker Genetics with Genomic Runs of Homozygosity (`:2630`) and De-identifying
-Sequence Genotypes and ROH Results (`:2704`); all eight features of finding A12 are now shown (S1164-S1166).
-**Handoff evaluation of S1165: 9/10.** Helped: the item's exact next part (no run at the defaults, ids in no pedigree, the
-browser test's made-up pedigree). Missing: the guide's picture already lowers `minSnp` to 3; the page's spelling convention. Wrong: none.
-**Self: 9/10.** + measured before asking; no back-to-RED; three mutants caught; render compared with HEAD's. minus: the GREEN
-draft failed spelling (convention unchecked); one wrong sentence caught on re-read; a mutant anchor not unique (stopped safely).
-**Gotchas:** a test holds the tutorial's `minSnp` equal to the guide caption's (`colony-manager-guide.qmd:1097`); function names
-go in `inst/WORDLIST`, argument names in backticks; Mark's other work kept load at 40-145 (no wall-clock failure).
-**Next:** shinytest2 (READY, S; `BACKLOG.md:49`; the 11-14 run passed); Ranking Scheme defaults check (READY, S); five DECISION items.
-
-### Sessions 947-1165 (condensed S950 to S1166; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1166 (condensed S950 to S1167; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1166 (the tutorial's Genomic ROH and de-identification parts; A12 finished; Learning 1131; hashes in `CHANGELOG.md`).
+**Gotchas kept:** a test holds the tutorial's `minSnp` equal to the guide caption's (`colony-manager-guide.qmd:1097`).
 S1165 (the tutorial's breeding-group parts and Potential Parents; Learning 1130; hashes in `CHANGELOG.md`). **Gotchas kept:**
 a place's earlier chunks run from `vignettes/` under `withTutorialSeed()`; `qcPedGvReport`'s `gu` is 0 for all 280 animals.
 S1164 (the tutorial's Genetic Value parts: Ranking Scheme, Kinship Overrides, Skewness and Kurtosis, the `guIter` pointer;

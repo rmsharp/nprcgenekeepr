@@ -5,18 +5,6 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 ## Up Next
 
-- [ ] **A script function for the app's default "Combined" ranking** (Mark, S1164, 2026-11-13:
-      "Say so; file a function"; DECISION NEEDED -- the function's form and name, Effort M) -- the
-      Genetic Value tab's default Ranking Scheme, Combined (kinship - uniqueness), ranks animals by
-      `indivMeanKin - gu` with Undetermined founders last, inside the module only
-      (`R/modGeneticValue.R:386-393`); `reportGV()` gives the Categorical tiers, so no script can
-      ask for the app's default order. The tutorial's Ranking Scheme section says so
-      (`vignettes/a2interactive.Rmd`) and must change with the function. Measured S1164 on the
-      tutorial's 327 focal animals (50 iterations): both orders pick the same top 50, and 187
-      animals hold the same place. **First step:** Mark picks the form (an exported function the
-      module also calls, or a `reportGV()` argument) and its name (camelCase, no dots); then strict
-      TDD, a NEWS line, `_pkgdown.yml`, and the tutorial's sentence.
-
 - [ ] **What `livingOffspring` and "Live Offspring" count** (Mark, S1162, 2026-11-12: "file";
       DECISION NEEDED -- rename the labels or count only living offspring, Effort S) --
       `reportGV()`'s `livingOffspring` column counts each analyzed animal's offspring that are
@@ -68,7 +56,7 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 - [ ] **The tutorial's Ranking Scheme defaults check cannot see a changed cutoff** (Mark, S1165,
       2026-11-14: "file"; READY, Effort S, tests only) --
-      `tests/testthat/test_inventoryTutorialSections.R:698-706` checks that the `guCutoff`,
+      `tests/testthat/test_inventoryTutorialSections.R:699-707` checks that the `guCutoff`,
       `zScoreCutoff` and `axisPriority` spelled out in the `ranking-scheme-colony` chunk are the
       defaults by comparing two `orderReport()` orders of `qcPedGvReport`, whose 280 animals all
       have genome uniqueness 0, so a `guCutoff` of 12 in place of 10 passes (S1165's mutant M2).
@@ -87,6 +75,39 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       30 seeds warning at 50 iterations and none at 200. **First step:** Mark picks raising
       `guIter` (the render takes longer) or seeding the chunk; the inventory test runs this chunk
       too (`breedingGroupPrereq`), under its own pinned seed.
+
+- [ ] **The Combined ranking is in practice genome uniqueness first** (Mark, S1167, 2026-11-14:
+      "file"; DECISION NEEDED -- change the score or say what it does, Effort S) -- `rankCombined()`
+      (`R/rankCombined.R`), the Genetic Value tab's default order since S1167, ranks by
+      `indivMeanKin - gu`, but `gu` is a percentage and `indivMeanKin` a coefficient: on the
+      tutorial's 327 focal animals (200 iterations, seed 1) `gu` runs 0-88.5 and `indivMeanKin`
+      0.003-0.032, and the Combined order is identical to "highest `gu` first, lowest mean kinship
+      breaking ties" (measured S1167). Mean kinship separates only animals of equal uniqueness. The
+      genetic-value guide says the score "balances both metrics"
+      (`vignettes/articles/genetic-value-analysis.qmd:185-186`); the app's help pages
+      (`inst/extdata/ui_guidance/genetic_value.html:7`, `gvAndBgDesc.html:66`), the manual component
+      (`vignettes/manual_components/_genetic_value_analysis.Rmd:34`) and `rankCombined()`'s help
+      describe it as kinship minus uniqueness. **First step:** Mark decides between changing the
+      score (for example, both on one scale, which changes the app's default order and every tab
+      that reads it) and rewording those texts to say what the order is; a score change runs strict
+      TDD against `tests/testthat/test_rankCombined.R`'s hand-built orders.
+
+- [ ] **The Genetic Value tab sends no "data ready" signal after a Categorical run** (Mark, S1167,
+      2026-11-14: "file"; READY, Effort S) -- in `modGeneticValueServer()` the Categorical branch
+      returns the report (`R/modGeneticValue.R:377-379`) before the `setDataReady` message that tells
+      the page the results are ready (`:388-391`), so the module container's `data-ready` stays
+      "false" after a Categorical run. Found by reading the code at S1167, not run; no browser test
+      selects Categorical (`git grep -n categorical -- tests/testthat/test-e2e-*.R` finds none), so
+      nothing waits on it today. **First step:** a failing test that a Categorical run sends the
+      signal, then send it on both branches.
+
+- [ ] **`rankCombined()`'s help example shows no genome uniqueness** (Mark, S1167, 2026-11-14:
+      "file"; READY, Effort S) -- the example (`R/rankCombined.R:36-38`) ranks the shipped
+      `pedWithGenotypeReport$report`, whose `gu` is 0 for all 280 animals (as is `qcPed`'s report),
+      so it shows a plain mean-kinship order. The tutorial's 327 focal animals at 20 iterations
+      have `gu` 0-77.5 and take 0.22 s (`tests/testthat/test_rankCombined.R` builds them in its
+      varying-uniqueness block), time the CRAN examples would add (their budget: S1094-S1096,
+      `CHANGELOG.md`). **First step:** pick a fixture whose `gu` varies and time the examples.
 
 - [ ] **Earlier-snapshots follow-up after #170: build cost on a larger colony** (BLOCKED --
       needs a studbook above 3,694 rows from the owner, Effort S; #170 is closed and its other
