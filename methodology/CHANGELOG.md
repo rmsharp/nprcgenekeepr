@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-14 · [ad hoc] S1168 claim (in progress): the 2026-11-13 scheduled `shinytest2` failure, `test-e2e-genetic-value-tutorial.R:129` read the rankings table before its rows arrived (BACKLOG item, READY, Effort S; Mark's pick, picker option 1); the 2026-11-14 run passed on the same commit `9d47c7ecb`. Phase 0 reconcile: nothing to backfill (`d96abcd42` is S1167's close-out, receipt complete; the cited ratchet results 6d752f82abdf match).
+
 ### 2026-11-14 · [ad hoc] S1167: three BACKLOG items filed at Mark's word (he picked all three): the Combined ranking is in practice genome uniqueness first, since `gu` is a percentage and mean kinship under 0.04 (DECISION NEEDED); the Genetic Value tab sends no "data ready" signal after a Categorical run (READY); `rankCombined()`'s help example shows no genome uniqueness (READY).
 
 ### 2026-11-14 · [ad hoc] S1167 DONE: `rankCombined()` exported, the script function for the Genetic Value tab's default Combined (kinship - uniqueness) ranking, and the tab calls it (claim `c98f93f26`; RED `5bfd9ead4`; GREEN `c5dc3cba3`, `0f8eda5ee`; REFACTOR `4cbb753f3`; Mark's picks each first try: picker option 3, "rankCombined() (Recommended)", the three gates). `R/rankCombined.R`; `R/modGeneticValue.R:385`; NEWS, `_pkgdown.yml`, the tutorial's Ranking Scheme sentence and the genetic-value guide name it. `test_rankCombined.R` 16 blocks; mutants M1-M3 caught. Suite 0 failed; check 0/0/0; lint 0; 22 browser blocks pass. BACKLOG item removed. Learning 1132.

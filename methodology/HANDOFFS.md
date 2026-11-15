@@ -226,6 +226,14 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-09.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1168
+date: 2026-11-14
+status: pending
+active_task: the 2026-11-13 scheduled shinytest2 failure, test-e2e-genetic-value-tutorial.R:129 read the rankings table before its rows arrived (BACKLOG item, READY, Effort S; Mark's pick, picker option 1). The 2026-11-14 scheduled run passed on the same commit (9d47c7ecb). Read the test's wait first; strict TDD if code or tests change.
+what_was_done: pending
+```
+
+```handoff
 session: S1167
 date: 2026-11-14
 status: complete

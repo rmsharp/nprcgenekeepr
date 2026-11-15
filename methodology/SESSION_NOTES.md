@@ -9,6 +9,10 @@
 
 ## ACTIVE TASK
 
+### What Session 1168 Did
+**Deliverable:** the 2026-11-13 `shinytest2` failure, `test-e2e-genetic-value-tutorial.R:129` (BACKLOG item; IN PROGRESS; option 1).
+**Started:** 2026-11-14. **Status:** claimed; read the test's wait first, then strict TDD if code or tests change. **Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1167 Did
 **Deliverable: `rankCombined()`, the script function for the app's default Combined ranking, DONE** (option 3; Mark's picks first try).
 Claim `c98f93f26`; RED `5bfd9ead4`; GREEN `c5dc3cba3`, `0f8eda5ee`; REFACTOR `4cbb753f3`. Learning 1132. Item removed; three filed.
@@ -237,10 +241,9 @@ S1036-S1039, the colony-snapshot backfill, #170, design and Slices 1-3 (Learning
 `isGeneratedUnknownId(id, ped = ped)` before any data-quality share; record notices with `local_mocked_bindings(showNotification = ..., .package = "nprcgenekeepr", .env = parent.frame())`
 (`testServer()` lets no observer error escape); `guIter`/`guThresh` follow `dates = NULL` with a `nolint` each (a test pins the signature); `AppDriver$get_screenshot()` refuses an existing
 file; the cost line's 4 s per 1,000 iterations is unmeasured above 3,694 rows.
-S1035: the three long guides (`a2interactive`, `gvaConvergence`, `simulatedKValues`) moved from `html_document` (`df_print: paged`) to `rmarkdown::html_vignette` with `df_print: kable`
-(owner pick, "Slim inst/doc/", scope "Light template only"; strict TDD, REFACTOR skipped at the owner's word): the clean-export tarball went 3,971,754 to 3,222,746 B (-749,008 B);
-`a2interactive` also `fig_width: 7`, `fig_height: 5` (`vignettes/a2interactive.Rmd:4-9`; gate `tests/testthat/test_vignetteLightTemplate.R`). (Learning 1001). **Gotchas kept:** the light template draws figures 3 x 3 in, so set `fig_width`/`fig_height` on any
-vignette moved to it; `df_print: paged` is accepted under it but draws nothing; pkgdown ignores a vignette's YAML format; `wc -c`, not `stat -f%z` (GNU stat here).
+S1035: the three long guides moved to `rmarkdown::html_vignette` with `df_print: kable` (tarball -749,008 B; gate `test_vignetteLightTemplate.R`;
+Learning 1001; hashes in `CHANGELOG.md`). **Gotchas kept:** the light template draws figures 3 x 3 in (set `fig_width`/`fig_height`); `df_print: paged`
+draws nothing under it; pkgdown ignores a vignette's YAML format; `wc -c`, not `stat -f%z`.
 S1033-S1034 (hashes in `CHANGELOG.md`; Learnings 999-1000): the ten red archive-proof scripts re-derived, none a loss, and the owner ruled "leave them"
 (`docs/audits/SHARD_VERIFY_REVERIFY_2026-10-22.md`). **Gotchas kept:** a pick on a decision item is the item, not the ruling; zsh: `printf -- '---\n'`, never `echo "==="`.
 S1032: methodology sync, 7 of 10 files (the other three synced S1147; Learning 998). **Gotchas kept:** restore a held-back file with `git checkout -- <file>` before the sync commit; the trimmer dry run needs two trimmable records.
