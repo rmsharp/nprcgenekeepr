@@ -702,11 +702,10 @@ test_that("the Ranking Scheme runs the tutorial's focal animals, spells out the 
     expect_s3_class(run$env$rankGV, "nprcgenekeeprGV")
     rpt <- run$env$rankGV$report
     ped <- run$env$rankPed
+    byDefault <- orderReport(rpt, ped)
     expect_identical(
-      orderReport(rpt, ped, guCutoff = defaults$guCutoff,
-                  zScoreCutoff = defaults$zScoreCutoff,
-                  axisPriority = defaults$axisPriority),
-      orderReport(rpt, ped)
+      do.call(orderReport, c(list(rpt, ped), defaults[tiers])),
+      byDefault
     )
     ## A nearby value of each orders that report differently, so the
     ## comparison above sees a changed value.
@@ -721,7 +720,7 @@ test_that("the Ranking Scheme runs the tutorial's focal animals, spells out the 
         changed[[arg]] <- value
         expect_false(
           identical(do.call(orderReport, c(list(rpt, ped), changed)),
-                    orderReport(rpt, ped)),
+                    byDefault),
           info = paste(arg, "=", value)
         )
       }
