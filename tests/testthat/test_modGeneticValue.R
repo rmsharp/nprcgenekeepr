@@ -350,6 +350,145 @@ test_that("modGeneticValueServer's default rankScheme (unset) gives the Combined
 })
 
 # ============================================================================
+# Server Tests - the "data ready" signal (S1170)
+# ============================================================================
+
+## The tab tells the page its results are ready with
+## session$sendCustomMessage("setDataReady", ...), which the browser tests wait
+## on (inst/www/js/data-ready.js). Shiny's own test session drops custom
+## messages (sendCustomMessage is a no-op there), so these blocks run on a test
+## session that keeps them.
+recordingSession <- function() {
+  session <- shiny::MockShinySession$new()
+  sent <- new.env(parent = emptyenv())
+  sent$messages <- list()
+  unlockBinding("sendCustomMessage", session)
+  session$sendCustomMessage <- function(type, message) {
+    sent$messages[[length(sent$messages) + 1L]] <-
+      list(type = type, message = message)
+    invisible()
+  }
+  lockBinding("sendCustomMessage", session)
+  list(session = session, sent = sent)
+}
+
+## The "data ready" messages a recording session has kept, oldest first.
+dataReadySignals <- function(sent) {
+  Filter(function(m) identical(m$type, "setDataReady"), sent$messages)
+}
+
+test_that("modGeneticValueServer sends the data-ready signal after a Categorical run (S1170)", {
+  skip_if_not_installed("shiny")
+
+  test_ped <- makeValidTestPed(nFounders = 8, nOffspring = 16)
+  rec <- recordingSession()
+
+  shiny::testServer(
+    modGeneticValueServer,
+    args = list(
+      pedigree = shiny::reactive({ test_ped })
+    ),
+    session = rec$session,
+    {
+      session$setInputs(nIterations = 100)
+      session$setInputs(rankScheme = "categorical")
+      session$setInputs(runAnalysis = 1)
+      gvResults()
+
+      expect_identical(
+        dataReadySignals(rec$sent),
+        list(list(
+          type = "setDataReady",
+          message = list(selector = paste0("#", session$ns("moduleContainer")),
+                         ready = TRUE)
+        ))
+      )
+    }
+  )
+})
+
+test_that("modGeneticValueServer sends the data-ready signal after a Combined run (S1170)", {
+  skip_if_not_installed("shiny")
+
+  test_ped <- makeValidTestPed(nFounders = 8, nOffspring = 16)
+  rec <- recordingSession()
+
+  shiny::testServer(
+    modGeneticValueServer,
+    args = list(
+      pedigree = shiny::reactive({ test_ped })
+    ),
+    session = rec$session,
+    {
+      session$setInputs(nIterations = 100)
+      session$setInputs(rankScheme = "combined")
+      session$setInputs(runAnalysis = 1)
+      gvResults()
+
+      expect_identical(
+        dataReadySignals(rec$sent),
+        list(list(
+          type = "setDataReady",
+          message = list(selector = paste0("#", session$ns("moduleContainer")),
+                         ready = TRUE)
+        ))
+      )
+    }
+  )
+})
+
+test_that("modGeneticValueServer sends no data-ready signal before Run Analysis (S1170)", {
+  skip_if_not_installed("shiny")
+
+  test_ped <- makeValidTestPed(nFounders = 8, nOffspring = 16)
+  rec <- recordingSession()
+
+  shiny::testServer(
+    modGeneticValueServer,
+    args = list(
+      pedigree = shiny::reactive({ test_ped })
+    ),
+    session = rec$session,
+    {
+      session$setInputs(nIterations = 100)
+      session$setInputs(rankScheme = "categorical")
+
+      expect_length(dataReadySignals(rec$sent), 0L)
+    }
+  )
+})
+
+test_that("modGeneticValueServer sends the data-ready signal after every run, whichever scheme (S1170)", {
+  skip_if_not_installed("shiny")
+
+  test_ped <- makeValidTestPed(nFounders = 8, nOffspring = 16)
+  rec <- recordingSession()
+
+  shiny::testServer(
+    modGeneticValueServer,
+    args = list(
+      pedigree = shiny::reactive({ test_ped })
+    ),
+    session = rec$session,
+    {
+      session$setInputs(nIterations = 100)
+      schemes <- c("categorical", "combined", "categorical")
+      for (run in seq_along(schemes)) {
+        session$setInputs(rankScheme = schemes[[run]])
+        session$setInputs(runAnalysis = run)
+        gvResults()
+      }
+
+      signals <- dataReadySignals(rec$sent)
+      expect_length(signals, length(schemes))
+      for (signal in signals) {
+        expect_true(isTRUE(signal$message$ready))
+      }
+    }
+  )
+})
+
+# ============================================================================
 # Server Tests - Return values after analysis
 # ============================================================================
 
