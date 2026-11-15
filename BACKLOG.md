@@ -71,14 +71,15 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       that reads it) and rewording those texts to say what the order is; a score change runs strict
       TDD against `tests/testthat/test_rankCombined.R`'s hand-built orders.
 
-- [ ] **The Genetic Value tab sends no "data ready" signal after a Categorical run** (Mark, S1167,
-      2026-11-14: "file"; READY, Effort S) -- in `modGeneticValueServer()` the Categorical branch
-      returns the report (`R/modGeneticValue.R:377-379`) before the `setDataReady` message that tells
-      the page the results are ready (`:388-391`), so the module container's `data-ready` stays
-      "false" after a Categorical run. Found by reading the code at S1167, not run; no browser test
-      selects Categorical (`git grep -n categorical -- tests/testthat/test-e2e-*.R` finds none), so
-      nothing waits on it today. **First step:** a failing test that a Categorical run sends the
-      signal, then send it on both branches.
+- [ ] **The Input tab sends no "data ready" signal when a file cannot be read** (Mark, S1170,
+      2026-11-15: BACKLOG at the scope question; READY, Effort S) -- in `modInputServer()` the
+      generic read-error path (`R/modInput.R:470-487`, `is.null(rawData)`, "File Read Error")
+      returns without the `setDataReady` message, while the two error paths above it, a read error
+      with its reason (`:414-436`) and the database-connection error (`:440-463`), send it first
+      (`:432`, `:459`). Read in the code at S1170, not run. A browser test that waits on the signal
+      skips instead of failing when it never comes (S1170, Learning 1135). **First step:** a failing
+      server test on a recording session (`recordingSession()` in
+      `tests/testthat/test_modGeneticValue.R`) that this path sends the signal; strict TDD.
 
 - [ ] **`rankCombined()`'s help example shows no genome uniqueness** (Mark, S1167, 2026-11-14:
       "file"; READY, Effort S) -- the example (`R/rankCombined.R:36-38`) ranks the shipped
@@ -87,6 +88,16 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       have `gu` 0-77.5 and take 0.22 s (`tests/testthat/test_rankCombined.R` builds them in its
       varying-uniqueness block), time the CRAN examples would add (their budget: S1094-S1096,
       `CHANGELOG.md`). **First step:** pick a fixture whose `gu` varies and time the examples.
+
+- [ ] **One internal function for the tabs' "data ready" signal** (Mark, S1170, 2026-11-15:
+      "file it"; READY, Effort M, needs a plan first) -- the same four lines,
+      `session$sendCustomMessage("setDataReady", list(selector = paste0("#",
+      session$ns("moduleContainer")), ready = TRUE))`, are copied 14 times in 12 tab files
+      (`git grep -n 'sendCustomMessage("setDataReady"' -- 'R/*.R'`, counted S1170, every copy the
+      same). Replacing them with one internal function that each tab calls changes 12 files, past
+      the five-files-per-commit limit, and crosses module boundaries, so it needs a plan approved
+      first (`methodology/SAFEGUARDS.md`). **First step:** a plan session naming the function, the
+      order of the files and the test that pins each tab's call; then strict TDD.
 
 - [ ] **Earlier-snapshots follow-up after #170: build cost on a larger colony** (BLOCKED --
       needs a studbook above 3,694 rows from the owner, Effort S; #170 is closed and its other

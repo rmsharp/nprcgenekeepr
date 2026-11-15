@@ -10,23 +10,24 @@
 ## ACTIVE TASK
 
 ### What Session 1170 Did
-**Deliverable:** a Categorical run sends the "data ready" signal (`R/modGeneticValue.R:377-391`; BACKLOG; IN PROGRESS; option 1).
-**Started:** 2026-11-15. **Status:** claimed; strict TDD. **Ledger:** `CHANGELOG: pending`.
+**Deliverable: a Categorical run on the Genetic Value tab sends the "data ready" signal, DONE** (option 1; scope "Genetic Value tab").
+Claim `19c461c2d`; RED `a497f6db1`; GREEN `bbfcd885a`; REFACTOR `e666f0bc4`. Learning 1135. Item removed; two items filed (Mark's picks).
+**Result:** `gvResults()` (`R/modGeneticValue.R:365-391`) guards the `rankCombined()` step instead of returning early, so its one signal
+(`:386`) runs on every path. Tests: `tests/testthat/test_modGeneticValue.R:353-442` (`recordingSession()`, `gvDataReadyAfter()`, 4 blocks).
+Real app, Categorical: pre-fix timed out (30.3 s, `data-ready` false); the fix flips it to true.
+**Handoff evaluation of S1169: 9/10.** Helped: the item's exact lines (`:377-379` vs `:388-391`) and "no browser test selects Categorical".
+Missing: that `testServer()` drops custom messages (not S1169's to know). Wrong: none of S1169's; a kept gotcha was (below).
+**Self: 8/10.** + 1 vs 0 signals measured before RED; 3 mutants caught at GREEN and REFACTOR; a real-app control; suite 0 failed.
+minus: the suite's first start lacked its results path (killed, rerun); two kept zsh gotchas walked into; RED first errored, not failed.
+**Gotchas:** an `AppDriver` started inside the repo `load_all()`s the working tree whatever `R_LIBS` says (shinytest2 0.5.1), so run a
+before/after control from the scratchpad (corrects the kept "E2E loads the INSTALLED package"); browser tests skip, not fail, when
+`data-ready` never flips; `devtools::check()` had 1 error, the two wall-clock benchmarks at load average ~240 (alone: 0 failed).
+**Next:** READY S: the Input tab's read-error signal (new), `rankCombined()`'s example; READY M: one signal function (plan first);
+five DECISION items; outreach; papers. 46 commits unpushed.
 
-### What Session 1169 Did
-**Deliverable: the tutorial's Ranking Scheme defaults check sees a changed value, DONE** (option 1; Mark's picks first try; tests only).
-Claim `8f50649cb`; RED `5e1e89b52`; GREEN `b769997d7`; REFACTOR `5c4e26bbd`. Learning 1134. Item removed.
-**Result:** the check (`tests/testthat/test_inventoryTutorialSections.R:699-727`) orders the tutorial's own run (`runPlace("rankingScheme")`,
-327 animals), not `qcPedGvReport` (`gu` 0, which hid `guCutoff` and `axisPriority`); a nearby value of each tier must order it differently.
-**Handoff evaluation of S1168: 9/10.** Helped: the READY list with its cite; S1167's kept gotcha "`qcPed`'s `gu` is 0, use the focal animals".
-Missing: nothing of S1168's; S1165's item named only `guCutoff` (`axisPriority` was blind too), its 234 High Value measured 240. Wrong: none.
-**Self: 8/10.** + every tier's mutant measured before RED; RED failed 3 of 5 as predicted; mutants caught at GREEN and REFACTOR; suite 0
-failed, check 0/0/0. minus: one no-op Bash call while waiting on the suite; the 234 vs 240 left untraced.
-**Gotchas:** the block now runs the place (cached, 0.8 s) with no `skip_on_cran()` (the file is CRAN-excluded, `slowTestFiles.txt:207`); a
-chunk mutant also fails the nearby check (a nearby value is then the default); the mutant recipe is in the S1169 receipt.
-**Next:** two READY S items (Categorical signal, `rankCombined()` help example); five DECISION items; outreach; papers. 41 commits unpushed.
-
-### Sessions 947-1168 (condensed S950 to S1169; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1169 (condensed S950 to S1170; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1169 (the tutorial's Ranking Scheme defaults check orders the tutorial's own run; Learning 1134; hashes in `CHANGELOG.md`).
+**Gotchas kept:** a chunk mutant also fails the nearby check (a nearby value is then the default); mutant recipe in S1169's receipt.
 S1168 (`get_html_safe()` waits while a table still fetches its rows, the 11-13 `shinytest2` failure; Learning 1133; hashes in `CHANGELOG.md`).
 **Gotchas kept:** the browser tier's scratch-install recipe is in S1168's receipt; a read of an OLD table before a re-run replaces it is possible.
 S1167 (`rankCombined()` exported, the tab's Combined order; Learning 1132; hashes in `CHANGELOG.md`). **Gotchas kept:** `qcPed`'s and
@@ -153,9 +154,8 @@ its 18 tests are in `tools/`, because `tests/` is frozen, so no CI runs them.
 S1106 (`HANDOFFS.md` trimmed 197,992 to 32,259 B; Learning 1071; hashes in `CHANGELOG.md`). **Gotchas kept:** the next plain trim of it is refused past 197,992 B, only 1,384 B above the warn line, so dry-run before offering it and expect `--force`.
 S1104-S1105 (CRAN plan Phase 8; Learnings 1069-1070; hashes in `CHANGELOG.md`). **Gotchas kept:** an upload gives no receipt; `slowTestFiles.txt`'s header says 79 where a trace finds 80.
 S1103 (CRAN plan Phase 7 DONE; Learning 1068; hashes in `CHANGELOG.md`).
-**Gotchas kept:** V8 recipe: plan dragon 10; container `ngk-arm64-s1093` (stopped; 163 packages; `/root/s1103`): dragon 11; `docker start` works, though its bind mount names a deleted folder.
-S1102 (CRAN plan Phase 6 DONE; Learning 1067; hashes in `CHANGELOG.md`). **Gotchas kept:** `runGeneKeepR(port = <p>, launch.browser = FALSE)`, `options()` do nothing; `README.md:8` shows the install's UTC build date;
-v2.0.0's NEWS date moved after its tag (20260708 to 20260721).
+**Gotchas kept:** V8 recipe: plan dragons 10-11 (container `ngk-arm64-s1093`, stopped).
+S1102 (CRAN plan Phase 6 DONE; Learning 1067; hashes in `CHANGELOG.md`). **Gotchas kept:** `runGeneKeepR(port = <p>, launch.browser = FALSE)`, `options()` do nothing; `README.md:8` shows the install's UTC build date.
 S1099-S1101 (CRAN plan Phase 5; Learnings 1065-1066; hashes in `CHANGELOG.md`). **Gotchas kept:** an audit stays on the named class; grep every NEWS
 reader first; "Large files detected" is a false alarm (it reads a top-10 rank).
 S1098 (CRAN plan Phase 4 DONE; Learning 1064; hashes in `CHANGELOG.md`): `shinyBS` in Imports, the app failed to start without it, in 2.0.0 too; a check with
