@@ -696,9 +696,12 @@ test_that("the Ranking Scheme runs the tutorial's focal animals, spells out the 
     tiers <- c("guCutoff", "zScoreCutoff", "axisPriority")
     defaults <- evaluatedArguments(colony, "rankGV", "reportGV")
     expect_true(all(tiers %in% names(defaults)))
-    ## The values spelled out are the ones reportGV() takes when given none.
-    rpt <- nprcgenekeepr::qcPedGvReport$report
-    ped <- nprcgenekeepr::qcPed
+    ## The values spelled out are the ones reportGV() takes when given none,
+    ## on the report the tutorial's own run makes.
+    run <- runPlace("rankingScheme")
+    expect_s3_class(run$env$rankGV, "nprcgenekeeprGV")
+    rpt <- run$env$rankGV$report
+    ped <- run$env$rankPed
     expect_identical(
       orderReport(rpt, ped, guCutoff = defaults$guCutoff,
                   zScoreCutoff = defaults$zScoreCutoff,
