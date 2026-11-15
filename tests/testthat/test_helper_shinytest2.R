@@ -164,7 +164,12 @@ test_that("navigate_to_tab accepts the 3-arg (app, tab_label, fallback) call for
 })
 
 test_that("the remaining helpers have their call-site-derived signatures", {
-  expect_equal(names(formals(get_html_safe)), c("app", "selector"))
+  # S1168: get_html_safe() also takes timeout and poll_interval, both optional,
+  # for its wait while a table in the element is still fetching its rows
+  # (test_getHtmlSafe.R); every browser test still calls it with app and
+  # selector alone.
+  expect_equal(names(formals(get_html_safe)),
+               c("app", "selector", "timeout", "poll_interval"))
   expect_equal(names(formals(click_element_safe)), c("app", "selector"))
   expect_equal(names(formals(navigate_to_menu_item)), c("app", "item"))
   expect_equal(names(formals(get_values_safe)), "app")
