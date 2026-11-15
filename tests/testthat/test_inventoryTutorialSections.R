@@ -705,6 +705,24 @@ test_that("the Ranking Scheme runs the tutorial's focal animals, spells out the 
                   axisPriority = defaults$axisPriority),
       orderReport(rpt, ped)
     )
+    ## A nearby value of each orders that report differently, so the
+    ## comparison above sees a changed value.
+    nearby <- list(
+      guCutoff = defaults$guCutoff + c(-2, 2),
+      zScoreCutoff = defaults$zScoreCutoff + c(-0.25, 0.25),
+      axisPriority = setdiff(c("gu", "mk"), defaults$axisPriority)
+    )
+    for (arg in tiers) {
+      for (value in nearby[[arg]]) {
+        changed <- defaults[tiers]
+        changed[[arg]] <- value
+        expect_false(
+          identical(do.call(orderReport, c(list(rpt, ped), changed)),
+                    orderReport(rpt, ped)),
+          info = paste(arg, "=", value)
+        )
+      }
+    }
     ## The other two runs differ from it in the arguments the prose names.
     shared <- setdiff(names(defaults), tiers)
     mk <- evaluatedArguments(mkFirst, "rankGVMkFirst", "reportGV")
