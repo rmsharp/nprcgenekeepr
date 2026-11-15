@@ -166,8 +166,8 @@ test_that("navigate_to_tab accepts the 3-arg (app, tab_label, fallback) call for
 test_that("the remaining helpers have their call-site-derived signatures", {
   # S1168: get_html_safe() also takes timeout and poll_interval, both optional,
   # for its wait while a table in the element is still fetching its rows
-  # (test_getHtmlSafe.R); every browser test still calls it with app and
-  # selector alone.
+  # (checked at the end of this file); every browser test still calls it with
+  # app and selector alone.
   expect_equal(names(formals(get_html_safe)),
                c("app", "selector", "timeout", "poll_interval"))
   expect_equal(names(formals(click_element_safe)), c("app", "selector"))
@@ -337,4 +337,100 @@ test_that("upload_and_wait uploads to and clicks the dataInput- namespaced ids",
   expect_true(ok)
   expect_identical(rec$.state$upload_name, "dataInput-pedigreeFileOne")
   expect_identical(rec$.state$click_target, "dataInput-getData")
+})
+
+# ---- get_html_safe waits for a table still fetching its rows (S1168) --------
+# A DT table fetches its rows in a request of its own, after its module's
+# data-ready signal, so a read in that gap sees the header and an empty body:
+# the scheduled shinytest2 run of 2026-11-13 (43383618502) failed that way at
+# test-e2e-genetic-value-tutorial.R:129. get_html_safe() therefore waits while
+# a table in the element is still drawing. The stand-in below answers its page
+# check ("is a table in this element still fetching its rows?", TRUE or FALSE)
+# and serves the empty body until the table has drawn; the real-browser check
+# is that file's "Value Designation" block, which holds the rows request back.
+# (The "" for an element that cannot be read is checked above, with
+# fake_app_throwing().)
+
+emptyTableHtml <- paste0(
+  "<div id=\"geneticValue-rankingsTable\"><table><thead><tr><th>id</th>",
+  "</tr></thead><tbody></tbody></table></div>"
+)
+drawnTableHtml <- paste0(
+  "<div id=\"geneticValue-rankingsTable\"><table><thead><tr><th>id</th>",
+  "</tr></thead><tbody><tr><td>High Value</td></tr></tbody></table></div>"
+)
+
+## A stand-in for the shinytest2 AppDriver whose element holds a table that
+## finishes drawing after `drawingPolls` page checks (Inf: never; 0: drawn
+## from the start). `jsFails` makes get_js() stop as for a closed browser
+## session.
+standInDriver <- function(drawingPolls, jsFails = FALSE) {
+  polls <- 0L
+  scripts <- character(0L)
+  drawn <- function() polls >= drawingPolls
+  list(
+    get_js = function(script) {
+      scripts <<- c(scripts, script)
+      if (jsFails) stop("the browser session has closed")
+      stillDrawing <- !drawn()
+      polls <<- polls + 1L
+      stillDrawing
+    },
+    get_html = function(selector) {
+      if (drawn()) drawnTableHtml else emptyTableHtml
+    },
+    scripts = function() scripts,
+    polls = function() polls
+  )
+}
+
+secondsSince <- function(start) {
+  as.numeric(difftime(Sys.time(), start, units = "secs"))
+}
+
+test_that("get_html_safe waits while a table in the element is still fetching its rows, then reads the drawn table", {
+  driver <- standInDriver(drawingPolls = 3L)
+  html <- get_html_safe(driver, "#geneticValue-rankingsTable")
+  expect_identical(html, drawnTableHtml)
+})
+
+test_that("get_html_safe asks the page about the element its selector names", {
+  driver <- standInDriver(drawingPolls = 0L)
+  get_html_safe(driver, "#geneticValue-rankingsTable")
+  expect_length(driver$scripts(), 1L)
+  expect_match(driver$scripts(), "#geneticValue-rankingsTable", fixed = TRUE)
+  expect_match(driver$scripts(), "dataTables_processing", fixed = TRUE)
+})
+
+test_that("get_html_safe stops waiting at its time limit and returns what the element holds, without an error", {
+  ## A lost time limit must fail this block, not hang the suite.
+  setTimeLimit(elapsed = 10, transient = TRUE)
+  on.exit(setTimeLimit(elapsed = Inf), add = TRUE)
+  driver <- standInDriver(drawingPolls = Inf)
+  start <- Sys.time()
+  html <- get_html_safe(driver, "#geneticValue-rankingsTable",
+                        timeout = 300, poll_interval = 50)
+  elapsed <- secondsSince(start)
+  expect_identical(html, emptyTableHtml)
+  expect_gte(elapsed, 0.3)
+  expect_lt(elapsed, 3)
+})
+
+test_that("get_html_safe reads at once when no table in the element is still drawing", {
+  driver <- standInDriver(drawingPolls = 0L)
+  start <- Sys.time()
+  html <- get_html_safe(driver, "#geneticValue-rankingsTable")
+  elapsed <- secondsSince(start)
+  expect_identical(html, drawnTableHtml)
+  expect_lte(driver$polls(), 1L)
+  expect_lt(elapsed, 1)
+})
+
+test_that("get_html_safe reads the element at once when the page cannot be asked about its tables", {
+  driver <- standInDriver(drawingPolls = 0L, jsFails = TRUE)
+  start <- Sys.time()
+  html <- get_html_safe(driver, "#geneticValue-rankingsTable")
+  elapsed <- secondsSince(start)
+  expect_identical(html, drawnTableHtml)
+  expect_lt(elapsed, 1)
 })
