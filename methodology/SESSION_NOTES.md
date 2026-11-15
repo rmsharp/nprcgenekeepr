@@ -9,6 +9,10 @@
 
 ## ACTIVE TASK
 
+### What Session 1169 Did
+**Deliverable:** the tutorial's Ranking Scheme defaults check cannot see a changed cutoff (`test_inventoryTutorialSections.R:699-707`; BACKLOG; IN PROGRESS; option 1).
+**Started:** 2026-11-15. **Status:** claimed; strict TDD, tests only. **Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1168 Did
 **Deliverable: the 11-13 `shinytest2` failure fixed at its cause, DONE** (option 1; Mark's picks first try; one TDD defect, a RED addendum).
 Claim `2156f2dc0`; RED `c1d57f650`, addendum `000b7a581`; GREEN `9c9affc88`; REFACTOR `a42add23c`. Learning 1133. Item removed.
@@ -145,16 +149,13 @@ the fork's `starter-kit/close_out_report.py` still refuses on our `HANDOFFS.md` 
 S1107 (`CHANGELOG.md` entries limited to 1,000 B, gate `changelog_entries_over_limit`, `tools/changelog_entry_limit.py`; Learning 1072; hashes in `CHANGELOG.md`). **Gotchas kept:** fuller detail goes in the receipt; receipts cite 12 gates;
 its 18 tests are in `tools/`, because `tests/` is frozen, so no CI runs them.
 S1106 (`HANDOFFS.md` trimmed 197,992 to 32,259 B; Learning 1071; hashes in `CHANGELOG.md`). **Gotchas kept:** the next plain trim of it is refused past 197,992 B, only 1,384 B above the warn line, so dry-run before offering it and expect `--force`.
-S1105 (CRAN plan Phase 8 DONE; Learning 1070; hashes in `CHANGELOG.md`). **Gotchas kept:** `use_github_release()` tags the `CRAN-SUBMISSION` SHA, so push before Phase 10 (derived, not run); name "Claude" and "Mark" in option text.
-S1104 (CRAN plan Phase 8 first half; Learning 1069; hashes in `CHANGELOG.md`): the cover note and `docs/planning/cran-3.0.0-phase8-runbook.md`. **Gotchas kept:** an upload gives no receipt; `slowTestFiles.txt`'s header says 79 where a trace finds 80.
+S1104-S1105 (CRAN plan Phase 8; Learnings 1069-1070; hashes in `CHANGELOG.md`). **Gotchas kept:** an upload gives no receipt; `slowTestFiles.txt`'s header says 79 where a trace finds 80.
 S1103 (CRAN plan Phase 7 DONE; Learning 1068; hashes in `CHANGELOG.md`).
 **Gotchas kept:** V8 recipe: plan dragon 10; container `ngk-arm64-s1093` (stopped; 163 packages; `/root/s1103`): dragon 11; `docker start` works, though its bind mount names a deleted folder.
 S1102 (CRAN plan Phase 6 DONE; Learning 1067; hashes in `CHANGELOG.md`). **Gotchas kept:** `runGeneKeepR(port = <p>, launch.browser = FALSE)`, `options()` do nothing; `README.md:8` shows the install's UTC build date;
 v2.0.0's NEWS date moved after its tag (20260708 to 20260721).
-S1101 (CRAN plan Phase 5 DONE; Learning 1066; hashes in `CHANGELOG.md`). **Gotchas kept:** an audit stays on the named class;
-"Speed and Memory" figures unchecked against `v2.0.0` except loading.
-S1099 (CRAN plan Phase 5 first half; Learning 1065; hashes in `CHANGELOG.md`). **Gotchas kept:** grep every NEWS reader first; only proposed
-text in a review file; "Large files detected" is a false alarm (it reads a top-10 rank).
+S1099-S1101 (CRAN plan Phase 5; Learnings 1065-1066; hashes in `CHANGELOG.md`). **Gotchas kept:** an audit stays on the named class; grep every NEWS
+reader first; "Large files detected" is a false alarm (it reads a top-10 rank).
 S1098 (CRAN plan Phase 4 DONE; Learning 1064; hashes in `CHANGELOG.md`): `shinyBS` in Imports, the app failed to start without it, in 2.0.0 too; a check with
 Suggests absent reads `Status: OK`. **Gotchas kept:** R's own library holds 16 of the 17 Suggests, so hide it (plan Phase 4 DONE paragraph, dragon 9); testthat skips a
 test on a missing package; `dplyr` stays in Suggests for `test_makeRelationsClasses.R:4`, `kableExtra` for the vignettes.

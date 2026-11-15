@@ -226,6 +226,14 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-09.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1169
+date: 2026-11-15
+status: pending
+active_task: the tutorial's Ranking Scheme defaults check cannot see a changed cutoff, tests/testthat/test_inventoryTutorialSections.R:699-707 compares two orderReport() orders of qcPedGvReport, whose 280 animals all have gu 0 (BACKLOG item, READY, Effort S, tests only; Mark's pick, picker option 1). Strict TDD.
+what_was_done: pending
+```
+
+```handoff
 session: S1168
 date: 2026-11-15
 status: complete
