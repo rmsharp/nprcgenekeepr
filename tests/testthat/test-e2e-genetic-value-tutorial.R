@@ -4,6 +4,31 @@
 #' Based on ColonyManagerTutorial.Rmd workflow
 library(testthat)
 
+## JavaScript that holds back, by delayMs milliseconds, every request a DT
+## table sends for its rows (DT's server-side URL, session/<token>/dataobj,
+## the pattern DT's own datatables.js tests), while every other request goes
+## at once. DataTables 1.13 sends that request through jQuery.ajax and shows
+## its processing indicator until the rows arrive, so a read in the meantime
+## meets a table still drawing (S1168).
+holdTableRowsJs <- function(delayMs) {
+  sprintf(paste0(
+    "(function (delayMs) { ",
+    "var original = jQuery.ajax; ",
+    "jQuery.ajax = function (settings) { ",
+    "var url = settings && typeof settings.url === 'string' ? ",
+    "settings.url : ''; ",
+    "if (!/^session\\/[\\da-z]+\\/dataobj/.test(url)) { ",
+    "return original.apply(this, arguments); } ",
+    "var self = this, args = arguments, deferred = jQuery.Deferred(); ",
+    "setTimeout(function () { ",
+    "original.apply(self, args).then(deferred.resolve, deferred.reject); ",
+    "}, delayMs); ",
+    "var promise = deferred.promise(); ",
+    "promise.abort = function () {}; ",
+    "return promise; }; })(%d);"
+  ), as.integer(delayMs))
+}
+
 test_that("E2E: Genetic Value has number of simulations input", {
   skip_if_not_installed("shinytest2")
   skip_if_not_installed("chromote")
@@ -118,6 +143,11 @@ test_that("E2E: Genetic Value mentions Value Designation", {
   # Minimum allowed iterations keep the gene drop fast; the Value designation is
   # robust to RNG drift -- the top-ranked rows are always "High Value".
   app$set_inputs(`geneticValue-nIterations` = 100)
+  # S1168: the scheduled run of 2026-11-13 read this table after the module's
+  # data-ready signal but before the table had fetched its rows (the header and
+  # an empty body). Holding the rows request back 3 s makes every run meet that
+  # gap, so the read below passes only if get_html_safe() waits for the table.
+  app$run_js(holdTableRowsJs(3000L))
   if (!click_element_safe(app, "#geneticValue-runAnalysis")) {
     skip("Could not run genetic value analysis")
   }
