@@ -484,6 +484,10 @@ modInputServer <- function(id) {
           hasChangedCols = FALSE
         ))
         storedErrorLst(NULL)
+        session$sendCustomMessage("setDataReady", list(
+          selector = paste0("#", session$ns("moduleContainer")),
+          ready = TRUE
+        ))
         return()
       }
 
