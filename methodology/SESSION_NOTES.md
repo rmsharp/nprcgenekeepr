@@ -10,23 +10,21 @@
 ## ACTIVE TASK
 
 ### What Session 1169 Did
-**Deliverable:** the tutorial's Ranking Scheme defaults check cannot see a changed cutoff (`test_inventoryTutorialSections.R:699-707`; BACKLOG; IN PROGRESS; option 1).
-**Started:** 2026-11-15. **Status:** claimed; strict TDD, tests only. **Ledger:** `CHANGELOG: pending`.
+**Deliverable: the tutorial's Ranking Scheme defaults check sees a changed value, DONE** (option 1; Mark's picks first try; tests only).
+Claim `8f50649cb`; RED `5e1e89b52`; GREEN `b769997d7`; REFACTOR `5c4e26bbd`. Learning 1134. Item removed.
+**Result:** the check (`tests/testthat/test_inventoryTutorialSections.R:699-727`) orders the tutorial's own run (`runPlace("rankingScheme")`,
+327 animals), not `qcPedGvReport` (`gu` 0, which hid `guCutoff` and `axisPriority`); a nearby value of each tier must order it differently.
+**Handoff evaluation of S1168: 9/10.** Helped: the READY list with its cite; S1167's kept gotcha "`qcPed`'s `gu` is 0, use the focal animals".
+Missing: nothing of S1168's; S1165's item named only `guCutoff` (`axisPriority` was blind too), its 234 High Value measured 240. Wrong: none.
+**Self: 8/10.** + every tier's mutant measured before RED; RED failed 3 of 5 as predicted; mutants caught at GREEN and REFACTOR; suite 0
+failed, check 0/0/0. minus: one no-op Bash call while waiting on the suite; the 234 vs 240 left untraced.
+**Gotchas:** the block now runs the place (cached, 0.8 s) with no `skip_on_cran()` (the file is CRAN-excluded, `slowTestFiles.txt:207`); a
+chunk mutant also fails the nearby check (a nearby value is then the default); the mutant recipe is in the S1169 receipt.
+**Next:** two READY S items (Categorical signal, `rankCombined()` help example); five DECISION items; outreach; papers. 41 commits unpushed.
 
-### What Session 1168 Did
-**Deliverable: the 11-13 `shinytest2` failure fixed at its cause, DONE** (option 1; Mark's picks first try; one TDD defect, a RED addendum).
-Claim `2156f2dc0`; RED `c1d57f650`, addendum `000b7a581`; GREEN `9c9affc88`; REFACTOR `a42add23c`. Learning 1133. Item removed.
-**Result:** `get_html_safe()` (`tests/testthat/helper-shinytest2.R:281`) waits while a table in the element still shows its loading
-indicator (10 s at most), covering the 23 DT reads S623 left without a wait; the Value Designation block holds the rows request 3 s.
-**Handoff evaluation of S1167: 9/10.** Helped: the item's cite and first step; the 11-14 pass on the same commit; S1167's E2E recipe.
-Missing: that S623 (issue #163) had diagnosed this gap and left `wait_for_dt_rendered()` (S1164's filing, not S1167's). Wrong: none.
-**Self: 7/10.** + cause read from the CI log; a browser RED that fails every time; mutants. minus: an inventory cut with `head` missed
-`test_helper_shinytest2.R:167` (a kept gotcha), so GREEN stopped for a RED addendum; Claude told Mark the helpers had no tests.
-**Gotchas:** the browser tier's scratch-install recipe is in the S1168 receipt (18 files 720.7 s); `test_markerKinship.R`'s benchmark
-fails under load (passes alone); a read of an OLD table before a re-run replaces it is still possible (not filed).
-**Next:** three READY S items (Ranking defaults, Categorical signal, help example); five DECISION items; outreach; papers.
-
-### Sessions 947-1167 (condensed S950 to S1168; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1168 (condensed S950 to S1169; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1168 (`get_html_safe()` waits while a table still fetches its rows, the 11-13 `shinytest2` failure; Learning 1133; hashes in `CHANGELOG.md`).
+**Gotchas kept:** the browser tier's scratch-install recipe is in S1168's receipt; a read of an OLD table before a re-run replaces it is possible.
 S1167 (`rankCombined()` exported, the tab's Combined order; Learning 1132; hashes in `CHANGELOG.md`). **Gotchas kept:** `qcPed`'s and
 `pedWithGenotypeReport`'s `gu` are 0 (use the tutorial's focal animals); `rankCombined()`'s tutorial demonstration is owed (checklist).
 S1166 (the tutorial's Genomic ROH and de-identification parts; A12 finished; Learning 1131; hashes in `CHANGELOG.md`).

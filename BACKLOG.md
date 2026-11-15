@@ -44,17 +44,6 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       column and the type it needs, or converting text dates as `qcStudbook()` does; then strict
       TDD, and the tutorial's sentence changes with a conversion.
 
-- [ ] **The tutorial's Ranking Scheme defaults check cannot see a changed cutoff** (Mark, S1165,
-      2026-11-14: "file"; READY, Effort S, tests only) --
-      `tests/testthat/test_inventoryTutorialSections.R:699-707` checks that the `guCutoff`,
-      `zScoreCutoff` and `axisPriority` spelled out in the `ranking-scheme-colony` chunk are the
-      defaults by comparing two `orderReport()` orders of `qcPedGvReport`, whose 280 animals all
-      have genome uniqueness 0, so a `guCutoff` of 12 in place of 10 passes (S1165's mutant M2).
-      The defaults are `NULL` in `reportGV()` and filled in by `orderReport()`
-      (`R/orderReport.R:52`). **First step:** order a report whose `gu` spans each value (the
-      place's own `rankGV`, 327 animals, gives 234 High Value at the defaults), and keep a mutant
-      for each of the three values.
-
 - [ ] **The tutorial's 50-iteration trimmed analysis can warn under another seed** (Mark, S1165,
       2026-11-14: "file"; DECISION NEEDED -- more iterations or a seed of its own, Effort S) --
       the `trimmed-genetic-value-analysis` chunk (`vignettes/a2interactive.Rmd:804`,
