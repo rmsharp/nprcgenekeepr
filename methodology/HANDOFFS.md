@@ -226,6 +226,14 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-09.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1171
+date: 2026-11-15
+status: pending
+active_task: the Input tab sends no "data ready" signal when a file cannot be read: modInputServer()'s generic read-error path (R/modInput.R:470-487, is.null(rawData), "File Read Error") returns without the setDataReady message that the two error paths above it send (:432, :459) (BACKLOG item, READY, Effort S; Mark's pick, picker option 1). Strict TDD.
+what_was_done: pending
+```
+
+```handoff
 session: S1170
 date: 2026-11-15
 status: complete

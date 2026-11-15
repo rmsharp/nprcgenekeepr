@@ -9,6 +9,10 @@
 
 ## ACTIVE TASK
 
+### What Session 1171 Did
+**Deliverable:** the Input tab's generic read error sends the "data ready" signal (`R/modInput.R:470-487`; BACKLOG; IN PROGRESS; option 1).
+**Started:** 2026-11-15. **Status:** claimed; strict TDD. **Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1170 Did
 **Deliverable: a Categorical run on the Genetic Value tab sends the "data ready" signal, DONE** (option 1; scope "Genetic Value tab").
 Claim `19c461c2d`; RED `a497f6db1`; GREEN `bbfcd885a`; REFACTOR `e666f0bc4`. Learning 1135. Item removed; two items filed (Mark's picks).
@@ -107,8 +111,7 @@ S1136 (plan Phase 8: batch B integrated, Mark cleared two C4 stretches; Learning
 zsh never `while read ... path` (it is `PATH`); `kinship()`'s twinRelations help says it has no `sex` argument (it has one; not asked).
 S1135 (plan Phase 6: spec B approved and exported, Mark's C11-C13; Learning 1100; hashes in `CHANGELOG.md`). **Gotchas kept:** the
 `match.arg()` message has curly quotes in a UTF-8 session; another batch's Docker blocks collide with a same-named container (`docker ps`).
-S1134 (plan Phase 5: batch A integrated, Mark cleared one C4 stretch; Learning 1099; hashes in `CHANGELOG.md`). **Gotchas kept:** roxygen2 8.1.1 adopted
-S1143, so `document()` changes nothing.
+S1134 (plan Phase 5: batch A integrated, Mark cleared one C4 stretch; Learning 1099; hashes in `CHANGELOG.md`).
 S1133 (plan Phase 3: batch A's specification, Mark's C9-C10; Learning 1098; hashes in `CHANGELOG.md`). **Gotchas kept:** deliver a
 dotted function in a file without the dot; `makeAcceptanceData.R` refuses while `R/` has uncommitted changes; an `.rds` records its R version.
 S1132 (plan Phase 2: container, bundle scripts, brief, dry run on Z; Mark's C5-C8; Learning 1097; hashes in `CHANGELOG.md`).
@@ -135,7 +138,7 @@ container: `git archive HEAD` into `/root/<dir>`, `docker cp`, `RENV_CONFIG_AUTO
 S1116 (the two 2026-05-30 audits moved to `docs/audits/`; Learning 1081; hashes in `CHANGELOG.md`). **Gotchas kept:** `methodology/ROADMAP.md:38` points to a PED_GV
 `BACKLOG.md` item that no longer exists; dated records keep the old root names.
 S1115 (the 53 tests guarding only the finished 3.0.0 notes retired; Learning 1080; hashes in `CHANGELOG.md`). **Gotchas kept:** a test may name `NEWS.Rmd` or `NEWS.md` only in the three files of `notesFilesAllowed`;
-`BACKLOG.md`'s tutorial-pin item cites `test_docsAuditSixRulings.R:92`, the phrase is at `:80`; `PROJECT_LEARNINGS.md` is 3.58 MB and 143 tracked files name it.
+`PROJECT_LEARNINGS.md` is 3.58 MB and 143 tracked files name it.
 S1114 (CRAN plan Phase 10 DONE except the check page; Learning 1079; hashes in `CHANGELOG.md`). **Gotchas kept:** the contributor guide's guard skips on CI, so only a full local run reads it;
 any release's tag build removes what came after the tag, so dispatch `pkgdown.yaml` from `master` after it; `README.md`'s date is UTC; `CITATION.cff` stays 3.0.0 on purpose.
 S1113 (journal papers scoped; Learning 1078; hashes in `CHANGELOG.md`). **Gotchas kept:** four Wiley journals, *BMC Bioinformatics* and 2026 *JAALAS* rules are unread: a person has to look; read CRAN's page, not `crandb.r-pkg.org`;
@@ -152,9 +155,8 @@ the fork's `starter-kit/close_out_report.py` still refuses on our `HANDOFFS.md` 
 S1107 (`CHANGELOG.md` entries limited to 1,000 B, gate `changelog_entries_over_limit`, `tools/changelog_entry_limit.py`; Learning 1072; hashes in `CHANGELOG.md`). **Gotchas kept:** fuller detail goes in the receipt; receipts cite 12 gates;
 its 18 tests are in `tools/`, because `tests/` is frozen, so no CI runs them.
 S1106 (`HANDOFFS.md` trimmed 197,992 to 32,259 B; Learning 1071; hashes in `CHANGELOG.md`). **Gotchas kept:** the next plain trim of it is refused past 197,992 B, only 1,384 B above the warn line, so dry-run before offering it and expect `--force`.
-S1104-S1105 (CRAN plan Phase 8; Learnings 1069-1070; hashes in `CHANGELOG.md`). **Gotchas kept:** an upload gives no receipt; `slowTestFiles.txt`'s header says 79 where a trace finds 80.
-S1103 (CRAN plan Phase 7 DONE; Learning 1068; hashes in `CHANGELOG.md`).
-**Gotchas kept:** V8 recipe: plan dragons 10-11 (container `ngk-arm64-s1093`, stopped).
+S1103-S1105 (CRAN plan Phases 7-8; Learnings 1068-1070; hashes in `CHANGELOG.md`). **Gotchas kept:** an upload gives no receipt;
+`slowTestFiles.txt`'s header says 79 where a trace finds 80; V8 recipe: plan dragons 10-11 (container `ngk-arm64-s1093`, stopped).
 S1102 (CRAN plan Phase 6 DONE; Learning 1067; hashes in `CHANGELOG.md`). **Gotchas kept:** `runGeneKeepR(port = <p>, launch.browser = FALSE)`, `options()` do nothing; `README.md:8` shows the install's UTC build date.
 S1099-S1101 (CRAN plan Phase 5; Learnings 1065-1066; hashes in `CHANGELOG.md`). **Gotchas kept:** an audit stays on the named class; grep every NEWS
 reader first; "Large files detected" is a false alarm (it reads a top-10 rank).

@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-15 · [ad hoc] S1171 claim (in progress): the Input tab sends no "data ready" signal when a file cannot be read, the generic read-error path `R/modInput.R:470-487` returns without the `setDataReady` message the two error paths above it send (`:432`, `:459`) (BACKLOG item, READY, Effort S; Mark's pick, picker option 1). Strict TDD. Phase 0 reconcile: nothing to backfill (frontier `f33802236` is HEAD, S1170's receipt complete; its cited ratchet results 6d752f82abdf match).
+
 ### 2026-11-15 · [ad hoc] S1170 DONE: a Categorical run on the Genetic Value tab sends the "data ready" signal (claim `19c461c2d`; RED `a497f6db1`; GREEN `bbfcd885a`; REFACTOR `e666f0bc4`; Mark's picks each first try). `gvResults()` (`R/modGeneticValue.R:365-391`) guards `rankCombined()` instead of returning early, so its one signal runs on every path; tests on a recording session (`test_modGeneticValue.R:353-442`), mutants caught. Real app: pre-fix timed out, fix ready. Suite 0 failed; check's 1 error the two wall-clock benchmarks under load (alone 0 failed); lint 0. Item removed; filed: the Input tab's read-error signal, one signal function. Learning 1135.
 
 ### 2026-11-15 · [ad hoc] S1170 claim (in progress): the Genetic Value tab sends no "data ready" signal after a Categorical run, `R/modGeneticValue.R:377-379` returns before the `setDataReady` message at `:388-391` (BACKLOG item, READY, Effort S; Mark's pick, picker option 1). Strict TDD. Phase 0 reconcile: nothing to backfill (frontier `7f2d50112` is HEAD, S1169's receipt complete; its cited ratchet results 6d752f82abdf match).
