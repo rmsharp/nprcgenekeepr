@@ -226,6 +226,14 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-09.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1170
+date: 2026-11-15
+status: pending
+active_task: the Genetic Value tab sends no "data ready" signal after a Categorical run, R/modGeneticValue.R:377-379 returns the report before the setDataReady message at :388-391 (BACKLOG item, READY, Effort S; Mark's pick, picker option 1). Strict TDD.
+what_was_done: pending
+```
+
+```handoff
 session: S1169
 date: 2026-11-15
 status: complete

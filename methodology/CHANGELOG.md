@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-15 · [ad hoc] S1170 claim (in progress): the Genetic Value tab sends no "data ready" signal after a Categorical run, `R/modGeneticValue.R:377-379` returns before the `setDataReady` message at `:388-391` (BACKLOG item, READY, Effort S; Mark's pick, picker option 1). Strict TDD. Phase 0 reconcile: nothing to backfill (frontier `7f2d50112` is HEAD, S1169's receipt complete; its cited ratchet results 6d752f82abdf match).
+
 ### 2026-11-15 · [ad hoc] S1169 DONE: the tutorial's Ranking Scheme defaults check sees a changed value (claim `8f50649cb`; RED `5e1e89b52`; GREEN `b769997d7`; REFACTOR `5c4e26bbd`; Mark's picks each first try: picker option 1 and the three gates). The check (`test_inventoryTutorialSections.R:699-727`) orders the tutorial's own run (`runPlace("rankingScheme")`, 327 animals) in place of `qcPedGvReport` (`gu` 0 throughout, which hid `guCutoff` and `axisPriority`), and a nearby value of each tier must order it differently. Mutants `guCutoff` 12.0, `zScoreCutoff` 0.5, `axisPriority` "mk" caught. Suite 0 failed; check 0/0/0; lint 0. BACKLOG item removed. Learning 1134.
 
 ### 2026-11-15 · [ad hoc] S1169 claim (in progress): the tutorial's Ranking Scheme defaults check cannot see a changed cutoff, `test_inventoryTutorialSections.R:699-707` orders `qcPedGvReport`, whose 280 animals all have `gu` 0 (BACKLOG item, READY, Effort S, tests only; Mark's pick, picker option 1). Phase 0 reconcile: nothing to backfill (`506b34b7d` is S1168's close-out, receipt complete; the cited ratchet results 6d752f82abdf match).

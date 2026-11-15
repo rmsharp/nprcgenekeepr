@@ -9,6 +9,10 @@
 
 ## ACTIVE TASK
 
+### What Session 1170 Did
+**Deliverable:** a Categorical run sends the "data ready" signal (`R/modGeneticValue.R:377-391`; BACKLOG; IN PROGRESS; option 1).
+**Started:** 2026-11-15. **Status:** claimed; strict TDD. **Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1169 Did
 **Deliverable: the tutorial's Ranking Scheme defaults check sees a changed value, DONE** (option 1; Mark's picks first try; tests only).
 Claim `8f50649cb`; RED `5e1e89b52`; GREEN `b769997d7`; REFACTOR `5c4e26bbd`. Learning 1134. Item removed.
