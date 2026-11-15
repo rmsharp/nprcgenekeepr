@@ -265,10 +265,33 @@ navigate_to_tab <- function(app, tab_label, fallback = NULL) {
 
 #' Get the HTML of a selector, returning "" on error
 #'
+#' A DT table fetches its rows in a request of its own, after its module's
+#' data-ready signal, and shows its `.dataTables_processing` indicator until
+#' they arrive (S623, issue #163; S1168, the scheduled run of 2026-11-13). So
+#' before reading, this waits while any table inside the element still shows
+#' that indicator, for at most `timeout`; an element with no table drawing, or
+#' a page that cannot be asked, is read at once.
+#'
 #' @param app AppDriver object.
 #' @param selector CSS selector.
+#' @param timeout Longest wait, in milliseconds, for a table inside the
+#'   element to finish drawing (default 10000).
+#' @param poll_interval Milliseconds between checks (default 100).
 #' @return The element HTML, or "" if the lookup errors.
-get_html_safe <- function(app, selector) {
+get_html_safe <- function(app, selector, timeout = 10000, poll_interval = 100) {
+  js <- sprintf(paste0(
+    "(() => { const el = document.querySelector(%s); ",
+    "if (!el) return false; ",
+    "return Array.from(el.querySelectorAll('.dataTables_processing'))",
+    ".some(p => window.getComputedStyle(p).display !== 'none'); })()"
+  ), encodeString(selector, quote = "\""))
+  start_time <- Sys.time()
+  repeat {
+    still_drawing <- tryCatch(isTRUE(app$get_js(js)), error = function(e) FALSE)
+    elapsed <- as.numeric(difftime(Sys.time(), start_time, units = "secs")) * 1000
+    if (!still_drawing || elapsed >= timeout) break
+    Sys.sleep(poll_interval / 1000)
+  }
   tryCatch(app$get_html(selector), error = function(e) "")
 }
 
