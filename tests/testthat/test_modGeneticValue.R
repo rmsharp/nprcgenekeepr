@@ -377,11 +377,14 @@ dataReadySignals <- function(sent) {
   Filter(function(m) identical(m$type, "setDataReady"), sent$messages)
 }
 
-test_that("modGeneticValueServer sends the data-ready signal after a Categorical run (S1170)", {
-  skip_if_not_installed("shiny")
-
+## Runs the tab on a 24-animal pedigree with a recording session: for each
+## scheme in turn it sets the Ranking Scheme and, when run is TRUE, presses
+## Run Analysis. Returns the "data ready" messages sent and the one message a
+## finished run should send, to this tab's own container.
+gvDataReadyAfter <- function(schemes, run = TRUE) {
   test_ped <- makeValidTestPed(nFounders = 8, nOffspring = 16)
   rec <- recordingSession()
+  out <- new.env(parent = emptyenv())
 
   shiny::testServer(
     modGeneticValueServer,
@@ -391,101 +394,51 @@ test_that("modGeneticValueServer sends the data-ready signal after a Categorical
     session = rec$session,
     {
       session$setInputs(nIterations = 100)
-      session$setInputs(rankScheme = "categorical")
-      session$setInputs(runAnalysis = 1)
-      gvResults()
-
-      expect_identical(
-        dataReadySignals(rec$sent),
-        list(list(
-          type = "setDataReady",
-          message = list(selector = paste0("#", session$ns("moduleContainer")),
-                         ready = TRUE)
-        ))
+      for (i in seq_along(schemes)) {
+        session$setInputs(rankScheme = schemes[[i]])
+        if (run) {
+          session$setInputs(runAnalysis = i)
+          gvResults()
+        }
+      }
+      out$expected <- list(
+        type = "setDataReady",
+        message = list(selector = paste0("#", session$ns("moduleContainer")),
+                       ready = TRUE)
       )
     }
   )
+
+  list(signals = dataReadySignals(rec$sent), expected = out$expected)
+}
+
+test_that("modGeneticValueServer sends the data-ready signal after a Categorical run (S1170)", {
+  skip_if_not_installed("shiny")
+
+  seen <- gvDataReadyAfter("categorical")
+  expect_identical(seen$signals, list(seen$expected))
 })
 
 test_that("modGeneticValueServer sends the data-ready signal after a Combined run (S1170)", {
   skip_if_not_installed("shiny")
 
-  test_ped <- makeValidTestPed(nFounders = 8, nOffspring = 16)
-  rec <- recordingSession()
-
-  shiny::testServer(
-    modGeneticValueServer,
-    args = list(
-      pedigree = shiny::reactive({ test_ped })
-    ),
-    session = rec$session,
-    {
-      session$setInputs(nIterations = 100)
-      session$setInputs(rankScheme = "combined")
-      session$setInputs(runAnalysis = 1)
-      gvResults()
-
-      expect_identical(
-        dataReadySignals(rec$sent),
-        list(list(
-          type = "setDataReady",
-          message = list(selector = paste0("#", session$ns("moduleContainer")),
-                         ready = TRUE)
-        ))
-      )
-    }
-  )
+  seen <- gvDataReadyAfter("combined")
+  expect_identical(seen$signals, list(seen$expected))
 })
 
 test_that("modGeneticValueServer sends no data-ready signal before Run Analysis (S1170)", {
   skip_if_not_installed("shiny")
 
-  test_ped <- makeValidTestPed(nFounders = 8, nOffspring = 16)
-  rec <- recordingSession()
-
-  shiny::testServer(
-    modGeneticValueServer,
-    args = list(
-      pedigree = shiny::reactive({ test_ped })
-    ),
-    session = rec$session,
-    {
-      session$setInputs(nIterations = 100)
-      session$setInputs(rankScheme = "categorical")
-
-      expect_length(dataReadySignals(rec$sent), 0L)
-    }
-  )
+  seen <- gvDataReadyAfter("categorical", run = FALSE)
+  expect_length(seen$signals, 0L)
 })
 
 test_that("modGeneticValueServer sends the data-ready signal after every run, whichever scheme (S1170)", {
   skip_if_not_installed("shiny")
 
-  test_ped <- makeValidTestPed(nFounders = 8, nOffspring = 16)
-  rec <- recordingSession()
-
-  shiny::testServer(
-    modGeneticValueServer,
-    args = list(
-      pedigree = shiny::reactive({ test_ped })
-    ),
-    session = rec$session,
-    {
-      session$setInputs(nIterations = 100)
-      schemes <- c("categorical", "combined", "categorical")
-      for (run in seq_along(schemes)) {
-        session$setInputs(rankScheme = schemes[[run]])
-        session$setInputs(runAnalysis = run)
-        gvResults()
-      }
-
-      signals <- dataReadySignals(rec$sent)
-      expect_length(signals, length(schemes))
-      for (signal in signals) {
-        expect_true(isTRUE(signal$message$ready))
-      }
-    }
-  )
+  schemes <- c("categorical", "combined", "categorical")
+  seen <- gvDataReadyAfter(schemes)
+  expect_identical(seen$signals, rep(list(seen$expected), length(schemes)))
 })
 
 # ============================================================================
