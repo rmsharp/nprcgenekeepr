@@ -363,28 +363,26 @@ modGeneticValueServer <- function(id, pedigree,
 
         # Return the report data frame with added rank column
         report <- gvReport$report
-        if (!"indivMeanKin" %in% names(report)) {
-          # Handle edge case where report might not have expected columns
-          return(report)
-        }
 
         # nolint start: commented_code_linter.
         # Issue #125 Slice 1 (D1): "categorical" leaves reportGV()'s native
         # orderReport()/rankSubjects() tiered rank/value untouched -- it is
         # already correctly ordered and correctly NA-ranked (see #2B). Only
-        # the default "combined" scheme reorders it, through rankCombined().
+        # the default "combined" scheme reorders it, through rankCombined(),
+        # and only a report that has its mean kinship column.
         # nolint end
-        if (identical(rankScheme(), "categorical")) {
-          return(report)
-        }
-
         # The default "combined" scheme: mean kinship minus genome uniqueness,
         # with the "Undetermined" founders (issue #9 Slice 3, D7) ranked last.
         # S1167: the exported rankCombined() holds the rule, so a script gets
         # the same order the tab shows.
-        report <- rankCombined(report)
+        if ("indivMeanKin" %in% names(report) &&
+              !identical(rankScheme(), "categorical")) {
+          report <- rankCombined(report)
+        }
 
-        # Signal that genetic value analysis is complete (for E2E testing)
+        # Signal that genetic value analysis is complete (for E2E testing),
+        # whichever scheme ran: S1170 found a Categorical run returned before
+        # this message and never sent it.
         session$sendCustomMessage("setDataReady", list(
           selector = paste0("#", session$ns("moduleContainer")),
           ready = TRUE
