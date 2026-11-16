@@ -39,7 +39,11 @@ missing either value comes after every scored animal but before the
 }
 \examples{
 library(nprcgenekeepr)
-rpt <- nprcgenekeepr::pedWithGenotypeReport$report
+focal <- as.character(nprcgenekeepr::focalAnimals$id)
+ped <- setPopulation(nprcgenekeepr::examplePedigree, focal)
+ped <- trimPedigree(focal, ped)
+set.seed(1L)
+rpt <- reportGV(ped, guIter = 200L)$report
 combined <- rankCombined(rpt)
 head(combined[, c("id", "indivMeanKin", "gu", "value", "rank")])
 }
