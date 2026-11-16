@@ -10,26 +10,23 @@
 ## ACTIVE TASK
 
 ### What Session 1171 Did
-**Deliverable:** the Input tab's generic read error sends the "data ready" signal (`R/modInput.R:470-487`; BACKLOG; IN PROGRESS; option 1).
-**Started:** 2026-11-15. **Status:** claimed; strict TDD. **Ledger:** `CHANGELOG: pending`.
+**Deliverable: the Input tab sends the "data ready" signal when an uploaded file cannot be read, DONE** (option 1; Mark's picks first try).
+Claim `a6d00e6f3`; RED `29035ef96`; GREEN `c028cd16a`; REFACTOR `33efab9a2`. Learning 1136. Item removed.
+**Result:** the generic read-error path (`R/modInput.R:470-492`) sends the signal before `return()` (`:487-490`). No file chosen stays silent
+(Mark's scope ruling; pinned). Tests: `tests/testthat/test_modInput_coverage.R:140-248` (5 blocks); the recorder is now shared,
+`tests/testthat/helper-dataReady.R` (`recordingSession()`, `dataReadySignals()`, `dataReadyMessage()`). Real app: 30.1 s timeout to 0.1 s.
+**Handoff evaluation of S1170: 9/10.** Helped: the exact lines (`:470-487`, `:432`, `:459`), the `recordingSession()` pointer, the
+scratchpad-control gotcha and the "condense about 250 B first" note. Missing: that `recordingSession()` was file-local. Wrong: none.
+**Self: 8/10.** + measured 0 vs 1 before RED; scope split out "no file"; 4 mutants; before/after app run; 2 full suites; check 0/0/0.
+minus: walked into S1158's `pkgbuild::build()` gotcha; the app's page-text check read nothing (hidden tab) and the pictures could not compare.
+**Gotchas:** `helper-dataReady.R` loads for every test file (do not redefine its three functions); before/after pictures compare notices
+only at the same time after the click (they close after 10 s); `document.body.innerText` leaves out a hidden tab.
+**Next:** READY S: `rankCombined()`'s example; READY M: one signal function (plan first, 15 copies); five DECISION items; outreach;
+papers. 51 commits unpushed (with this close-out).
 
-### What Session 1170 Did
-**Deliverable: a Categorical run on the Genetic Value tab sends the "data ready" signal, DONE** (option 1; scope "Genetic Value tab").
-Claim `19c461c2d`; RED `a497f6db1`; GREEN `bbfcd885a`; REFACTOR `e666f0bc4`. Learning 1135. Item removed; two items filed (Mark's picks).
-**Result:** `gvResults()` (`R/modGeneticValue.R:365-391`) guards the `rankCombined()` step instead of returning early, so its one signal
-(`:386`) runs on every path. Tests: `tests/testthat/test_modGeneticValue.R:353-442` (`recordingSession()`, `gvDataReadyAfter()`, 4 blocks).
-Real app, Categorical: pre-fix timed out (30.3 s, `data-ready` false); the fix flips it to true.
-**Handoff evaluation of S1169: 9/10.** Helped: the item's exact lines (`:377-379` vs `:388-391`) and "no browser test selects Categorical".
-Missing: that `testServer()` drops custom messages (not S1169's to know). Wrong: none of S1169's; a kept gotcha was (below).
-**Self: 8/10.** + 1 vs 0 signals measured before RED; 3 mutants caught at GREEN and REFACTOR; a real-app control; suite 0 failed.
-minus: the suite's first start lacked its results path (killed, rerun); two kept zsh gotchas walked into; RED first errored, not failed.
-**Gotchas:** an `AppDriver` started inside the repo `load_all()`s the working tree whatever `R_LIBS` says (shinytest2 0.5.1), so run a
-before/after control from the scratchpad (corrects the kept "E2E loads the INSTALLED package"); browser tests skip, not fail, when
-`data-ready` never flips; `devtools::check()` had 1 error, the two wall-clock benchmarks at load average ~240 (alone: 0 failed).
-**Next:** READY S: the Input tab's read-error signal (new), `rankCombined()`'s example; READY M: one signal function (plan first);
-five DECISION items; outreach; papers. 46 commits unpushed.
-
-### Sessions 947-1169 (condensed S950 to S1170; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1170 (condensed S950 to S1171; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1170 (a Categorical Genetic Value run sends the "data ready" signal; Learning 1135; hashes in `CHANGELOG.md`). **Gotchas kept:** an
+`AppDriver` started inside the repo `load_all()`s the working tree (shinytest2 0.5.1): run before/after controls from the scratchpad.
 S1169 (the tutorial's Ranking Scheme defaults check orders the tutorial's own run; Learning 1134; hashes in `CHANGELOG.md`).
 **Gotchas kept:** a chunk mutant also fails the nearby check (a nearby value is then the default); mutant recipe in S1169's receipt.
 S1168 (`get_html_safe()` waits while a table still fetches its rows, the 11-13 `shinytest2` failure; Learning 1133; hashes in `CHANGELOG.md`).

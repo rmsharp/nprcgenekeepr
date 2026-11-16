@@ -71,16 +71,6 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       that reads it) and rewording those texts to say what the order is; a score change runs strict
       TDD against `tests/testthat/test_rankCombined.R`'s hand-built orders.
 
-- [ ] **The Input tab sends no "data ready" signal when a file cannot be read** (Mark, S1170,
-      2026-11-15: BACKLOG at the scope question; READY, Effort S) -- in `modInputServer()` the
-      generic read-error path (`R/modInput.R:470-487`, `is.null(rawData)`, "File Read Error")
-      returns without the `setDataReady` message, while the two error paths above it, a read error
-      with its reason (`:414-436`) and the database-connection error (`:440-463`), send it first
-      (`:432`, `:459`). Read in the code at S1170, not run. A browser test that waits on the signal
-      skips instead of failing when it never comes (S1170, Learning 1135). **First step:** a failing
-      server test on a recording session (`recordingSession()` in
-      `tests/testthat/test_modGeneticValue.R`) that this path sends the signal; strict TDD.
-
 - [ ] **`rankCombined()`'s help example shows no genome uniqueness** (Mark, S1167, 2026-11-14:
       "file"; READY, Effort S) -- the example (`R/rankCombined.R:36-38`) ranks the shipped
       `pedWithGenotypeReport$report`, whose `gu` is 0 for all 280 animals (as is `qcPed`'s report),
@@ -92,12 +82,15 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 - [ ] **One internal function for the tabs' "data ready" signal** (Mark, S1170, 2026-11-15:
       "file it"; READY, Effort M, needs a plan first) -- the same four lines,
       `session$sendCustomMessage("setDataReady", list(selector = paste0("#",
-      session$ns("moduleContainer")), ready = TRUE))`, are copied 14 times in 12 tab files
-      (`git grep -n 'sendCustomMessage("setDataReady"' -- 'R/*.R'`, counted S1170, every copy the
-      same). Replacing them with one internal function that each tab calls changes 12 files, past
-      the five-files-per-commit limit, and crosses module boundaries, so it needs a plan approved
-      first (`methodology/SAFEGUARDS.md`). **First step:** a plan session naming the function, the
-      order of the files and the test that pins each tab's call; then strict TDD.
+      session$ns("moduleContainer")), ready = TRUE))`, are copied 15 times in 12 tab files
+      (`git grep -n 'sendCustomMessage("setDataReady"' -- 'R/*.R'`, counted S1171 after its fix
+      added the Input tab's third copy, every copy the same). Replacing them with one internal
+      function that each tab calls changes 12 files, past the five-files-per-commit limit, and
+      crosses module boundaries, so it needs a plan approved first (`methodology/SAFEGUARDS.md`).
+      Server tests can see the signal with `tests/testthat/helper-dataReady.R` (S1171:
+      `recordingSession()`, `dataReadySignals()`, `dataReadyMessage()`). **First step:** a plan
+      session naming the function, the order of the files and the test that pins each tab's call;
+      then strict TDD.
 
 - [ ] **Earlier-snapshots follow-up after #170: build cost on a larger colony** (BLOCKED --
       needs a studbook above 3,694 rows from the owner, Effort S; #170 is closed and its other
