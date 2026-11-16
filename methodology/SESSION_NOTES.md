@@ -9,6 +9,10 @@
 
 ## ACTIVE TASK
 
+### What Session 1175 Did
+**Deliverable:** data-ready plan Phase 2 (Pedigree, Pyramid, Summary Statistics, Genetic Diversity), strict TDD (IN PROGRESS)
+**Started:** 2026-11-16. **Status:** claimed. **Ledger:** `CHANGELOG: pending` (claim entry says in progress).
+
 ### What Session 1174 Did
 **Deliverable: data-ready plan Phase 1, DONE** (option 1; Mark's picks first try, all three TDD gates; REFACTOR "Yes, update both comments").
 Claim `21a4221d5`; RED `de0809d2d`; GREEN `57aa653de`; REFACTOR `808fdf215`. Learning 1139.
@@ -111,14 +115,12 @@ S1138 (plan Phase 12: spec D, `.solveJointQP()`, approved with spec C and export
 in `CHANGELOG.md`; Mark's container session for C followed, imported S1139). **Gotchas kept:** start diagnostic R at the project
 root (renv); the container (OpenBLAS) moves positions up to 1.55e-6 from the Mac's, so cross-machine position checks use C18's 1e-4.
 S1137 (plan Phase 9: spec C, `shrinkPedigree()`, approved and exported with D under C14; Mark's C14-C17; Learning 1102; hashes in
-`CHANGELOG.md`). **Gotchas kept:** `utils::modifyList()` merges lists recursively (a data frame replaced by a list is merged back);
-C15 and C16 owe a NEWS line at Phase 15.
+`CHANGELOG.md`). **Gotchas kept:** `utils::modifyList()` merges lists recursively (a data frame replaced by a list is merged back).
 S1136 (plan Phase 8: batch B integrated, Mark cleared two C4 stretches; Learning 1101; hashes in `CHANGELOG.md`). **Gotchas kept:** in
 zsh never `while read ... path` (it is `PATH`); `kinship()`'s twinRelations help says it has no `sex` argument (it has one; not asked).
 S1135 (plan Phase 6: spec B approved and exported, Mark's C11-C13; Learning 1100; hashes in `CHANGELOG.md`). **Gotchas kept:** the
 `match.arg()` message has curly quotes in a UTF-8 session; another batch's Docker blocks collide with a same-named container (`docker ps`).
-S1134 (plan Phase 5: batch A integrated, Mark cleared one C4 stretch; Learning 1099; hashes in `CHANGELOG.md`).
-S1133 (plan Phase 3: batch A's specification, Mark's C9-C10; Learning 1098; hashes in `CHANGELOG.md`). **Gotchas kept:** deliver a
+S1133-S1134 (plan Phases 3 and 5: batch A specified, Mark's C9-C10, then integrated; Learnings 1098-1099; hashes in `CHANGELOG.md`). **Gotchas kept:** deliver a
 dotted function in a file without the dot; `makeAcceptanceData.R` refuses while `R/` has uncommitted changes; an `.rds` records its R version.
 S1132 (plan Phase 2: container, bundle scripts, brief, dry run on Z; Mark's C5-C8; Learning 1097; hashes in `CHANGELOG.md`).
 **Gotchas kept:** an inner `# nolint end` closes every range (use `# nolint next:`); lint `git ls-files 'cleanroom/*.R'`, not
