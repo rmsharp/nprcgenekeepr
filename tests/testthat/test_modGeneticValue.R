@@ -353,29 +353,9 @@ test_that("modGeneticValueServer's default rankScheme (unset) gives the Combined
 # Server Tests - the "data ready" signal (S1170)
 # ============================================================================
 
-## The tab tells the page its results are ready with
-## session$sendCustomMessage("setDataReady", ...), which the browser tests wait
-## on (inst/www/js/data-ready.js). Shiny's own test session drops custom
-## messages (sendCustomMessage is a no-op there), so these blocks run on a test
-## session that keeps them.
-recordingSession <- function() {
-  session <- shiny::MockShinySession$new()
-  sent <- new.env(parent = emptyenv())
-  sent$messages <- list()
-  unlockBinding("sendCustomMessage", session)
-  session$sendCustomMessage <- function(type, message) {
-    sent$messages[[length(sent$messages) + 1L]] <-
-      list(type = type, message = message)
-    invisible()
-  }
-  lockBinding("sendCustomMessage", session)
-  list(session = session, sent = sent)
-}
-
-## The "data ready" messages a recording session has kept, oldest first.
-dataReadySignals <- function(sent) {
-  Filter(function(m) identical(m$type, "setDataReady"), sent$messages)
-}
+## These blocks run on a test session that keeps custom messages
+## (recordingSession(), dataReadySignals() and dataReadyMessage() are in
+## helper-dataReady.R).
 
 ## Runs the tab on a 24-animal pedigree with a recording session: for each
 ## scheme in turn it sets the Ranking Scheme and, when run is TRUE, presses
@@ -401,11 +381,7 @@ gvDataReadyAfter <- function(schemes, run = TRUE) {
           gvResults()
         }
       }
-      out$expected <- list(
-        type = "setDataReady",
-        message = list(selector = paste0("#", session$ns("moduleContainer")),
-                       ready = TRUE)
-      )
+      out$expected <- dataReadyMessage(session)
     }
   )
 

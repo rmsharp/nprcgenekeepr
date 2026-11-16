@@ -139,30 +139,9 @@ test_that("getData surfaces a File Read Error for an unreadable file", {
 
 # --- getData: the "data ready" signal (S1171) -------------------------------
 
-## The tab tells the page its results are ready with
-## session$sendCustomMessage("setDataReady", ...), which the browser tests wait
-## on (inst/www/js/data-ready.js). Shiny's own test session drops custom
-## messages (sendCustomMessage is a no-op there), so these blocks run on a test
-## session that keeps them. recordingSession() and dataReadySignals() are
-## copies of test_modGeneticValue.R's (S1170).
-recordingSession <- function() {
-  session <- shiny::MockShinySession$new()
-  sent <- new.env(parent = emptyenv())
-  sent$messages <- list()
-  unlockBinding("sendCustomMessage", session)
-  session$sendCustomMessage <- function(type, message) {
-    sent$messages[[length(sent$messages) + 1L]] <-
-      list(type = type, message = message)
-    invisible()
-  }
-  lockBinding("sendCustomMessage", session)
-  list(session = session, sent = sent)
-}
-
-## The "data ready" messages a recording session has kept, oldest first.
-dataReadySignals <- function(sent) {
-  Filter(function(m) identical(m$type, "setDataReady"), sent$messages)
-}
+## These blocks run on a test session that keeps custom messages
+## (recordingSession(), dataReadySignals() and dataReadyMessage() are in
+## helper-dataReady.R).
 
 ## One Get Data press each: the function sets the inputs for one outcome and
 ## presses the button for the press-th time.
@@ -216,11 +195,7 @@ inputDataReadyAfter <- function(presses) {
       presses[[i]](session, i)
     }
     out$results <- storedResults()
-    out$expected <- list(
-      type = "setDataReady",
-      message = list(selector = paste0("#", session$ns("moduleContainer")),
-                     ready = TRUE)
-    )
+    out$expected <- dataReadyMessage(session)
   })
 
   list(signals = dataReadySignals(rec$sent), expected = out$expected,
