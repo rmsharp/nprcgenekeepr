@@ -1,6 +1,7 @@
 # Plan: one place for the tabs' "data ready" box and message
 
-**Status:** DRAFT, awaiting Mark's approval (S1173, 2026-11-15). Nothing in `R/` or `tests/` has changed yet.
+**Status:** APPROVED by Mark (S1173, 2026-11-15, ruling D2). Phase 1 is next. Nothing in `R/` or `tests/` has
+changed yet.
 **Owner:** R. Mark Sharp (package maintainer). **Written by:** Claude, S1173, a planning session
 (`methodology/SESSION_RUNNER.md` §Planning Sessions; `methodology/workstreams/ARCHITECTURE_WORKSTREAM.md`).
 **BACKLOG item:** "One internal function for the tabs' 'data ready' signal" (Mark, S1170: "file it").
@@ -12,6 +13,8 @@ run in S1173; the commands are in §2.6 so the executor can re-run them before e
 | # | Session | Ruling |
 |---|---|---|
 | D1 | S1173 | Mark: the plan covers the message **and** the box ("Message and box"), not only the 15 message copies the BACKLOG item names. |
+| D2 | S1173 | Mark approved the plan as written ("Approve as written"), including the names in §3.3 and the four phases in §6. |
+| D3 | S1173 | Mark: the two things noticed in §4 (three tabs with no signal; the unused `setDataLoading` handler) are not filed ("Don't file"). |
 
 ---
 
@@ -21,7 +24,7 @@ Each of 12 Shiny tabs tells the browser "my results are ready". It does this in 
 into every tab:
 
 - **The box (UI half).** The tab's UI function wraps its whole page in
-  `div(id = ns("moduleContainer"), `data-ready` = "false", `data-module` = "<tab>", ...)`. There are 12 copies, one
+  ``div(id = ns("moduleContainer"), `data-ready` = "false", `data-module` = "<tab>", ...)``. There are 12 copies, one
   per tab.
 - **The message (server half).** When the tab's result is ready, its server sends
   `session$sendCustomMessage("setDataReady", list(selector = paste0("#", session$ns("moduleContainer")), ready = TRUE))`.
@@ -166,7 +169,7 @@ every other file in `R/`.)
 
 ### 3.1 How the tabs change
 
-- **UI:** `div(id = ns("moduleContainer"), `data-ready` = "false", `data-module` = "pyramid", <content>)` becomes
+- **UI:** ``div(id = ns("moduleContainer"), `data-ready` = "false", `data-module` = "pyramid", <content>)`` becomes
   `dataReadyContainer(ns, "pyramid", <content>)`. Every tab's UI function already has `ns` (it uses it for its
   inputs), so `ns` is passed in rather than rebuilt from the id.
 - **Server:** each four-line message becomes `signalDataReady(session)`. In Snapshot Trends the local
@@ -204,7 +207,8 @@ when approving the plan. The names are not used anywhere yet, so a rename costs 
   rule, `docs/conventions/CLOSEOUT_CHECKLISTS.md`).
 
 **Noticed, not in scope:** the three tabs with no signal (§2.2) and the unused `setDataLoading` handler (§2.3).
-Neither is a BACKLOG item. Mark decides at approval whether either should be filed.
+Neither is a BACKLOG item: Mark ruled not to file them (D3). This line is their record, for a later session to find
+if a browser test ever needs those tabs.
 
 ## 5. Tests
 

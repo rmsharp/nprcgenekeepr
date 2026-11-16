@@ -75,17 +75,16 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       rankCombined()'s example prints are not a plain mean-kinship order" may then need a new look.
 
 - [ ] **One internal function for the tabs' "data ready" signal** (Mark, S1170, 2026-11-15:
-      "file it"; READY, Effort M, needs a plan first) -- the same four lines,
-      `session$sendCustomMessage("setDataReady", list(selector = paste0("#",
-      session$ns("moduleContainer")), ready = TRUE))`, are copied 15 times in 12 tab files
-      (`git grep -n 'sendCustomMessage("setDataReady"' -- 'R/*.R'`, counted S1171 after its fix
-      added the Input tab's third copy, every copy the same). Replacing them with one internal
-      function that each tab calls changes 12 files, past the five-files-per-commit limit, and
-      crosses module boundaries, so it needs a plan approved first (`methodology/SAFEGUARDS.md`).
-      Server tests can see the signal with `tests/testthat/helper-dataReady.R` (S1171:
-      `recordingSession()`, `dataReadySignals()`, `dataReadyMessage()`). **First step:** a plan
-      session naming the function, the order of the files and the test that pins each tab's call;
-      then strict TDD.
+      "file it"; READY, Effort M; plan APPROVED S1173, four sessions, Phase 1 next) -- each of 12
+      tabs builds its box, ``div(id = ns("moduleContainer"), `data-ready` = "false",
+      `data-module` = ...)`` (12 copies), and sends `session$sendCustomMessage("setDataReady", ...)`
+      when its results are ready (15 copies, 17 places that send, 13 with no server test;
+      counted S1173). Mark's ruling D1 (S1173) put both halves in scope. The plan,
+      `docs/planning/data-ready-signal-plan.md`, puts them in two internal functions,
+      `dataReadyContainer()` and `signalDataReady()`, in a new `R/dataReady.R`, and converts 3-5
+      tabs per session under a scan whose allowlist of files still to convert shrinks (plan
+      sections 5-6). **First step:** the plan's Phase 1 (the two functions, Genetic Value and
+      Input), strict TDD; re-run the plan's section 2.6 commands first.
 
 - [ ] **Earlier-snapshots follow-up after #170: build cost on a larger colony** (BLOCKED --
       needs a studbook above 3,694 rows from the owner, Effort S; #170 is closed and its other
