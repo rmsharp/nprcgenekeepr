@@ -552,7 +552,8 @@ get_edge_chain_terminus <- function(app, widget_id, label, start_id) {
 ##
 ## `wait_for_module_ready()` polls the app's own `data-ready` attribute,
 ## which every module (modMatePair.R, modMarkerGenetics.R, modInput.R, ...)
-## flips via session$sendCustomMessage("setDataReady", ...) the moment its
+## flips with the "setDataReady" message (signalDataReady() in R/dataReady.R,
+## or a hand copy in a tab not yet converted) the moment its
 ## SERVER-side reactive computation finishes. A DT::renderDT() output with
 ## the package default server = TRUE then makes its OWN separate client ->
 ## server AJAX round-trip to actually fetch and draw the row data -- a step

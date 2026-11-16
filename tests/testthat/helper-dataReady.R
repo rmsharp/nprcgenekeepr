@@ -1,11 +1,13 @@
 ## Copyright(c) 2017-2026 R. Mark Sharp
 ## This file is part of nprcgenekeepr
 ##
-## A tab tells the page its results are ready with
-## session$sendCustomMessage("setDataReady", ...), which the browser tests wait
-## on (inst/www/js/data-ready.js). Shiny's own test session drops custom
-## messages (sendCustomMessage is a no-op there), so a server test of the
-## signal runs on a test session that keeps them (S1170, S1171).
+## A tab tells the page its results are ready with the "setDataReady" custom
+## message, which the browser tests wait on (inst/www/js/data-ready.js).
+## signalDataReady() (R/dataReady.R) sends it; until the data-ready plan's
+## Phase 4, a tab not yet converted sends the same message by hand
+## (docs/planning/data-ready-signal-plan.md). Shiny's own test session drops
+## custom messages (sendCustomMessage is a no-op there), so a server test of
+## the signal runs on a test session that keeps them (S1170, S1171).
 
 ## A Shiny test session that keeps every custom message it is sent. Pass
 ## $session to shiny::testServer(session = ); $sent$messages holds the
@@ -31,6 +33,8 @@ dataReadySignals <- function(sent) {
 
 ## The one message a tab sends when its results are ready: "data ready" to
 ## its own container. Call it inside testServer(), where session is the tab's.
+## Built by hand on purpose, never by calling signalDataReady(): the tests
+## would then compare that function with itself (plan section 2.4).
 dataReadyMessage <- function(session) {
   list(
     type = "setDataReady",
