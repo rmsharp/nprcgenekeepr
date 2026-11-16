@@ -558,6 +558,61 @@ test_that("the rows the panel appends equal the function's rows for the same inp
   })
 })
 
+## ---- Server: the "data ready" signal (S1177) ----------------------------
+## These blocks run on a test session that keeps custom messages; the driver,
+## dataReadyOnInput(), is in helper-dataReady.R. Three things send the signal:
+## a history upload, Generate Snapshot and Build Earlier Snapshots.
+
+## Starts the tab with an analysis, a full pedigree and a start year, so each
+## of the three could run; then trigger does one of them: "history" uploads
+## the example history, "generate" presses Generate Snapshot, "build" presses
+## Build Earlier Snapshots, and "none" does nothing. Returns the "data ready"
+## messages sent and the one message the tab should send, to its own
+## container.
+snapshotTrendsDataReady <- function(trigger) {
+  dataReadyOnInput(
+    modSnapshotTrendsServer,
+    serverArgs(),
+    inputs = switch(trigger,
+      none = NULL,
+      history = list(historyFile = fileInfo(exampleHistoryPath)),
+      generate = list(generateSnapshot = 1),
+      build = list(buildBackfill = 1)
+    ),
+    setup = function(session) {
+      session$setInputs(backfillStart = backfillStartDate)
+    }
+  )
+}
+
+test_that("modSnapshotTrendsServer sends the data-ready signal once a history file is read (S1177)", {
+  skip_if_not_installed("shiny")
+
+  seen <- snapshotTrendsDataReady("history")
+  expect_identical(seen$signals, list(seen$expected))
+})
+
+test_that("modSnapshotTrendsServer sends the data-ready signal once Generate Snapshot is pressed (S1177)", {
+  skip_if_not_installed("shiny")
+
+  seen <- snapshotTrendsDataReady("generate")
+  expect_identical(seen$signals, list(seen$expected))
+})
+
+test_that("modSnapshotTrendsServer sends the data-ready signal once Build Earlier Snapshots is pressed (S1177)", {
+  skip_if_not_installed("shiny")
+
+  seen <- snapshotTrendsDataReady("build")
+  expect_identical(seen$signals, list(seen$expected))
+})
+
+test_that("modSnapshotTrendsServer sends no data-ready signal before anything is uploaded or pressed (S1177)", {
+  skip_if_not_installed("shiny")
+
+  seen <- snapshotTrendsDataReady("none")
+  expect_length(seen$signals, 0L)
+})
+
 test_that("a focal-trimmed analysis still rebuilds the whole colony (the full pedigree is used)", {
   skip_if_not_installed("shiny")
   ped <- nprcgenekeepr::qcPed

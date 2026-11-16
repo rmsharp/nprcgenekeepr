@@ -189,16 +189,13 @@ describeDataReadyCounts <- function(counts) {
 }
 
 ## The files still to convert, each with its counts at 9530243d4 (plan
-## section 2.6). Each phase takes its files off; Phase 4 empties the list.
+## section 2.6). Each phase took its files off; Phase 4 (S1177) emptied the
+## list.
 dataReadyCounts <- function(setDataReady, moduleContainer, dataReady) {
   stats::setNames(c(setDataReady, moduleContainer, dataReady),
                   dataReadyTokenNames)
 }
-dataReadyAllowlist <- list(
-  modCrossCenterIdentity.R = dataReadyCounts(1L, 2L, 1L),
-  modDeidentifiedExport.R = dataReadyCounts(1L, 2L, 1L),
-  modSnapshotTrends.R = dataReadyCounts(1L, 2L, 1L)
-)
+dataReadyAllowlist <- list()
 
 test_that("countDataReadyTokens() counts the three tokens and skips comments and other strings", {
   d <- tempfile("rdir")

@@ -161,6 +161,39 @@ test_that("modDeidentifiedExportServer's Generate Preview populates map and mani
   })
 })
 
+## ---- Server: the "data ready" signal (S1177) ----------------------------
+## These blocks run on a test session that keeps custom messages; the driver,
+## dataReadyOnInput(), is in helper-dataReady.R.
+
+## Starts the tab with a pedigree and its settings; when press is TRUE,
+## Generate Preview is then pressed. Returns the "data ready" messages sent and
+## the one message the tab should send, to its own container.
+deidentifiedExportDataReady <- function(press) {
+  ped <- qcStudbook(nprcgenekeepr::pedGood)
+  dataReadyOnInput(
+    modDeidentifiedExportServer,
+    list(pedigree = shiny::reactive(ped)),
+    inputs = if (press) list(preview = 1),
+    setup = function(session) {
+      session$setInputs(size = 6L, maxDelta = 30L, linkedDateShift = TRUE)
+    }
+  )
+}
+
+test_that("modDeidentifiedExportServer sends the data-ready signal once Generate Preview is pressed (S1177)", {
+  skip_if_not_installed("shiny")
+
+  seen <- deidentifiedExportDataReady(press = TRUE)
+  expect_identical(seen$signals, list(seen$expected))
+})
+
+test_that("modDeidentifiedExportServer sends no data-ready signal before Generate Preview is pressed (S1177)", {
+  skip_if_not_installed("shiny")
+
+  seen <- deidentifiedExportDataReady(press = FALSE)
+  expect_length(seen$signals, 0L)
+})
+
 test_that("modDeidentifiedExportServer's manifest reflects the params actually used to produce the preview, not live input state changed afterward", {
   skip_if_not_installed("shiny")
 

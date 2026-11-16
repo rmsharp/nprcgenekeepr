@@ -116,6 +116,38 @@ test_that("modCrossCenterIdentityServer reports zero issues for a clean mapping"
   })
 })
 
+## ---- Server: the "data ready" signal (S1177) ----------------------------
+## These blocks run on a test session that keeps custom messages; the driver,
+## dataReadyOnInput(), is in helper-dataReady.R.
+
+## Starts the tab with the three files uploaded; when press is TRUE, Validate
+## is then pressed. Returns the "data ready" messages sent and the one message
+## the tab should send, to its own container.
+crossCenterDataReady <- function(press) {
+  dataReadyOnInput(
+    modCrossCenterIdentityServer,
+    list(),
+    inputs = if (press) list(validate = 1),
+    setup = function(session) {
+      do.call(session$setInputs, .ccUploadInputs())
+    }
+  )
+}
+
+test_that("modCrossCenterIdentityServer sends the data-ready signal once Validate is pressed (S1177)", {
+  skip_if_not_installed("shiny")
+
+  seen <- crossCenterDataReady(press = TRUE)
+  expect_identical(seen$signals, list(seen$expected))
+})
+
+test_that("modCrossCenterIdentityServer sends no data-ready signal before Validate is pressed (S1177)", {
+  skip_if_not_installed("shiny")
+
+  seen <- crossCenterDataReady(press = FALSE)
+  expect_length(seen$signals, 0L)
+})
+
 test_that("modCrossCenterIdentityServer collects every issue for a dirty mapping without stopping", {
   skip_if_not_installed("shiny")
 
