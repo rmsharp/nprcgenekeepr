@@ -1,7 +1,8 @@
 # Plan: one place for the tabs' "data ready" box and message
 
-**Status:** APPROVED by Mark (S1173, 2026-11-15, ruling D2). Phase 1 DONE S1174, Phase 2 DONE S1175, Phase 3 DONE
-S1176; Phase 4 is next. The `BACKLOG.md` item carries what is left.
+**Status:** APPROVED by Mark (S1173, 2026-11-15, ruling D2). COMPLETE: Phase 1 DONE S1174, Phase 2 DONE S1175,
+Phase 3 DONE S1176, Phase 4 DONE S1177. All 12 tabs call the two functions; the `BACKLOG.md` item is removed and its
+record is in `methodology/CHANGELOG.md`.
 **Owner:** R. Mark Sharp (package maintainer). **Written by:** Claude, S1173, a planning session
 (`methodology/SESSION_RUNNER.md` §Planning Sessions; `methodology/workstreams/ARCHITECTURE_WORKSTREAM.md`).
 **BACKLOG item:** "One internal function for the tabs' 'data ready' signal" (Mark, S1170: "file it").
@@ -352,6 +353,12 @@ Each phase is **one session**, run with strict TDD (PRE-RED→RED, RED→GREEN, 
   send have a server test. Suite, check, lint and `document()` clean; `test-e2e-snapshot-trends-module.R` passes.
   The BACKLOG block is removed in the close-out commit, and its record goes to `methodology/CHANGELOG.md`.
 - **Session boundary:** one session. Close out when done.
+- **Observed S1177 (the browser surface):** `data-ready.js` never sets a box back to `"false"`, so once the history
+  upload has made Snapshot Trends ready, `test-e2e-snapshot-trends-module.R`'s later waits (after Generate Snapshot,
+  `:71`) return at once and cannot show that message arriving. The handler stamps `data-ready-timestamp` on every
+  message, so a scratch browser check (not committed) read that stamp instead: three different stamps for the upload,
+  Generate Snapshot and Build Earlier Snapshots, and Cross-Center Identity and De-Identified Export each turning ready
+  after their button (not after the uploads alone). Those two tabs were therefore observed, not inferred.
 
 ## 7. Alternatives considered
 
