@@ -177,6 +177,19 @@ pressFocalBadPedigree <- function(session, press) {
   session$setInputs(getData = press)
 }
 
+## Run with getLkDirectRelatives() mocked to return NULL, a failed database
+## connection (R/getFocalAnimalPed.R:47-57); the driver is test_modInput.R's
+## "focalAnimals path surfaces the EHR-failure errorLst".
+pressDatabaseError <- function(session, press) {
+  shortlist <- system.file("extdata", "examples", "focalAnimalsShortList.csv",
+                           package = "nprcgenekeepr")
+  session$setInputs(fileContent = "focalAnimals", fileType = "fileTypeText",
+                    separator = ",", minSireAge = "2.0", minDamAge = "2.0")
+  session$setInputs(breederFile = list(name = basename(shortlist),
+                                       datapath = shortlist))
+  session$setInputs(getData = press)
+}
+
 pressNoFile <- function(session, press) {
   session$setInputs(fileContent = "pedFile")
   session$setInputs(getData = press)
@@ -228,6 +241,20 @@ test_that("getData sends the data-ready signal when the focal animals' pedigree 
                         fixed = TRUE)))
   expect_false(any(grepl("Could not read the uploaded file",
                          seen$results$errors$Details, fixed = TRUE)))
+  expect_identical(seen$signals, list(seen$expected))
+})
+
+test_that("getData sends the data-ready signal when the database cannot be reached (S1174)", {
+  skip_if_not_installed("shiny")
+  testthat::local_mocked_bindings(
+    getLkDirectRelatives = function(ids, ...) NULL,
+    .package = "nprcgenekeepr"
+  )
+
+  seen <- inputDataReadyAfter(list(pressDatabaseError))
+  # The database-error path ran, not another one.
+  expect_true(any(grepl("Database Connection Error", seen$results$errors$Error,
+                        fixed = TRUE)))
   expect_identical(seen$signals, list(seen$expected))
 })
 
