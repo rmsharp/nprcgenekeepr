@@ -9,6 +9,10 @@
 
 ## ACTIVE TASK
 
+### What Session 1176 Did
+**Deliverable:** data-ready plan Phase 3 (Marker Genetics, Breeding Groups, Mate Pair), strict TDD (IN PROGRESS)
+**Started:** 2026-11-16. **Status:** claimed. **Ledger:** `CHANGELOG: pending` (claim entry says in progress).
+
 ### What Session 1175 Did
 **Deliverable: data-ready plan Phase 2, DONE** (option 1; Mark's picks first try, all three TDD gates; REFACTOR "Yes, one shared driver").
 Claim `7149f968d`; RED `5b7ff927d`; GREEN `e98483030`; REFACTOR `38558c87f`; progress `2be40f349`. Learning 1140.
@@ -154,7 +158,7 @@ moving the date is in `CLAUDE.md`; a new R minor will probably need a refresh (u
 S1110 (the contributor guide; Learning 1075; hashes in `CHANGELOG.md`). **Gotchas kept:** CI does not run its guard until plan Phase 10 moves it; Mark's RStudio may rewrite `renv` files, so stage by name; one browser run gave 2 untraced errors, the rerun none.
 S1109 (the `read.csv()` bug report, `docs/audits/READ_CSV_ARM64_R_BUG_REPORT_2026-10-31.md`; Learning 1074; hashes in `CHANGELOG.md`). **Gotchas kept:** Bugzilla `quicksearch` needs a leading `ALL`; an x86-64 emulated source build
 needs `ubuntu:24.04`; `ubuntu` images need `tzdata` and `LC_ALL=C.UTF-8`.
-S1108 (`BACKLOG.md` compression pass, 239 to 185 lines; Learning 1073; hashes in `CHANGELOG.md`). **Gotchas kept:** zsh does not split `$A`, so count across ledgers in Python; delayed items stay off the numbered picker though their text was cut.
+S1108 (`BACKLOG.md` compression pass, 239 to 185 lines; Learning 1073; hashes in `CHANGELOG.md`). **Gotchas kept:** delayed items stay off the numbered picker though their text was cut.
 S1107 (`CHANGELOG.md` entries limited to 1,000 B, gate `changelog_entries_over_limit`, `tools/changelog_entry_limit.py`; Learning 1072; hashes in `CHANGELOG.md`). **Gotchas kept:** fuller detail goes in the receipt; receipts cite 12 gates;
 its 18 tests are in `tools/`, because `tests/` is frozen, so no CI runs them.
 S1103-S1105 (CRAN plan Phases 7-8; Learnings 1068-1070; hashes in `CHANGELOG.md`). **Gotchas kept:** an upload gives no receipt;

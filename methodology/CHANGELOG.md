@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-16 · [ad hoc] S1176 claim (in progress): Phase 3 of the approved plan `docs/planning/data-ready-signal-plan.md`: the Marker Genetics, Breeding Groups and Mate Pair tabs converted to call `dataReadyContainer()` and `signalDataReady()` (BACKLOG item, READY, Effort M; Mark's pick, picker option 1). Strict TDD. Phase 0 reconcile: nothing to backfill (frontier `b1cfb2519` is HEAD, S1175's receipt complete; its cited ratchet results 6d752f82abdf match).
+
 ### 2026-11-16 · [ad hoc] S1175 DONE: data-ready plan Phase 2 (claim `7149f968d`; RED `5b7ff927d`; GREEN `e98483030`; REFACTOR `38558c87f`; progress `2be40f349`; Mark's picks, each first try: picker option 1, the three TDD gates, REFACTOR "Yes, one shared driver"). The Pedigree, Pyramid, Summary Statistics and Genetic Diversity tabs call `dataReadyContainer()`/`signalDataReady()`; 8 server blocks pin their signal (none while the data is missing, one once it arrives) through `dataReadyOnArrival()`; 8 mutants red. Pages identical; copies 10 to 6. Suite 508 files 0 failed; check 0/0/0; lint 0; a scratch Chrome check saw all four boxes turn ready. BACKLOG item open, Phase 3 next; the plan's stale Status line fixed. Learning 1140.
 
 ### 2026-11-16 · [ad hoc] S1175 claim (in progress): Phase 2 of the approved plan `docs/planning/data-ready-signal-plan.md`: the Pedigree, Pyramid, Summary Statistics and Genetic Diversity tabs converted to call `dataReadyContainer()` and `signalDataReady()` (BACKLOG item, READY, Effort M; Mark's pick, picker option 1). Strict TDD. Phase 0 reconcile: nothing to backfill (frontier `a42d7ff9f` is HEAD, S1174's receipt complete; its cited ratchet results 6d752f82abdf match).
