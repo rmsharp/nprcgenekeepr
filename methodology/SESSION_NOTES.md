@@ -9,6 +9,10 @@
 
 ## ACTIVE TASK
 
+### What Session 1177 Did
+**Deliverable:** data-ready plan Phase 4 (Cross-Center Identity, De-Identified Export, Snapshot Trends), strict TDD (IN PROGRESS)
+**Started:** 2026-11-16. **Status:** claimed. **Ledger:** `CHANGELOG: pending` (claim entry says in progress).
+
 ### What Session 1176 Did
 **Deliverable: data-ready plan Phase 3, DONE** (option 1; Mark's picks first try, all three TDD gates; REFACTOR "Yes, one shared driver core").
 Claim `0dfe1c19f`; RED `4b52d07b0`; GREEN `24cd47ac0`; REFACTOR `50147c5e4`; progress `f60a25420`. Learning 1141.
@@ -210,7 +214,7 @@ snapshot history holds values the package makes (`neGD` = `1 - 1/(2*fg)`, GU x10
 column (`R/modSnapshotTrends.R:69-72`); S1068, two empty `@inheritParams` deleted, guard `test_roxygenInheritParams.R`. **Gotchas kept:**
 never cut an inventory grep with a per-file `head`; the guide chunk reads the installed package (scratch install on `R_LIBS`); a panel
 added to `trendDefaultMetrics` fails `test_snapshotTrendsGuidance.R` until the page explains it; a `.well` element picture: an id by `app$get_js()`, then
-`app$get_screenshot(file, selector = "#<id>")`; roxygen2 is not on CI's test machines; a `helper-*.R` loads for every test file.
+`app$get_screenshot(file, selector = "#<id>")`; roxygen2 is not on CI's test machines.
 S1066: Phase 11 of the campaign, consolidation (no code; the campaign is complete): `docs/audits/PERF_CAMPAIGN_REPORT_2026-10-26.md`, 20
 scenarios x 3 at `c4fb07453` against Phase 0 (the example's analysis 3.28 to 0.23 s, 1,000 trials 23.04 to 5.54 s, the app's upload + QC
 696.6 to 516.0 MB); NEWS "Speed and Memory"; gates `reportGV` 0.3 s, relationships 0.1 s, backfill 1.3 s; `helper-perfReference.R` kept, D2
@@ -237,8 +241,8 @@ S1040-S1045 (Learnings 1006-1011; hashes in `CHANGELOG.md`): #170 Slice 4 and cl
 **Gotchas kept:** re-measure the layout constants (115, 150, 130, 80) for a longer title or another legend; `testServer()`'s
 client data is a fixed 600-px box (real windows: `test-e2e-snapshot-trends-module.R:177`); run `devtools::document()` after any roxygen
 edit and read `git status`; build `ggplotGrob()` on `pdf(NULL)`; grid has no `"px"` unit; a `\b` name search misses `__name__` markup;
-render the tutorial without byproducts in `vignettes/`; the owner declined an age-pyramid guard test; take an element picture of
-anything below the fold (`get_screenshot(selector = ...)`); NEWS.md writes `\#170`.
+render the tutorial without byproducts in `vignettes/`; the owner declined an age-pyramid guard test;
+NEWS.md writes `\#170`.
 S1036-S1039, the colony-snapshot backfill, #170, design and Slices 1-3 (Learnings 1002-1005; hashes in `CHANGELOG.md`; design `docs/planning/retrospective-snapshot-backfill-plan.md`; `R/backfillColonySnapshots.R`). **Gotchas kept:** the backfill needs
 `processedPedigree`, never `analysisPedigree`; read the jmac file with `na.strings = c("", "NA")` and `qcStudbook(minSireAge = 0, minDamAge = 0)`; filter generated stand-ins with
 `isGeneratedUnknownId(id, ped = ped)` before any data-quality share; record notices with `local_mocked_bindings(showNotification = ..., .package = "nprcgenekeepr", .env = parent.frame())`
@@ -258,7 +262,7 @@ E2E-tier file calls exports as `nprcgenekeepr::f()`; `visExport()` keeps ".png" 
 S1028-S1029 (strict TDD; Learnings 994-995; condensed S1108, hashes in `CHANGELOG.md`): S1029, the Diagram tab draws up to four affected conditions per animal (`R/affectedConditions.R`); S1028, a slash through
 an animal whose `status` reads DECEASED and no other (`R/deceasedSlash.R:28`). **Gotchas kept:** QC rewrites a header first (`affected_2` is `affected2`) and turns sex `H`, `X` and `O` into `U`; a pixel test of a painted
 shape needs a probe outside the outline and one on each boundary; a harness must print `ANCHOR PROBLEM` and stop; the app's own script paints sections and slash, so `visNetwork()` alone draws neither; a legend row takes
-2 x size + 25 world units, and the legend is `HTMLWidgets.find(...).legend`; `getImageData` off the canvas is black; the browser tier needs a scratch install plus `R_LIBS`, `NOT_CRAN=true`, `NPRC_RUN_E2E=true`.
+2 x size + 25 world units, and the legend is `HTMLWidgets.find(...).legend`; `getImageData` off the canvas is black.
 S1026-S1027 (the last docs-audit rulings and loose ends; Learnings 992-993; condensed S1125, hashes in `CHANGELOG.md`). **Gotchas kept:** grep the tests for
 a BACKLOG block's phrases before removing it; live comments still cite removed BACKLOG lines (`R/reportGV.R:298`), dated records by ruling.
 S1020-S1025 (strict TDD; Learnings 986-991; hashes in `CHANGELOG.md`): help and example lines, NEWS grouping, archive-pointer links, Cross-Center merge columns, `NA` column names, Changed Columns tab. **Gotchas kept:** scan the whole class before scoping (the backlog's
@@ -272,8 +276,8 @@ S1015-S1019 (hashes in `CHANGELOG.md`): Export Current Group, the `windows-lates
 "success" does not name its legs (`gh run view <id> --json jobs`); only a picture and `innerText` say what a page shows; a mutant run edits `R/` in place, so confirm with `git diff`; never quote a
 misspelling in NEWS or help (`test_wordlist_coverage.R`); a backlog "same shape" claim is a guess until each copy's return and callers are read (Learning 981).
 S1012-S1014, the config-file reader (strict TDD; self 8/10): `readConfigLines()` (`R/readConfigLines.R:16`) is the one reader, `getParamDef()` reads a setting in another case, and the owner took option A
-(`docs/audits/CONFIG_FILE_FORMAT_DECISION_2026-10-18.md`), built as `scanConfigTerms()` (`R/getTokenList.R:64`). **Gotchas kept:** run `devtools::document()` after any data rebuild; a mutation run restores
-the file text in `finally`, never `git checkout`; config tests put a file under `HOME` (`tests/testthat/test_getSiteInfo.R:98`); install candidate packages into a scratch library, never renv.
+(`docs/audits/CONFIG_FILE_FORMAT_DECISION_2026-10-18.md`), built as `scanConfigTerms()` (`R/getTokenList.R:64`). **Gotchas kept:** run `devtools::document()` after any data rebuild;
+config tests put a file under `HOME` (`tests/testthat/test_getSiteInfo.R:98`); install candidate packages into a scratch library, never renv.
 S989-S1011 (strict TDD where code changed; evaluations 8-9/10, self 7-8/10; condensed S1050, hashes and file lines in `CHANGELOG.md` and `HANDOFFS.md`): a male is placed only as a
 known adult male under a sex ratio (S1008); the red `shinytest2` run, `req()` FALSE when every allele is `NA` (`R/modMarkerGenetics.R:849,855`, S1009-S1010); the Cross-Center check flags a
 reused id (S1011); the `CHANGELOG.md` trim to 34,299 B (S1001); no "character(0)" pop-up titles (S1002); slice 6e rulings (S1003-S1004); Excel uploads of overrides and history (S1005); Mate
@@ -283,7 +287,7 @@ stops for a length-0 value; pass `--cut <day before today>` to the trimmer when 
 `R/*.R` may not hold a bare "M" or "F" (`test_sexCodes.R`); `kinship()` and the layout builder stop on a twin pair with an animal they do not hold; a
 mutant of an observer's read destroys the `testServer` session; read the picture, not `textContent`; `test_moduleContract.R` pins each module's returned names; name an item `\code{}` in
 help or the spelling test flags it; commit a phase's edit before a mutation run and restore from saved text, never `git checkout` (Learning 961), and a "revert to `HEAD`" mutant is a no-op
-after GREEN; real-app runs need a scratch `app.R` with `load_all()`; `.help-block` color is forced gray;
+after GREEN; `.help-block` color is forced gray;
 `withDiversityApp()` (`tests/testthat/test_appServer_server.R:761`) wraps the whole `testServer()` call.
 
 S947-S988 (hashes, scores and file lines in `CHANGELOG.md` and `HANDOFFS.md`, condensed S1042; strict TDD where code changed, evaluations 8-9/10, self 7-8/10): drift gates for
@@ -297,7 +301,7 @@ blanks, the F_ROH notice and locus metadata (S977-S979); the jmac example's two 
 **Gotchas kept (S947-S988):** the claim commit needs its own `CHANGELOG.md` entry before a trim `--write` (Learning 545); each `quality_ratchet.py --run` prints a new results
 hash, so cite the last run only; the trimmer neither stages nor commits; a new receipt goes directly above the newest one; a real-app or E2E run loads the INSTALLED package and
 the renv copy is stale: `R CMD INSTALL --no-docs --library=<scratch> .` with `R_LIBS=<scratch>:<renv libs>`, `RENV_CONFIG_AUTOLOADER_ENABLED=false`, `NOT_CRAN=true`; a mutation
-of `R/` code needs `pkgload::load_all()` after it and must change what the tests read; restore a mutated file in `tryCatch(finally =)`; `qcStudbook(reportErrors = TRUE)`
+of `R/` code needs `pkgload::load_all()` after it and must change what the tests read; `qcStudbook(reportErrors = TRUE)`
 returns `NULL` when nothing is reported; under `testServer()` collect warnings with `withCallingHandlers()` and an unset input is `NULL`; `ped$exit` partial-matches `exitDate`
 (read with `[[ ]]`); the wall-clock benchmark blocks (`test_markerKinship.R:177`, `test_markerParentageLikelihood.R:647`) fail under desktop load, so read `uptime` first; `sips
 -c` does not crop, use Pillow (`python3 -I`); put R code with `\s` in a script file; start every Bash command with an absolute `cd`; sweep with `git grep`, never `grep -r` (it

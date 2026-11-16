@@ -226,6 +226,14 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-09.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1177
+date: 2026-11-16
+status: pending
+active_task: Phase 4 of docs/planning/data-ready-signal-plan.md (APPROVED S1173; Phases 1-3 DONE S1174-S1176), the plan's last: the Cross-Center Identity, De-Identified Export and Snapshot Trends tabs converted to call dataReadyContainer() and signalDataReady() (R/dataReady.R), strict TDD (BACKLOG item, READY, Effort M; Mark's pick, picker option 1). Five places send, each on an input (Validate, Preview, history upload, Generate Snapshot, Build Earlier Snapshots), so dataReadyOnInput() drives each; REFACTOR removes the allowlist code and Block B of test_dataReady.R; the BACKLOG block comes off at close-out.
+what_was_done: pending
+```
+
+```handoff
 session: S1176
 date: 2026-11-16
 status: complete
