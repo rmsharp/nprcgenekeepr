@@ -241,7 +241,10 @@ test_that("offspringCounts() counts factor ids' offspring as their text's", {
   probands <- text$id[text$population]
   expected <- offspringCounts(probands, text, considerPop = TRUE)
   expect_identical(unname(expected$totalOffspring), c(3L, 2L, 3L, 0L))
-  expect_identical(unname(expected$livingOffspring), c(1L, 0L, 1L, 0L))
+  ## Every animal here is alive (no exit date), so since Mark's ruling S1178
+  ## (livingOffspring counts living offspring, analyzed or not) the living
+  ## count is the total.
+  expect_identical(unname(expected$livingOffspring), c(3L, 2L, 3L, 0L))
   for (kind in names(factorKinds)) {
     expect_identical(
       offspringCounts(probands, factorKinds[[kind]](text), considerPop = TRUE),
