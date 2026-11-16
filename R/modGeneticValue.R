@@ -26,10 +26,9 @@
 modGeneticValueUI <- function(id) {
   ns <- NS(id)
 
-  div(
-    id = ns("moduleContainer"),
-    `data-ready` = "false",
-    `data-module` = "geneticValue",
+  dataReadyContainer(
+    ns,
+    "geneticValue",
 
     h3("Genetic Value Analysis"),
     fluidRow(
@@ -383,10 +382,7 @@ modGeneticValueServer <- function(id, pedigree,
         # Signal that genetic value analysis is complete (for E2E testing),
         # whichever scheme ran: S1170 found a Categorical run returned before
         # this message and never sent it.
-        session$sendCustomMessage("setDataReady", list(
-          selector = paste0("#", session$ns("moduleContainer")),
-          ready = TRUE
-        ))
+        signalDataReady(session)
 
         report
       })

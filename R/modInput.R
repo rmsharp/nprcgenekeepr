@@ -56,10 +56,9 @@ parseOptionalAge <- function(x) {
 modInputUI <- function(id) {
   ns <- NS(id)
 
-  div(
-    id = ns("moduleContainer"),
-    `data-ready` = "false",
-    `data-module` = "input",
+  dataReadyContainer(
+    ns,
+    "input",
 
     # Custom CSS for tables in the HTML documentation
     tags$style(
@@ -429,10 +428,7 @@ modInputServer <- function(id) {
             genotype = NULL
           ))
           storedErrorLst(NULL)
-          session$sendCustomMessage("setDataReady", list(
-            selector = paste0("#", session$ns("moduleContainer")),
-            ready = TRUE
-          ))
+          signalDataReady(session)
           return()
         }
         if (inherits(built, "nprcgenekeeprErr")) {
@@ -456,10 +452,7 @@ modInputServer <- function(id) {
             hasChangedCols = FALSE,
             genotype = NULL
           ))
-          session$sendCustomMessage("setDataReady", list(
-            selector = paste0("#", session$ns("moduleContainer")),
-            ready = TRUE
-          ))
+          signalDataReady(session)
           return()
         }
         rawData <- built
@@ -484,10 +477,7 @@ modInputServer <- function(id) {
           hasChangedCols = FALSE
         ))
         storedErrorLst(NULL)
-        session$sendCustomMessage("setDataReady", list(
-          selector = paste0("#", session$ns("moduleContainer")),
-          ready = TRUE
-        ))
+        signalDataReady(session)
         return()
       }
 
@@ -581,10 +571,7 @@ modInputServer <- function(id) {
       ))
 
       # Signal that QC processing is complete (for E2E testing)
-      session$sendCustomMessage("setDataReady", list(
-        selector = paste0("#", session$ns("moduleContainer")),
-        ready = TRUE
-      ))
+      signalDataReady(session)
     })
 
     # Keep qcResults as a simple reactive that reads storedResults
