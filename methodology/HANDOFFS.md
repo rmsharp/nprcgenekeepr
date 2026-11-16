@@ -226,6 +226,14 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-09.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1174
+date: 2026-11-15
+status: pending
+active_task: Phase 1 of docs/planning/data-ready-signal-plan.md (APPROVED S1173): two internal @noRd functions in a new R/dataReady.R, dataReadyContainer(ns, module, ...) and signalDataReady(session), and the Genetic Value and Input tabs (one box each; one and four messages) converted to call them, strict TDD (BACKLOG item, READY, Effort M; Mark's pick, picker option 1). RED test_dataReady.R (plan section 5.1 items 1-10, section 5.2 Blocks A and B, the other 10 tabs allowlisted) plus the Input database-error "after" block; GREEN R/dataReady.R, R/modGeneticValue.R, R/modInput.R.
+what_was_done: pending
+```
+
+```handoff
 session: S1173
 date: 2026-11-15
 status: complete

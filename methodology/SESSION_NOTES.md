@@ -9,6 +9,10 @@
 
 ## ACTIVE TASK
 
+### What Session 1174 Did
+**Deliverable:** data-ready plan Phase 1: `R/dataReady.R`, Genetic Value and Input (strict TDD; IN PROGRESS; option 1).
+**Started:** 2026-11-15. **Status:** claimed. **Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1173 Did
 **Deliverable: the plan for one place for the tabs' "data ready" box and message, APPROVED** (option 1; Mark's picks first try).
 Claim `9530243d4`; plan `6811d52c5`; approval `49980dc0e`. Rulings D1 "Message and box", D2 "Approve as written", D3 "Don't file". Learning 1138.
@@ -74,7 +78,7 @@ all-NA expected columns need `NA_character_`; a repeatable click input needs `{p
 from a scratch copy of `app.R` with renv on and the scratch library first (Learning 1120); a tall viewport, not
 `scrollIntoView()`; set `clearFocalAnimals` in `testServer()`.
 S1150 (pedkindraw Phase 5 set-up ruled, R15: the clone at `/Users/rmsharp/Development/pedkindraw`, two sessions Mark
-starts, 5a set-up and 5b the skeleton with one push; Learning 1115; hashes in `CHANGELOG.md`). **Gotchas kept:** the methodology checkout is 1 commit ahead of its origin (version `v4.2-2724-g34067813`).
+starts, 5a set-up and 5b the skeleton with one push; Learning 1115; hashes in `CHANGELOG.md`). **Gotchas kept:** the methodology checkout is 1 commit ahead of its origin.
 S1149 (pedkindraw's License line ruled, R14: MIT, as nprcgenekeepr; Learning 1114; hashes in `CHANGELOG.md`).
 **Gotchas kept:** the contract's section 10 items 2 and 3 still read open, though C2 and L1 settled them.
 S1148 (`tools/cleanroom/runCalibration.R` retired, Mark's pick; Learning 1113; hashes in `CHANGELOG.md`). **Gotchas kept:**
@@ -151,11 +155,9 @@ moving the date is in `CLAUDE.md`; a new R minor will probably need a refresh (u
 S1110 (the contributor guide; Learning 1075; hashes in `CHANGELOG.md`). **Gotchas kept:** CI does not run its guard until plan Phase 10 moves it; Mark's RStudio may rewrite `renv` files, so stage by name; one browser run gave 2 untraced errors, the rerun none.
 S1109 (the `read.csv()` bug report, `docs/audits/READ_CSV_ARM64_R_BUG_REPORT_2026-10-31.md`; Learning 1074; hashes in `CHANGELOG.md`). **Gotchas kept:** Bugzilla `quicksearch` needs a leading `ALL`; an x86-64 emulated source build
 needs `ubuntu:24.04`; `ubuntu` images need `tzdata` and `LC_ALL=C.UTF-8`.
-S1108 (`BACKLOG.md` compression pass, 239 to 185 lines; Learning 1073; hashes in `CHANGELOG.md`). **Gotchas kept:** zsh does not split `$A`, so count across ledgers in Python; delayed items stay off the numbered picker though their text was cut;
-the fork's `starter-kit/close_out_report.py` still refuses on our `HANDOFFS.md` (run on a copy).
+S1108 (`BACKLOG.md` compression pass, 239 to 185 lines; Learning 1073; hashes in `CHANGELOG.md`). **Gotchas kept:** zsh does not split `$A`, so count across ledgers in Python; delayed items stay off the numbered picker though their text was cut.
 S1107 (`CHANGELOG.md` entries limited to 1,000 B, gate `changelog_entries_over_limit`, `tools/changelog_entry_limit.py`; Learning 1072; hashes in `CHANGELOG.md`). **Gotchas kept:** fuller detail goes in the receipt; receipts cite 12 gates;
 its 18 tests are in `tools/`, because `tests/` is frozen, so no CI runs them.
-S1106 (`HANDOFFS.md` trimmed 197,992 to 32,259 B; Learning 1071; hashes in `CHANGELOG.md`).
 S1103-S1105 (CRAN plan Phases 7-8; Learnings 1068-1070; hashes in `CHANGELOG.md`). **Gotchas kept:** an upload gives no receipt;
 `slowTestFiles.txt`'s header says 79 where a trace finds 80; V8 recipe: plan dragons 10-11 (container `ngk-arm64-s1093`, stopped).
 S1102 (CRAN plan Phase 6 DONE; Learning 1067; hashes in `CHANGELOG.md`). **Gotchas kept:** `runGeneKeepR(port = <p>, launch.browser = FALSE)`, `options()` do nothing; `README.md:8` shows the install's UTC build date.
@@ -209,7 +211,6 @@ column (`R/modSnapshotTrends.R:69-72`); S1068, two empty `@inheritParams` delete
 never cut an inventory grep with a per-file `head`; the guide chunk reads the installed package (scratch install on `R_LIBS`); a panel
 added to `trendDefaultMetrics` fails `test_snapshotTrendsGuidance.R` until the page explains it; a `.well` element picture: an id by `app$get_js()`, then
 `app$get_screenshot(file, selector = "#<id>")`; roxygen2 is not on CI's test machines; a `helper-*.R` loads for every test file.
-S1067 (the nightly deceased-slash failure: CI's Chrome paints the canvas on the CPU; Learning 1033; both drawings tested since S1076).
 S1066: Phase 11 of the campaign, consolidation (no code; the campaign is complete): `docs/audits/PERF_CAMPAIGN_REPORT_2026-10-26.md`, 20
 scenarios x 3 at `c4fb07453` against Phase 0 (the example's analysis 3.28 to 0.23 s, 1,000 trials 23.04 to 5.54 s, the app's upload + QC
 696.6 to 516.0 MB); NEWS "Speed and Memory"; gates `reportGV` 0.3 s, relationships 0.1 s, backfill 1.3 s; `helper-perfReference.R` kept, D2
@@ -232,7 +233,6 @@ need `NPRC_RUN_PERF=true`; `lint_package()` never reads `tools/`; R 4.6's `gc()`
 directory; to find the tests an edit can reach, drop `#` lines from `git grep -n '<file>' -- tests/testthat` and open each hit.
 S1049: the trend chart drops a blank metric value quietly (Learning 1015). **Gotchas kept:** wrap the whole `testServer()` call to
 catch a warning raised while a plot renders; a "draws quietly" test must draw (`plotGrob()`).
-S1046-S1047: `shinytest2`'s limit is 75 minutes (`test_shinytest2_workflow_timeout.R`; Learnings 1012-1013).
 S1040-S1045 (Learnings 1006-1011; hashes in `CHANGELOG.md`): #170 Slice 4 and closed, #36 closed, the tutorial's snapshot section and inventory, the trend chart's footnote and layout (`trendPlotLayout()`).
 **Gotchas kept:** re-measure the layout constants (115, 150, 130, 80) for a longer title or another legend; `testServer()`'s
 client data is a fixed 600-px box (real windows: `test-e2e-snapshot-trends-module.R:177`); run `devtools::document()` after any roxygen
