@@ -6,7 +6,13 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 ## Up Next
 
 - [ ] **What `livingOffspring` and "Live Offspring" count** (Mark, S1162, 2026-11-12: "file";
-      DECISION NEEDED -- rename the labels or count only living offspring, Effort S) --
+      RULED S1178, IN PROGRESS, Effort M) -- **Mark's rulings (S1178, 2026-11-16):** D1 the column
+      counts each analyzed animal's living offspring (`isLivingAnimal()`), analyzed or not; D2
+      `summary()`'s "Live Offspring" line counts each living offspring once, from a new
+      `reportGV()` element, and an older result without it prints no such line; D3
+      `offspringCounts(considerPop = TRUE)` follows the same rule, argument name kept; D4 the
+      shipped `qcPedGvReport`, `pedWithGenotypeReport` and `finalRpt` get the new counts only.
+      The record below is from S1162 --
       `reportGV()`'s `livingOffspring` column counts each analyzed animal's offspring that are
       themselves in the analyzed population, alive or not (`offspringCounts(considerPop = TRUE)`,
       `R/offspringCounts.R:48-51`). That is a count of living offspring only when the population
