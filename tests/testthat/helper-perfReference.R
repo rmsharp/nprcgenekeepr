@@ -298,7 +298,14 @@ reportGVReference <- function(ped, guIter = 1000L, guThresh = 1L, pop = NULL,
     femaleFounders = females,
     nMaleFounders = nrow(males),
     nFemaleFounders = nrow(females),
-    total = (nrow(males) + nrow(females))
+    total = (nrow(males) + nrow(females)),
+    # S1178 (Mark's ruling D2), added to this frozen copy with the change: the
+    # number of different living offspring of the analyzed animals, which
+    # summary() prints as "Live Offspring".
+    nLivingOffspring = length(unique(as.character(
+      ped$id[isLivingAnimal(ped) & (as.character(ped$sire) %in% probands |
+                                      as.character(ped$dam) %in% probands)]
+    )))
   )
   class(finalData) <- append(class(finalData), "nprcgenekeeprGV")
 

@@ -69,3 +69,28 @@ test_that("summary.nprcgenekeeprGV prints the High Value and Low Value counts", 
     c("High Value Individuals: 35", "Low Value Individuals: 121")
   )
 })
+
+## Mark's rulings S1178 (D2): the "Live Offspring" line counts each living
+## offspring of the analyzed animals once (reportGV()'s nLivingOffspring). A
+## result made before that total existed prints no such line, since its report
+## alone cannot count each offspring once.
+test_that("summary.nprcgenekeeprGV counts each living offspring once", {
+  gv <- withr::with_seed(1L, reportGV(livingOffspringStudbook(), guIter = 50L))
+  out <- unclass(summary(gv))
+  ## helper-livingOffspring.R: 5 different living offspring; the per-animal
+  ## counts add up to 9, and today's line prints 4.
+  expect_identical(out[grepl("Live Offspring", out)], "Live Offspring: 5")
+})
+
+test_that("summary.nprcgenekeeprGV prints no Live Offspring line without the total", {
+  gv <- nprcgenekeepr::qcPedGvReport
+  gv$nLivingOffspring <- NULL
+  out <- unclass(summary(gv))
+  expect_false(any(grepl("Live Offspring", out)))
+  expect_length(out, 7L)
+})
+
+test_that("summary.nprcgenekeeprGV prints the shipped qcPedGvReport's 44", {
+  out <- unclass(summary(nprcgenekeepr::qcPedGvReport))
+  expect_identical(out[grepl("Live Offspring", out)], "Live Offspring: 44")
+})

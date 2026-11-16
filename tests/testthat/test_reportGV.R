@@ -7,7 +7,7 @@ test_that("reportGV forms correct genetic value report", {
   expect_named(gvReport, c(
     "report", "kinship", "gu", "fe", "fg", "fgSE", "neGD", "neSexRatio",
     "neVariance", "maleFounders", "femaleFounders",
-    "nMaleFounders", "nFemaleFounders", "total"
+    "nMaleFounders", "nFemaleFounders", "total", "nLivingOffspring"
   ))
   expect_named(gvReport$report,
     c(
@@ -32,7 +32,7 @@ test_that(
     expect_named(gvReport, c(
       "report", "kinship", "gu", "fe", "fg", "fgSE", "neGD", "neSexRatio",
       "neVariance", "maleFounders", "femaleFounders",
-      "nMaleFounders", "nFemaleFounders", "total"
+      "nMaleFounders", "nFemaleFounders", "total", "nLivingOffspring"
     ))
     expect_named(gvReport$report,
       c(
@@ -1022,4 +1022,18 @@ test_that("reportGV still returns a report for a population of two animals (S924
   gv <- reportGV(ped, guIter = 20L, pop = ped$id[10:11])
   expect_identical(nrow(gv$report), 2L)
   expect_identical(nrow(gv$gu), 2L)
+})
+
+## Mark's rulings S1178 (BACKLOG.md "What `livingOffspring` and "Live
+## Offspring" count"): livingOffspring counts each analyzed animal's living
+## offspring, analyzed or not (D1), and nLivingOffspring the different living
+## offspring of the analyzed animals, each once (D2). The studbook is in
+## helper-livingOffspring.R; today's rule gives 2, 1, 1, 0, 0.
+test_that("reportGV() counts each analyzed animal's living offspring", {
+  gv <- withr::with_seed(1L, reportGV(livingOffspringStudbook(), guIter = 50L))
+  rpt <- gv$report[match(livingOffspringProbands, gv$report$id), ]
+  expect_identical(rpt$totalOffspring, c(5L, 3L, 2L, 0L, 1L))
+  expect_identical(rpt$livingOffspring, livingOffspringExpected)
+  ## D, F, G, I and J, while the per-animal counts add up to 9.
+  expect_identical(gv$nLivingOffspring, 5L)
 })
