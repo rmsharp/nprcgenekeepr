@@ -19,10 +19,9 @@
 modGeneticDiversityUI <- function(id) {
   ns <- NS(id)
 
-  div(
-    id = ns("moduleContainer"),
-    `data-ready` = "false",
-    `data-module` = "geneticDiversity",
+  dataReadyContainer(
+    ns,
+    "geneticDiversity",
 
     h3("Genetic Diversity"),
     fluidRow(
@@ -199,10 +198,7 @@ modGeneticDiversityServer <- function(id, groups, pedigree, geneticValues,
     # ready" here; heatmap and guidance still report it.
     observe({
       req(tryCatch(diversityPlot(), error = function(e) NULL))
-      session$sendCustomMessage("setDataReady", list(
-        selector = paste0("#", session$ns("moduleContainer")),
-        ready = TRUE
-      ))
+      signalDataReady(session)
     })
 
     list(

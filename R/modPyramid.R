@@ -19,10 +19,9 @@
 modPyramidUI <- function(id) {
   ns <- NS(id)
 
-  div(
-    id = ns("moduleContainer"),
-    `data-ready` = "false",
-    `data-module` = "pyramid",
+  dataReadyContainer(
+    ns,
+    "pyramid",
 
     h3("Age-Sex Pyramid Analysis"),
     fluidRow(
@@ -123,10 +122,7 @@ modPyramidServer <- function(id, pedigreeData) {
     # Signal data-ready when pyramid is rendered (for E2E testing)
     observe({
       req(pedigreeData())
-      session$sendCustomMessage("setDataReady", list(
-        selector = paste0("#", session$ns("moduleContainer")),
-        ready = TRUE
-      ))
+      signalDataReady(session)
     })
 
     output$downloadPlot <- downloadHandler(

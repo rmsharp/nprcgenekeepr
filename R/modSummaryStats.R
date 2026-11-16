@@ -40,10 +40,9 @@ utils::globalVariables(c("x", "y", ".data"))
 modSummaryStatsUI <- function(id) {
   ns <- NS(id)
 
-  div(
-    id = ns("moduleContainer"),
-    `data-ready` = "false",
-    `data-module` = "summaryStats",
+  dataReadyContainer(
+    ns,
+    "summaryStats",
 
     h3("Summary Statistics and Plots"),
 
@@ -805,10 +804,7 @@ modSummaryStatsServer <- function(id, geneticValues, pedigree,
     # Signal data-ready when summary stats are available (for E2E testing)
     observe({
       req(geneticValues())
-      session$sendCustomMessage("setDataReady", list(
-        selector = paste0("#", session$ns("moduleContainer")),
-        ready = TRUE
-      ))
+      signalDataReady(session)
     })
 
     # Mean Kinship Histogram (using ggplot2)

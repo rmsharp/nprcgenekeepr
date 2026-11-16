@@ -29,10 +29,9 @@ modPedigreeUI <- function(id) {
 
   ns <- NS(id)
 
-  div(
-    id = ns("moduleContainer"),
-    `data-ready` = "false",
-    `data-module` = "pedigree",
+  dataReadyContainer(
+    ns,
+    "pedigree",
 
     h3("Pedigree Browser"),
 
@@ -919,10 +918,7 @@ modPedigreeServer <- function(id, studbook) {
     # Signal data-ready when pedigree is available (for E2E testing)
     observe({
       req(pedigreeData())
-      session$sendCustomMessage("setDataReady", list(
-        selector = paste0("#", session$ns("moduleContainer")),
-        ready = TRUE
-      ))
+      signalDataReady(session)
     })
 
     # Export handler
