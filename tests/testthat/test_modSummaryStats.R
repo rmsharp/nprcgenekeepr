@@ -129,6 +129,71 @@ test_that("modSummaryStatsServer returns expected reactive list", {
   )
 })
 
+## ---- Server: the "data ready" signal (S1175) ----------------------------
+## These blocks run on a test session that keeps custom messages
+## (recordingSession(), dataReadySignals() and dataReadyMessage() are in
+## helper-dataReady.R). The tab sends the signal from an observer, which runs
+## only on a flush, so the driver flushes before the genetic values arrive
+## too: "no signal" then means the tab held it back, not that the observer
+## never ran.
+
+## Starts the tab with no genetic values and flushes; when arrive is TRUE the
+## genetic values then arrive and it flushes again. Returns the "data ready"
+## messages sent and the one message the tab should send, to its own
+## container.
+summaryStatsDataReady <- function(arrive) {
+  geneticValues <- shiny::reactiveVal(NULL)
+  rec <- recordingSession()
+  out <- new.env(parent = emptyenv())
+
+  shiny::testServer(
+    modSummaryStatsServer,
+    args = list(
+      geneticValues = geneticValues,
+      pedigree = shiny::reactive({
+        data.frame(
+          id = c("A", "B", "C", "D", "E"),
+          sire = c(NA, NA, "A", "A", "B"),
+          dam = c(NA, NA, "B", NA, NA),
+          sex = c("M", "F", "F", "M", "F"),
+          stringsAsFactors = FALSE
+        )
+      }),
+      kinshipMatrix = NULL
+    ),
+    session = rec$session,
+    {
+      session$flushReact()
+      if (arrive) {
+        geneticValues(data.frame(
+          id = c("A", "B", "C", "D", "E"),
+          indivMeanKin = c(0.1, 0.15, 0.2, 0.25, 0.3),
+          gu = c(0.9, 0.85, 0.8, 0.75, 0.7),
+          stringsAsFactors = FALSE
+        ))
+        session$flushReact()
+      }
+      out$expected <- dataReadyMessage(session)
+    }
+  )
+
+  list(signals = dataReadySignals(rec$sent), expected = out$expected)
+}
+
+test_that("modSummaryStatsServer sends the data-ready signal once genetic values arrive (S1175)", {
+  skip_if_not_installed("shiny")
+
+  seen <- summaryStatsDataReady(arrive = TRUE)
+  expect_identical(seen$signals, list(seen$expected))
+})
+
+test_that("modSummaryStatsServer sends no data-ready signal before genetic values arrive (S1175)", {
+  skip_if_not_installed("shiny")
+
+  seen <- summaryStatsDataReady(arrive = FALSE)
+  expect_length(seen$signals, 0L)
+})
+
 test_that("modSummaryStatsServer returns correct summary data", {
   skip_if_not_installed("shiny")
 

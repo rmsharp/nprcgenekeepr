@@ -198,13 +198,9 @@ dataReadyAllowlist <- list(
   modBreedingGroups.R = dataReadyCounts(1L, 2L, 1L),
   modCrossCenterIdentity.R = dataReadyCounts(1L, 2L, 1L),
   modDeidentifiedExport.R = dataReadyCounts(1L, 2L, 1L),
-  modGeneticDiversity.R = dataReadyCounts(1L, 2L, 1L),
   modMarkerGenetics.R = dataReadyCounts(1L, 2L, 1L),
   modMatePair.R = dataReadyCounts(1L, 2L, 1L),
-  modPedigree.R = dataReadyCounts(1L, 2L, 1L),
-  modPyramid.R = dataReadyCounts(1L, 2L, 1L),
-  modSnapshotTrends.R = dataReadyCounts(1L, 2L, 1L),
-  modSummaryStats.R = dataReadyCounts(1L, 2L, 1L)
+  modSnapshotTrends.R = dataReadyCounts(1L, 2L, 1L)
 )
 
 test_that("countDataReadyTokens() counts the three tokens and skips comments and other strings", {
