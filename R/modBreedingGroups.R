@@ -27,10 +27,9 @@
 modBreedingGroupsUI <- function(id) {
   ns <- NS(id)
 
-  div(
-    id = ns("moduleContainer"),
-    `data-ready` = "false",
-    `data-module` = "breedingGroups",
+  dataReadyContainer(
+    ns,
+    "breedingGroups",
 
     h3("Breeding Group Formation"),
     fluidRow(
@@ -845,10 +844,7 @@ modBreedingGroupsServer <- function(id, pedigree, geneticValues = NULL,
         incProgress(0.5, detail = "Complete")
 
         # Signal that breeding group formation is complete (for E2E testing)
-        session$sendCustomMessage("setDataReady", list(
-          selector = paste0("#", session$ns("moduleContainer")),
-          ready = TRUE
-        ))
+        signalDataReady(session)
 
         candidateViews[[1L]]$validGroups
       })

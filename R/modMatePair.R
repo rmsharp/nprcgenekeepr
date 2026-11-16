@@ -26,10 +26,9 @@
 modMatePairUI <- function(id) {
   ns <- NS(id)
 
-  div(
-    id = ns("moduleContainer"),
-    `data-ready` = "false",
-    `data-module` = "matePair",
+  dataReadyContainer(
+    ns,
+    "matePair",
 
     h3("Mate Pair Analysis"),
     fluidRow(
@@ -468,10 +467,7 @@ modMatePairServer <- function(id, pedigree, kinshipMatrix = NULL,
         list(rules = rulesRun, overrides = overridesRun)
       })
 
-      session$sendCustomMessage("setDataReady", list(
-        selector = paste0("#", session$ns("moduleContainer")),
-        ready = TRUE
-      ))
+      signalDataReady(session)
     })
 
     output$pairsTable <- DT::renderDT({

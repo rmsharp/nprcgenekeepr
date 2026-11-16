@@ -183,10 +183,9 @@
 modMarkerGeneticsUI <- function(id) {
   ns <- NS(id)
 
-  div(
-    id = ns("moduleContainer"),
-    `data-ready` = "false",
-    `data-module` = "markerGenetics",
+  dataReadyContainer(
+    ns,
+    "markerGenetics",
 
     h3("Marker Genetics"),
     fluidRow(
@@ -1361,10 +1360,7 @@ modMarkerGeneticsServer <- function(id, kinshipMatrix = NULL,
     # click at all (Learning 758; found by this session's RED tests).
     observe({
       req(comparisonOrNull())
-      session$sendCustomMessage("setDataReady", list(
-        selector = paste0("#", session$ns("moduleContainer")),
-        ready = TRUE
-      ))
+      signalDataReady(session)
     })
 
     list(
