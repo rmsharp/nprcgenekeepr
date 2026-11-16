@@ -10,25 +10,26 @@
 ## ACTIVE TASK
 
 ### What Session 1174 Did
-**Deliverable:** data-ready plan Phase 1: `R/dataReady.R`, Genetic Value and Input (strict TDD; IN PROGRESS; option 1).
-**Started:** 2026-11-15. **Status:** claimed. **Ledger:** `CHANGELOG: pending`.
+**Deliverable: data-ready plan Phase 1, DONE** (option 1; Mark's picks first try, all three TDD gates; REFACTOR "Yes, update both comments").
+Claim `21a4221d5`; RED `de0809d2d`; GREEN `57aa653de`; REFACTOR `808fdf215`. Learning 1139.
+**Result:** `R/dataReady.R` (`dataReadyContainer()`, `signalDataReady()`, `@noRd`); Genetic Value (box, 1 message) and Input (box, 4)
+call them; `tests/testthat/test_dataReady.R` (13 blocks) and Input's database-error block. Pages identical; copies 15 to 10.
+Suite 508 files 0 failed; check 0/0/0; lint 0; both browser files pass, 0 skipped. BACKLOG item open, Phase 2 next.
+**Handoff evaluation of S1173: 9/10.** Helped: the plan's section 2.1 lines, 2.6 commands and predicted RED (exactly items 1-9 and
+Block A); the driver `test_modInput.R:776-800`. Missing: page `identical()` fails on `tabsetPanel()`'s random ids. Wrong: the four
+files section 5.3 says run on CRAN all skip on CRAN at top level.
+**Self: 8/10.** + a control render before trusting the page check; a mutant for the passing database block; each gate first try.
+minus: walked into the `Rscript -e` escape gotcha again; after the comment-only REFACTOR, 4 files reran, not the whole suite.
+**Gotchas:** blank `data-tabsetid` and `tab-N-` before a page `identical()` (recipe in S1174's receipt); Phase 2's RED takes 4 files
+off `dataReadyAllowlist`; `test_modInput.R:781` cites `getFocalAnimalPed.R:59-67`, really `:47-57`; `HANDOFFS.md` is 184,137 B,
+its trim is owed at the 196,608 B warn (about three receipts of this size).
+**Next:** the plan's Phase 2 (READY): Pedigree, Pyramid, Summary Statistics, Genetic Diversity. Then five DECISION items, outreach,
+papers. 65 local commits unpushed (this close-out included).
 
-### What Session 1173 Did
-**Deliverable: the plan for one place for the tabs' "data ready" box and message, APPROVED** (option 1; Mark's picks first try).
-Claim `9530243d4`; plan `6811d52c5`; approval `49980dc0e`. Rulings D1 "Message and box", D2 "Approve as written", D3 "Don't file". Learning 1138.
-**Result:** `docs/planning/data-ready-signal-plan.md`: two internal functions in a new `R/dataReady.R`, `dataReadyContainer(ns, module, ...)`
-and `signalDataReady(session)`; four strict-TDD sessions (section 6 table). Evidence (section 2): 12 boxes, 15 copies, 17 places that send,
-13 with no server test. No `R/` or `tests/` change; the BACKLOG item stays open, Phase 1 next.
-**Handoff evaluation of S1172: 9/10.** Helped: "Next" named the item, and the receipt named `helper-dataReady.R` for the pins; the
-44,875 B figure said to condense before the stub. Missing: the item's UI half (S1170's item text, not S1172's). Wrong: none.
-**Self: 8/10.** + every number measured before a question (copies, renders, tokens, drivers, browser waits); three questions, each answered
-first try; the quoted error messages run in R. minus: the first browser-wait grep undercounted (caught before writing); one range off by one.
-**Gotchas:** the plan's line numbers are at `9530243d4` (re-run its section 2.6 first); `dataReadyMessage()` stays hand-built;
-Breeding Groups' `runFormation()` sends only when read; 7 tabs have no browser test (receipts say "inference").
-**Next:** the plan's Phase 1 (READY): RED `test_dataReady.R` (items 1-9 and Block A fail), GREEN `R/dataReady.R` + Genetic Value + Input.
-Then five DECISION items, outreach, papers. 60 local commits unpushed (this close-out included).
-
-### Sessions 947-1172 (condensed S950 to S1173; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1173 (condensed S950 to S1174; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1173 (the data-ready plan `docs/planning/data-ready-signal-plan.md`, APPROVED: D1 "Message and box", D2, D3 "Don't file";
+Learning 1138; hashes in `CHANGELOG.md`). **Gotchas kept:** Breeding Groups' `runFormation()` sends only when read; 7 tabs have
+no browser test (receipts say "inference"); `dataReadyMessage()` stays hand-built.
 S1172 (`rankCombined()`'s help example shows genome uniqueness; Learning 1137; hashes in `CHANGELOG.md`). **Gotchas kept:**
 `runExampleCode()` is in `helper-pageText.R` (do not redefine it); a Combined score change moves the example's rows.
 S1171 (the Input tab sends the "data ready" signal when an uploaded file cannot be read; Learning 1136; hashes in `CHANGELOG.md`).
