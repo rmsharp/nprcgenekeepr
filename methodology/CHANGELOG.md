@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-15 · [ad hoc] S1173 claim (in progress): the plan for one internal function sending the tabs' "data ready" signal, the four-line `setDataReady` message copied 15 times in 12 `R/mod*.R` files (BACKLOG item, READY, Effort M; Mark's pick, picker option 1). Planning session: the plan document only, no tests, no code. Phase 0 reconcile: nothing to backfill (frontier `e558b98cb` is HEAD, S1172's receipt complete; its cited ratchet results 6d752f82abdf match).
+
 ### 2026-11-15 · [ad hoc] S1172 DONE: `rankCombined()`'s help example shows genome uniqueness (claim `43c3f0648`; RED `f752f34d6`; GREEN `61123b2fd`; REFACTOR `e2af4365b`; Mark's picks each first try, example data "Real analysis"). The example (`R/rankCombined.R:34-42`) runs `reportGV()` on the shipped `focalAnimals` (327) at 200 iterations after `set.seed(1L)`; its six printed rows show `gu` 75.5 to 50.5 (no warning on 30 of 30 seeds; 20 iterations warned on 14 of 20). Three blocks in `test_rankCombined.R`; one runner, `runExampleCode()` in `helper-pageText.R`, used at four places. Example 0.001 s to about 0.24 s; tarball 3,514,290 B. Suite 0 failed (GREEN and REFACTOR); check 0/0/0; lint 0. Item removed. Learning 1137.
 
 ### 2026-11-15 · [ad hoc] S1172 claim (in progress): `rankCombined()`'s help example shows no genome uniqueness, it ranks `pedWithGenotypeReport$report`, whose `gu` is 0 for all 280 animals (`R/rankCombined.R:36-38`) (BACKLOG item, READY, Effort S; Mark's pick, picker option 1). Strict TDD. Phase 0 reconcile: nothing to backfill (frontier `61dad5d2c` is HEAD, S1171's receipt complete; its cited ratchet results 6d752f82abdf match).

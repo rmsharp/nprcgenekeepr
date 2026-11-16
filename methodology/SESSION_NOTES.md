@@ -9,6 +9,10 @@
 
 ## ACTIVE TASK
 
+### What Session 1173 Did
+**Deliverable:** the plan for one internal function sending the tabs' "data ready" signal (15 copies, 12 files; BACKLOG; IN PROGRESS; option 1).
+**Started:** 2026-11-15. **Status:** claimed; plan only, no code. **Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1172 Did
 **Deliverable: `rankCombined()`'s help example shows genome uniqueness, DONE** (option 1; Mark's picks first try).
 Claim `43c3f0648`; RED `f752f34d6`; GREEN `61123b2fd`; REFACTOR `e2af4365b`. Learning 1137. Item removed.
@@ -95,7 +99,7 @@ report `docs/research/cleanroom-vs-3.0.0-comparison-2026-11.md`; Learning 1106; 
 scratch libraries die with the scratchpad (report section 6); a 30,000-animal kinship result is 7 GB, keep it in `VALUES_DIR`.
 S1140 (plan Phase 15: the whole-package sweep, 0 files matching a third-party original; Mark's C22-C25, Therneau stays an
 author for 3.x.x; Learning 1105; hashes in `CHANGELOG.md`). **Gotchas kept:** `runSweep.R` sweeps `git ls-files`, so commit a
-new `.R` file first; `runCalibration.R` stops at `kinshipGeneral` (BACKLOG); never re-run `fetchOriginals.R` at `HEAD`.
+new `.R` file first; never re-run `fetchOriginals.R` at `HEAD`.
 S1139 (plan Phases 11 and 14: batch C integrated, `shrinkPedigree()` and `.solveJointQP()` clean-room, Mark cleared nine C4
 stretches; Learning 1104; hashes in `CHANGELOG.md`). **Gotchas kept:** a roxygen block sits directly above its function in the
 delivered files; never start R inside a scratch copy of the repository (its `.Rprofile` bootstraps renv).
@@ -152,7 +156,7 @@ S1108 (`BACKLOG.md` compression pass, 239 to 185 lines; Learning 1073; hashes in
 the fork's `starter-kit/close_out_report.py` still refuses on our `HANDOFFS.md` (run on a copy).
 S1107 (`CHANGELOG.md` entries limited to 1,000 B, gate `changelog_entries_over_limit`, `tools/changelog_entry_limit.py`; Learning 1072; hashes in `CHANGELOG.md`). **Gotchas kept:** fuller detail goes in the receipt; receipts cite 12 gates;
 its 18 tests are in `tools/`, because `tests/` is frozen, so no CI runs them.
-S1106 (`HANDOFFS.md` trimmed 197,992 to 32,259 B; Learning 1071; hashes in `CHANGELOG.md`). **Gotchas kept:** the next plain trim of it is refused past 197,992 B, only 1,384 B above the warn line, so dry-run before offering it and expect `--force`.
+S1106 (`HANDOFFS.md` trimmed 197,992 to 32,259 B; Learning 1071; hashes in `CHANGELOG.md`).
 S1103-S1105 (CRAN plan Phases 7-8; Learnings 1068-1070; hashes in `CHANGELOG.md`). **Gotchas kept:** an upload gives no receipt;
 `slowTestFiles.txt`'s header says 79 where a trace finds 80; V8 recipe: plan dragons 10-11 (container `ngk-arm64-s1093`, stopped).
 S1102 (CRAN plan Phase 6 DONE; Learning 1067; hashes in `CHANGELOG.md`). **Gotchas kept:** `runGeneKeepR(port = <p>, launch.browser = FALSE)`, `options()` do nothing; `README.md:8` shows the install's UTC build date.
@@ -234,8 +238,7 @@ S1040-S1045 (Learnings 1006-1011; hashes in `CHANGELOG.md`): #170 Slice 4 and cl
 **Gotchas kept:** re-measure the layout constants (115, 150, 130, 80) for a longer title or another legend; `testServer()`'s
 client data is a fixed 600-px box (real windows: `test-e2e-snapshot-trends-module.R:177`); run `devtools::document()` after any roxygen
 edit and read `git status`; build `ggplotGrob()` on `pdf(NULL)`; grid has no `"px"` unit; a `\b` name search misses `__name__` markup;
-"Retrospective colony-snapshot backfill" must not return to `BACKLOG.md` (`test_docsAuditSixRulings.R`
-SR3); render the tutorial without byproducts in `vignettes/`; the owner declined an age-pyramid guard test; take an element picture of
+render the tutorial without byproducts in `vignettes/`; the owner declined an age-pyramid guard test; take an element picture of
 anything below the fold (`get_screenshot(selector = ...)`); NEWS.md writes `\#170`.
 S1036-S1039, the colony-snapshot backfill, #170, design and Slices 1-3 (Learnings 1002-1005; hashes in `CHANGELOG.md`; design `docs/planning/retrospective-snapshot-backfill-plan.md`; `R/backfillColonySnapshots.R`). **Gotchas kept:** the backfill needs
 `processedPedigree`, never `analysisPedigree`; read the jmac file with `na.strings = c("", "NA")` and `qcStudbook(minSireAge = 0, minDamAge = 0)`; filter generated stand-ins with

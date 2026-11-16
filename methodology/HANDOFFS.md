@@ -226,6 +226,14 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-09.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1173
+date: 2026-11-15
+status: pending
+active_task: the plan for one internal function sending the tabs' "data ready" signal: the same four-line session$sendCustomMessage("setDataReady", ...) call is copied 15 times in 12 R/mod*.R files (recounted at Phase 0), past the five-files-per-commit limit and across module boundaries, so a plan comes first (BACKLOG item, READY, Effort M; Mark's pick, picker option 1). Planning session: the plan document only, no tests, no code.
+what_was_done: pending
+```
+
+```handoff
 session: S1172
 date: 2026-11-15
 status: complete
