@@ -1,7 +1,7 @@
 # Plan: one place for the tabs' "data ready" box and message
 
-**Status:** APPROVED by Mark (S1173, 2026-11-15, ruling D2). Phase 1 DONE S1174, Phase 2 DONE S1175; Phase 3 is
-next. The `BACKLOG.md` item carries what is left.
+**Status:** APPROVED by Mark (S1173, 2026-11-15, ruling D2). Phase 1 DONE S1174, Phase 2 DONE S1175, Phase 3 DONE
+S1176; Phase 4 is next. The `BACKLOG.md` item carries what is left.
 **Owner:** R. Mark Sharp (package maintainer). **Written by:** Claude, S1173, a planning session
 (`methodology/SESSION_RUNNER.md` §Planning Sessions; `methodology/workstreams/ARCHITECTURE_WORKSTREAM.md`).
 **BACKLOG item:** "One internal function for the tabs' 'data ready' signal" (Mark, S1170: "file it").
@@ -50,7 +50,7 @@ sees changes: the same HTML, the same message, sent at the same moments.
 | 5 | Summary Statistics (`R/modSummaryStats.R`) | 43-46 | 808 | `observe()` :806, `req(geneticValues())` | `test_modSummaryStats.R:115` | no |
 | 6 | Genetic Diversity (`R/modGeneticDiversity.R`) | 22-25 | 202 | `observe()` :200, `req(tryCatch(diversityPlot(), error = ...))` | `test_modGeneticDiversity.R:109` | no |
 | 7 | Marker Genetics (`R/modMarkerGenetics.R`) | 186-189 | 1364 | `observe()` :1362, `req(comparisonOrNull())` | `test_modMarkerGenetics.R:83` | no |
-| 8 | Breeding Groups (`R/modBreedingGroups.R`) | 30-33 | 848 | Form Groups, `eventReactive(input$formGroups)` :550, read by the observer at :900 | `test_modBreedingGroups.R:203` | no |
+| 8 | Breeding Groups (`R/modBreedingGroups.R`) | 30-33 | 848 | Form Groups, `eventReactive(input$formGroups)` :550, read at :900 inside the `breedingGroups` reactive, which the observers at :1105 and :1159 read (corrected S1176) | `test_modBreedingGroups.R:203` | no |
 | 9 | Mate Pair (`R/modMatePair.R`) | 29-32 | 471 | Analyze, `observeEvent(input$analyze)` :400 | `test_modMatePair.R:123` | no |
 | 10 | Cross-Center Identity (`R/modCrossCenterIdentity.R`) | 127-130 | 288 | Validate, `observeEvent(input$validate)` :253 | `test_modCrossCenterIdentity.R:112` | no |
 | 11 | De-Identified Export (`R/modDeidentifiedExport.R`) | 87-90 | 229 | Preview, `observeEvent(input$preview)` :210 | `test_modDeidentifiedExport.R:106` | no |
@@ -257,9 +257,10 @@ a small driver function runs the tab on `recordingSession()` with `session = rec
   driver with an "after" block, so a session that silently drops messages would fail the "after" block instead of
   letting "none before" pass for the wrong reason.
 - An `eventReactive()` sends only when something reads it. Genetic Value's driver calls `gvResults()`
-  (`test_modGeneticValue.R:381`). Breeding Groups' `runFormation()` is read by the observer at
-  `R/modBreedingGroups.R:900`, and the driver must flush or read it; check that a mutant which deletes the call turns
-  the "after" block red.
+  (`test_modGeneticValue.R:381`). Breeding Groups' `runFormation()` is read at `R/modBreedingGroups.R:900`, inside
+  the `breedingGroups` reactive, which the observers at `:1105` and `:1159` read on a flush (corrected S1176: not "by
+  the observer at :900"), and the driver must flush or read it; check that a mutant which deletes the call turns the
+  "after" block red.
 
 These tests pass **before** the conversion (they pin today's behavior) and must pass unchanged **after** it. That
 is what shows the conversion changed nothing. In each phase's RED they are guards; the failing test is the scan's
@@ -267,7 +268,9 @@ Block A (§5.2).
 
 **Test files that run on CRAN:** `test_modInput_coverage.R`, `test_modBreedingGroups.R`, `test_modMatePair.R` and
 `test_modCrossCenterIdentity.R` are not in `tests/testthat/slowTestFiles.txt`. New blocks there run on CRAN, so
-they use each file's smallest existing fixture. The other seven test files are already on the slow list.
+they use each file's smallest existing fixture. The other seven test files are already on the slow list. (Corrected
+S1176: all four skip on CRAN at the top of the file, `test_modInput_coverage.R:15`, `test_modBreedingGroups.R:6`,
+`test_modMatePair.R:19`, `test_modCrossCenterIdentity.R:17`, so no new block runs on CRAN.)
 
 ## 6. Phases
 
