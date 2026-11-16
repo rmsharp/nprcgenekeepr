@@ -9,6 +9,10 @@
 
 ## ACTIVE TASK
 
+### What Session 1172 Did
+**Deliverable:** `rankCombined()`'s help example shows genome uniqueness (`R/rankCombined.R:36-38`; BACKLOG; IN PROGRESS; option 1).
+**Started:** 2026-11-15. **Status:** claimed; strict TDD. **Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1171 Did
 **Deliverable: the Input tab sends the "data ready" signal when an uploaded file cannot be read, DONE** (option 1; Mark's picks first try).
 Claim `a6d00e6f3`; RED `29035ef96`; GREEN `c028cd16a`; REFACTOR `33efab9a2`. Learning 1136. Item removed.
@@ -69,8 +73,7 @@ all-NA expected columns need `NA_character_`; a repeatable click input needs `{p
 from a scratch copy of `app.R` with renv on and the scratch library first (Learning 1120); a tall viewport, not
 `scrollIntoView()`; set `clearFocalAnimals` in `testServer()`.
 S1150 (pedkindraw Phase 5 set-up ruled, R15: the clone at `/Users/rmsharp/Development/pedkindraw`, two sessions Mark
-starts, 5a set-up and 5b the skeleton with one push; Learning 1115; hashes in `CHANGELOG.md`). **Gotchas kept:** the 5a
-start prompt is in S1150's receipt; the methodology checkout is 1 commit ahead of its origin (version `v4.2-2724-g34067813`).
+starts, 5a set-up and 5b the skeleton with one push; Learning 1115; hashes in `CHANGELOG.md`). **Gotchas kept:** the methodology checkout is 1 commit ahead of its origin (version `v4.2-2724-g34067813`).
 S1149 (pedkindraw's License line ruled, R14: MIT, as nprcgenekeepr; Learning 1114; hashes in `CHANGELOG.md`).
 **Gotchas kept:** the contract's section 10 items 2 and 3 still read open, though C2 and L1 settled them.
 S1148 (`tools/cleanroom/runCalibration.R` retired, Mark's pick; Learning 1113; hashes in `CHANGELOG.md`). **Gotchas kept:**
@@ -139,7 +142,7 @@ S1115 (the 53 tests guarding only the finished 3.0.0 notes retired; Learning 108
 S1114 (CRAN plan Phase 10 DONE except the check page; Learning 1079; hashes in `CHANGELOG.md`). **Gotchas kept:** the contributor guide's guard skips on CI, so only a full local run reads it;
 any release's tag build removes what came after the tag, so dispatch `pkgdown.yaml` from `master` after it; `README.md`'s date is UTC; `CITATION.cff` stays 3.0.0 on purpose.
 S1113 (journal papers scoped; Learning 1078; hashes in `CHANGELOG.md`). **Gotchas kept:** four Wiley journals, *BMC Bioinformatics* and 2026 *JAALAS* rules are unread: a person has to look; read CRAN's page, not `crandb.r-pkg.org`;
-`test_docsAuditSixRulings.R` pins "the documentation audit is finished" in the papers block; use evidence is unknown, so give no submission date.
+use evidence is unknown, so give no submission date.
 S1112 (NPRC outreach plan text moved to 3.0.0; Learning 1077; hashes in `CHANGELOG.md`). **Gotchas kept:** "fine for now" on the drafts is not the plan's Phase 2 sign-off; `articles/contributing` returns 404 until the local commits are pushed;
 contact list as of 2026-07-28.
 S1111 (`renv::restore()` from an empty cache; Learning 1076; hashes in `CHANGELOG.md`). **Gotchas kept:** measured on this Mac only; `renv::upgrade()` writes an `activate.R` checksum a bootstrap rewrites, so run the real restore after any renv change;
@@ -228,7 +231,7 @@ need `NPRC_RUN_PERF=true`; `lint_package()` never reads `tools/`; R 4.6's `gc()`
 directory; to find the tests an edit can reach, drop `#` lines from `git grep -n '<file>' -- tests/testthat` and open each hit.
 S1049: the trend chart drops a blank metric value quietly (Learning 1015). **Gotchas kept:** wrap the whole `testServer()` call to
 catch a warning raised while a plot renders; a "draws quietly" test must draw (`plotGrob()`).
-S1046-S1047: the `shinytest2` cancel was slow `apt` downloads; the limit is 75 minutes (`test_shinytest2_workflow_timeout.R`; Learnings 1012-1013).
+S1046-S1047: `shinytest2`'s limit is 75 minutes (`test_shinytest2_workflow_timeout.R`; Learnings 1012-1013).
 S1040-S1045 (Learnings 1006-1011; hashes in `CHANGELOG.md`): #170 Slice 4 and closed, #36 closed, the tutorial's snapshot section and inventory, the trend chart's footnote and layout (`trendPlotLayout()`).
 **Gotchas kept:** re-measure the layout constants (115, 150, 130, 80) for a longer title or another legend; `testServer()`'s
 client data is a fixed 600-px box (real windows: `test-e2e-snapshot-trends-module.R:177`); run `devtools::document()` after any roxygen

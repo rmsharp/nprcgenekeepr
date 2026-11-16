@@ -226,6 +226,14 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-09.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1172
+date: 2026-11-15
+status: pending
+active_task: rankCombined()'s help example shows no genome uniqueness: it ranks pedWithGenotypeReport$report, whose gu is 0 for all 280 animals, so it shows a plain mean-kinship order (R/rankCombined.R:36-38) (BACKLOG item, READY, Effort S; Mark's pick, picker option 1). Strict TDD.
+what_was_done: pending
+```
+
+```handoff
 session: S1171
 date: 2026-11-15
 status: complete

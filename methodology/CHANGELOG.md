@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-15 · [ad hoc] S1172 claim (in progress): `rankCombined()`'s help example shows no genome uniqueness, it ranks `pedWithGenotypeReport$report`, whose `gu` is 0 for all 280 animals (`R/rankCombined.R:36-38`) (BACKLOG item, READY, Effort S; Mark's pick, picker option 1). Strict TDD. Phase 0 reconcile: nothing to backfill (frontier `61dad5d2c` is HEAD, S1171's receipt complete; its cited ratchet results 6d752f82abdf match).
+
 ### 2026-11-15 · [ad hoc] S1171 DONE: the Input tab sends the "data ready" signal when an uploaded file cannot be read (claim `a6d00e6f3`; RED `29035ef96`; GREEN `c028cd16a`; REFACTOR `33efab9a2`; Mark's picks each first try, scope "Unreadable file only": no file chosen stays silent). The generic read-error path (`R/modInput.R:470-492`) sends it before returning; five blocks in `test_modInput_coverage.R`, mutants caught; the recorder moved to `tests/testthat/helper-dataReady.R`. Real app: pre-fix timed out at 30.1 s, fix ready at 0.1 s. Suite 0 failed (GREEN and REFACTOR); check 0/0/0; lint 0. Item removed; the one-signal item now counts 15 copies. Learning 1136.
 
 ### 2026-11-15 · [ad hoc] S1171 claim (in progress): the Input tab sends no "data ready" signal when a file cannot be read, the generic read-error path `R/modInput.R:470-487` returns without the `setDataReady` message the two error paths above it send (`:432`, `:459`) (BACKLOG item, READY, Effort S; Mark's pick, picker option 1). Strict TDD. Phase 0 reconcile: nothing to backfill (frontier `f33802236` is HEAD, S1170's receipt complete; its cited ratchet results 6d752f82abdf match).
