@@ -69,15 +69,10 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       describe it as kinship minus uniqueness. **First step:** Mark decides between changing the
       score (for example, both on one scale, which changes the app's default order and every tab
       that reads it) and rewording those texts to say what the order is; a score change runs strict
-      TDD against `tests/testthat/test_rankCombined.R`'s hand-built orders.
-
-- [ ] **`rankCombined()`'s help example shows no genome uniqueness** (Mark, S1167, 2026-11-14:
-      "file"; READY, Effort S) -- the example (`R/rankCombined.R:36-38`) ranks the shipped
-      `pedWithGenotypeReport$report`, whose `gu` is 0 for all 280 animals (as is `qcPed`'s report),
-      so it shows a plain mean-kinship order. The tutorial's 327 focal animals at 20 iterations
-      have `gu` 0-77.5 and take 0.22 s (`tests/testthat/test_rankCombined.R` builds them in its
-      varying-uniqueness block), time the CRAN examples would add (their budget: S1094-S1096,
-      `CHANGELOG.md`). **First step:** pick a fixture whose `gu` varies and time the examples.
+      TDD against `tests/testthat/test_rankCombined.R`'s hand-built orders. Since S1172
+      `rankCombined()`'s help example prints the first six rows of this order on the same animals
+      (`R/rankCombined.R:34-42`); a score change changes them, and the block "the rows
+      rankCombined()'s example prints are not a plain mean-kinship order" may then need a new look.
 
 - [ ] **One internal function for the tabs' "data ready" signal** (Mark, S1170, 2026-11-15:
       "file it"; READY, Effort M, needs a plan first) -- the same four lines,

@@ -10,25 +10,23 @@
 ## ACTIVE TASK
 
 ### What Session 1172 Did
-**Deliverable:** `rankCombined()`'s help example shows genome uniqueness (`R/rankCombined.R:36-38`; BACKLOG; IN PROGRESS; option 1).
-**Started:** 2026-11-15. **Status:** claimed; strict TDD. **Ledger:** `CHANGELOG: pending`.
+**Deliverable: `rankCombined()`'s help example shows genome uniqueness, DONE** (option 1; Mark's picks first try).
+Claim `43c3f0648`; RED `f752f34d6`; GREEN `61123b2fd`; REFACTOR `e2af4365b`. Learning 1137. Item removed.
+**Result:** the example (`R/rankCombined.R:34-42`) runs `reportGV()` on the shipped `focalAnimals` (327) at 200 iterations after
+`set.seed(1L)`; its six printed rows show `gu` 75.5 to 50.5. Tests: `tests/testthat/test_rankCombined.R:204-238` (3 blocks); one runner,
+`runExampleCode()` (`tests/testthat/helper-pageText.R:152`), now used in three test files. Example 0.001 s to about 0.24 s; tarball 3,514,290 B.
+**Handoff evaluation of S1171: 9/10.** Helped: the item's lines, "time the CRAN examples", the 0.22 s figure and the project-root
+`pkgbuild::build()` gotcha. Missing: that 20 iterations warn on most seeds, and that `focalAnimals` is the tutorial's set. Wrong: none.
+**Self: 8/10.** + measured both fixtures, warnings over seeds and time before asking; RED failed exactly 2; REFACTOR counts equal at GREEN;
+2 full suites; check 0/0/0. minus: a `\\.` one-liner failed (known gotcha); example times taken at load average about 6.
+**Gotchas:** `runExampleCode()` is in `helper-pageText.R` (do not redefine it); three tutorial-chunk runners still eval by hand
+(`test_genotypeTutorialsWording.R:85`, `test_inventoryTutorialSections.R:387`, `test_snapshotTutorialSection.R:79`); a Combined score change moves the example's rows.
+**Next:** READY M: one signal function (plan first, 15 copies); five DECISION items; outreach; papers. 56 commits unpushed (with this close-out).
 
-### What Session 1171 Did
-**Deliverable: the Input tab sends the "data ready" signal when an uploaded file cannot be read, DONE** (option 1; Mark's picks first try).
-Claim `a6d00e6f3`; RED `29035ef96`; GREEN `c028cd16a`; REFACTOR `33efab9a2`. Learning 1136. Item removed.
-**Result:** the generic read-error path (`R/modInput.R:470-492`) sends the signal before `return()` (`:487-490`). No file chosen stays silent
-(Mark's scope ruling; pinned). Tests: `tests/testthat/test_modInput_coverage.R:140-248` (5 blocks); the recorder is now shared,
-`tests/testthat/helper-dataReady.R` (`recordingSession()`, `dataReadySignals()`, `dataReadyMessage()`). Real app: 30.1 s timeout to 0.1 s.
-**Handoff evaluation of S1170: 9/10.** Helped: the exact lines (`:470-487`, `:432`, `:459`), the `recordingSession()` pointer, the
-scratchpad-control gotcha and the "condense about 250 B first" note. Missing: that `recordingSession()` was file-local. Wrong: none.
-**Self: 8/10.** + measured 0 vs 1 before RED; scope split out "no file"; 4 mutants; before/after app run; 2 full suites; check 0/0/0.
-minus: walked into S1158's `pkgbuild::build()` gotcha; the app's page-text check read nothing (hidden tab) and the pictures could not compare.
-**Gotchas:** `helper-dataReady.R` loads for every test file (do not redefine its three functions); before/after pictures compare notices
-only at the same time after the click (they close after 10 s); `document.body.innerText` leaves out a hidden tab.
-**Next:** READY S: `rankCombined()`'s example; READY M: one signal function (plan first, 15 copies); five DECISION items; outreach;
-papers. 51 commits unpushed (with this close-out).
-
-### Sessions 947-1170 (condensed S950 to S1171; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1171 (condensed S950 to S1172; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1171 (the Input tab sends the "data ready" signal when an uploaded file cannot be read; Learning 1136; hashes in `CHANGELOG.md`).
+**Gotchas kept:** `helper-dataReady.R` loads for every test file (do not redefine its three functions); before/after app pictures
+compare notices only at the same time after the click (they close after 10 s); `document.body.innerText` leaves out a hidden tab.
 S1170 (a Categorical Genetic Value run sends the "data ready" signal; Learning 1135; hashes in `CHANGELOG.md`). **Gotchas kept:** an
 `AppDriver` started inside the repo `load_all()`s the working tree (shinytest2 0.5.1): run before/after controls from the scratchpad.
 S1169 (the tutorial's Ranking Scheme defaults check orders the tutorial's own run; Learning 1134; hashes in `CHANGELOG.md`).
