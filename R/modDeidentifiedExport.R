@@ -84,10 +84,9 @@
 modDeidentifiedExportUI <- function(id) {
   ns <- NS(id)
 
-  div(
-    id = ns("moduleContainer"),
-    `data-ready` = "false",
-    `data-module` = "deidentifiedExport",
+  dataReadyContainer(
+    ns,
+    "deidentifiedExport",
 
     h3("De-Identified Export"),
 
@@ -226,10 +225,7 @@ modDeidentifiedExportServer <- function(id, pedigree) {
                       maxDelta = maxDelta,
                       linkedDateShift = linkedDateShift))
 
-      session$sendCustomMessage("setDataReady", list(
-        selector = paste0("#", session$ns("moduleContainer")),
-        ready = TRUE
-      ))
+      signalDataReady(session)
     })
 
     result <- reactive({

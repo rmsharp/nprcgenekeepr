@@ -33,10 +33,9 @@
 modSnapshotTrendsUI <- function(id) {
   ns <- NS(id)
 
-  div(
-    id = ns("moduleContainer"),
-    `data-ready` = "false",
-    `data-module` = "snapshotTrends",
+  dataReadyContainer(
+    ns,
+    "snapshotTrends",
 
     h3("Genetic-Health Trends"),
 
@@ -209,19 +208,12 @@ modSnapshotTrendsServer <- function(id, snapshotSource,
     history <- reactiveVal(NULL)
     skippedDates <- reactiveVal(NULL)
 
-    signalReady <- function() {
-      session$sendCustomMessage("setDataReady", list(
-        selector = paste0("#", session$ns("moduleContainer")),
-        ready = TRUE
-      ))
-    }
-
     observeEvent(input$historyFile, {
       tryCatch(
         {
           raw <- readSnapshotHistory(input$historyFile$datapath)
           history(checkSnapshotHistory(raw))
-          signalReady()
+          signalDataReady(session)
         },
         error = function(e) {
           showNotification(
@@ -259,7 +251,7 @@ modSnapshotTrendsServer <- function(id, snapshotSource,
             guIter = src$guIter, guThresh = src$guThresh
           )
           history(appendColonySnapshot(history(), snapshot))
-          signalReady()
+          signalDataReady(session)
         },
         error = function(e) {
           showNotification(
@@ -432,7 +424,7 @@ modSnapshotTrendsServer <- function(id, snapshotSource,
           skipped$reason[skipped$snapshotDate %in% rebuilt] <-
             "Already in the history; not built again."
           skippedDates(skipped)
-          signalReady()
+          signalDataReady(session)
         },
         error = function(e) {
           showNotification(

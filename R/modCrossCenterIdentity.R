@@ -124,10 +124,9 @@
 modCrossCenterIdentityUI <- function(id) {
   ns <- NS(id)
 
-  div(
-    id = ns("moduleContainer"),
-    `data-ready` = "false",
-    `data-module` = "crossCenterIdentity",
+  dataReadyContainer(
+    ns,
+    "crossCenterIdentity",
 
     h3("Cross-Center Identity Mapping"),
 
@@ -285,10 +284,7 @@ modCrossCenterIdentityServer <- function(id) {
       )
       storedIssues(issues)
 
-      session$sendCustomMessage("setDataReady", list(
-        selector = paste0("#", session$ns("moduleContainer")),
-        ready = TRUE
-      ))
+      signalDataReady(session)
     })
 
     issues <- reactive({
