@@ -3,11 +3,10 @@
 ##
 ## A tab tells the page its results are ready with the "setDataReady" custom
 ## message, which the browser tests wait on (inst/www/js/data-ready.js).
-## signalDataReady() (R/dataReady.R) sends it; until the data-ready plan's
-## Phase 4, a tab not yet converted sends the same message by hand
-## (docs/planning/data-ready-signal-plan.md). Shiny's own test session drops
-## custom messages (sendCustomMessage is a no-op there), so a server test of
-## the signal runs on a test session that keeps them (S1170, S1171).
+## Every tab sends it with signalDataReady() (R/dataReady.R; the data-ready
+## plan, docs/planning/data-ready-signal-plan.md). Shiny's own test session
+## drops custom messages (sendCustomMessage is a no-op there), so a server
+## test of the signal runs on a test session that keeps them (S1170, S1171).
 
 ## A Shiny test session that keeps every custom message it is sent. Pass
 ## $session to shiny::testServer(session = ); $sent$messages holds the

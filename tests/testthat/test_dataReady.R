@@ -188,15 +188,6 @@ describeDataReadyCounts <- function(counts) {
   }, character(1L), USE.NAMES = FALSE)
 }
 
-## The files still to convert, each with its counts at 9530243d4 (plan
-## section 2.6). Each phase took its files off; Phase 4 (S1177) emptied the
-## list.
-dataReadyCounts <- function(setDataReady, moduleContainer, dataReady) {
-  stats::setNames(c(setDataReady, moduleContainer, dataReady),
-                  dataReadyTokenNames)
-}
-dataReadyAllowlist <- list()
-
 test_that("countDataReadyTokens() counts the three tokens and skips comments and other strings", {
   d <- tempfile("rdir")
   dir.create(d)
@@ -214,32 +205,20 @@ test_that("countDataReadyTokens() counts the three tokens and skips comments and
     'other <- "moduleContainers"'
   ), file.path(d, "none.R"))
 
-  expect_identical(countDataReadyTokens(d),
-                   list(tab.R = dataReadyCounts(1L, 2L, 1L)))
+  expect_identical(countDataReadyTokens(d), list(
+    tab.R = stats::setNames(c(1L, 2L, 1L), dataReadyTokenNames)
+  ))
 })
 
-test_that("no R/ file but R/dataReady.R builds the data-ready box or message, apart from the files still to convert", {
+test_that("no R/ file but R/dataReady.R builds the data-ready box or message", {
   rDir <- testthat::test_path("..", "..", "R")
   skip_if(!rSourceAvailable(rDir),
           "R/ source not available (installed package)")
   counts <- countDataReadyTokens(rDir)
-  offenders <- setdiff(names(counts),
-                       c("dataReady.R", names(dataReadyAllowlist)))
+  offenders <- setdiff(names(counts), "dataReady.R")
   expect_identical(offenders, character(0L), info = paste0(
     "Build the box with dataReadyContainer() and send the message with ",
     "signalDataReady() (R/dataReady.R) in:\n",
     paste(describeDataReadyCounts(counts[offenders]), collapse = "\n")
   ))
-})
-
-test_that("every file still to convert holds exactly its listed counts", {
-  rDir <- testthat::test_path("..", "..", "R")
-  skip_if(!rSourceAvailable(rDir),
-          "R/ source not available (installed package)")
-  counts <- countDataReadyTokens(rDir)
-  for (f in names(dataReadyAllowlist)) {
-    expect_identical(counts[[f]], dataReadyAllowlist[[f]], info = paste0(
-      f, " changed: once it is converted, take it off dataReadyAllowlist"
-    ))
-  }
 })
