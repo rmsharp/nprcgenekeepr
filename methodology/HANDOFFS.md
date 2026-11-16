@@ -226,6 +226,14 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-09.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1178
+date: 2026-11-16
+status: pending
+active_task: What reportGV()'s livingOffspring column and the 'Living Offspring' / 'Live Offspring' labels count (BACKLOG item, DECISION NEEDED, Effort S; Mark's pick, picker option 1): Mark rules between renaming the labels and counting only living offspring, and whether summary()'s line counts each offspring once; then strict TDD.
+what_was_done: pending
+```
+
+```handoff
 session: S1177
 date: 2026-11-16
 status: complete

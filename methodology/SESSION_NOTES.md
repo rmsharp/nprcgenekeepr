@@ -9,6 +9,10 @@
 
 ## ACTIVE TASK
 
+### What Session 1178 Did
+**Deliverable:** what `livingOffspring` and the "Living"/"Live Offspring" labels count (Mark rules first), strict TDD (IN PROGRESS)
+**Started:** 2026-11-16. **Status:** claimed. **Ledger:** `CHANGELOG: pending` (claim entry says in progress).
+
 ### What Session 1177 Did
 **Deliverable: data-ready plan Phase 4, DONE; the plan is COMPLETE** (option 1; Mark's picks first try, all three TDD gates).
 Claim `1500e74e1`; RED `9d51ecca4`; GREEN `141ef2471`; REFACTOR `4a7da4a5e`; plan `8761be5e6`. Learning 1142.
@@ -118,12 +122,12 @@ S1137 (plan Phase 9: spec C, `shrinkPedigree()`, approved and exported with D un
 S1136 (plan Phase 8: batch B integrated, Mark cleared two C4 stretches; Learning 1101; hashes in `CHANGELOG.md`). **Gotchas kept:** in
 zsh never `while read ... path` (it is `PATH`); `kinship()`'s twinRelations help says it has no `sex` argument (it has one; not asked).
 S1135 (plan Phase 6: spec B approved and exported, Mark's C11-C13; Learning 1100; hashes in `CHANGELOG.md`). **Gotchas kept:** the
-`match.arg()` message has curly quotes in a UTF-8 session; another batch's Docker blocks collide with a same-named container (`docker ps`).
+`match.arg()` message has curly quotes in a UTF-8 session.
 S1133-S1134 (plan Phases 3 and 5: batch A specified, Mark's C9-C10, then integrated; Learnings 1098-1099; hashes in `CHANGELOG.md`). **Gotchas kept:** deliver a
-dotted function in a file without the dot; `makeAcceptanceData.R` refuses while `R/` has uncommitted changes; an `.rds` records its R version.
+dotted function in a file without the dot; an `.rds` records its R version.
 S1132 (plan Phase 2: container, bundle scripts, brief, dry run on Z; Mark's C5-C8; Learning 1097; hashes in `CHANGELOG.md`).
 **Gotchas kept:** an inner `# nolint end` closes every range (use `# nolint next:`); lint `git ls-files 'cleanroom/*.R'`, not
-`lint_dir("cleanroom")`; log in with `claude auth login` in the shell; image `nprc-cleanroom:test` for tests, `nprc-cleanroom` for Mark.
+`lint_dir("cleanroom")`.
 S1131 (plan Phase 1: similarity check, originals fetch, calibration, Mark's C4; Learning 1096; hashes in `CHANGELOG.md`). **Gotchas kept:**
 `test_file()` loads helpers only from the test's folder; `getParseText()` needs the whole parse table; never edit a running Rscript.
 S1130 (clean-room rewrite plan, Mark's rulings C1-C3; Learning 1095; hashes in `CHANGELOG.md`). **Gotchas kept:** a function's range ends

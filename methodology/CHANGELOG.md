@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-16 · [ad hoc] S1178 claim (in progress): what `reportGV()`'s `livingOffspring` column and the "Living Offspring"/"Live Offspring" labels count (BACKLOG item, DECISION NEEDED, Effort S; Mark's pick, picker option 1). Mark rules first, then strict TDD. Phase 0 reconcile: nothing to backfill (frontier `a6a6218ff` is HEAD, S1177's receipt complete; its cited ratchet results 6d752f82abdf match).
+
 ### 2026-11-16 · [ad hoc] S1177 DONE: data-ready plan Phase 4, the plan complete (claim `1500e74e1`; RED `9d51ecca4`; GREEN `141ef2471`; REFACTOR `4a7da4a5e`; plan `8761be5e6`; Mark's picks each first try). Cross-Center Identity, De-Identified Export and Snapshot Trends call `dataReadyContainer()`/`signalDataReady()`; Snapshot Trends' local `signalReady()` is gone; 8 server blocks pin their 5 senders; the scan allows only `R/dataReady.R`. All 12 tabs converted, all 17 senders tested. Pages identical; 10 mutants red. Suite 508 files, 0 failed; check 0/0/0; lint 0; Chrome saw all 5 senders (a scratch check read `data-ready-timestamp`). BACKLOG item "One internal function for the tabs' 'data ready' signal" (Mark, S1170) removed. Learning 1142.
 
 ### 2026-11-16 · [ad hoc] S1177 claim (in progress): Phase 4 of the approved plan `docs/planning/data-ready-signal-plan.md`, its last: the Cross-Center Identity, De-Identified Export and Snapshot Trends tabs converted to call `dataReadyContainer()` and `signalDataReady()` (BACKLOG item, READY, Effort M; Mark's pick, picker option 1). Strict TDD. Phase 0 reconcile: nothing to backfill (frontier `b4abb9a0b` is HEAD, S1176's receipt complete; its cited ratchet results 6d752f82abdf match).
