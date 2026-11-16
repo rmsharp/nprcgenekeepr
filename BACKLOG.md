@@ -85,9 +85,10 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       files still to convert shrinks (`dataReadyAllowlist`, `tests/testthat/test_dataReady.R`).
       **Left:** 6 tabs, 6 copies, 8 places that send, none with a server test. **First step:**
       the plan's Phase 3 (Marker Genetics, Breeding Groups, Mate Pair), strict TDD; re-run the
-      plan's section 2.6 commands first. Marker Genetics sends from an observer, so its driver can
-      be one call to `dataReadyOnArrival()` (`tests/testthat/helper-dataReady.R`, S1175); the other
-      two send on a button press. Phase 4's REFACTOR can also drop `div` from the `@importFrom`
+      plan's section 2.6 commands first. Marker Genetics sends from an observer, but its data
+      arrives as a genotype-file upload, an input (`test_modMarkerGenetics.R:81-104`), so
+      `dataReadyOnArrival()` (`tests/testthat/helper-dataReady.R`, S1175), which sets a module
+      argument, fits it only if extended; the other two send on a button press. Phase 4's REFACTOR can also drop `div` from the `@importFrom`
       lines of converted files that no longer call it (`R/modPyramid.R:13`,
       `R/modSummaryStats.R:36`, `R/modGeneticValue.R:20`, `R/modInput.R:47`; `NAMESPACE` keeps it).
 

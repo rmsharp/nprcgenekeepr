@@ -10,27 +10,25 @@
 ## ACTIVE TASK
 
 ### What Session 1175 Did
-**Deliverable:** data-ready plan Phase 2 (Pedigree, Pyramid, Summary Statistics, Genetic Diversity), strict TDD (IN PROGRESS)
-**Started:** 2026-11-16. **Status:** claimed. **Ledger:** `CHANGELOG: pending` (claim entry says in progress).
+**Deliverable: data-ready plan Phase 2, DONE** (option 1; Mark's picks first try, all three TDD gates; REFACTOR "Yes, one shared driver").
+Claim `7149f968d`; RED `5b7ff927d`; GREEN `e98483030`; REFACTOR `38558c87f`; progress `2be40f349`. Learning 1140.
+**Result:** Pedigree, Pyramid, Summary Statistics, Genetic Diversity call `dataReadyContainer()`/`signalDataReady()`; 8 server blocks pin
+their signal through one driver, `dataReadyOnArrival()` (`tests/testthat/helper-dataReady.R:55-73`). Pages identical; copies 10 to 6.
+Suite 508 files, 4,757 blocks, 0 failed (GREEN and REFACTOR); check 0/0/0; lint 0; a scratch Chrome check saw all four boxes turn ready.
+**Handoff evaluation of S1174: 9/10.** Helped: the four driver lines and the predicted RED (exactly Block A, naming the four); the
+blanking recipe; the 215 B headroom. Missing: `testServer()` runs an observer only on a flush, so a "none before" passes vacuously
+without one; the plan's Status line still said Phase 1 next. Wrong: nothing found.
+**Self: 8/10.** + a probe found the flush trap before RED; 8 mutants at RED and after REFACTOR; full suite after REFACTOR; Chrome for
+all four. minus: GREEN's message names `observe()` lines as message lines; a BACKLOG note on Marker Genetics overstated (fixed).
+**Gotchas:** flush before the data arrives in an observer test; Marker Genetics' data is a genotype upload (an input), not an argument;
+`test_modBreedingGroups.R:6`, `test_modMatePair.R:19` skip on CRAN; `HANDOFFS.md` about 190 KB, trim owed at 196,608 B.
+**Next:** the plan's Phase 3 (READY): Marker Genetics, Breeding Groups, Mate Pair. Then five DECISION items, outreach, papers.
+71 local commits unpushed (this close-out included).
 
-### What Session 1174 Did
-**Deliverable: data-ready plan Phase 1, DONE** (option 1; Mark's picks first try, all three TDD gates; REFACTOR "Yes, update both comments").
-Claim `21a4221d5`; RED `de0809d2d`; GREEN `57aa653de`; REFACTOR `808fdf215`. Learning 1139.
-**Result:** `R/dataReady.R` (`dataReadyContainer()`, `signalDataReady()`, `@noRd`); Genetic Value (box, 1 message) and Input (box, 4)
-call them; `tests/testthat/test_dataReady.R` (13 blocks) and Input's database-error block. Pages identical; copies 15 to 10.
-Suite 508 files 0 failed; check 0/0/0; lint 0; both browser files pass, 0 skipped. BACKLOG item open, Phase 2 next.
-**Handoff evaluation of S1173: 9/10.** Helped: the plan's section 2.1 lines, 2.6 commands and predicted RED (exactly items 1-9 and
-Block A); the driver `test_modInput.R:776-800`. Missing: page `identical()` fails on `tabsetPanel()`'s random ids. Wrong: the four
-files section 5.3 says run on CRAN all skip on CRAN at top level.
-**Self: 8/10.** + a control render before trusting the page check; a mutant for the passing database block; each gate first try.
-minus: walked into the `Rscript -e` escape gotcha again; after the comment-only REFACTOR, 4 files reran, not the whole suite.
-**Gotchas:** blank `data-tabsetid` and `tab-N-` before a page `identical()` (recipe in S1174's receipt); Phase 2's RED takes 4 files
-off `dataReadyAllowlist`; `test_modInput.R:781` cites `getFocalAnimalPed.R:59-67`, really `:47-57`; `HANDOFFS.md` is 184,137 B,
-its trim is owed at the 196,608 B warn (about three receipts of this size).
-**Next:** the plan's Phase 2 (READY): Pedigree, Pyramid, Summary Statistics, Genetic Diversity. Then five DECISION items, outreach,
-papers. 65 local commits unpushed (this close-out included).
-
-### Sessions 947-1173 (condensed S950 to S1174; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1174 (condensed S950 to S1175; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1174 (the data-ready plan's Phase 1: `R/dataReady.R`, Genetic Value and Input converted; Learning 1139; hashes in `CHANGELOG.md`).
+**Gotchas kept:** blank `data-tabsetid` and `tab-N-` before a page `identical()` (S1174's receipt); `test_modInput.R:781` cites
+`getFocalAnimalPed.R:59-67`, really `:47-57`.
 S1173 (the data-ready plan `docs/planning/data-ready-signal-plan.md`, APPROVED: D1 "Message and box", D2, D3 "Don't file";
 Learning 1138; hashes in `CHANGELOG.md`). **Gotchas kept:** Breeding Groups' `runFormation()` sends only when read; 7 tabs have
 no browser test (receipts say "inference"); `dataReadyMessage()` stays hand-built.
@@ -82,10 +80,8 @@ path (use `file://`); `pedigreeOfSize()` has no line of 10+; run `test_wordlist_
 all-NA expected columns need `NA_character_`; a repeatable click input needs `{priority: 'event'}`; drive the real app
 from a scratch copy of `app.R` with renv on and the scratch library first (Learning 1120); a tall viewport, not
 `scrollIntoView()`; set `clearFocalAnimals` in `testServer()`.
-S1150 (pedkindraw Phase 5 set-up ruled, R15: the clone at `/Users/rmsharp/Development/pedkindraw`, two sessions Mark
-starts, 5a set-up and 5b the skeleton with one push; Learning 1115; hashes in `CHANGELOG.md`). **Gotchas kept:** the methodology checkout is 1 commit ahead of its origin.
-S1149 (pedkindraw's License line ruled, R14: MIT, as nprcgenekeepr; Learning 1114; hashes in `CHANGELOG.md`).
-**Gotchas kept:** the contract's section 10 items 2 and 3 still read open, though C2 and L1 settled them.
+S1149-S1150 (pedkindraw rulings R14, MIT as nprcgenekeepr, and R15, the clone at `/Users/rmsharp/Development/pedkindraw`; Learnings
+1114-1115; hashes in `CHANGELOG.md`). **Gotchas kept:** the methodology checkout is 1 commit ahead of its origin.
 S1148 (`tools/cleanroom/runCalibration.R` retired, Mark's pick; Learning 1113; hashes in `CHANGELOG.md`). **Gotchas kept:**
 the dashboard's MEDIUM risk is a git-ignored picture folder (deleting `timing/lib/` alone breaks six saved drawing pages).
 S1147 (the methodology sync S1032 held back: six files, `close_out_report.py` 1.2.1, the gate line inside `runtime_smoke`;
