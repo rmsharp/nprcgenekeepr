@@ -200,3 +200,38 @@ test_that("rankCombined is exported", {
   ns <- readLines(system.file("NAMESPACE", package = "nprcgenekeepr"))
   expect_true("export(rankCombined)" %in% ns)
 })
+
+## rankCombined()'s help example (S1172, the BACKLOG item filed S1167; Mark's
+## pick "Real analysis": reportGV() on the shipped 327 focal animals at 200
+## iterations, then rankCombined()). Before S1172 the example ranked
+## pedWithGenotypeReport$report, whose genome uniqueness is 0 for all 280
+## animals, so the six rows it prints were a plain mean-kinship order.
+## exampleLines() reads the source tree's man page (helper-pageText.R) and
+## skips on an installed package; the seed the example sets is put back.
+runRankCombinedExample <- function() {
+  code <- exampleLines("rankCombined")
+  expect_gt(length(code), 0L)
+  env <- new.env(parent = globalenv())
+  withr::with_preserve_seed(eval(parse(text = code), envir = env))
+  env
+}
+
+## The rows the example prints: head() of its ranked report, `combined`.
+printedRows <- function(env) {
+  expect_s3_class(env$combined, "data.frame")
+  head(env$combined)
+}
+
+test_that("the rows rankCombined()'s example prints hold more than one genome uniqueness", {
+  shown <- printedRows(runRankCombinedExample())
+  expect_gt(length(unique(shown$gu)), 1L)
+})
+
+test_that("the rows rankCombined()'s example prints are not a plain mean-kinship order", {
+  shown <- printedRows(runRankCombinedExample())
+  expect_true(is.unsorted(shown$indivMeanKin))
+})
+
+test_that("rankCombined()'s example runs with no warning", {
+  expect_no_warning(runRankCombinedExample())
+})
