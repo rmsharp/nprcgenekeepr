@@ -1,7 +1,7 @@
 # Plan: one place for the tabs' "data ready" box and message
 
-**Status:** APPROVED by Mark (S1173, 2026-11-15, ruling D2). Phase 1 is next. Nothing in `R/` or `tests/` has
-changed yet.
+**Status:** APPROVED by Mark (S1173, 2026-11-15, ruling D2). Phase 1 DONE S1174, Phase 2 DONE S1175; Phase 3 is
+next. The `BACKLOG.md` item carries what is left.
 **Owner:** R. Mark Sharp (package maintainer). **Written by:** Claude, S1173, a planning session
 (`methodology/SESSION_RUNNER.md` §Planning Sessions; `methodology/workstreams/ARCHITECTURE_WORKSTREAM.md`).
 **BACKLOG item:** "One internal function for the tabs' 'data ready' signal" (Mark, S1170: "file it").

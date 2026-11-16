@@ -75,17 +75,21 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       rankCombined()'s example prints are not a plain mean-kinship order" may then need a new look.
 
 - [ ] **One internal function for the tabs' "data ready" signal** (Mark, S1170, 2026-11-15:
-      "file it"; READY, Effort M; plan APPROVED S1173, four sessions; Phase 1 DONE S1174, Phase 2
-      next) -- each tab built its box, ``div(id = ns("moduleContainer"), `data-ready` = "false",
+      "file it"; READY, Effort M; plan APPROVED S1173, four sessions; Phases 1-2 DONE S1174-S1175,
+      Phase 3 next) -- each tab built its box, ``div(id = ns("moduleContainer"), `data-ready` = "false",
       `data-module` = ...)``, and sent `session$sendCustomMessage("setDataReady", ...)` when its
       results were ready (12 boxes, 15 copies, 17 places that send; counted S1173). Mark's ruling
       D1 (S1173) put both halves in scope. The plan, `docs/planning/data-ready-signal-plan.md`,
       puts them in two internal functions, `dataReadyContainer()` and `signalDataReady()`
       (`R/dataReady.R`, S1174), and converts 3-5 tabs per session under a scan whose allowlist of
       files still to convert shrinks (`dataReadyAllowlist`, `tests/testthat/test_dataReady.R`).
-      **Left:** 10 tabs, 10 copies, 12 places that send, none with a server test. **First step:**
-      the plan's Phase 2 (Pedigree, Pyramid, Summary Statistics, Genetic Diversity), strict TDD;
-      re-run the plan's section 2.6 commands first.
+      **Left:** 6 tabs, 6 copies, 8 places that send, none with a server test. **First step:**
+      the plan's Phase 3 (Marker Genetics, Breeding Groups, Mate Pair), strict TDD; re-run the
+      plan's section 2.6 commands first. Marker Genetics sends from an observer, so its driver can
+      be one call to `dataReadyOnArrival()` (`tests/testthat/helper-dataReady.R`, S1175); the other
+      two send on a button press. Phase 4's REFACTOR can also drop `div` from the `@importFrom`
+      lines of converted files that no longer call it (`R/modPyramid.R:13`,
+      `R/modSummaryStats.R:36`, `R/modGeneticValue.R:20`, `R/modInput.R:47`; `NAMESPACE` keeps it).
 
 - [ ] **Earlier-snapshots follow-up after #170: build cost on a larger colony** (BLOCKED --
       needs a studbook above 3,694 rows from the owner, Effort S; #170 is closed and its other
