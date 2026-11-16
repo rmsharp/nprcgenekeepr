@@ -71,3 +71,24 @@ dataReadyOnArrival <- function(server, args, dataArg, value = NULL,
 
   list(signals = dataReadySignals(rec$sent), expected = out$expected)
 }
+
+## Runs a tab that sends the signal once an input arrives: a file upload or a
+## button press (S1176). The tab starts on a recording session; setup(session),
+## when given, sets the inputs the tab reads, and the session flushes, so the
+## tab's observers have run before the trigger. When inputs is not NULL, that
+## named list of inputs then arrives (session$setInputs() flushes). Returns
+## the "data ready" messages sent and the one message the tab should send, to
+## its own container.
+dataReadyOnInput <- function(server, args, inputs = NULL, setup = NULL) {
+  rec <- recordingSession()
+  out <- new.env(parent = emptyenv())
+
+  shiny::testServer(server, args = args, session = rec$session, {
+    if (!is.null(setup)) setup(session)
+    session$flushReact()
+    if (!is.null(inputs)) do.call(session$setInputs, inputs)
+    out$expected <- dataReadyMessage(session)
+  })
+
+  list(signals = dataReadySignals(rec$sent), expected = out$expected)
+}

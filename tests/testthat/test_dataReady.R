@@ -195,11 +195,8 @@ dataReadyCounts <- function(setDataReady, moduleContainer, dataReady) {
                   dataReadyTokenNames)
 }
 dataReadyAllowlist <- list(
-  modBreedingGroups.R = dataReadyCounts(1L, 2L, 1L),
   modCrossCenterIdentity.R = dataReadyCounts(1L, 2L, 1L),
   modDeidentifiedExport.R = dataReadyCounts(1L, 2L, 1L),
-  modMarkerGenetics.R = dataReadyCounts(1L, 2L, 1L),
-  modMatePair.R = dataReadyCounts(1L, 2L, 1L),
   modSnapshotTrends.R = dataReadyCounts(1L, 2L, 1L)
 )
 

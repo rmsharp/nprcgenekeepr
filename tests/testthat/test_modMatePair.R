@@ -134,6 +134,43 @@ test_that("populationSource = 'allAlive' scopes to ids with no recorded exit dat
   )
 })
 
+## ---- Server: the "data ready" signal (S1176) ----------------------------
+## These blocks run on a test session that keeps custom messages; the driver,
+## dataReadyOnInput(), is in helper-dataReady.R.
+
+## Starts the tab with a pedigree, its kinship and its settings; when press is
+## TRUE, Analyze is then pressed. Returns the "data ready" messages sent and
+## the one message the tab should send, to its own container.
+matePairDataReady <- function(press) {
+  ped <- matePairPed()
+  kmat <- matePairKmat(ped)
+  dataReadyOnInput(
+    modMatePairServer,
+    list(pedigree = shiny::reactive(ped),
+         kinshipMatrix = shiny::reactive(kmat),
+         markerKinshipMatrix = shiny::reactive(NULL),
+         geneticValues = shiny::reactive(NULL)),
+    inputs = if (press) list(analyze = 1),
+    setup = function(session) {
+      session$setInputs(populationSource = "allAlive", minAge = 1)
+    }
+  )
+}
+
+test_that("modMatePairServer sends the data-ready signal once Analyze is pressed (S1176)", {
+  skip_if_not_installed("shiny")
+
+  seen <- matePairDataReady(press = TRUE)
+  expect_identical(seen$signals, list(seen$expected))
+})
+
+test_that("modMatePairServer sends no data-ready signal before Analyze is pressed (S1176)", {
+  skip_if_not_installed("shiny")
+
+  seen <- matePairDataReady(press = FALSE)
+  expect_length(seen$signals, 0L)
+})
+
 test_that(paste("populationSource = 'allAlive' takes the animals whose status",
                 "is ALIVE when the pedigree has a status column"), {
   skip_if_not_installed("shiny")

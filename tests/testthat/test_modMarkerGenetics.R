@@ -125,6 +125,39 @@ test_that("modMarkerGenetics computes the pedigree-vs-marker comparison table", 
   })
 })
 
+## ---- Server: the "data ready" signal (S1176) ----------------------------
+## These blocks run on a test session that keeps custom messages; the driver,
+## dataReadyOnInput(), is in helper-dataReady.R.
+
+## Starts the tab with no genotype file; when upload is TRUE the file then
+## arrives. Returns the "data ready" messages sent and the one message the tab
+## should send, to its own container.
+markerGeneticsDataReady <- function(upload) {
+  dataReadyOnInput(
+    modMarkerGeneticsServer,
+    list(kinshipMatrix = shiny::reactive(pedKinshipMatrix),
+         pedigree = shiny::reactive(NULL)),
+    inputs = if (upload) {
+      list(genotypeFile = list(name = "markerGenotype.csv",
+                               datapath = genotypeFilePath))
+    }
+  )
+}
+
+test_that("modMarkerGeneticsServer sends the data-ready signal once a genotype file arrives (S1176)", {
+  skip_if_not_installed("shiny")
+
+  seen <- markerGeneticsDataReady(upload = TRUE)
+  expect_identical(seen$signals, list(seen$expected))
+})
+
+test_that("modMarkerGeneticsServer sends no data-ready signal before a genotype file arrives (S1176)", {
+  skip_if_not_installed("shiny")
+
+  seen <- markerGeneticsDataReady(upload = FALSE)
+  expect_length(seen$signals, 0L)
+})
+
 test_that("modMarkerGeneticsUI has a Kinship Comparison / Heterozygosity / Parentage Exclusion tabsetPanel", {
   ui <- modMarkerGeneticsUI("test")
   ui_html <- as.character(ui)

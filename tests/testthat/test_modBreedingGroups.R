@@ -212,6 +212,49 @@ test_that("modBreedingGroupsServer forms groups on button click", {
   )
 })
 
+## ---- Server: the "data ready" signal (S1176) ----------------------------
+## These blocks run on a test session that keeps custom messages; the driver,
+## dataReadyOnInput(), is in helper-dataReady.R. The message is sent inside
+## runFormation(), an eventReactive that runs only when read; after a press,
+## the flush reads it through the observers that fill the group selectors
+## (plan section 5.3).
+
+## Starts the tab with a pedigree and its settings; when press is TRUE, Form
+## Groups is then pressed. Returns the "data ready" messages sent and the one
+## message the tab should send, to its own container.
+breedingGroupsDataReady <- function(press) {
+  ped <- data.frame(
+    id = paste0("Animal", 1:20),
+    sire = rep(NA, 20),
+    dam = rep(NA, 20),
+    sex = rep(c("M", "F"), 10),
+    stringsAsFactors = FALSE
+  )
+  dataReadyOnInput(
+    modBreedingGroupsServer,
+    list(pedigree = shiny::reactive(ped), geneticValues = NULL),
+    inputs = if (press) list(formGroups = 1),
+    setup = function(session) {
+      session$setInputs(animalSource = "all", nGroups = 3,
+                        maxKinship = 0.25, sexRatio = "none")
+    }
+  )
+}
+
+test_that("modBreedingGroupsServer sends the data-ready signal once Form Groups is pressed (S1176)", {
+  skip_if_not_installed("shiny")
+
+  seen <- breedingGroupsDataReady(press = TRUE)
+  expect_identical(seen$signals, list(seen$expected))
+})
+
+test_that("modBreedingGroupsServer sends no data-ready signal before Form Groups is pressed (S1176)", {
+  skip_if_not_installed("shiny")
+
+  seen <- breedingGroupsDataReady(press = FALSE)
+  expect_length(seen$signals, 0L)
+})
+
 test_that("modBreedingGroupsServer forms groups with topRanked source", {
   skip_if_not_installed("shiny")
 
