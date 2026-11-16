@@ -145,6 +145,14 @@ exampleLines <- function(topic) {
   exampleLinesOf(rd)
 }
 
+## Runs example code (lines such as exampleLines() gives) in `envir`, a fresh
+## child of the global environment unless one is given, and gives the value of
+## the last line. The random seed is put back afterwards, so an example's
+## set.seed() does not reach the tests that run after it.
+runExampleCode <- function(code, envir = new.env(parent = globalenv())) {
+  withr::with_preserve_seed(eval(parse(text = code), envir = envir))
+}
+
 ## Every roxygen line of R/<file>.R with the `#'` prefix and the \code{}
 ## markup removed, white space collapsed.
 roxygenText <- function(file) {

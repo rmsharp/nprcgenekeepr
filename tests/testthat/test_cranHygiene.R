@@ -72,7 +72,7 @@ runHelpExample <- function(topic) {
   env <- new.env(parent = globalenv())
   workDir <- withr::local_tempdir()
   withr::with_dir(workDir, {
-    expect_warning(eval(parse(text = code), envir = env), NA)
+    expect_warning(runExampleCode(code, env), NA)
   })
   expect_length(list.files(workDir, all.files = TRUE, no.. = TRUE), 0L)
   env

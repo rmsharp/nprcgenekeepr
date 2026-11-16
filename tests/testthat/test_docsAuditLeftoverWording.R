@@ -23,14 +23,8 @@
 ## Blocks marked "(green at HEAD)" pass before the fix; they pin what stays.
 
 ## sourceLines(), plainText(), expectNames(), occurrences(), manText(),
-## roxygenText(), exampleLinesOf(), exampleLines(), helpPlaces() and
-## skipUnlessHelpInSourceTree() are in helper-pageText.R.
-
-## Runs the lines in a fresh child of the global environment and gives the
-## value of the last one.
-runExample <- function(code) {
-  eval(parse(text = code), envir = new.env(parent = globalenv()))
-}
+## roxygenText(), exampleLinesOf(), exampleLines(), runExampleCode(),
+## helpPlaces() and skipUnlessHelpInSourceTree() are in helper-pageText.R.
 
 ## -- DA1 ---------------------------------------------------------------------
 
@@ -128,7 +122,7 @@ test_that("DA3: the example runs clean and returns the group table", {
   code <- exampleLines("getGeneticDiversityStats")
   expect_gt(length(code), 0L)
   if (length(code) > 0L) {
-    expect_warning(value <- runExample(code), NA)
+    expect_warning(value <- runExampleCode(code), NA)
     expect_s3_class(value, "data.frame")
     expect_true(all(c("group", "Value", "Production", "Inbreeding") %in%
                       names(value)))
@@ -158,7 +152,7 @@ test_that("DA4: the savePlotToFile() example writes only to temp files", {
   }
   workDir <- withr::local_tempdir()
   withr::with_dir(workDir, {
-    expect_warning(eval(parse(text = code), envir = env), NA)
+    expect_warning(runExampleCode(code, env), NA)
   })
   expect_gte(length(written), 3L)
   expect_true(all(normalizePath(dirname(written), mustWork = FALSE) ==

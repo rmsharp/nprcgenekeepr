@@ -206,13 +206,14 @@ test_that("rankCombined is exported", {
 ## iterations, then rankCombined()). Before S1172 the example ranked
 ## pedWithGenotypeReport$report, whose genome uniqueness is 0 for all 280
 ## animals, so the six rows it prints were a plain mean-kinship order.
-## exampleLines() reads the source tree's man page (helper-pageText.R) and
-## skips on an installed package; the seed the example sets is put back.
+## exampleLines() reads the source tree's man page and skips on an installed
+## package; runExampleCode() puts back the seed the example sets (both in
+## helper-pageText.R).
 runRankCombinedExample <- function() {
   code <- exampleLines("rankCombined")
   expect_gt(length(code), 0L)
   env <- new.env(parent = globalenv())
-  withr::with_preserve_seed(eval(parse(text = code), envir = env))
+  runExampleCode(code, env)
   env
 }
 
