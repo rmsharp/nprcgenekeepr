@@ -126,42 +126,22 @@ test_that("modPyramidServer returns expected reactive list", {
 })
 
 ## ---- Server: the "data ready" signal (S1175) ----------------------------
-## These blocks run on a test session that keeps custom messages
-## (recordingSession(), dataReadySignals() and dataReadyMessage() are in
-## helper-dataReady.R). The tab sends the signal from an observer, which runs
-## only on a flush, so the driver flushes before the pedigree arrives too: "no
-## signal" then means the tab held it back, not that the observer never ran.
+## These blocks run on a test session that keeps custom messages; the driver,
+## dataReadyOnArrival(), is in helper-dataReady.R.
 
-## Starts the tab with no pedigree and flushes; when arrive is TRUE the
-## pedigree then arrives and it flushes again. Returns the "data ready"
-## messages sent and the one message the tab should send, to its own
-## container.
+## Starts the tab with no pedigree; when arrive is TRUE the pedigree then
+## arrives. Returns the "data ready" messages sent and the one message the tab
+## should send, to its own container.
 pyramidDataReady <- function(arrive) {
-  pedigreeData <- shiny::reactiveVal(NULL)
-  rec <- recordingSession()
-  out <- new.env(parent = emptyenv())
-
-  shiny::testServer(
-    modPyramidServer,
-    args = list(pedigreeData = pedigreeData),
-    session = rec$session,
-    {
-      session$flushReact()
-      if (arrive) {
-        pedigreeData(data.frame(
-          id = c("A", "B", "C", "D", "E"),
-          sex = c("M", "F", "F", "M", "F"),
-          birth = as.Date(c("2010-01-01", "2011-06-15", "2015-03-20",
-                            "2018-09-10", "2020-12-25")),
-          stringsAsFactors = FALSE
-        ))
-        session$flushReact()
-      }
-      out$expected <- dataReadyMessage(session)
-    }
+  ped <- data.frame(
+    id = c("A", "B", "C", "D", "E"),
+    sex = c("M", "F", "F", "M", "F"),
+    birth = as.Date(c("2010-01-01", "2011-06-15", "2015-03-20",
+                      "2018-09-10", "2020-12-25")),
+    stringsAsFactors = FALSE
   )
-
-  list(signals = dataReadySignals(rec$sent), expected = out$expected)
+  dataReadyOnArrival(modPyramidServer, list(), "pedigreeData",
+                     value = if (arrive) ped)
 }
 
 test_that("modPyramidServer sends the data-ready signal once a pedigree arrives (S1175)", {

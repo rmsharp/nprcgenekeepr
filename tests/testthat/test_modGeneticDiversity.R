@@ -126,42 +126,25 @@ test_that("modGeneticDiversityServer returns reactive stats + heatmap", {
 })
 
 ## ---- Server: the "data ready" signal (S1175) ----------------------------
-## These blocks run on a test session that keeps custom messages
-## (recordingSession(), dataReadySignals() and dataReadyMessage() are in
-## helper-dataReady.R). The tab sends the signal from an observer, which runs
-## only on a flush, so the driver flushes before the groups arrive too: "no
-## signal" then means the tab held it back, not that the observer never ran.
+## These blocks run on a test session that keeps custom messages; the driver,
+## dataReadyOnArrival(), is in helper-dataReady.R.
 
 ## Starts the tab with the pedigree, genetic values and kinship loaded but no
-## breeding groups, and flushes; when arrive is TRUE the two groups then
-## arrive and it flushes again. Returns the "data ready" messages sent and
-## the one message the tab should send, to its own container.
+## breeding groups; when arrive is TRUE the two groups then arrive. Returns
+## the "data ready" messages sent and the one message the tab should send, to
+## its own container.
 diversityDataReady <- function(arrive) {
-  groups <- shiny::reactiveVal(NULL)
-  rec <- recordingSession()
-  out <- new.env(parent = emptyenv())
-
-  shiny::testServer(
+  dataReadyOnArrival(
     modGeneticDiversityServer,
-    args = list(
-      groups = groups,
+    list(
       pedigree = shiny::reactive({ ped }),
       geneticValues = shiny::reactive({ gv }),
       kinshipMatrix = shiny::reactive({ kmat }),
       currentDate = currentDate
     ),
-    session = rec$session,
-    {
-      session$flushReact()
-      if (arrive) {
-        groups(list(g1, g2))
-        session$flushReact()
-      }
-      out$expected <- dataReadyMessage(session)
-    }
+    "groups",
+    value = if (arrive) list(g1, g2)
   )
-
-  list(signals = dataReadySignals(rec$sent), expected = out$expected)
 }
 
 test_that("modGeneticDiversityServer sends the data-ready signal once breeding groups arrive (S1175)", {

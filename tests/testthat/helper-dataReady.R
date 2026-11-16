@@ -42,3 +42,32 @@ dataReadyMessage <- function(session) {
                    ready = TRUE)
   )
 }
+
+## Runs a tab that sends the signal from an observer once its data is there
+## (S1175). The tab starts on a recording session with args[[dataArg]] a
+## reactive holding NULL, and the session flushes; when value is not NULL,
+## value then arrives in that reactive and the session flushes again. An
+## observer runs only on a flush, so flushing before the data arrives makes
+## "no signal" mean the tab held it back, not that the observer never ran.
+## setup(session), when given, runs first (inputs the tab reads). Returns the
+## "data ready" messages sent and the one message the tab should send, to its
+## own container.
+dataReadyOnArrival <- function(server, args, dataArg, value = NULL,
+                               setup = NULL) {
+  data <- shiny::reactiveVal(NULL)
+  args[[dataArg]] <- data
+  rec <- recordingSession()
+  out <- new.env(parent = emptyenv())
+
+  shiny::testServer(server, args = args, session = rec$session, {
+    if (!is.null(setup)) setup(session)
+    session$flushReact()
+    if (!is.null(value)) {
+      data(value)
+      session$flushReact()
+    }
+    out$expected <- dataReadyMessage(session)
+  })
+
+  list(signals = dataReadySignals(rec$sent), expected = out$expected)
+}

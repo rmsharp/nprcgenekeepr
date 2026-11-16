@@ -107,43 +107,27 @@ test_that("modPedigreeServer returns expected reactive list", {
 })
 
 ## ---- Server: the "data ready" signal (S1175) ----------------------------
-## These blocks run on a test session that keeps custom messages
-## (recordingSession(), dataReadySignals() and dataReadyMessage() are in
-## helper-dataReady.R). The tab sends the signal from an observer, which runs
-## only on a flush, so the driver flushes before the studbook arrives too: "no
-## signal" then means the tab held it back, not that the observer never ran.
+## These blocks run on a test session that keeps custom messages; the driver,
+## dataReadyOnArrival(), is in helper-dataReady.R.
 
-## Starts the tab with no studbook and flushes; when arrive is TRUE the
-## studbook then arrives and it flushes again. Returns the "data ready"
-## messages sent and the one message the tab should send, to its own
-## container.
+## Starts the tab with no studbook; when arrive is TRUE the studbook then
+## arrives. Returns the "data ready" messages sent and the one message the tab
+## should send, to its own container.
 pedigreeDataReady <- function(arrive) {
-  studbook <- shiny::reactiveVal(NULL)
-  rec <- recordingSession()
-  out <- new.env(parent = emptyenv())
-
-  shiny::testServer(
-    modPedigreeServer,
-    args = list(studbook = studbook),
-    session = rec$session,
-    {
+  studbook <- data.frame(
+    id = c("A", "B", "C", "D", "E"),
+    sire = c(NA, NA, "A", "A", "B"),
+    dam = c(NA, NA, "B", NA, NA),
+    sex = c("M", "F", "F", "M", "F"),
+    stringsAsFactors = FALSE
+  )
+  dataReadyOnArrival(
+    modPedigreeServer, list(), "studbook",
+    value = if (arrive) studbook,
+    setup = function(session) {
       session$setInputs(displayUnknownIds = TRUE, trimPedigree = FALSE)
-      session$flushReact()
-      if (arrive) {
-        studbook(data.frame(
-          id = c("A", "B", "C", "D", "E"),
-          sire = c(NA, NA, "A", "A", "B"),
-          dam = c(NA, NA, "B", NA, NA),
-          sex = c("M", "F", "F", "M", "F"),
-          stringsAsFactors = FALSE
-        ))
-        session$flushReact()
-      }
-      out$expected <- dataReadyMessage(session)
     }
   )
-
-  list(signals = dataReadySignals(rec$sent), expected = out$expected)
 }
 
 test_that("modPedigreeServer sends the data-ready signal once a studbook arrives (S1175)", {
