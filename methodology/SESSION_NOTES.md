@@ -10,24 +10,23 @@
 ## ACTIVE TASK
 
 ### What Session 1173 Did
-**Deliverable:** the plan for one internal function sending the tabs' "data ready" signal (15 copies, 12 files; BACKLOG; IN PROGRESS; option 1).
-**Started:** 2026-11-15. **Status:** claimed; plan only, no code. **Ledger:** `CHANGELOG: pending`.
+**Deliverable: the plan for one place for the tabs' "data ready" box and message, APPROVED** (option 1; Mark's picks first try).
+Claim `9530243d4`; plan `6811d52c5`; approval `49980dc0e`. Rulings D1 "Message and box", D2 "Approve as written", D3 "Don't file". Learning 1138.
+**Result:** `docs/planning/data-ready-signal-plan.md`: two internal functions in a new `R/dataReady.R`, `dataReadyContainer(ns, module, ...)`
+and `signalDataReady(session)`; four strict-TDD sessions (section 6 table). Evidence (section 2): 12 boxes, 15 copies, 17 places that send,
+13 with no server test. No `R/` or `tests/` change; the BACKLOG item stays open, Phase 1 next.
+**Handoff evaluation of S1172: 9/10.** Helped: "Next" named the item, and the receipt named `helper-dataReady.R` for the pins; the
+44,875 B figure said to condense before the stub. Missing: the item's UI half (S1170's item text, not S1172's). Wrong: none.
+**Self: 8/10.** + every number measured before a question (copies, renders, tokens, drivers, browser waits); three questions, each answered
+first try; the quoted error messages run in R. minus: the first browser-wait grep undercounted (caught before writing); one range off by one.
+**Gotchas:** the plan's line numbers are at `9530243d4` (re-run its section 2.6 first); `dataReadyMessage()` stays hand-built;
+Breeding Groups' `runFormation()` sends only when read; 7 tabs have no browser test (receipts say "inference").
+**Next:** the plan's Phase 1 (READY): RED `test_dataReady.R` (items 1-9 and Block A fail), GREEN `R/dataReady.R` + Genetic Value + Input.
+Then five DECISION items, outreach, papers. 60 local commits unpushed (this close-out included).
 
-### What Session 1172 Did
-**Deliverable: `rankCombined()`'s help example shows genome uniqueness, DONE** (option 1; Mark's picks first try).
-Claim `43c3f0648`; RED `f752f34d6`; GREEN `61123b2fd`; REFACTOR `e2af4365b`. Learning 1137. Item removed.
-**Result:** the example (`R/rankCombined.R:34-42`) runs `reportGV()` on the shipped `focalAnimals` (327) at 200 iterations after
-`set.seed(1L)`; its six printed rows show `gu` 75.5 to 50.5. Tests: `tests/testthat/test_rankCombined.R:204-238` (3 blocks); one runner,
-`runExampleCode()` (`tests/testthat/helper-pageText.R:152`), now used in three test files. Example 0.001 s to about 0.24 s; tarball 3,514,290 B.
-**Handoff evaluation of S1171: 9/10.** Helped: the item's lines, "time the CRAN examples", the 0.22 s figure and the project-root
-`pkgbuild::build()` gotcha. Missing: that 20 iterations warn on most seeds, and that `focalAnimals` is the tutorial's set. Wrong: none.
-**Self: 8/10.** + measured both fixtures, warnings over seeds and time before asking; RED failed exactly 2; REFACTOR counts equal at GREEN;
-2 full suites; check 0/0/0. minus: a `\\.` one-liner failed (known gotcha); example times taken at load average about 6.
-**Gotchas:** `runExampleCode()` is in `helper-pageText.R` (do not redefine it); three tutorial-chunk runners still eval by hand
-(`test_genotypeTutorialsWording.R:85`, `test_inventoryTutorialSections.R:387`, `test_snapshotTutorialSection.R:79`); a Combined score change moves the example's rows.
-**Next:** READY M: one signal function (plan first, 15 copies); five DECISION items; outreach; papers. 56 commits unpushed (with this close-out).
-
-### Sessions 947-1171 (condensed S950 to S1172; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1172 (condensed S950 to S1173; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1172 (`rankCombined()`'s help example shows genome uniqueness; Learning 1137; hashes in `CHANGELOG.md`). **Gotchas kept:**
+`runExampleCode()` is in `helper-pageText.R` (do not redefine it); a Combined score change moves the example's rows.
 S1171 (the Input tab sends the "data ready" signal when an uploaded file cannot be read; Learning 1136; hashes in `CHANGELOG.md`).
 **Gotchas kept:** `helper-dataReady.R` loads for every test file (do not redefine its three functions); before/after app pictures
 compare notices only at the same time after the click (they close after 10 s); `document.body.innerText` leaves out a hidden tab.
