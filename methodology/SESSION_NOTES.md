@@ -10,29 +10,27 @@
 ## ACTIVE TASK
 
 ### What Session 1177 Did
-**Deliverable:** data-ready plan Phase 4 (Cross-Center Identity, De-Identified Export, Snapshot Trends), strict TDD (IN PROGRESS)
-**Started:** 2026-11-16. **Status:** claimed. **Ledger:** `CHANGELOG: pending` (claim entry says in progress).
+**Deliverable: data-ready plan Phase 4, DONE; the plan is COMPLETE** (option 1; Mark's picks first try, all three TDD gates).
+Claim `1500e74e1`; RED `9d51ecca4`; GREEN `141ef2471`; REFACTOR `4a7da4a5e`; plan `8761be5e6`. Learning 1142.
+**Result:** Cross-Center Identity, De-Identified Export, Snapshot Trends call `dataReadyContainer()`/`signalDataReady()`; Snapshot
+Trends' local `signalReady()` is gone; 8 server blocks pin their 5 senders; the scan allows only `R/dataReady.R`
+(`tests/testthat/test_dataReady.R:213`). All 12 tabs, 17 senders. Pages identical; 10 mutants red; BACKLOG item removed.
+Suite 508 files, 4,770 blocks, 0 failed; check 0/0/0; lint 0; Chrome saw all five senders (scratch check of `data-ready-timestamp`).
+**Handoff evaluation of S1176: 8/10.** Helped: `next_steps` named all five senders with lines and `dataReadyOnInput()`; the
+`ignoreNULL = FALSE` mutant (4 of 9 at RED); "count a browser run only with 0 skipped". Wrong: the BACKLOG note (S1175's,
+carried S1176) that four converted files no longer call `div()`: all still do (`R/modPyramid.R:52`). Missing: nothing else.
+**Self: 8/10.** + probe before RED; 9 mutants at RED, scan mutant at REFACTOR, one control measured; suite twice; two tabs
+observed in Chrome that the plan left to inference. minus: a macOS `grep` count of `div(` gave 0s, and an inline `Rscript -e`
+with `'\.'` failed (both known gotchas); one learning claim written before it was measured (measured before commit).
+**Gotchas:** a box never goes back to "false" (`inst/www/js/data-ready.js:9`), so `test-e2e-snapshot-trends-module.R:71`
+cannot see Generate Snapshot's message (noticed, not filed: Mark's call); count calls with `getParseData()`, not `grep`.
+**Next:** five DECISION items (Mark rules first), then outreach, papers. `HANDOFFS.md` is 202,211 B, past the warn line:
+a trim session is READY (`--budget-bytes 65536`). 83 local commits unpushed (this close-out included).
 
-### What Session 1176 Did
-**Deliverable: data-ready plan Phase 3, DONE** (option 1; Mark's picks first try, all three TDD gates; REFACTOR "Yes, one shared driver core").
-Claim `0dfe1c19f`; RED `4b52d07b0`; GREEN `24cd47ac0`; REFACTOR `50147c5e4`; progress `f60a25420`. Learning 1141.
-**Result:** Marker Genetics, Breeding Groups, Mate Pair call `dataReadyContainer()`/`signalDataReady()`; their 6 server blocks use
-`dataReadyOnInput()`, and both drivers share `dataReadyRun()` (`tests/testthat/helper-dataReady.R:46-87`). Pages identical; copies 6 to 3.
-Suite 508 files, 4,763 blocks, 0 failed (GREEN and REFACTOR); check 0/0/0; lint 0; 20 mutants red; Chrome saw all three boxes turn ready.
-**Handoff evaluation of S1175: 9/10.** Helped: the Marker Genetics upload note (the driver had to change); the flush gotcha; the
-CRAN skips at `test_modBreedingGroups.R:6`, `test_modMatePair.R:19`. Missing: Mate Pair's browser file skips, not fails, on a
-missing signal (count it only with 0 skipped). Wrong: nothing in S1175's notes; the plan's (S1173) ":900 observer" was, now corrected.
-**Self: 8/10.** + probe before RED; 6 mutants at RED, 14 after REFACTOR; full suite twice; scratch Chrome check of Marker Genetics.
-minus: GREEN's message gave line numbers before measuring (amended before push); RED's names the `:872` observer, which does not
-pull `runFormation()` (`:1105`, `:1159` did; plan corrected).
-**Gotchas:** a button tab's "none before" mutant is `ignoreNULL = FALSE`; the plan's CRAN note was wrong (all four files skip on
-CRAN); every Phase 4 sender is an input, so `dataReadyOnInput()` fits; `HANDOFFS.md` near the 196,608 B warn line, trim owed.
-**Next:** the plan's Phase 4 (READY): Cross-Center Identity, De-Identified Export, Snapshot Trends; the item closes there.
-Then five DECISION items, outreach, papers. 77 local commits unpushed (this close-out included).
-
-### Sessions 947-1175 (condensed S950 to S1176; full record in `CHANGELOG.md` and `HANDOFFS.md`)
-S1174-S1175 (the data-ready plan's Phases 1-2: `R/dataReady.R`; Genetic Value, Input, Pedigree, Pyramid, Summary Statistics, Genetic
-Diversity converted; Learnings 1139-1140; hashes in `CHANGELOG.md`). **Gotchas kept:** blank `data-tabsetid` and `tab-N-` before a
+### Sessions 947-1176 (condensed S950 to S1177; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1174-S1176 (the data-ready plan's Phases 1-3: `R/dataReady.R`; Genetic Value, Input, Pedigree, Pyramid, Summary Statistics, Genetic
+Diversity, Marker Genetics, Breeding Groups, Mate Pair converted; `dataReadyRun()`; Learnings 1139-1141; hashes in `CHANGELOG.md`).
+**Gotchas kept:** a button tab's "none before" mutant is `ignoreNULL = FALSE`; blank `data-tabsetid` and `tab-N-` before a
 page `identical()`; flush before the data arrives in an observer test; `test_modInput.R:781` cites `getFocalAnimalPed.R:59-67`, really `:47-57`.
 S1173 (the data-ready plan `docs/planning/data-ready-signal-plan.md`, APPROVED: D1 "Message and box", D2, D3 "Don't file";
 Learning 1138; hashes in `CHANGELOG.md`). **Gotchas kept:** Breeding Groups' `runFormation()` sends only when read; 7 tabs have
