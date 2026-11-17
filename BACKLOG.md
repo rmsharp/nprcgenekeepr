@@ -11,9 +11,13 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       read that way), the function stops with "non-numeric argument to binary operator" at
       `R/getPotentialParents.R:145`, which does not say that `birth` must be a date. The
       tutorial's Potential Parents section runs `qcStudbook()` first and says why
-      (`vignettes/a2interactive.Rmd:1849`). **First step:** Mark picks a stop that names the
-      column and the type it needs, or converting text dates as `qcStudbook()` does; then strict
-      TDD, and the tutorial's sentence changes with a conversion.
+      (`vignettes/a2interactive.Rmd:1849`). **Mark's ruling (S1181, 2026-11-17, first try, the
+      recommended option): convert.** The function converts text and factor `birth` and `exit`
+      itself, as `qcStudbook()` does; a date it cannot read stops naming the column and rows; plain
+      day numbers keep working. Measured first: text `exit` with blank cells (what `read.csv()`
+      gives once some animals have left) ran with no error and listed 11 of 50 animals and 18
+      possible sires, against 50 and 690 with real dates. **Next:** strict TDD in
+      `tests/testthat/test_getPotentialParents.R`; the tutorial's sentence changes.
 
 - [ ] **The tutorial's 50-iteration trimmed analysis can warn under another seed** (Mark, S1165,
       2026-11-14: "file"; DECISION NEEDED -- more iterations or a seed of its own, Effort S) --
