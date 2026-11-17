@@ -1303,3 +1303,90 @@ test_that("the de-identified matrix and ROH table carry obfuscatePed()'s aliases
     }
   }
 })
+
+## S1183 (BACKLOG.md "The tutorial's 50-iteration trimmed analysis can warn
+## under another seed"; Mark's ruling, first try: 200 runs and a seed). The
+## trimmed-genetic-value-analysis chunk ran reportGV() at 50 iterations with no
+## seed of its own, so whether it warned "Founder genome equivalents undefined"
+## depended on the draws the chunks before it left. Measured S1183 on the
+## tutorial's 704-row trimmedPed, the seed set just before the call: 31 of 100
+## seeds warn at 50 iterations under the render's "Rounding" sample kind (its
+## setup chunk's set_seed()) and 18 of 100 under the tests' "Rejection" kind
+## (withTutorialSeed()); 2 of 1,000 at 200 under either (Rounding 162 and 549,
+## Rejection 237 and 810). Seed 4 warns at 50 under both kinds, and seed 1
+## warns at 50 under Rejection and is clean at 200 under both, so only a chunk
+## that both seeds itself and runs 200 iterations is clean from every state
+## below.
+trimmedChunk <- "trimmed-genetic-value-analysis"
+
+## The tutorial's chunks before the trimmed analysis that make trimmedPed, run
+## once in order from the tutorial's folder, as knitr runs them; the
+## environment they leave.
+trimmedPrereqEnv <- local({
+  cache <- NULL
+  function() {
+    if (is.null(cache)) {
+      lines <- tutorialLines()
+      env <- new.env(parent = globalenv())
+      before <- breedingGroupPrereq[
+        seq_len(match(trimmedChunk, breedingGroupPrereq) - 1L)]
+      tutorialDir <- file.path(testthat::test_path("..", ".."),
+                               dirname(scriptPath))
+      withTutorialSeed(withr::with_dir(tutorialDir, {
+        for (label in before) {
+          utils::capture.output(suppressMessages(
+            eval(parse(text = chunkCode(lines, label)), envir = env)
+          ))
+        }
+      }))
+      cache <<- env
+    }
+    cache
+  }
+})
+
+## The warnings the trimmed analysis chunk gives when the draws before it stand
+## where `seed` of sample kind `kind` leaves them.
+trimmedChunkWarnings <- function(seed, kind) {
+  code <- chunkCode(tutorialLines(), trimmedChunk)
+  env <- new.env(parent = trimmedPrereqEnv())
+  warned <- character(0L)
+  ## Setting or restoring the "Rounding" kind warns on its own; the chunk's
+  ## warnings are kept before that.
+  suppressWarnings(withr::with_seed(seed,
+    withCallingHandlers(
+      utils::capture.output(suppressMessages(
+        eval(parse(text = code), envir = env)
+      )),
+      warning = function(w) {
+        warned <<- c(warned, conditionMessage(w))
+        invokeRestart("muffleWarning")
+      }
+    ),
+    .rng_kind = "Mersenne-Twister", .rng_normal_kind = "Inversion",
+    .rng_sample_kind = kind
+  ))
+  warned
+}
+
+test_that("the trimmed analysis chunk sets the seed with set.seed(1L) before reportGV() and runs 200 iterations", {
+  lines <- tutorialLines()
+  code <- chunkCode(lines, trimmedChunk)
+  expect_false(is.null(code), info = paste("no chunk labelled", trimmedChunk))
+  expectChunkSeeded(lines, trimmedChunk, before = "reportGV")
+  expect_true(any(grepl("set.seed(1L)", code, fixed = TRUE)),
+              info = "the seed the tutorial's other seeded chunks use")
+  args <- evaluatedArguments(code, "trimmedGeneticValue", "reportGV")
+  expect_identical(args$guIter, 200L)
+})
+
+test_that("the trimmed analysis chunk gives no warning whatever draws the chunks before it leave, under both sample kinds", {
+  skip_on_cran()
+  states <- list(Rounding = c(4L, 162L), Rejection = c(4L, 237L))
+  for (kind in names(states)) {
+    for (seed in states[[kind]]) {
+      expect_identical(trimmedChunkWarnings(seed, kind), character(0L),
+                       info = paste(kind, "seed", seed))
+    }
+  }
+})
