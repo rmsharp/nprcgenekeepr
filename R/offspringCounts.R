@@ -15,10 +15,10 @@
 #' as their text.
 #' @param considerPop logical value indicating whether to add how many of each
 #' animal's offspring are alive (\code{livingOffspring}), whether or not those
-#' offspring are in the population. An animal is alive as in
-#' \code{\link{isLivingAnimal}}: its \code{status} is \code{"ALIVE"} or, in a
-#' pedigree with no \code{status} column, it has no \code{exit} date; in a
-#' pedigree with neither column every animal is. Default is \code{FALSE}.
+#' offspring are in the population. An animal is alive when its \code{status}
+#' is \code{"ALIVE"} or, in a pedigree with no \code{status} column, when it
+#' has no \code{exit} date; in a pedigree with neither column every animal is.
+#' Default is \code{FALSE}.
 #' @return A dataframe containing the column \code{totalOffspring} (and
 #' \code{livingOffspring} when \code{considerPop} is \code{TRUE}). The animal
 #' ids are the data frame row names when \code{probands} are unique;

@@ -115,8 +115,9 @@
 #' Offspring).
 #' The report's \code{livingOffspring} column counts each animal's living
 #' offspring, whether or not they are in the population, and
-#' \code{totalOffspring} all its offspring in \code{ped}; an animal is living
-#' as in \code{\link{isLivingAnimal}}.
+#' \code{totalOffspring} all its offspring in \code{ped}. An animal is living
+#' when its \code{status} is \code{"ALIVE"} or, with no \code{status} column,
+#' when it has no \code{exit} date.
 #' \code{fg}, \code{fgSE} and \code{neGD} come from a gene drop that ignores
 #' genotypes; it is the same gene drop that gives \code{gu} when the pedigree
 #' has none.
