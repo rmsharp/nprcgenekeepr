@@ -17,7 +17,10 @@ getPotentialParents(
 \item{ped}{the pedigree information in data.frame format. Pedigree
 (req. fields: id, sire, dam, sex, birth, exit, fromCenter; the
 \code{species} field is optional). The \code{gen} and \code{population}
-fields are not used. This requires complete pedigree information.}
+fields are not used. This requires complete pedigree information.
+\code{birth} and \code{exit} may also be text in the form
+\code{YYYY-MM-DD}, as \code{read.csv()} reads them; such dates are
+converted as \code{\link{qcStudbook}()} converts them.}
 
 \item{minSireAge}{numeric minimum age in years for a male to be proposed
 as a potential sire. \code{NULL} (default) looks up the floor for each

@@ -9,6 +9,9 @@
 #' (req. fields: id, sire, dam, sex, birth, exit, fromCenter; the
 #' \code{species} field is optional). The \code{gen} and \code{population}
 #' fields are not used. This requires complete pedigree information.
+#' \code{birth} and \code{exit} may also be text in the form
+#' \code{YYYY-MM-DD}, as \code{read.csv()} reads them; such dates are
+#' converted as \code{\link{qcStudbook}()} converts them.
 #' @param minSireAge numeric minimum age in years for a male to be proposed
 #' as a potential sire. \code{NULL} (default) looks up the floor for each
 #' candidate's species via \code{\link{getSpeciesMinBreedingAge}} (falling
@@ -91,6 +94,18 @@ getPotentialParents <- function(ped, minSireAge = NULL, minDamAge = NULL,
     minDamAge <- minAges$minDamAge
   }
 
+  ## A pedigree read by read.csv() alone holds its dates as text (S1181).
+  ## Text and factor birth and exit dates are converted as qcStudbook() does,
+  ## before any row is removed, so a date that cannot be read is reported by
+  ## its row in the pedigree as passed in. Dates and day numbers are left alone.
+  textDates <- Filter(
+    function(col) is.character(ped[[col]]) || is.factor(ped[[col]]),
+    intersect(c("birth", "exit"), names(ped))
+  )
+  if (length(textDates) > 0L) {
+    ped <- as.data.frame(ped)
+    ped[textDates] <- convertDate(ped[textDates])
+  }
   ped <- data.table::as.data.table(ped)
   ## Remove the records of automatically generated IDs. This comes first: an
   ## animal's placeholder mark is read from the whole pedigree, so a real parent
