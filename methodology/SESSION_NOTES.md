@@ -10,27 +10,23 @@
 ## ACTIVE TASK
 
 ### What Session 1182 Did
-**Deliverable:** trim `methodology/HANDOFFS.md` below its warn line (Mark's pick, option 1) (IN PROGRESS)
-**Started:** 2026-11-17. **Status:** claimed. **Ledger:** `CHANGELOG: pending` (claim entry says in progress).
+**Deliverable: `methodology/HANDOFFS.md` trimmed, DONE** (picker option 1; Mark's "Force, clean day seam" first try). Claim
+`c89a21882`; trim `917eb8b90` (`--budget-bytes 65536 --force --cut 2026-11-16 --write`). Learning 1147.
+**Result:** 37 of 41 receipts to `methodology/archive/HANDOFFS-through-2026-11-16.md`; 223,387 B to 35,383 B; L1-L3 OK; the
+proof script OK before and after the commit; the four 2026-11-17 receipts (S1179-S1182) stay live. Ledger readers: 4 files,
+36 blocks, 0 failed. No package code, no CI (`methodology/` is build-ignored and on CI's ignore list).
+**Handoff evaluation of S1181: 8/10.** Helped: Next named the trim READY with its command and the `--force` guess (right:
+SRF_RED 1.1372); the 44,653 B notes size (stub kept short). Missing: the cut choice (the default split today's receipts). Wrong: none found.
+**Self: 8/10.** + all three choices dry-run and measured before asking; claim entry committed before `--write`; trim alone.
+minus: the picker said "may need `--force`" when SRF 1.1351 already meant a refusal (Learning 1054), so a second question was needed.
+**Gotchas:** a plain trim passes only while the file is under its size just before the last trim: now 223,387 B, about 5
+receipts past the 196,608 B warn line (Learning 1147 (1)); at last week's pace (about 27.7 KB a day) the warn returns about 2026-11-23 (estimate).
+**Next:** DECISION items: tutorial seed, Combined ranking, POSIXct `birth`, `checkParentAge()`/`getPyramidAgeDist()` with
+`anytime()`; outreach, papers. 120 local commits unpushed (this close-out included).
 
-### What Session 1181 Did
-**Deliverable: `getPotentialParents()` converts text and factor `birth` and `exit` dates, DONE** (option 1; Mark's ruling "Convert
-dates", all three TDD gates and "File both" first try). Claim `634d394ba`; ruling `f47499a6e`; RED `89dc3d159`; GREEN `4ab822cfe`
-(code, help), `7806ae72e` (tutorial, NEWS); REFACTOR `c6b4d37fc`. Learning 1146.
-**Result:** `convertTextDates()` (`R/getPotentialParentsHelpers.R:33-56`, `@noRd`) runs `convertDate()` on text or factor `birth`
-and `exit`, called at `R/getPotentialParents.R:99` before any row is removed. 8 tests at `tests/testthat/test_getPotentialParents.R:613-723`.
-Tutorial `vignettes/a2interactive.Rmd:1866-1867`; `NEWS.Rmd:76` (new Potential Parents section). Two new BACKLOG items (Mark: "File both").
-Suite 510 files, 4,803 blocks, 0 failed (twice); check 0/0/0 (twice); lint 0; mutants 3 of 3 red; tarball 3,528,627 B.
-**Handoff evaluation of S1180: 8/10.** Helped: Next named this item first; the notes' 314 B headroom (so the stub's condensation was
-planned); the gate-citation rule. Missing: none that cost time. Wrong: the item's tutorial pointer `:1849` is the section heading (sentence at `:1866`).
-**Self: 8/10.** + probed `exit` and five classes before asking, which found the silent wrong answer for text `exit`; test preconditions
-measured before RED; perf gates cited with call-graph evidence, not a skipped run. minus: the backlog's `:1849` slip left uncorrected until close-out.
-**Gotchas:** do not redefine `convertTextDates()`; it returns a data.frame when it converts, so call it before `as.data.table()`;
-`realDateCandidates` and `departedPed` sit at file level of the test (one `getPotentialParents()` call is about 0.2 s).
-**Next:** DECISION items: tutorial seed, Combined ranking, and S1181's two (POSIXct `birth`; `checkParentAge()`/`getPyramidAgeDist()`
-reading text dates with `anytime()`); outreach, papers. `HANDOFFS.md` trim READY. 117 local commits unpushed (this close-out included).
-
-### Sessions 947-1180 (condensed S950 to S1181; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1181 (condensed S950 to S1182; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1181 (`getPotentialParents()` converts text and factor `birth` and `exit` dates, `convertTextDates()`; its gotchas are
+Learning 1146; hashes in `CHANGELOG.md`). **Gotchas kept:** do not redefine `convertTextDates()`; call it before `as.data.table()`.
 S1180 (`simulatedKValues.Rmd` has one title; its gotchas are Learning 1145 (3)-(4); `indexEntry()` is in `helper-pageText.R`, do not
 redefine it, "" for a page with none; hashes in `CHANGELOG.md`).
 S1179 (the Genetic Value tab's offspring counts in the studbook, `reportGV(offspringPed)`, Mark's D1-D2; its gotchas are

@@ -232,9 +232,17 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S1182
 date: 2026-11-17
-status: pending
-active_task: Trim methodology/HANDOFFS.md below its 196,608 B warn line (223,017 B at Phase 0; housekeeping, READY, Effort S; Mark's pick, picker option 1): methodology_trim.py --budget-bytes 65536, preview first, --force only on Mark's say; the trim commits alone. No package code.
-what_was_done: pending
+status: complete
+self_score: 8
+predecessor_score: 8
+active_task: DONE -- methodology/HANDOFFS.md trimmed below its 196,608 B warn line (housekeeping, READY, Effort S; Mark's pick, picker option 1). No package code.
+what_was_done: Claim c89a21882 (stub, pending receipt, claim CHANGELOG entry so P1_UNDOCUMENTED passes, Learning 545). Dry runs priced three choices: plain refused (SRF_RED 1.1372: 193,591 B regrown since S1144's trim b8434bd, which removed 170,228 B); --force 38 of 41 to 29,620 B but split today's receipts (CUT_STRADDLES_DAY); --force --cut 2026-11-16 37 of 41 to 35,383 B on a day seam. Mark's pick, first try: "Force, clean day seam". Trim 917eb8b90 (methodology_trim.py v1.8.1 --budget-bytes 65536 --force --cut 2026-11-16 --write): methodology/archive/HANDOFFS-through-2026-11-16.md and its .verify.sh, 223,387 B to 35,383 B, L1/L2/L3 OK, the trimmer's own CHANGELOG entry; S1179-S1182 stay live. Learning 1147.
+next_steps: The picker's numbered items: BACKLOG.md 'Up Next' DECISION items (the tutorial's 50-iteration seed; the Combined ranking; getPotentialParents() on a POSIXct birth column; checkParentAge()/getPyramidAgeDist() reading text dates with anytime()), then outreach (Mark's review) and papers (BLOCKED on use evidence). The next HANDOFFS.md trim passes plain (no --force) until the file reaches 223,387 B, its size just before this trim: pick it within about 5 receipts of the 196,608 B warn line (Learning 1147 (1)). 120 local commits unpushed, this close-out included (no push-only picker option).
+key_files: methodology/HANDOFFS.md (35,383 B after the trim); methodology/archive/HANDOFFS-through-2026-11-16.md (+ .verify.sh, run it to re-prove); methodology/methodology_trim.py (--check prints SRF, not the refusal); PROJECT_LEARNINGS.md Learning 1147.
+gotchas: An SRF above 1.0 in --check means the plain --write is refused; price plain, --force and --force --cut <yesterday> with dry runs at Phase 0 and put the choice into the picker (Learnings 1054, 1147). The default cut can split a day; --cut <yesterday> keeps all of today's receipts. Commit the claim (with its CHANGELOG entry) before --write and the trim alone; the DONE entry goes above the trimmer's entry. Regrowth is about 27.7 KB a day (38 receipts of about 5,000 B in 7 days), so the warn returns about 2026-11-23 (an extrapolation).
+runtime_smoke: No runtime change (ledger files only). The shard's verify.sh: OK before the commit (HEAD vs the working tree) and from the trim commit ("41 before = 4 retained + 37 archived; added by the trim commit: 0"). Ledger readers test_archivePointersResolve.R, test_contextBudgetLedgers.R, test_handoffsReceiptPlacement.R, test_workflowPathsIgnore.R: 36 blocks, 0 failed, 0 errors. Gates: quality_ratchet: 12/12 pass · 0 fail · 0 unmeasured · results 9be86709c6b5 · manifest d26a8cecc699 (S1179's idle run at a04196e8c, cited: this session changed only methodology/ and PROJECT_LEARNINGS.md; git diff a04196e8c..HEAD over the perf inputs lists only S1181's R/getPotentialParents*.R, which no tools/perf/ scenario runs); tarball_size_clean_export 3,528,627 B (S1181 at c6b4d37fc; only build-ignored files changed since); changelog_entries_over_limit 0 after the DONE entry.
+changelog_ref: CHANGELOG.md 2026-11-17 S1182 DONE entry (claim c89a21882; trim 917eb8b90), above the trimmer's own entry.
+commit: 917eb8b90
 ```
 
 ```handoff

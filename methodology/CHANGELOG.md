@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-17 · [ad hoc] S1182 DONE: `methodology/HANDOFFS.md` trimmed below its 196,608 B warn line (claim `c89a21882`; trim `917eb8b90`). The plain run refused at SRF 1.1372 (193,591 B regrown since S1144's trim, which removed 170,228 B); Mark's pick, first try: "Force, clean day seam" (`--force --cut 2026-11-16`). 37 of 41 receipts to `methodology/archive/HANDOFFS-through-2026-11-16.md`, 223,387 B to 35,383 B; L1-L3 OK; the proof passes before and after the commit; the four receipts dated 2026-11-17 stay live. Ledger readers: 4 files, 36 blocks, 0 failed. No package code. Learning 1147.
+
 ### 2026-11-17 · [ad hoc] Ledger trim: `methodology/HANDOFFS.md` → `methodology/archive/HANDOFFS-through-2026-11-16.md` (37 record(s), 223,387 B → 35,383 B)
 
 **Written by:** `methodology_trim.py` v1.8.1 — a tool action, not a session's judgment.
