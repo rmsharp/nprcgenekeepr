@@ -17,9 +17,9 @@ This is the complete pedigree.
 Ids given as numbers or as a factor in \code{sire} and \code{dam} are taken
 as their text.}
 
-\item{considerPop}{logical value indicating whether to add the number of
-each proband's offspring that are alive (\code{livingOffspring}), whether
-or not those offspring are in the population. An animal is alive as in
+\item{considerPop}{logical value indicating whether to add how many of each
+animal's offspring are alive (\code{livingOffspring}), whether or not those
+offspring are in the population. An animal is alive as in
 \code{\link{isLivingAnimal}}: its \code{status} is \code{"ALIVE"} or, in a
 pedigree with no \code{status} column, it has no \code{exit} date; in a
 pedigree with neither column every animal is. Default is \code{FALSE}.}
@@ -31,7 +31,7 @@ ids are the data frame row names when \code{probands} are unique;
 duplicated \code{probands} give sequential row names.
 }
 \description{
-Optionally also find the number of each proband's offspring that are alive.
+Optionally also find how many of each animal's offspring are alive.
 }
 \examples{
 library(nprcgenekeepr)
