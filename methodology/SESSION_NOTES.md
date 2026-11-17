@@ -9,6 +9,10 @@
 
 ## ACTIVE TASK
 
+### What Session 1179 Did
+**Deliverable:** the Genetic Value tab's offspring counts past its trim (Mark rules on `totalOffspring` first), strict TDD (IN PROGRESS)
+**Started:** 2026-11-17. **Status:** claimed. **Ledger:** `CHANGELOG: pending` (claim entry says in progress).
+
 ### What Session 1178 Did
 **Deliverable: what `livingOffspring` and "Live Offspring" count, DONE** (option 1; Mark's rulings D1-D4 and all three TDD gates first try).
 Claim `029c2dea6`; rulings `735ef36e2`; RED `1de48498e`, `f149a41f7`; GREEN `b60b10931` to `a157eb0bf`; REFACTOR `363137511`;
@@ -69,7 +73,7 @@ S1160 (the NPRC outreach drafts ready to send; Mark sent A2 to Texas Biomed on 2
 hashes in `CHANGELOG.md`). **Gotchas kept:** the Working Group email (A) is unreviewed; contacts as of 2026-07-28; Mark's own wording
 stays out of the public plan; a Texas Biomed reply on LabKey could give the LabKey items their live server (Mark delayed them S1031).
 S1159 (the Diagram legend fill: sex rows open white, every outline vis.js's blue, via `color.background` only; Learning 1124;
-hashes in `CHANGELOG.md`). **Gotchas kept:** pedkindraw's copy still draws the old legend (its own Phase 9 item); `$color`
+hashes in `CHANGELOG.md`). **Gotchas kept:** `$color`
 partially matches `color.background` (use `[[ ]]`); `test_file(desc = ...)` runs one browser block (26 s, `NPRC_RUN_E2E=true`).
 S1158 (the `a2interactive.Rmd` pass for the colony overview, `vignettes/a2interactive.Rmd:672-728`; Learning 1123; hashes in
 `CHANGELOG.md`). **Gotchas kept:** run `pkgbuild::build()` from the project root (renv on), never from the scratchpad;
@@ -134,10 +138,9 @@ at its own `}` (roxygen sits between); `git grep -E` ignores `\b` (use `-P`); ma
 S1129 (license scoping, Mark's ruling L1 clean-room rewrite, keep MIT; Learning 1094; hashes in `CHANGELOG.md`). **Gotchas kept:** zsh expands
 a word starting with `=`; quote it. CRAN tarballs: `src/contrib/kinship2_1.9.6.2.tar.gz` and `Archive/kinship/kinship_1.1.3.tar.gz`.
 S1121-S1126, S1128 (the kinship2-like package pedkindraw: plan `docs/planning/standalone-pedigree-package-plan.md`, its Phases 1-4,
-rulings R7 and R10-R13; Learnings 1086-1093; scripts in `tools/pedigreeComparison/`; hashes in `CHANGELOG.md`). **Gotchas kept:** the
-comparators need `R.home("library")` after the scratch library under renv, and timing children `NPG_LIB` and `CMP_LIB`; time on `top`'s
-idle share, not `uptime`; zsh does not split an unquoted `$list` (`bash -c`); a `formals()` entry with no default is an empty symbol;
-kinship2 is GPL and nprcgenekeepr MIT (plan section 1.3); #138's cap cite is `R/modPedigree.R:454,466`.
+rulings R7 and R10-R13; Learnings 1086-1093; scripts in `tools/pedigreeComparison/`; hashes in `CHANGELOG.md`). **Gotchas kept:** time on
+`top`'s idle share, not `uptime`; zsh does not split an unquoted `$list` (`bash -c`); a `formals()` entry with no default is an empty symbol;
+kinship2 is GPL and nprcgenekeepr MIT (plan section 1.3).
 S1119-S1120, S1127 (CRAN's check page; Learnings 1084-1085, 1092). **Gotchas kept:** compare the "Last updated" stamp first;
 `curl -L` (303); values sit in the next `<td>`; linux-arm64-checks keeps only flagged packages.
 S1118 (the SR3 block pinning open `BACKLOG.md` titles retired, with the tutorial pin item; Learning 1083; hashes in `CHANGELOG.md`). **Gotchas kept:**

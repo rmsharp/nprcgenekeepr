@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-17 · [ad hoc] S1179 claim (in progress): the Genetic Value tab counts offspring only among the analyzed animals and their ancestors (BACKLOG item, DECISION NEEDED, Effort S; Mark's pick, picker option 1). Mark rules on `totalOffspring` first, then strict TDD. Phase 0 reconcile: nothing to backfill (frontier `e1c5c3db7` is HEAD, S1178's receipt complete; its cited ratchet results 53ab576b27f9 match).
+
 ### 2026-11-17 · [ad hoc] S1178 DONE: what `livingOffspring` and "Live Offspring" count (claim `029c2dea6`; rulings `735ef36e2`; RED `1de48498e`, `f149a41f7`; GREEN `b60b10931`, `84cf563d2`, `c314c6cc9`, `c35e3662b`, `cb6d83941`, `a157eb0bf`; REFACTOR `363137511`; NEWS `33de2a919`). Mark's D1-D4: the column counts living offspring, analyzed or not; `nLivingOffspring` and the summary line count each once; `offspringCounts(considerPop = TRUE)` follows; three shipped results updated (181 of 280 values each, total 44). Phase 3E: the tab counts within the analyzed animals and their ancestors (209 living females: 53 rows short by 73), so NEWS was reworded and a BACKLOG item filed (Mark). Mark allowed stopping three orphaned `vitest` workers for the gate run. Suite 509 files, 0 failed; check 0/0/0; lint 0; gates 12/12 (53ab576b27f9). Learning 1143.
 
 ### 2026-11-16 · [ad hoc] S1178 claim (in progress): what `reportGV()`'s `livingOffspring` column and the "Living Offspring"/"Live Offspring" labels count (BACKLOG item, DECISION NEEDED, Effort S; Mark's pick, picker option 1). Mark rules first, then strict TDD. Phase 0 reconcile: nothing to backfill (frontier `a6a6218ff` is HEAD, S1177's receipt complete; its cited ratchet results 6d752f82abdf match).

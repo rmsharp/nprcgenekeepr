@@ -226,6 +226,14 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-09.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1179
+date: 2026-11-17
+status: pending
+active_task: The Genetic Value tab counts offspring only among the analyzed animals and their ancestors (BACKLOG item, DECISION NEEDED, Effort S; Mark's pick, picker option 1, the leftover of S1178's pick): Mark rules whether totalOffspring also counts on the untrimmed pedigree; then strict TDD so the tab's offspring columns count past its trim.
+what_was_done: pending
+```
+
+```handoff
 session: S1178
 date: 2026-11-16
 status: complete
