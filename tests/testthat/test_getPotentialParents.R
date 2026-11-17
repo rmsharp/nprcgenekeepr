@@ -644,6 +644,9 @@ textExit <- function(exit) {
   text
 }
 realDateCandidates <- getPotentialParents(realDatePed(textDatePed()))
+departedPed <- realDatePed(textDatePed())
+departedPed$exit <- exitDates(textDatePed())
+departedCandidates <- getPotentialParents(departedPed)
 
 test_that("a pedigree read by read.csv() alone gives the candidates real dates give (S1181)", {
   textPed <- textDatePed()
@@ -664,16 +667,12 @@ test_that("a blank birth cell read as text counts as a missing birth date (S1181
 })
 
 test_that("text exit dates with blank cells give the candidates real exit dates give (S1181)", {
-  exit <- exitDates(textDatePed())
-  datePed <- realDatePed(textDatePed())
-  datePed$exit <- exit
   ## birth is a real date here, so only exit is text
-  textPed <- realDatePed(textDatePed())
-  textPed$exit <- textExit(exit)
-  expected <- getPotentialParents(datePed)
+  textPed <- departedPed
+  textPed$exit <- textExit(departedPed$exit)
   ## the departures matter
-  expect_false(identical(expected, realDateCandidates))
-  expect_identical(getPotentialParents(textPed), expected)
+  expect_false(identical(departedCandidates, realDateCandidates))
+  expect_identical(getPotentialParents(textPed), departedCandidates)
 })
 
 test_that("factor birth and exit dates give the candidates real dates give (S1181)", {
@@ -681,15 +680,9 @@ test_that("factor birth and exit dates give the candidates real dates give (S118
   factorPed$birth <- factor(factorPed$birth)
   expect_identical(getPotentialParents(factorPed), realDateCandidates)
 
-  exit <- exitDates(textDatePed())
-  datePed <- realDatePed(textDatePed())
-  datePed$exit <- exit
-  factorExitPed <- realDatePed(textDatePed())
-  factorExitPed$exit <- factor(textExit(exit))
-  expect_identical(
-    getPotentialParents(factorExitPed),
-    getPotentialParents(datePed)
-  )
+  factorExitPed <- departedPed
+  factorExitPed$exit <- factor(textExit(departedPed$exit))
+  expect_identical(getPotentialParents(factorExitPed), departedCandidates)
 })
 
 test_that("a birth date that cannot be read stops, naming the column and the row (S1181)", {

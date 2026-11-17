@@ -30,6 +30,31 @@ resolveMinParentAges <- function(minSireAge, minDamAge, minParentAge) {
   list(minSireAge = minSireAge, minDamAge = minDamAge)
 }
 
+#' Convert text and factor birth and exit dates to Dates
+#'
+#' A pedigree read by \code{read.csv()} alone holds its dates as text (S1181).
+#' The \code{birth} and \code{exit} columns that are text or factors are
+#' converted by \code{\link{convertDate}}, as \code{\link{qcStudbook}} converts
+#' them; Dates and day numbers are left alone. The conversion works on a
+#' data.frame copy, so a data.table passed in is not changed by reference.
+#'
+#' @param ped the pedigree, a data.frame or data.table.
+#' @return \code{ped} unchanged when neither column is text or a factor;
+#' otherwise a data.frame with those columns as Dates. A date that cannot be
+#' read stops with an error naming the column and its rows in \code{ped}.
+#' @noRd
+convertTextDates <- function(ped) {
+  textDates <- Filter(
+    function(col) is.character(ped[[col]]) || is.factor(ped[[col]]),
+    intersect(c("birth", "exit"), names(ped))
+  )
+  if (length(textDates) > 0L) {
+    ped <- as.data.frame(ped)
+    ped[textDates] <- convertDate(ped[textDates])
+  }
+  ped
+}
+
 #' Gestation window for each animal with an unknown parent
 #'
 #' A supplied \code{maxGestationalPeriod} is used for every animal; otherwise
