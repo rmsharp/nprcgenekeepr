@@ -1037,3 +1037,114 @@ test_that("reportGV() counts each analyzed animal's living offspring", {
   ## D, F, G, I and J, while the per-animal counts add up to 9.
   expect_identical(gv$nLivingOffspring, 5L)
 })
+
+## Mark's rulings S1179 (BACKLOG.md "The Genetic Value tab counts offspring
+## only among the analyzed animals and their ancestors"): totalOffspring and
+## livingOffspring both count in the whole studbook (D1), through an optional
+## reportGV() argument offspringPed, the pedigree to count offspring in, which
+## defaults to the pedigree given (D2). The cut studbook and the counts are in
+## helper-livingOffspring.R.
+test_that("reportGV() has an offspringPed argument, NULL by default", {
+  expect_true("offspringPed" %in% names(formals(reportGV)))
+  expect_null(formals(reportGV)[["offspringPed"]])
+})
+
+test_that("reportGV() counts offspring in offspringPed, not in the pedigree analyzed", {
+  gv <- withr::with_seed(1L, reportGV(livingOffspringTrimmed(),
+    guIter = 50L,
+    offspringPed = livingOffspringStudbook()
+  ))
+  rpt <- gv$report[match(livingOffspringProbands, gv$report$id), ]
+  expect_identical(rpt$totalOffspring, livingOffspringTotalExpected)
+  expect_identical(rpt$livingOffspring, livingOffspringExpected)
+  ## D, F, G, I and J.
+  expect_identical(gv$nLivingOffspring, 5L)
+})
+
+test_that("reportGV() counts offspring in the pedigree given when offspringPed is NULL", {
+  gv <- withr::with_seed(1L, reportGV(livingOffspringTrimmed(),
+    guIter = 50L,
+    offspringPed = NULL
+  ))
+  rpt <- gv$report[match(livingOffspringProbands, gv$report$id), ]
+  expect_identical(rpt$totalOffspring, c(2L, 1L, 1L, 0L, 0L))
+  expect_identical(rpt$livingOffspring, c(1L, 0L, 1L, 0L, 0L))
+  ## F only: E, the other offspring there, is dead.
+  expect_identical(gv$nLivingOffspring, 1L)
+})
+
+test_that("offspringPed changes only the offspring figures of reportGV()", {
+  without <- withr::with_seed(1L, reportGV(livingOffspringTrimmed(),
+    guIter = 50L
+  ))
+  with <- withr::with_seed(1L, reportGV(livingOffspringTrimmed(),
+    guIter = 50L,
+    offspringPed = livingOffspringStudbook()
+  ))
+  expect_identical(names(with), names(without))
+  others <- setdiff(names(without), c("report", "nLivingOffspring"))
+  expect_identical(with[others], without[others])
+  expect_identical(with$report$id, without$report$id)
+  keep <- setdiff(names(without$report),
+                  c("totalOffspring", "livingOffspring"))
+  expect_identical(with$report[, keep], without$report[, keep])
+  expect_false(identical(with$report$totalOffspring,
+                         without$report$totalOffspring))
+})
+
+test_that("reportGV() reads offspringPed's sire and dam given as factors as their text", {
+  studbook <- livingOffspringStudbook()
+  studbook$sire <- factor(studbook$sire)
+  studbook$dam <- factor(studbook$dam)
+  gv <- withr::with_seed(1L, reportGV(livingOffspringTrimmed(),
+    guIter = 50L,
+    offspringPed = studbook
+  ))
+  rpt <- gv$report[match(livingOffspringProbands, gv$report$id), ]
+  expect_identical(rpt$totalOffspring, livingOffspringTotalExpected)
+  expect_identical(rpt$livingOffspring, livingOffspringExpected)
+  expect_identical(gv$nLivingOffspring, 5L)
+})
+
+test_that("with no status or exit column in offspringPed every offspring counts as living", {
+  studbook <- livingOffspringStudbook()
+  studbook$exit <- NULL
+  gv <- withr::with_seed(1L, reportGV(livingOffspringTrimmed(),
+    guIter = 50L,
+    offspringPed = studbook
+  ))
+  rpt <- gv$report[match(livingOffspringProbands, gv$report$id), ]
+  expect_identical(rpt$totalOffspring, livingOffspringTotalExpected)
+  expect_identical(rpt$livingOffspring, livingOffspringTotalExpected)
+  ## D, E, F, G, I and J: E's exit date went with the column.
+  expect_identical(gv$nLivingOffspring, 6L)
+})
+
+test_that("reportGV() stops when offspringPed is not a pedigree table", {
+  expect_error(
+    reportGV(livingOffspringTrimmed(), guIter = 50L,
+             offspringPed = "studbook.csv"),
+    "nprcgenekeepr: required column(s) missing in reportGV(offspringPed): id, sire, dam.",
+    fixed = TRUE
+  )
+})
+
+test_that("reportGV() stops, naming them, when offspringPed lacks sire and dam", {
+  studbook <- livingOffspringStudbook()
+  studbook <- studbook[, setdiff(names(studbook), c("sire", "dam"))]
+  expect_error(
+    reportGV(livingOffspringTrimmed(), guIter = 50L, offspringPed = studbook),
+    "nprcgenekeepr: required column(s) missing in reportGV(offspringPed): sire, dam.",
+    fixed = TRUE
+  )
+})
+
+test_that("reportGV() stops, naming them, when offspringPed lacks analyzed animals", {
+  studbook <- livingOffspringStudbook()
+  studbook <- studbook[!studbook$id %in% c("E", "F"), ]
+  expect_error(
+    reportGV(livingOffspringTrimmed(), guIter = 50L, offspringPed = studbook),
+    "nprcgenekeepr: analyzed animal(s) missing in reportGV(offspringPed): E, F.",
+    fixed = TRUE
+  )
+})

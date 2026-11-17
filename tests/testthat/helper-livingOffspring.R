@@ -41,6 +41,22 @@ livingOffspringReport <- function() {
 livingOffspringProbands <- c("A", "B", "C", "E", "F")
 livingOffspringExpected <- c(4L, 2L, 2L, 0L, 1L)
 
+## Each analyzed animal's offspring in the whole studbook, in the same order:
+## A sires D, E, F, G and I; B is the dam of D, E and I; C of F and G; F of J.
+livingOffspringTotalExpected <- c(5L, 3L, 2L, 0L, 1L)
+
+## The studbook above cut as the Genetic Value tab cuts its pedigree before
+## reportGV() (trimToAnalysisPopulation(), R/modGeneticValue.R:308): the
+## analyzed animals A, B, C, E and F and their ancestors, who are among them.
+## There A's offspring are E and F, B's E and C's F, and E is dead, so counted
+## in this pedigree the totals are 2, 1, 1, 0, 0, the living 1, 0, 1, 0, 0 and
+## the different living offspring 1 (F) (Mark's rulings S1179, BACKLOG.md "The
+## Genetic Value tab counts offspring only among the analyzed animals and
+## their ancestors").
+livingOffspringTrimmed <- function() {
+  trimToAnalysisPopulation(livingOffspringStudbook())
+}
+
 ## Each id's offspring in ped that isLivingAnimal() takes as alive, counted
 ## with plain vector tests (no findOffspring()), sire and dam read as text.
 countLivingOffspring <- function(ids, ped) {
