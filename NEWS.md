@@ -67,6 +67,13 @@ R. Mark Sharp, Ph.D.
   parents analyzed counted twice. A report saved with an earlier version
   prints no Live Offspring line. Script only.
 
+## Potential Parents
+
+- `getPotentialParents()` converts birth and exit dates held as text, as
+  in a pedigree read by `read.csv()` alone. Before, text birth dates
+  stopped it with a message from R's internals, and text exit dates with
+  blank cells gave a wrong list with no error. Script only.
+
 ## Documentation
 
 - The Genetic Management Tools Manual, written in 2020 for the app's

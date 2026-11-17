@@ -1863,9 +1863,9 @@ does not (see `?getPotentialParents`).
 
 The function looks only at animals marked as born at the center, those whose
 _fromCenter_ value is `TRUE`, and a pedigree without that column gives
-`NULL`. It needs birth dates as dates: __qcStudbook__ converts them, while a
-pedigree read by __read.csv__ alone holds them as text, which the function
-cannot use. The package ships its rhesus example pedigree with a
+`NULL`. It converts _birth_ and _exit_ dates held as text, as in a pedigree
+read by __read.csv__ alone, the way __qcStudbook__ does. The package ships its
+rhesus example pedigree with a
 _fromCenter_ column, so the code below reads that file through
 __qcStudbook__.
 

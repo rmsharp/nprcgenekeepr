@@ -136,9 +136,9 @@
 ##   ## Potential Parents               (before Pedigree Errors)
 ##     potential-parents-read  fcPed   (the shipped
 ##                                     rhesusPedigree_fromCenter.csv through
-##                                     qcStudbook(); read.csv() leaves birth as
-##                                     text, which getPotentialParents() cannot
-##                                     use)
+##                                     qcStudbook(); since S1181
+##                                     getPotentialParents() also converts the
+##                                     text dates read.csv() leaves)
 ##     potential-parents       potentialParents
 ## The first two places use the tutorial's own trimmedPed, the kinship matrix
 ## of trimmedGeneticValue and candidates, so their earlier chunks
