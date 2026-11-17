@@ -609,3 +609,122 @@ test_that("every entry carries exactly id, sires, dams, damBasis with a length-1
     expect_identical(is.na(e$damBasis), length(e$dams) == 0L)
   }
 })
+
+## S1181 (Mark's ruling, 2026-11-17: convert). getPotentialParents() converts
+## text and factor birth and exit dates itself, as qcStudbook() does, so a
+## pedigree read by read.csv() alone gives the candidates the same pedigree
+## gives with real dates. Before the fix, text birth dates stopped the function
+## with R's "non-numeric argument to binary operator", and text exit dates with
+## blank cells (what read.csv() gives once some animals have left) ran with no
+## error and listed 11 of 50 animals. A date it cannot read stops, naming the
+## column and the row as passed in; plain day numbers keep working.
+textDatePed <- function() {
+  utils::read.csv(system.file("extdata", "examples",
+    "rhesusPedigree_fromCenter.csv",
+    package = "nprcgenekeepr"
+  ))
+}
+realDatePed <- function(ped) {
+  ped$birth <- as.Date(ped$birth)
+  ped
+}
+## Every seventh animal left the colony ten years after its birth (40 of the
+## 375 have a date); the rest are still present. Real dates hold NA for them,
+## and read.csv() holds "".
+exitDates <- function(ped) {
+  birth <- as.Date(ped$birth)
+  exit <- rep(as.Date(NA), nrow(ped))
+  left <- seq(1L, nrow(ped), by = 7L)
+  exit[left] <- birth[left] + 3650L
+  exit
+}
+textExit <- function(exit) {
+  text <- format(exit)
+  text[is.na(exit)] <- ""
+  text
+}
+realDateCandidates <- getPotentialParents(realDatePed(textDatePed()))
+
+test_that("a pedigree read by read.csv() alone gives the candidates real dates give (S1181)", {
+  textPed <- textDatePed()
+  expect_type(textPed$birth, "character") # read.csv() gives text
+  expect_length(realDateCandidates, 50L)
+  expect_identical(getPotentialParents(textPed), realDateCandidates)
+})
+
+test_that("a blank birth cell read as text counts as a missing birth date (S1181)", {
+  textPed <- textDatePed()
+  textPed$birth[2L] <- ""
+  datePed <- realDatePed(textDatePed())
+  datePed$birth[2L] <- NA
+  expected <- getPotentialParents(datePed)
+  ## the missing date matters: animal 677E7M drops out
+  expect_false(identical(expected, realDateCandidates))
+  expect_identical(getPotentialParents(textPed), expected)
+})
+
+test_that("text exit dates with blank cells give the candidates real exit dates give (S1181)", {
+  exit <- exitDates(textDatePed())
+  datePed <- realDatePed(textDatePed())
+  datePed$exit <- exit
+  ## birth is a real date here, so only exit is text
+  textPed <- realDatePed(textDatePed())
+  textPed$exit <- textExit(exit)
+  expected <- getPotentialParents(datePed)
+  ## the departures matter
+  expect_false(identical(expected, realDateCandidates))
+  expect_identical(getPotentialParents(textPed), expected)
+})
+
+test_that("factor birth and exit dates give the candidates real dates give (S1181)", {
+  factorPed <- textDatePed()
+  factorPed$birth <- factor(factorPed$birth)
+  expect_identical(getPotentialParents(factorPed), realDateCandidates)
+
+  exit <- exitDates(textDatePed())
+  datePed <- realDatePed(textDatePed())
+  datePed$exit <- exit
+  factorExitPed <- realDatePed(textDatePed())
+  factorExitPed$exit <- factor(textExit(exit))
+  expect_identical(
+    getPotentialParents(factorExitPed),
+    getPotentialParents(datePed)
+  )
+})
+
+test_that("a birth date that cannot be read stops, naming the column and the row (S1181)", {
+  textPed <- textDatePed()
+  textPed$birth[3L] <- "12/08/1997"
+  expect_error(
+    getPotentialParents(textPed),
+    "Column 'birth' has invalid dates on row(s) 3.",
+    fixed = TRUE
+  )
+})
+
+test_that("an exit date that cannot be read stops, naming the column and the row (S1181)", {
+  textPed <- textDatePed()
+  exit <- rep("", nrow(textPed))
+  exit[5L] <- "13/45/2001"
+  textPed$exit <- exit
+  expect_error(
+    getPotentialParents(textPed),
+    "Column 'exit' has invalid dates on row(s) 5.",
+    fixed = TRUE
+  )
+})
+
+test_that("a data.table caller's text date columns are left as they were (S1181)", {
+  dtPed <- data.table::as.data.table(textDatePed())
+  before <- data.table::copy(dtPed)
+  result <- getPotentialParents(dtPed)
+  expect_identical(dtPed, before)
+  expect_type(dtPed$birth, "character")
+  expect_identical(result, realDateCandidates)
+})
+
+test_that("plain day numbers in birth keep giving the candidates real dates give (S1181)", {
+  numberPed <- textDatePed()
+  numberPed$birth <- as.numeric(as.Date(numberPed$birth))
+  expect_identical(getPotentialParents(numberPed), realDateCandidates)
+})
