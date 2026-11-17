@@ -9,6 +9,10 @@
 
 ## ACTIVE TASK
 
+### What Session 1182 Did
+**Deliverable:** trim `methodology/HANDOFFS.md` below its warn line (Mark's pick, option 1) (IN PROGRESS)
+**Started:** 2026-11-17. **Status:** claimed. **Ledger:** `CHANGELOG: pending` (claim entry says in progress).
+
 ### What Session 1181 Did
 **Deliverable: `getPotentialParents()` converts text and factor `birth` and `exit` dates, DONE** (option 1; Mark's ruling "Convert
 dates", all three TDD gates and "File both" first try). Claim `634d394ba`; ruling `f47499a6e`; RED `89dc3d159`; GREEN `4ab822cfe`

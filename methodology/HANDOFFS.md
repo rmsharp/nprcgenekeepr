@@ -226,6 +226,14 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-09.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1182
+date: 2026-11-17
+status: pending
+active_task: Trim methodology/HANDOFFS.md below its 196,608 B warn line (223,017 B at Phase 0; housekeeping, READY, Effort S; Mark's pick, picker option 1): methodology_trim.py --budget-bytes 65536, preview first, --force only on Mark's say; the trim commits alone. No package code.
+what_was_done: pending
+```
+
+```handoff
 session: S1181
 date: 2026-11-17
 status: complete

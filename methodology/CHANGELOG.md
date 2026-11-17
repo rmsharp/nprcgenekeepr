@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-17 · [ad hoc] S1182 claim (in progress): trim `methodology/HANDOFFS.md` below its 196,608 B warn line (223,017 B at Phase 0; housekeeping, READY, Effort S; Mark's pick, picker option 1). Preview first; `--force` only on Mark's say. Phase 0 reconcile: nothing to backfill (frontier `5465bb9bd` is HEAD, S1181's receipt complete; its cited ratchet results 9be86709c6b5 match the results file).
+
 ### 2026-11-17 · [ad hoc] S1181 DONE: `getPotentialParents()` converts text and factor `birth` and `exit` dates itself, as `qcStudbook()` does (claim `634d394ba`; ruling `f47499a6e`; RED `89dc3d159`; GREEN `4ab822cfe`, `7806ae72e`; REFACTOR `c6b4d37fc`). Mark's picks, each first try: "Convert dates", all three TDD gates, "File both". Measured first: text `exit` with blank cells listed 11 of 50 animals with no error. `convertTextDates()` (`R/getPotentialParentsHelpers.R`); 8 tests; tutorial sentence and a NEWS bullet in Mark's words. Suite 510 files, 4,803 blocks, 0 failed (twice); check 0/0/0 (twice); lint 0; mutants 3 of 3 red; tarball by hand 3,528,627 B; perf gates cite S1179's run (no scenario runs the changed files). Learning 1146. BACKLOG item removed; two filed (POSIXct `birth`; `checkParentAge()`/`getPyramidAgeDist()` text dates).
 
 ### 2026-11-17 · [ad hoc] S1181 claim (in progress): `getPotentialParents()` stops with R's own message when birth dates are text (BACKLOG item, DECISION NEEDED, Effort S; Mark's pick, picker option 1). Mark picks a clear stop or a date conversion first, then strict TDD. Phase 0 reconcile: nothing to backfill (frontier `9cb007f73` is HEAD, S1180's receipt complete; its cited ratchet results 9be86709c6b5 match the results file).
