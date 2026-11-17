@@ -34,6 +34,14 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-17 · [ad hoc] Ledger trim: `methodology/HANDOFFS.md` → `methodology/archive/HANDOFFS-through-2026-11-16.md` (37 record(s), 223,387 B → 35,383 B)
+
+**Written by:** `methodology_trim.py` v1.8.1 — a tool action, not a session's judgment.
+Moved the oldest **37** record(s) (2026-11-10 → 2026-11-16) out of [`methodology/HANDOFFS.md`](HANDOFFS.md) into
+[`methodology/archive/HANDOFFS-through-2026-11-16.md`](archive/HANDOFFS-through-2026-11-16.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`methodology/archive/HANDOFFS-through-2026-11-16.md.verify.sh`](archive/HANDOFFS-through-2026-11-16.md.verify.sh)
+rather than trusting a digest printed here. Live file 223,387 B → 35,383 B (−84.2%).
+
 ### 2026-11-17 · [ad hoc] S1182 claim (in progress): trim `methodology/HANDOFFS.md` below its 196,608 B warn line (223,017 B at Phase 0; housekeeping, READY, Effort S; Mark's pick, picker option 1). Preview first; `--force` only on Mark's say. Phase 0 reconcile: nothing to backfill (frontier `5465bb9bd` is HEAD, S1181's receipt complete; its cited ratchet results 9be86709c6b5 match the results file).
 
 ### 2026-11-17 · [ad hoc] S1181 DONE: `getPotentialParents()` converts text and factor `birth` and `exit` dates itself, as `qcStudbook()` does (claim `634d394ba`; ruling `f47499a6e`; RED `89dc3d159`; GREEN `4ab822cfe`, `7806ae72e`; REFACTOR `c6b4d37fc`). Mark's picks, each first try: "Convert dates", all three TDD gates, "File both". Measured first: text `exit` with blank cells listed 11 of 50 animals with no error. `convertTextDates()` (`R/getPotentialParentsHelpers.R`); 8 tests; tutorial sentence and a NEWS bullet in Mark's words. Suite 510 files, 4,803 blocks, 0 failed (twice); check 0/0/0 (twice); lint 0; mutants 3 of 3 red; tarball by hand 3,528,627 B; perf gates cite S1179's run (no scenario runs the changed files). Learning 1146. BACKLOG item removed; two filed (POSIXct `birth`; `checkParentAge()`/`getPyramidAgeDist()` text dates).
