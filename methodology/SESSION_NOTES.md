@@ -10,28 +10,25 @@
 ## ACTIVE TASK
 
 ### What Session 1181 Did
-**Deliverable:** `getPotentialParents()` on text birth dates (Mark rules: a clear stop or a conversion), strict TDD (IN PROGRESS)
-**Started:** 2026-11-17. **Status:** claimed. **Ledger:** `CHANGELOG: pending` (claim entry says in progress).
+**Deliverable: `getPotentialParents()` converts text and factor `birth` and `exit` dates, DONE** (option 1; Mark's ruling "Convert
+dates", all three TDD gates and "File both" first try). Claim `634d394ba`; ruling `f47499a6e`; RED `89dc3d159`; GREEN `4ab822cfe`
+(code, help), `7806ae72e` (tutorial, NEWS); REFACTOR `c6b4d37fc`. Learning 1146.
+**Result:** `convertTextDates()` (`R/getPotentialParentsHelpers.R:33-56`, `@noRd`) runs `convertDate()` on text or factor `birth`
+and `exit`, called at `R/getPotentialParents.R:99` before any row is removed. 8 tests at `tests/testthat/test_getPotentialParents.R:613-723`.
+Tutorial `vignettes/a2interactive.Rmd:1866-1867`; `NEWS.Rmd:76` (new Potential Parents section). Two new BACKLOG items (Mark: "File both").
+Suite 510 files, 4,803 blocks, 0 failed (twice); check 0/0/0 (twice); lint 0; mutants 3 of 3 red; tarball 3,528,627 B.
+**Handoff evaluation of S1180: 8/10.** Helped: Next named this item first; the notes' 314 B headroom (so the stub's condensation was
+planned); the gate-citation rule. Missing: none that cost time. Wrong: the item's tutorial pointer `:1849` is the section heading (sentence at `:1866`).
+**Self: 8/10.** + probed `exit` and five classes before asking, which found the silent wrong answer for text `exit`; test preconditions
+measured before RED; perf gates cited with call-graph evidence, not a skipped run. minus: the backlog's `:1849` slip left uncorrected until close-out.
+**Gotchas:** do not redefine `convertTextDates()`; it returns a data.frame when it converts, so call it before `as.data.table()`;
+`realDateCandidates` and `departedPed` sit at file level of the test (one `getPotentialParents()` call is about 0.2 s).
+**Next:** DECISION items: tutorial seed, Combined ranking, and S1181's two (POSIXct `birth`; `checkParentAge()`/`getPyramidAgeDist()`
+reading text dates with `anytime()`); outreach, papers. `HANDOFFS.md` trim READY. 117 local commits unpushed (this close-out included).
 
-### What Session 1180 Did
-**Deliverable: `simulatedKValues.Rmd` has one title, DONE** (option 1; Mark's ruling "the short title", no NEWS line, all three TDD
-gates first try). Claim `2eb307f6b`; ruling `e7159ce96`; RED `64264be75`; GREEN `ea485e0c4`; REFACTOR `366899961`. Learning 1145.
-**Result:** the page title (`vignettes/simulatedKValues.Rmd:2`) is its index entry (`:11`), "Simulated Kinships with Partial
-Parentage". `tests/testthat/test_vignetteLightTemplate.R:143-151` holds each `cranVignettes` page's YAML title equal to its
-`\VignetteIndexEntry`, rmarkdown's own comparison; `indexEntry()` (`tests/testthat/helper-pageText.R:35-43`) is the one reader
-(3 copies to 1; callers `test_inventoryTutorialSections.R:860`, `:1168`). Render: 1 title warning before, 0 after.
-Suite 510 files, 4,795 blocks, 0 failed (twice); check 0/0/0 (twice); lint 0; mutants 2 of 2 red.
-**Handoff evaluation of S1179: 8/10.** Helped: Next named this item first; its 104-commit count and ratchet citation checked out.
-Missing: the notes' headroom (257 B under the ceiling at rest), so the stub needed a condensation found only by measuring. Wrong: none found.
-**Self: 8/10.** + each reader of the two titles measured before asking (rmarkdown's check, pkgdown, `vignetteInfo()`); a before/after
-render control; both readers compared on all five vignettes before the swap; only the two gates whose input changed re-measured.
-minus: a known shell slip again (`\{` inside `Rscript -e`); a first read of `.quality-gates.json` at the root, not `methodology/`.
-**Gotchas:** `quality_ratchet.py` has no single-gate mode, and `tests/` and `vignettes/` ship, so their edits move the tarball gate's
-input (Learning 1145); do not redefine `indexEntry()` (the helper loads for every test file); it gives "" for a page with no entry.
-**Next:** three DECISION items (`getPotentialParents()` text dates, tutorial seed, Combined ranking), outreach, papers.
-`HANDOFFS.md` trim READY (`--budget-bytes 65536`). 110 local commits unpushed (this close-out included).
-
-### Sessions 947-1179 (condensed S950 to S1180; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1180 (condensed S950 to S1181; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1180 (`simulatedKValues.Rmd` has one title; its gotchas are Learning 1145 (3)-(4); `indexEntry()` is in `helper-pageText.R`, do not
+redefine it, "" for a page with none; hashes in `CHANGELOG.md`).
 S1179 (the Genetic Value tab's offspring counts in the studbook, `reportGV(offspringPed)`, Mark's D1-D2; its gotchas are
 Learning 1144 (2)-(4); hashes in `CHANGELOG.md`).
 S1178 (what `livingOffspring` and "Live Offspring" count, Mark's D1-D4; Learning 1143; hashes in `CHANGELOG.md`). **Gotchas kept:**

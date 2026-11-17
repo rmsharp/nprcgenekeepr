@@ -5,20 +5,6 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 ## Up Next
 
-- [ ] **`getPotentialParents()` stops with R's own message when birth dates are text** (Mark,
-      S1165, 2026-11-14: "file"; DECISION NEEDED -- a clear stop or a date conversion, Effort S) --
-      given a pedigree read by `read.csv()` alone (the shipped `rhesusPedigree_fromCenter.csv`
-      read that way), the function stops with "non-numeric argument to binary operator" at
-      `R/getPotentialParents.R:145`, which does not say that `birth` must be a date. The
-      tutorial's Potential Parents section runs `qcStudbook()` first and says why
-      (`vignettes/a2interactive.Rmd:1849`). **Mark's ruling (S1181, 2026-11-17, first try, the
-      recommended option): convert.** The function converts text and factor `birth` and `exit`
-      itself, as `qcStudbook()` does; a date it cannot read stops naming the column and rows; plain
-      day numbers keep working. Measured first: text `exit` with blank cells (what `read.csv()`
-      gives once some animals have left) ran with no error and listed 11 of 50 animals and 18
-      possible sires, against 50 and 690 with real dates. **Next:** strict TDD in
-      `tests/testthat/test_getPotentialParents.R`; the tutorial's sentence changes.
-
 - [ ] **The tutorial's 50-iteration trimmed analysis can warn under another seed** (Mark, S1165,
       2026-11-14: "file"; DECISION NEEDED -- more iterations or a seed of its own, Effort S) --
       the `trimmed-genetic-value-analysis` chunk (`vignettes/a2interactive.Rmd:804`,
@@ -48,6 +34,29 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       `rankCombined()`'s help example prints the first six rows of this order on the same animals
       (`R/rankCombined.R:34-42`); a score change changes them, and the block "the rows
       rankCombined()'s example prints are not a plain mean-kinship order" may then need a new look.
+
+- [ ] **`getPotentialParents()` gives a wrong answer for a date-time (POSIXct) `birth` column**
+      (Mark, S1181, 2026-11-17: "File both"; DECISION NEEDED -- convert date-times too or stop
+      with a message, Effort S) -- on the shipped `rhesusPedigree_fromCenter.csv` with `birth` as
+      POSIXct the function runs with no error and lists 1,033 possible sires against 729 with real
+      dates (measured S1181): it subtracts the breeding-age floor in days
+      (`R/getPotentialParents.R:151`), and a date-time counts seconds. `convertTextDates()`
+      (`R/getPotentialParentsHelpers.R:46`, S1181) converts only text and factor `birth` and
+      `exit`; Mark kept date-times out of S1181's tests. **First step:** Mark picks converting
+      date-times there or a stop naming the column; then strict TDD in
+      `tests/testthat/test_getPotentialParents.R`.
+
+- [ ] **`checkParentAge()` and `getPyramidAgeDist()` treat an unreadable text date as missing,
+      with no message** (Mark, S1181, 2026-11-17: "File both"; DECISION NEEDED -- read text dates
+      with `convertDate()` as `qcStudbook()` and `getPotentialParents()` do, or keep their own
+      reading, Effort S) -- both read a text `birth` with `anytime()` inside `suppressWarnings()`
+      (`R/checkParentAge.R:103`, `R/getPyramidAgeDist.R:56`, and `:67` for its `exit_date`), so a
+      date it cannot read becomes `NA` silently: `checkParentAge()` given a sire's birth
+      "13/45/1990" in the shipped `rhesusPedigree_fromCenter.csv` read by `read.csv()` returns the
+      same result as with that birth missing (measured S1181; `getPyramidAgeDist()` read, not run).
+      `qcStudbook()` stops on such a date, so the app never meets it; only a script calling them
+      on their own does. A change may alter which formats they accept, so it is not a refactor.
+      **First step:** Mark picks; then strict TDD.
 
 - [ ] **Earlier-snapshots follow-up after #170: build cost on a larger colony** (BLOCKED --
       needs a studbook above 3,694 rows from the owner, Effort S; #170 is closed and its other
