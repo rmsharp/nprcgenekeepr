@@ -10,25 +10,24 @@
 ## ACTIVE TASK
 
 ### What Session 1183 Did
-**Deliverable:** the tutorial's 50-iteration trimmed analysis can warn under another seed (Mark's pick, option 1) (IN PROGRESS)
-**Started:** 2026-11-17. **Status:** claimed. **Ledger:** `CHANGELOG: pending` (claim entry says in progress).
+**Deliverable: the tutorial's trimmed analysis sets `set.seed(1L)` and runs 200 iterations, DONE** (option 1; Mark's
+"200 runs and a seed" and the three TDD gates first try). Claim `51234c34c`; ruling `f3767090d`; RED `616217b77`; GREEN
+`0b7afae51`; REFACTOR `b41dec756`. Learning 1148. BACKLOG item removed.
+**Result:** `vignettes/a2interactive.Rmd:808-816`; two blocks at the end of `test_inventoryTutorialSections.R`;
+`runEarlierChunks()` shared. Suite 0 failed, check 0/0/0, lint 0 (each twice); mutants red. Only `trimmedGeneticValue`'s
+outputs change on the page.
+**Handoff evaluation of S1182: 8/10.** Helped: Next listed the DECISION items in order; the stub-size gotcha; the receipt's
+ratchet hash. Missing: nothing this task needed. Wrong: "now 223,387 B" was the plain-trim limit, not the file's size.
+**Self: 8/10.** + both sample kinds measured on 2,100+ seeds before asking (seed 1 at 50 warns under the tests' kind);
+render diff; mutants for both one-part fixes. minus: the REFACTOR draft made a block skip, caught only by the skip count.
+**Gotchas:** render "Rounding", tests "Rejection" (Learning 1148 (1)); `force()` file-reading arguments before `with_dir()`,
+read skip counts (1148 (2)); diff a chunk change by rendering HTML to the scratchpad (1148 (3)).
+**Next:** DECISION items: Combined ranking, POSIXct `birth`, `checkParentAge()`/`getPyramidAgeDist()` with `anytime()`;
+outreach, papers. 126 local commits unpushed (this close-out included).
 
-### What Session 1182 Did
-**Deliverable: `methodology/HANDOFFS.md` trimmed, DONE** (picker option 1; Mark's "Force, clean day seam" first try). Claim
-`c89a21882`; trim `917eb8b90` (`--budget-bytes 65536 --force --cut 2026-11-16 --write`). Learning 1147.
-**Result:** 37 of 41 receipts to `methodology/archive/HANDOFFS-through-2026-11-16.md`; 223,387 B to 35,383 B; L1-L3 OK; the
-proof script OK before and after the commit; the four 2026-11-17 receipts (S1179-S1182) stay live. Ledger readers: 4 files,
-36 blocks, 0 failed. No package code, no CI (`methodology/` is build-ignored and on CI's ignore list).
-**Handoff evaluation of S1181: 8/10.** Helped: Next named the trim READY with its command and the `--force` guess (right:
-SRF_RED 1.1372); the 44,653 B notes size (stub kept short). Missing: the cut choice (the default split today's receipts). Wrong: none found.
-**Self: 8/10.** + all three choices dry-run and measured before asking; claim entry committed before `--write`; trim alone.
-minus: the picker said "may need `--force`" when SRF 1.1351 already meant a refusal (Learning 1054), so a second question was needed.
-**Gotchas:** a plain trim passes only while the file is under its size just before the last trim: now 223,387 B, about 5
-receipts past the 196,608 B warn line (Learning 1147 (1)); at last week's pace (about 27.7 KB a day) the warn returns about 2026-11-23 (estimate).
-**Next:** DECISION items: tutorial seed, Combined ranking, POSIXct `birth`, `checkParentAge()`/`getPyramidAgeDist()` with
-`anytime()`; outreach, papers. 120 local commits unpushed (this close-out included).
-
-### Sessions 947-1181 (condensed S950 to S1182; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1182 (condensed S950 to S1183; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1182 (`methodology/HANDOFFS.md` trimmed to 35,383 B, `--force --cut 2026-11-16`; its gotchas are Learning 1147; hashes in
+`CHANGELOG.md`). **Gotchas kept:** a plain trim passes only while the file is under 223,387 B; price `--force` at Phase 0.
 S1181 (`getPotentialParents()` converts text and factor `birth` and `exit` dates, `convertTextDates()`; its gotchas are
 Learning 1146; hashes in `CHANGELOG.md`). **Gotchas kept:** do not redefine `convertTextDates()`; call it before `as.data.table()`.
 S1180 (`simulatedKValues.Rmd` has one title; its gotchas are Learning 1145 (3)-(4); `indexEntry()` is in `helper-pageText.R`, do not
@@ -40,8 +39,9 @@ S1178 (what `livingOffspring` and "Live Offspring" count, Mark's D1-D4; Learning
 functions; look for PPID-1 orphans before a gate run.
 S1174-S1177 (the data-ready plan, Phases 1-4, COMPLETE: `R/dataReady.R`; all 12 tabs converted; `dataReadyRun()`; Learnings
 1139-1142; hashes in `CHANGELOG.md`). **Gotchas kept:** a box never goes back to "false" (`inst/www/js/data-ready.js:9`), so
-`test-e2e-snapshot-trends-module.R:71` cannot see Generate Snapshot's message (not filed); count calls with `getParseData()`; a button tab's "none before" mutant is `ignoreNULL = FALSE`; blank `data-tabsetid` and `tab-N-` before a
-page `identical()`; flush before the data arrives in an observer test; `test_modInput.R:781` cites `getFocalAnimalPed.R:59-67`, really `:47-57`.
+`test-e2e-snapshot-trends-module.R:71` cannot see Generate Snapshot's message; count calls with `getParseData()`; a button
+tab's "none before" mutant is `ignoreNULL = FALSE`; blank `data-tabsetid` and `tab-N-` before a page `identical()`; flush
+before the data arrives in an observer test; `test_modInput.R:781` cites `getFocalAnimalPed.R:59-67`, really `:47-57`.
 S1173 (the data-ready plan `docs/planning/data-ready-signal-plan.md`, APPROVED: D1 "Message and box", D2, D3 "Don't file";
 Learning 1138; hashes in `CHANGELOG.md`). **Gotchas kept:** Breeding Groups' `runFormation()` sends only when read; 7 tabs have
 no browser test (receipts say "inference"); `dataReadyMessage()` stays hand-built.
