@@ -5,18 +5,6 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 ## Up Next
 
-- [ ] **`simulatedKValues.Rmd` has two different titles** (Mark, S1162, 2026-11-12: "file";
-      DECISION NEEDED -- which title, Effort S) -- the page is titled "Quick Example of Simulated
-      Kinships with Partial Parentage" (`vignettes/simulatedKValues.Rmd:2`), while its
-      `\VignetteIndexEntry` is "Simulated Kinships with Partial Parentage" (`:11`). CRAN's package
-      page lists the second (read 2026-11-12), and so does `vignette(package = "nprcgenekeepr")`.
-      `rmarkdown::html_vignette` warns of the difference at every render; `devtools::check()` does
-      not. The other two CRAN vignettes' titles match. Shipped in 3.0.0. **Ruled (Mark, S1180,
-      first try): the short title**, "Simulated Kinships with Partial Parentage", on both lines, so
-      CRAN's list stays the same and the page heading (`:2`) changes. **Next:** strict TDD; a test
-      in `tests/testthat/test_vignetteLightTemplate.R` holds the two equal for every vignette in
-      `cranVignettes` (`tests/testthat/helper-rbuildignore.R`).
-
 - [ ] **`getPotentialParents()` stops with R's own message when birth dates are text** (Mark,
       S1165, 2026-11-14: "file"; DECISION NEEDED -- a clear stop or a date conversion, Effort S) --
       given a pedigree read by `read.csv()` alone (the shipped `rhesusPedigree_fromCenter.csv`

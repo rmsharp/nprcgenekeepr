@@ -10,30 +10,26 @@
 ## ACTIVE TASK
 
 ### What Session 1180 Did
-**Deliverable:** one title for `simulatedKValues.Rmd` (Mark picks it first), strict TDD (IN PROGRESS)
-**Started:** 2026-11-17. **Status:** claimed. **Ledger:** `CHANGELOG: pending` (claim entry says in progress).
+**Deliverable: `simulatedKValues.Rmd` has one title, DONE** (option 1; Mark's ruling "the short title", no NEWS line, all three TDD
+gates first try). Claim `2eb307f6b`; ruling `e7159ce96`; RED `64264be75`; GREEN `ea485e0c4`; REFACTOR `366899961`. Learning 1145.
+**Result:** the page title (`vignettes/simulatedKValues.Rmd:2`) is its index entry (`:11`), "Simulated Kinships with Partial
+Parentage". `tests/testthat/test_vignetteLightTemplate.R:143-151` holds each `cranVignettes` page's YAML title equal to its
+`\VignetteIndexEntry`, rmarkdown's own comparison; `indexEntry()` (`tests/testthat/helper-pageText.R:35-43`) is the one reader
+(3 copies to 1; callers `test_inventoryTutorialSections.R:860`, `:1168`). Render: 1 title warning before, 0 after.
+Suite 510 files, 4,795 blocks, 0 failed (twice); check 0/0/0 (twice); lint 0; mutants 2 of 2 red.
+**Handoff evaluation of S1179: 8/10.** Helped: Next named this item first; its 104-commit count and ratchet citation checked out.
+Missing: the notes' headroom (257 B under the ceiling at rest), so the stub needed a condensation found only by measuring. Wrong: none found.
+**Self: 8/10.** + each reader of the two titles measured before asking (rmarkdown's check, pkgdown, `vignetteInfo()`); a before/after
+render control; both readers compared on all five vignettes before the swap; only the two gates whose input changed re-measured.
+minus: a known shell slip again (`\{` inside `Rscript -e`); a first read of `.quality-gates.json` at the root, not `methodology/`.
+**Gotchas:** `quality_ratchet.py` has no single-gate mode, and `tests/` and `vignettes/` ship, so their edits move the tarball gate's
+input (Learning 1145); do not redefine `indexEntry()` (the helper loads for every test file); it gives "" for a page with no entry.
+**Next:** three DECISION items (`getPotentialParents()` text dates, tutorial seed, Combined ranking), outreach, papers.
+`HANDOFFS.md` trim READY (`--budget-bytes 65536`). 110 local commits unpushed (this close-out included).
 
-### What Session 1179 Did
-**Deliverable: the Genetic Value tab's offspring counts, DONE** (option 1; Mark's rulings D1-D2 and all three TDD gates first try).
-Claim `2d339c3f3`; rulings `3c87a17a9`; RED `b9660caa0`; GREEN `3b5ac10f5`, `5718807ad`, `09b1e209b`; REFACTOR `a04196e8c`.
-Learning 1144.
-**Result:** `reportGV(offspringPed = NULL)` (`R/reportGV.R:193`, checks `:219-235`) counts both offspring columns and
-`nLivingOffspring` in it (`:318`, `:406`); the tab passes the pedigree it received (`R/modGeneticValue.R:310`, `:336`). The
-example through the real `appServer`: no focal animals Total 823 of 823, Living 327 of 327; 209 females with Trim on 575 of 575,
-208 of 208 (before: 366, 327, 160, 135). NEWS bullets `NEWS.Rmd:61-70`; tutorial `vignettes/a2interactive.Rmd:750-754`, `:799`.
-Suite 510 files, 4,793 blocks, 0 failed (twice); check 0/0/0; lint 0; gates 12/12 (idle); mutants 3 of 3 red.
-**Handoff evaluation of S1178: 8/10.** Helped: Next and the receipt named this item and the recipe (`R/modPedigree.R:362-407`);
-its figures reproduced exactly. Missing: Total Offspring measured in the default case (122 of 332 rows short) and the tutorial's
-match-the-app promise. Wrong: "no focal animals, 0 short" held for Living Offspring only.
-**Self: 8/10.** + Total measured in the default case and traced to 1.0.7 before asking; parity promise put to Mark; each RED
-failure's reason read; real-`appServer` check with a control run; mutants. minus: RED missed two test stand-ins copying
-`reportGV()`'s argument list (fixed in GREEN, `...` at REFACTOR); two known shell slips (`\s` inline, zsh word split).
-**Gotchas:** before adding an argument, `git grep -n '<fn> = function('` for stand-ins; pin `expect_error()` messages with
-`fixed = TRUE`; drive the tabs' wiring with `testServer(appServer)` and only `modInputServer` mocked (Learning 1144).
-**Next:** four DECISION items (`simulatedKValues.Rmd` title, `getPotentialParents()` text dates, tutorial seed, Combined
-ranking), outreach, papers. `HANDOFFS.md` trim READY (`--budget-bytes 65536`). 104 local commits unpushed (this close-out included).
-
-### Sessions 947-1178 (condensed S950 to S1179; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1179 (condensed S950 to S1180; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1179 (the Genetic Value tab's offspring counts in the studbook, `reportGV(offspringPed)`, Mark's D1-D2; its gotchas are
+Learning 1144 (2)-(4); hashes in `CHANGELOG.md`).
 S1178 (what `livingOffspring` and "Live Offspring" count, Mark's D1-D4; Learning 1143; hashes in `CHANGELOG.md`). **Gotchas kept:**
 `data-raw/updateLivingOffspringExamples.R` refuses a second run; `tools:::.check_Rd_xrefs(dir = ".")` finds links to `@noRd`
 functions; look for PPID-1 orphans before a gate run.
@@ -157,7 +153,7 @@ S1114 (CRAN plan Phase 10 DONE except the check page; Learning 1079; hashes in `
 any release's tag build removes what came after the tag, so dispatch `pkgdown.yaml` from `master` after it; `README.md`'s date is UTC; `CITATION.cff` stays 3.0.0 on purpose.
 S1113 (journal papers scoped; Learning 1078; hashes in `CHANGELOG.md`). **Gotchas kept:** four Wiley journals, *BMC Bioinformatics* and 2026 *JAALAS* rules are unread: a person has to look; read CRAN's page, not `crandb.r-pkg.org`;
 use evidence is unknown, so give no submission date.
-S1112 (NPRC outreach plan text moved to 3.0.0; Learning 1077; hashes in `CHANGELOG.md`). **Gotchas kept:** "fine for now" on the drafts is not the plan's Phase 2 sign-off; `articles/contributing` returns 404 until the local commits are pushed;
+S1112 (NPRC outreach plan text moved to 3.0.0; Learning 1077; hashes in `CHANGELOG.md`). **Gotchas kept:** "fine for now" on the drafts is not the plan's Phase 2 sign-off;
 contact list as of 2026-07-28.
 S1111 (`renv::restore()` from an empty cache; Learning 1076; hashes in `CHANGELOG.md`). **Gotchas kept:** measured on this Mac only; `renv::upgrade()` writes an `activate.R` checksum a bootstrap rewrites, so run the real restore after any renv change;
 moving the date is in `CLAUDE.md`; a new R minor will probably need a refresh (unmeasured); `openxlsx` 4.2.8.1 in the personal library is a fresh build, the original copies moved aside.
