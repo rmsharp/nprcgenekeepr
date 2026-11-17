@@ -806,8 +806,9 @@ Remember that the trimmed pedigree still contains all of the genetic
 information that the full pedigree has for the focal animals.
 
 ```{r trimmed-genetic-value-analysis}
+set.seed(1L)
 trimmedGeneticValue <- reportGV(trimmedPed,
-  guIter = 50L,
+  guIter = 200L,
   guThresh = 3L,
   byID = TRUE,
   updateProgress = NULL
