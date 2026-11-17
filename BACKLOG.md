@@ -7,14 +7,21 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 - [ ] **The tutorial's 50-iteration trimmed analysis can warn under another seed** (Mark, S1165,
       2026-11-14: "file"; DECISION NEEDED -- more iterations or a seed of its own, Effort S) --
-      the `trimmed-genetic-value-analysis` chunk (`vignettes/a2interactive.Rmd:804`,
+      the `trimmed-genetic-value-analysis` chunk (`vignettes/a2interactive.Rmd:808`,
       `guIter = 50L`, no `set.seed()`) gave "Founder genome equivalents undefined" on 1 of 5
       seeds when S1165 ran it alone (seed 2). The built tutorial shows no warning only because the
       setup chunk's `set_seed(1L)` and the chunks before it fix its draws, so a random chunk added
       earlier could bring the warning onto the page. On the same focal animals S1164 measured 6 of
-      30 seeds warning at 50 iterations and none at 200. **First step:** Mark picks raising
-      `guIter` (the render takes longer) or seeding the chunk; the inventory test runs this chunk
-      too (`breedingGroupPrereq`), under its own pinned seed.
+      30 seeds warning at 50 iterations and none at 200. **Mark's ruling (S1183, 2026-11-17,
+      first try, the recommended option): 200 runs and a seed** -- `guIter = 200L` and
+      `set.seed(1L)` before `reportGV()`, as the four Ranking Scheme chunks do. Measured first
+      (seed set just before the call): 31 of 100 seeds warn at 50 under the tutorial's
+      "Rounding" sample kind and 18 of 100 under the tests' "Rejection" kind, 2 in 1,000 at 200
+      under either; seed 1 warns at 50 under "Rejection" and is clean at 200 under both; 0.039 to
+      0.06 s a run. The full-pedigree chunk (`full-geneticValue`, 50 iterations) warned on 0 of
+      50 seeds, so it is out of scope. **Next:** strict TDD in
+      `tests/testthat/test_inventoryTutorialSections.R`, which runs this chunk
+      (`breedingGroupPrereq`) under its own pinned seed.
 
 - [ ] **The Combined ranking is in practice genome uniqueness first** (Mark, S1167, 2026-11-14:
       "file"; DECISION NEEDED -- change the score or say what it does, Effort S) -- `rankCombined()`
