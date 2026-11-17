@@ -109,7 +109,14 @@
 #' and
 #' \code{femaleFounders} (dataframes of the known male and female founder
 #' records), \code{nMaleFounders} and \code{nFemaleFounders} (the counts of
-#' those founders), and \code{total} (the total number of known founders).
+#' those founders), \code{total} (the total number of known founders), and
+#' \code{nLivingOffspring} (the number of different living animals whose sire
+#' or dam is in the population; \code{summary()} prints it as Live
+#' Offspring).
+#' The report's \code{livingOffspring} column counts each animal's living
+#' offspring, whether or not they are in the population, and
+#' \code{totalOffspring} all its offspring in \code{ped}; an animal is living
+#' as in \code{\link{isLivingAnimal}}.
 #' \code{fg}, \code{fgSE} and \code{neGD} come from a gene drop that ignores
 #' genotypes; it is the same gene drop that gives \code{gu} when the pedigree
 #' has none.
@@ -368,6 +375,13 @@ reportGV <- function(ped, guIter = 1000L, guThresh = 1L, pop = NULL,
   # estimate, so its sampling standard error is identically 0.
   guSE$guSE[undetermined] <- 0.0
 
+  # S1178 (Mark's ruling D2): the living offspring of the analyzed animals,
+  # each once, for summary()'s Live Offspring line.
+  hasAnalyzedParent <- idsAsText(ped$sire) %in% probands |
+    idsAsText(ped$dam) %in% probands
+  nLivingOffspring <-
+    length(unique(idsAsText(ped$id)[isLivingAnimal(ped) & hasAnalyzedParent]))
+
   finalData <- cbind(
     demographics, indivMeanKin, zScores, gu, guSE, offspring, parentage,
     flagged
@@ -400,7 +414,8 @@ reportGV <- function(ped, guIter = 1000L, guThresh = 1L, pop = NULL,
     femaleFounders = females,
     nMaleFounders = nrow(males),
     nFemaleFounders = nrow(females),
-    total = (nrow(males) + nrow(females))
+    total = (nrow(males) + nrow(females)),
+    nLivingOffspring = nLivingOffspring
   )
   class(finalData) <- append(class(finalData), "nprcgenekeeprGV")
 

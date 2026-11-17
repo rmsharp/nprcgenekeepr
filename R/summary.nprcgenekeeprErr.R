@@ -232,8 +232,12 @@ summary.nprcgenekeeprGV <- function(object, ...) {
   }
   txt <-
     c(txt, stri_c("Founder Genome Equivalents: ", fgText))
-  txt <-
-    c(txt, stri_c("Live Offspring: ", sum(rpt$livingOffspring)))
+  # S1178 (Mark's ruling D2): each living offspring once; a result made
+  # before reportGV() stored the total has no line, as its report alone
+  # cannot count an offspring of two analyzed parents once.
+  if (!is.null(gvReport[["nLivingOffspring"]])) {
+    txt <- c(txt, stri_c("Live Offspring: ", gvReport[["nLivingOffspring"]]))
+  }
   txt <-
     c(txt, stri_c(
       "High Value Individuals: ",

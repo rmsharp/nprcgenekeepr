@@ -1,28 +1,28 @@
 ## Copyright(c) 2017-2026 R. Mark Sharp
 ## This file is part of nprcgenekeepr
 
-#' Tabulate offspring counts, optionally by population
+#' Tabulate offspring counts, optionally with the living offspring
 #'
-#' Optionally find the number that are part of the population of interest.
+#' Optionally also find the number of each proband's offspring that are alive.
 #'
 #' @param probands character vector of egos for which offspring should be
 #' counted.
 #' @param ped the pedigree information in datatable format.  Pedigree
-#' (req. fields: id, sire, dam; \code{population} is also read when
-#' \code{considerPop} is \code{TRUE}).
+#' (req. fields: id, sire, dam; \code{status} or \code{exit} is also read
+#' when \code{considerPop} is \code{TRUE}).
 #' This is the complete pedigree.
 #' Ids given as numbers or as a factor in \code{sire} and \code{dam} are taken
 #' as their text.
-#' @param considerPop logical value indication whether or not the number of
-#' offspring that are part of the focal population are to be counted?
-#' Default is \code{FALSE}. If \code{ped} has no \code{population} column,
-#' \code{considerPop} has no effect and only \code{totalOffspring} is
-#' returned.
+#' @param considerPop logical value indicating whether to add the number of
+#' each proband's offspring that are alive (\code{livingOffspring}), whether
+#' or not those offspring are in the population. An animal is alive as in
+#' \code{\link{isLivingAnimal}}: its \code{status} is \code{"ALIVE"} or, in a
+#' pedigree with no \code{status} column, it has no \code{exit} date; in a
+#' pedigree with neither column every animal is. Default is \code{FALSE}.
 #' @return A dataframe containing the column \code{totalOffspring} (and
-#' \code{livingOffspring} when \code{considerPop} is \code{TRUE} and
-#' \code{ped} has a \code{population} column). The animal ids are the data
-#' frame row names when \code{probands} are unique; duplicated
-#' \code{probands} give sequential row names.
+#' \code{livingOffspring} when \code{considerPop} is \code{TRUE}). The animal
+#' ids are the data frame row names when \code{probands} are unique;
+#' duplicated \code{probands} give sequential row names.
 #'
 #' @export
 #' @examples
@@ -45,9 +45,9 @@ offspringCounts <- function(probands, ped, considerPop = FALSE) {
   totalOffspring <- findOffspring(probands, ped)
   results <- as.data.frame(totalOffspring)
 
-  if (considerPop && !is.null(ped$population)) {
-    pop <- ped[ped$population, ]
-    livingOffspring <- findOffspring(probands, pop)
+  if (considerPop) {
+    living <- ped[isLivingAnimal(ped), ]
+    livingOffspring <- findOffspring(probands, living)
     results <- cbind(results, livingOffspring)
   }
   results

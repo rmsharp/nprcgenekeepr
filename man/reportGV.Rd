@@ -126,7 +126,14 @@ breeders; \code{NA} when fewer than two living breeders; see
 and
 \code{femaleFounders} (dataframes of the known male and female founder
 records), \code{nMaleFounders} and \code{nFemaleFounders} (the counts of
-those founders), and \code{total} (the total number of known founders).
+those founders), \code{total} (the total number of known founders), and
+\code{nLivingOffspring} (the number of different living animals whose sire
+or dam is in the population; \code{summary()} prints it as Live
+Offspring).
+The report's \code{livingOffspring} column counts each animal's living
+offspring, whether or not they are in the population, and
+\code{totalOffspring} all its offspring in \code{ped}; an animal is living
+as in \code{\link{isLivingAnimal}}.
 \code{fg}, \code{fgSE} and \code{neGD} come from a gene drop that ignores
 genotypes; it is the same gene drop that gives \code{gu} when the pedigree
 has none.

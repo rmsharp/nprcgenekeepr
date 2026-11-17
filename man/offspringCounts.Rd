@@ -2,7 +2,7 @@
 % Please edit documentation in R/offspringCounts.R
 \name{offspringCounts}
 \alias{offspringCounts}
-\title{Tabulate offspring counts, optionally by population}
+\title{Tabulate offspring counts, optionally with the living offspring}
 \usage{
 offspringCounts(probands, ped, considerPop = FALSE)
 }
@@ -11,27 +11,27 @@ offspringCounts(probands, ped, considerPop = FALSE)
 counted.}
 
 \item{ped}{the pedigree information in datatable format.  Pedigree
-(req. fields: id, sire, dam; \code{population} is also read when
-\code{considerPop} is \code{TRUE}).
+(req. fields: id, sire, dam; \code{status} or \code{exit} is also read
+when \code{considerPop} is \code{TRUE}).
 This is the complete pedigree.
 Ids given as numbers or as a factor in \code{sire} and \code{dam} are taken
 as their text.}
 
-\item{considerPop}{logical value indication whether or not the number of
-offspring that are part of the focal population are to be counted?
-Default is \code{FALSE}. If \code{ped} has no \code{population} column,
-\code{considerPop} has no effect and only \code{totalOffspring} is
-returned.}
+\item{considerPop}{logical value indicating whether to add the number of
+each proband's offspring that are alive (\code{livingOffspring}), whether
+or not those offspring are in the population. An animal is alive as in
+\code{\link{isLivingAnimal}}: its \code{status} is \code{"ALIVE"} or, in a
+pedigree with no \code{status} column, it has no \code{exit} date; in a
+pedigree with neither column every animal is. Default is \code{FALSE}.}
 }
 \value{
 A dataframe containing the column \code{totalOffspring} (and
-\code{livingOffspring} when \code{considerPop} is \code{TRUE} and
-\code{ped} has a \code{population} column). The animal ids are the data
-frame row names when \code{probands} are unique; duplicated
-\code{probands} give sequential row names.
+\code{livingOffspring} when \code{considerPop} is \code{TRUE}). The animal
+ids are the data frame row names when \code{probands} are unique;
+duplicated \code{probands} give sequential row names.
 }
 \description{
-Optionally find the number that are part of the population of interest.
+Optionally also find the number of each proband's offspring that are alive.
 }
 \examples{
 library(nprcgenekeepr)
