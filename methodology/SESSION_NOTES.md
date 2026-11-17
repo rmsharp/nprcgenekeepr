@@ -10,31 +10,29 @@
 ## ACTIVE TASK
 
 ### What Session 1179 Did
-**Deliverable:** the Genetic Value tab's offspring counts past its trim (Mark rules on `totalOffspring` first), strict TDD (IN PROGRESS)
-**Started:** 2026-11-17. **Status:** claimed. **Ledger:** `CHANGELOG: pending` (claim entry says in progress).
+**Deliverable: the Genetic Value tab's offspring counts, DONE** (option 1; Mark's rulings D1-D2 and all three TDD gates first try).
+Claim `2d339c3f3`; rulings `3c87a17a9`; RED `b9660caa0`; GREEN `3b5ac10f5`, `5718807ad`, `09b1e209b`; REFACTOR `a04196e8c`.
+Learning 1144.
+**Result:** `reportGV(offspringPed = NULL)` (`R/reportGV.R:193`, checks `:219-235`) counts both offspring columns and
+`nLivingOffspring` in it (`:318`, `:406`); the tab passes the pedigree it received (`R/modGeneticValue.R:310`, `:336`). The
+example through the real `appServer`: no focal animals Total 823 of 823, Living 327 of 327; 209 females with Trim on 575 of 575,
+208 of 208 (before: 366, 327, 160, 135). NEWS bullets `NEWS.Rmd:61-70`; tutorial `vignettes/a2interactive.Rmd:750-754`, `:799`.
+Suite 510 files, 4,793 blocks, 0 failed (twice); check 0/0/0; lint 0; gates 12/12 (idle); mutants 3 of 3 red.
+**Handoff evaluation of S1178: 8/10.** Helped: Next and the receipt named this item and the recipe (`R/modPedigree.R:362-407`);
+its figures reproduced exactly. Missing: Total Offspring measured in the default case (122 of 332 rows short) and the tutorial's
+match-the-app promise. Wrong: "no focal animals, 0 short" held for Living Offspring only.
+**Self: 8/10.** + Total measured in the default case and traced to 1.0.7 before asking; parity promise put to Mark; each RED
+failure's reason read; real-`appServer` check with a control run; mutants. minus: RED missed two test stand-ins copying
+`reportGV()`'s argument list (fixed in GREEN, `...` at REFACTOR); two known shell slips (`\s` inline, zsh word split).
+**Gotchas:** before adding an argument, `git grep -n '<fn> = function('` for stand-ins; pin `expect_error()` messages with
+`fixed = TRUE`; drive the tabs' wiring with `testServer(appServer)` and only `modInputServer` mocked (Learning 1144).
+**Next:** four DECISION items (`simulatedKValues.Rmd` title, `getPotentialParents()` text dates, tutorial seed, Combined
+ranking), outreach, papers. `HANDOFFS.md` trim READY (`--budget-bytes 65536`). 104 local commits unpushed (this close-out included).
 
-### What Session 1178 Did
-**Deliverable: what `livingOffspring` and "Live Offspring" count, DONE** (option 1; Mark's rulings D1-D4 and all three TDD gates first try).
-Claim `029c2dea6`; rulings `735ef36e2`; RED `1de48498e`, `f149a41f7`; GREEN `b60b10931` to `a157eb0bf`; REFACTOR `363137511`;
-NEWS `33de2a919`. Learning 1143.
-**Result:** the column counts living offspring, analyzed or not (`R/offspringCounts.R:48-52`); `reportGV()`'s `nLivingOffspring`
-and `summary()`'s line count each once; the three shipped results updated by `data-raw/updateLivingOffspringExamples.R`
-(181 of 280 values each, total 44). Suite 509 files, 4,782 blocks, 0 failed (twice); check 0/0/0; lint 0; gates 12/12 (idle).
-**Found at 3E:** the Genetic Value tab trims to the analyzed animals and their ancestors before counting
-(`R/modGeneticValue.R:308`): 209 living females focal, 53 rows short by 73. NEWS reworded; BACKLOG item filed (Mark).
-**Handoff evaluation of S1177: 8/10.** Helped: Next named this item and the owed trim; reconcile and gate citation clean.
-Wrong: nothing in S1177's notes; the item's S1162 cite `R/modGeneticValue.R:424-431` is the summary table (rankings `:410-418`).
-Missing: that the tab trims before `reportGV()`, which decided whether the ruling reaches the app.
-**Self: 7/10.** + measured four cases before asking; a studbook where old and new counts all differ; data script with identity
-checks; mutants at REFACTOR; 3E through the real module caught the gap. minus: the ruling question's "8 mothers short by 10"
-came from the tutorial's trim, not the app's (Mark re-ruled the NEWS words); a call to a function that did not exist (caught
-before tests); two word-list misses; a check WARNING (help link to `@noRd`); gate options not exclusive (Mark asked).
-**Gotchas:** measure an app figure through the tab's server fed the Pedigree tab's steps (Learning 1143); the data script refuses
-a second run; `tools:::.check_Rd_xrefs(dir = ".")` finds links to `@noRd` functions; look for PPID-1 orphans before a gate run.
-**Next:** the new tab-trim item (Mark rules on `totalOffspring` first), then four DECISION items, outreach, papers. `HANDOFFS.md`
-trim READY (`--budget-bytes 65536`). 96 local commits unpushed (this close-out included).
-
-### Sessions 947-1177 (condensed S950 to S1178; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1178 (condensed S950 to S1179; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1178 (what `livingOffspring` and "Live Offspring" count, Mark's D1-D4; Learning 1143; hashes in `CHANGELOG.md`). **Gotchas kept:**
+`data-raw/updateLivingOffspringExamples.R` refuses a second run; `tools:::.check_Rd_xrefs(dir = ".")` finds links to `@noRd`
+functions; look for PPID-1 orphans before a gate run.
 S1174-S1177 (the data-ready plan, Phases 1-4, COMPLETE: `R/dataReady.R`; all 12 tabs converted; `dataReadyRun()`; Learnings
 1139-1142; hashes in `CHANGELOG.md`). **Gotchas kept:** a box never goes back to "false" (`inst/www/js/data-ready.js:9`), so
 `test-e2e-snapshot-trends-module.R:71` cannot see Generate Snapshot's message (not filed); count calls with `getParseData()`; a button tab's "none before" mutant is `ignoreNULL = FALSE`; blank `data-tabsetid` and `tab-N-` before a

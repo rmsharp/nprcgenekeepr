@@ -5,32 +5,6 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 ## Up Next
 
-- [ ] **The Genetic Value tab counts offspring only among the analyzed animals and their ancestors**
-      (Mark, S1178, 2026-11-17: "file"; RULED S1179, IN PROGRESS, Effort M) -- **Mark's rulings
-      (S1179, 2026-11-17):** D1 "Both count everything": `totalOffspring` and `livingOffspring` both
-      count the animal's offspring in the whole studbook, so living never exceeds total; D2 "New
-      `reportGV()` argument": an optional `offspringPed` names the pedigree to count offspring in,
-      defaulting to the pedigree given (existing scripts unchanged); the tab passes its untrimmed
-      pedigree, the tutorial's match-the-app chunk shows it, and `summary()`'s Live Offspring line
-      follows. Measured S1179 the same way: with no focal animals Total Offspring is 366 against 823
-      in the studbook (122 of 332 rows short; Living 0 short); the 209 living females, Total 160
-      against 575 (109 rows), Living 135 against 208 (53 rows); moving Living alone would leave 44
-      rows with more living than total. The trim dates to the 1.0.7 app
-      (`inst/application/server.r:288`). The record below is from S1178 --
-      before `reportGV()` the tab cuts its pedigree to
-      the analyzed animals and their ancestors (`trimToAnalysisPopulation()`,
-      `R/trimToAnalysisPopulation.R:23`, called at `R/modGeneticValue.R:308`), so with focal
-      animals entered `livingOffspring` misses living offspring that are neither analyzed nor an
-      ancestor, against Mark's ruling D1 of S1178 (count living offspring, analyzed or not), and
-      `totalOffspring` has the same limit. Measured S1178 through `modGeneticValueServer` on the
-      example, the Pedigree tab's own steps feeding it: the 209 living females as focal animals
-      (Trim on or off), 53 rows short of their living offspring in the studbook by 73, Live
-      Offspring 135; no focal animals, 0 short (scratch script, Learning 1143). Scripts that pass
-      `reportGV()` the full pedigree are not affected. **First step:** Mark decides about
-      `totalOffspring`; then strict TDD, for example counting offspring on the tab's pedigree
-      before the trim. The NEWS bullet's "in the pedigree analyzed" (S1178) changes with it.
-      `backfillColonySnapshots()` uses the same trim but reads no offspring column.
-
 - [ ] **`simulatedKValues.Rmd` has two different titles** (Mark, S1162, 2026-11-12: "file";
       DECISION NEEDED -- which title, Effort S) -- the page is titled "Quick Example of Simulated
       Kinships with Partial Parentage" (`vignettes/simulatedKValues.Rmd:2`), while its
