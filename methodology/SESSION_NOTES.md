@@ -9,6 +9,10 @@
 
 ## ACTIVE TASK
 
+### What Session 1181 Did
+**Deliverable:** `getPotentialParents()` on text birth dates (Mark rules: a clear stop or a conversion), strict TDD (IN PROGRESS)
+**Started:** 2026-11-17. **Status:** claimed. **Ledger:** `CHANGELOG: pending` (claim entry says in progress).
+
 ### What Session 1180 Did
 **Deliverable: `simulatedKValues.Rmd` has one title, DONE** (option 1; Mark's ruling "the short title", no NEWS line, all three TDD
 gates first try). Claim `2eb307f6b`; ruling `e7159ce96`; RED `64264be75`; GREEN `ea485e0c4`; REFACTOR `366899961`. Learning 1145.
@@ -70,9 +74,8 @@ S1161 (the 2020 manual out of the CRAN package, kept on the website, `.Rbuildign
 S1160 (the NPRC outreach drafts ready to send; Mark sent A2 to Texas Biomed on 2026-11-12, logged in the plan's §7; Learning 1125;
 hashes in `CHANGELOG.md`). **Gotchas kept:** the Working Group email (A) is unreviewed; contacts as of 2026-07-28; Mark's own wording
 stays out of the public plan; a Texas Biomed reply on LabKey could give the LabKey items their live server (Mark delayed them S1031).
-S1159 (the Diagram legend fill: sex rows open white, every outline vis.js's blue, via `color.background` only; Learning 1124;
-hashes in `CHANGELOG.md`). **Gotchas kept:** `$color`
-partially matches `color.background` (use `[[ ]]`); `test_file(desc = ...)` runs one browser block (26 s, `NPRC_RUN_E2E=true`).
+S1159 (the Diagram legend fill: sex rows open white, every outline vis.js's blue, via `color.background` only; its gotchas are
+Learning 1124 (2)-(3); hashes in `CHANGELOG.md`).
 S1158 (the `a2interactive.Rmd` pass for the colony overview, `vignettes/a2interactive.Rmd:672-728`; Learning 1123; hashes in
 `CHANGELOG.md`). **Gotchas kept:** run `pkgbuild::build()` from the project root (renv on), never from the scratchpad;
 chromote's selector screenshot misses on a tall page (Learning 1123).
@@ -98,8 +101,8 @@ receipt is pending; the ratchet's summary line goes inside `runtime_smoke`, neve
 S1146 (the clean-room speed gain in NEWS: `shrinkPedigree()` five to seven times faster; Learning 1111; hashes in
 `CHANGELOG.md`). **Gotchas kept:** quote a short draft inside the question text; `rmarkdown::render()` of `NEWS.Rmd` can
 leave `NEWS.html`, delete it.
-S1144-S1145 (CRAN's check page for 3.0.0, all 13 flavors OK; linux-arm64 runs the read fix's tests; Learnings 1109-1110; hashes in
-`CHANGELOG.md`). **Gotchas kept:** a top-level skip scan must match the `testthat::skip_on_cran()` form.
+S1144-S1145 (CRAN's check page for 3.0.0, all 13 flavors OK; linux-arm64 runs the read fix's tests; Learnings 1109-1110, the
+skip-scan gotcha in 1110; hashes in `CHANGELOG.md`).
 S1143 (roxygen2 8.1.1 adopted for the generated files, guard test `test_roxygenVersion.R`; Learning 1108; hashes in
 `CHANGELOG.md`). **Gotchas kept:** `test_wordlist_coverage.R` reads `NEWS.md` and help through `spell_check_package()`,
 so run it after the last text commit; a roxygen2 update fails `test_roxygenVersion.R` locally: adopt it in its own commit.

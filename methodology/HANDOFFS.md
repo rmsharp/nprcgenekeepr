@@ -226,6 +226,14 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-09.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1181
+date: 2026-11-17
+status: pending
+active_task: getPotentialParents() stops with R's own message when birth dates are text (BACKLOG item, DECISION NEEDED, Effort S; Mark's pick, picker option 1): Mark picks a clear stop naming the column or converting text dates as qcStudbook() does; then strict TDD.
+what_was_done: pending
+```
+
+```handoff
 session: S1180
 date: 2026-11-17
 status: complete

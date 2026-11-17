@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-17 · [ad hoc] S1181 claim (in progress): `getPotentialParents()` stops with R's own message when birth dates are text (BACKLOG item, DECISION NEEDED, Effort S; Mark's pick, picker option 1). Mark picks a clear stop or a date conversion first, then strict TDD. Phase 0 reconcile: nothing to backfill (frontier `9cb007f73` is HEAD, S1180's receipt complete; its cited ratchet results 9be86709c6b5 match the results file).
+
 ### 2026-11-17 · [ad hoc] S1180 DONE: `simulatedKValues.Rmd` has one title, "Simulated Kinships with Partial Parentage" (claim `2eb307f6b`; ruling `e7159ce96`; RED `64264be75`; GREEN `ea485e0c4`; REFACTOR `366899961`). Mark's picks, each first try: the short title (CRAN's list unchanged, the page heading changes), no NEWS line. `test_vignetteLightTemplate.R` holds each CRAN vignette's YAML title equal to its `\VignetteIndexEntry`, rmarkdown's own comparison; `indexEntry()` (`helper-pageText.R`) is the one reader, 3 copies to 1. Render: 1 title warning before, 0 after. Suite 510 files, 4,795 blocks, 0 failed (twice); check 0/0/0 (twice); lint 0; tarball gate by hand 3,526,754 B; perf gates cite S1179's run (inputs unchanged). Learning 1145. BACKLOG item removed.
 
 ### 2026-11-17 · [ad hoc] S1180 claim (in progress): `simulatedKValues.Rmd` has two different titles (BACKLOG item, DECISION NEEDED, Effort S; Mark's pick, picker option 1). Mark picks the title first, then strict TDD. Phase 0 reconcile: nothing to backfill (frontier `c30883400` is HEAD, S1179's receipt complete; its cited ratchet results 9be86709c6b5 match).
