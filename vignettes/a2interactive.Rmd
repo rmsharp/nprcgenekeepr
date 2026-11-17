@@ -748,7 +748,10 @@ The Shiny application does not take every animal by default. Since version
 animals as the population: those whose status is ALIVE, or, in a pedigree
 with no status column, those with no exit date. __setPopulation__ still flags
 every animal when given no IDs, so to match the application give it the IDs
-of the living animals.
+of the living animals. The application also passes the untrimmed pedigree to
+__reportGV__ as `offspringPed`, so the offspring columns count every offspring
+in the studbook, not only those left after the trim; the call below does the
+same.
 
 ```{r full-pedigree-genetic-value-summary}
 probands <- ped$id[ped$population]
@@ -792,7 +795,8 @@ geneticValue <- reportGV(ped,
   guIter = 50L,
   guThresh = 3L,
   byID = TRUE,
-  updateProgress = NULL
+  updateProgress = NULL,
+  offspringPed = breederPed
 )
 summary(geneticValue)
 ```
