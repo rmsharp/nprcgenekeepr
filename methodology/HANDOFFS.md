@@ -226,6 +226,14 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-09.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1180
+date: 2026-11-17
+status: pending
+active_task: simulatedKValues.Rmd has two different titles (BACKLOG item, DECISION NEEDED, Effort S; Mark's pick, picker option 1): Mark picks the title both lines use; then strict TDD, a test holding each CRAN vignette's title and VignetteIndexEntry equal.
+what_was_done: pending
+```
+
+```handoff
 session: S1179
 date: 2026-11-17
 status: complete

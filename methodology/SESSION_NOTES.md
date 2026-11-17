@@ -9,6 +9,10 @@
 
 ## ACTIVE TASK
 
+### What Session 1180 Did
+**Deliverable:** one title for `simulatedKValues.Rmd` (Mark picks it first), strict TDD (IN PROGRESS)
+**Started:** 2026-11-17. **Status:** claimed. **Ledger:** `CHANGELOG: pending` (claim entry says in progress).
+
 ### What Session 1179 Did
 **Deliverable: the Genetic Value tab's offspring counts, DONE** (option 1; Mark's rulings D1-D2 and all three TDD gates first try).
 Claim `2d339c3f3`; rulings `3c87a17a9`; RED `b9660caa0`; GREEN `3b5ac10f5`, `5718807ad`, `09b1e209b`; REFACTOR `a04196e8c`.
@@ -139,8 +143,7 @@ S1121-S1126, S1128 (the kinship2-like package pedkindraw: plan `docs/planning/st
 rulings R7 and R10-R13; Learnings 1086-1093; scripts in `tools/pedigreeComparison/`; hashes in `CHANGELOG.md`). **Gotchas kept:** time on
 `top`'s idle share, not `uptime`; zsh does not split an unquoted `$list` (`bash -c`); a `formals()` entry with no default is an empty symbol;
 kinship2 is GPL and nprcgenekeepr MIT (plan section 1.3).
-S1119-S1120, S1127 (CRAN's check page; Learnings 1084-1085, 1092). **Gotchas kept:** compare the "Last updated" stamp first;
-`curl -L` (303); values sit in the next `<td>`; linux-arm64-checks keeps only flagged packages.
+S1119-S1120, S1127 (CRAN's check page, read DONE S1144; recipe in Learnings 1084-1085, 1092). **Gotchas kept:** values sit in the next `<td>`.
 S1118 (the SR3 block pinning open `BACKLOG.md` titles retired, with the tutorial pin item; Learning 1083; hashes in `CHANGELOG.md`). **Gotchas kept:**
 SR3's other block (`test_docsAuditSixRulings.R:63`) still requires "the documentation audit is finished" in the papers item; offer retiring it when that item finishes.
 S1117 (the browser and Quarto tests skip when the tool is missing; Learning 1082; hashes in `CHANGELOG.md`). **Gotchas kept:** use `skip_outcome()`,
