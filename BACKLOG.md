@@ -11,8 +11,10 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       `\VignetteIndexEntry` is "Simulated Kinships with Partial Parentage" (`:11`). CRAN's package
       page lists the second (read 2026-11-12), and so does `vignette(package = "nprcgenekeepr")`.
       `rmarkdown::html_vignette` warns of the difference at every render; `devtools::check()` does
-      not. The other two CRAN vignettes' titles match. Shipped in 3.0.0. **First step:** Mark
-      picks the title both lines use; a test can hold the two equal for every vignette in
+      not. The other two CRAN vignettes' titles match. Shipped in 3.0.0. **Ruled (Mark, S1180,
+      first try): the short title**, "Simulated Kinships with Partial Parentage", on both lines, so
+      CRAN's list stays the same and the page heading (`:2`) changes. **Next:** strict TDD; a test
+      in `tests/testthat/test_vignetteLightTemplate.R` holds the two equal for every vignette in
       `cranVignettes` (`tests/testthat/helper-rbuildignore.R`).
 
 - [ ] **`getPotentialParents()` stops with R's own message when birth dates are text** (Mark,
