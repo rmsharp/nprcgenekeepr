@@ -5,30 +5,21 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 ## Up Next
 
-- [ ] **What `livingOffspring` and "Live Offspring" count** (Mark, S1162, 2026-11-12: "file";
-      RULED S1178, IN PROGRESS, Effort M) -- **Mark's rulings (S1178, 2026-11-16):** D1 the column
-      counts each analyzed animal's living offspring (`isLivingAnimal()`), analyzed or not; D2
-      `summary()`'s "Live Offspring" line counts each living offspring once, from a new
-      `reportGV()` element, and an older result without it prints no such line; D3
-      `offspringCounts(considerPop = TRUE)` follows the same rule, argument name kept; D4 the
-      shipped `qcPedGvReport`, `pedWithGenotypeReport` and `finalRpt` get the new counts only.
-      The record below is from S1162 --
-      `reportGV()`'s `livingOffspring` column counts each analyzed animal's offspring that are
-      themselves in the analyzed population, alive or not (`offspringCounts(considerPop = TRUE)`,
-      `R/offspringCounts.R:48-51`). That is a count of living offspring only when the population
-      is the living animals, the app's default since 3.0.0 when no focal animals are entered. With
-      focal animals entered it counts offspring among the focal animals, and a script that flags
-      every animal (`setPopulation(ped, NULL)`, as `vignettes/a2interactive.Rmd` does) counts all
-      offspring. Three names say "living": the column itself (shown as `livingOffspring` in the
-      app's rankings table, `R/modGeneticValue.R:424-431`), `headerDisplayNames()`'s "Living
-      Offspring" (`R/headerDisplayNames.R:38`, used by the tutorial's table) and `summary()`'s
-      "Live Offspring" line (`R/summary.nprcgenekeeprErr.R:236`). That line sums the column, so an
-      offspring with both parents analyzed counts twice: the tutorial's whole-pedigree run prints
-      4,052 for 3,694 animals. S1162 explained the count in the tutorial
-      (`vignettes/a2interactive.Rmd:810-820`), which must change with any rename. **First step:**
-      Mark decides between renaming and counting only living offspring, and whether the summary
-      line should count each offspring once; a column rename also touches
-      `tests/testthat/test_reportGV.R:16,41` and `tests/testthat/test_idsAsText.R`.
+- [ ] **The Genetic Value tab counts offspring only among the analyzed animals and their ancestors**
+      (Mark, S1178, 2026-11-17: "file"; DECISION NEEDED -- whether `totalOffspring` also counts
+      on the untrimmed pedigree, Effort S) -- before `reportGV()` the tab cuts its pedigree to
+      the analyzed animals and their ancestors (`trimToAnalysisPopulation()`,
+      `R/trimToAnalysisPopulation.R:23`, called at `R/modGeneticValue.R:308`), so with focal
+      animals entered `livingOffspring` misses living offspring that are neither analyzed nor an
+      ancestor, against Mark's ruling D1 of S1178 (count living offspring, analyzed or not), and
+      `totalOffspring` has the same limit. Measured S1178 through `modGeneticValueServer` on the
+      example, the Pedigree tab's own steps feeding it: the 209 living females as focal animals
+      (Trim on or off), 53 rows short of their living offspring in the studbook by 73, Live
+      Offspring 135; no focal animals, 0 short (scratch script, Learning 1143). Scripts that pass
+      `reportGV()` the full pedigree are not affected. **First step:** Mark decides about
+      `totalOffspring`; then strict TDD, for example counting offspring on the tab's pedigree
+      before the trim. The NEWS bullet's "in the pedigree analyzed" (S1178) changes with it.
+      `backfillColonySnapshots()` uses the same trim but reads no offspring column.
 
 - [ ] **`simulatedKValues.Rmd` has two different titles** (Mark, S1162, 2026-11-12: "file";
       DECISION NEEDED -- which title, Effort S) -- the page is titled "Quick Example of Simulated
