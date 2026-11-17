@@ -818,10 +818,8 @@ Pedigree_ counts the animals analyzed: here the
 only known founders, leaving out the stand-ins generated for unknown parents,
 while _Founder Equivalents_ and _Founder Genome Equivalents_ count every
 animal with both parents unknown as a founder, so they can exceed the founder
-count (see `?reportGV`). _Live Offspring_ adds up, over the animals analyzed,
-each one's offspring that are also among the animals analyzed, alive or not;
-an offspring whose sire and dam were both analyzed counts once for each, which
-is why the whole pedigree's count above is larger than its number of animals.
+count (see `?reportGV`). _Live Offspring_ counts the living animals whose sire
+or dam was analyzed, each once.
 
 It is clear that limiting your analysis to the animals of interest
 reduces the effort required to examine the animals of interest.
