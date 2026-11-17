@@ -144,11 +144,13 @@
 ## of trimmedGeneticValue and candidates, so their earlier chunks
 ## (breedingGroupPrereq) run first, from the tutorial's folder as knitr runs
 ## them (get-file-name reads a path relative to it). Measured S1165: those
-## chunks take 0.1 to 0.4 s and give 280 candidates; with a seed of 1 they
-## give no warning, while a seed of 2 gave trimmed-genetic-value-analysis's
-## "Founder genome equivalents undefined" (50 iterations), so every place
-## runs from one pinned seed, as the render does from its setup chunk's
-## set_seed(1L). Measured S1165: 10 groupings kept in 0.16 s; the first 12
+## chunks take 0.1 to 0.4 s and give 280 candidates. Every place runs from one
+## pinned seed, as the render does from its setup chunk's set_seed(1L), so its
+## draws are the same at every run. At S1165 trimmed-genetic-value-analysis
+## ran 50 iterations with no seed of its own, and a seed of 2 gave it "Founder
+## genome equivalents undefined"; since S1183 it sets its own seed and runs
+## 200 (the blocks at the end of this file). Measured S1165: 10 groupings kept
+## in 0.16 s; the first 12
 ## candidates give 3 groupings exhaustively in 0.28 s (18 took 6.5 s, and 20
 ## reached the 10 s exhaustiveTimeLimit unfinished); with seed 1, two groups
 ## of the ancestry pedigree hold 4 blocked pairs without the rules and none
@@ -362,6 +364,22 @@ withTutorialSeed <- function(code) {
                    .rng_sample_kind = "Rejection")
 }
 
+## The chunks of `lines` labelled `labels`, each run in order by `run(code)`
+## from the tutorial's folder, as knitr runs them (get-file-name reads a path
+## relative to it). A label with no chunk is passed over. `lines` is read
+## before the folder changes, since tutorialLines() finds the file from here.
+runEarlierChunks <- function(lines, labels, run) {
+  force(lines)
+  tutorialDir <- file.path(testthat::test_path("..", ".."),
+                           dirname(scriptPath))
+  withr::with_dir(tutorialDir, {
+    for (label in labels) {
+      code <- chunkCode(lines, label)
+      if (!is.null(code)) run(code)
+    }
+  })
+}
+
 ## One place's chunks run once, in order, in a fresh environment, after the
 ## earlier chunks of the script that it needs, with every warning and error
 ## kept. NULL when the place is absent. The earlier chunks run from the
@@ -394,15 +412,8 @@ runPlace <- local({
           }
         )
       }
-      tutorialDir <- file.path(testthat::test_path("..", ".."),
-                               dirname(scriptPath))
       withTutorialSeed({
-        withr::with_dir(tutorialDir, {
-          for (label in place$prereq) {
-            code <- chunkCode(lines, label)
-            if (!is.null(code)) keep(code)
-          }
-        })
+        runEarlierChunks(lines, place$prereq, keep)
         for (label in place$chunks) {
           code <- chunkCode(section, label)
           if (!is.null(code)) keep(code)
@@ -1320,24 +1331,18 @@ test_that("the de-identified matrix and ROH table carry obfuscatePed()'s aliases
 trimmedChunk <- "trimmed-genetic-value-analysis"
 
 ## The tutorial's chunks before the trimmed analysis that make trimmedPed, run
-## once in order from the tutorial's folder, as knitr runs them; the
-## environment they leave.
+## once in order (runEarlierChunks()); the environment they leave.
 trimmedPrereqEnv <- local({
   cache <- NULL
   function() {
     if (is.null(cache)) {
-      lines <- tutorialLines()
       env <- new.env(parent = globalenv())
       before <- breedingGroupPrereq[
         seq_len(match(trimmedChunk, breedingGroupPrereq) - 1L)]
-      tutorialDir <- file.path(testthat::test_path("..", ".."),
-                               dirname(scriptPath))
-      withTutorialSeed(withr::with_dir(tutorialDir, {
-        for (label in before) {
-          utils::capture.output(suppressMessages(
-            eval(parse(text = chunkCode(lines, label)), envir = env)
-          ))
-        }
+      withTutorialSeed(runEarlierChunks(tutorialLines(), before, function(code) {
+        utils::capture.output(suppressMessages(
+          eval(parse(text = code), envir = env)
+        ))
       }))
       cache <<- env
     }
