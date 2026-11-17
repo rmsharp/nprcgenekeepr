@@ -122,3 +122,38 @@ test_that("every vignette that is built into inst/doc uses the light template", 
                    info = paste("not on the light template:",
                                 paste(heavy, collapse = ", ")))
 })
+
+## S1180: a page has two titles. The YAML title heads the page and names it in
+## the website's article list; the \VignetteIndexEntry names it in CRAN's
+## vignette list and in vignette(). rmarkdown::html_vignette warns at every
+## render (outside R CMD check) when the two differ, comparing
+## metadata[["title"]] with tools::vignetteInfo(<page>)[["title"]]. Mark ruled
+## (BACKLOG item, S1180) that simulatedKValues uses the short title on both.
+
+## The title R and CRAN list for a page: its \VignetteIndexEntry, read by R's
+## own reader, the one rmarkdown's check uses. "" when the page has none.
+indexEntry <- function(lines) {
+  page <- tempfile(fileext = ".Rmd")
+  on.exit(unlink(page))
+  writeLines(lines, page)
+  tools::vignetteInfo(page)[["title"]]
+}
+
+test_that("the index-entry reader reads a header as R does", {
+  header <- c("---", "title: A page", "vignette: >",
+              "  %\\VignetteEngine{knitr::rmarkdown}",
+              "  %\\VignetteIndexEntry{A page} ", "---", "text")
+  expect_identical(indexEntry(header), "A page")
+  expect_identical(frontMatter(header)$title, "A page")
+  expect_identical(indexEntry(c("---", "title: A page", "---")), "")
+})
+
+test_that("each guide's page title is its vignette index entry", {
+  for (guide in cranVignettes) {
+    lines <- sourceLines("vignettes", paste0(guide, ".Rmd"))
+    title <- frontMatter(lines)[["title"]]
+    entry <- indexEntry(lines)
+    expect_true(nzchar(entry), info = guide)
+    expect_identical(title, entry, info = guide)
+  }
+})
