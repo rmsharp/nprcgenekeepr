@@ -30,6 +30,12 @@ livingOffspringStudbook <- function() {
   )
 }
 
+## reportGV() on the studbook above (seed 1, 50 iterations), the result
+## test_reportGV.R and test_summary.nprcgenekeeprGV.R both read.
+livingOffspringReport <- function() {
+  withr::with_seed(1L, reportGV(livingOffspringStudbook(), guIter = 50L))
+}
+
 ## The living-offspring counts the studbook above is built to give, in the
 ## order of livingOffspringProbands.
 livingOffspringProbands <- c("A", "B", "C", "E", "F")

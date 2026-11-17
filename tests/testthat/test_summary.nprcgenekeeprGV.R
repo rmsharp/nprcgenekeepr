@@ -75,7 +75,7 @@ test_that("summary.nprcgenekeeprGV prints the High Value and Low Value counts", 
 ## result made before that total existed prints no such line, since its report
 ## alone cannot count each offspring once.
 test_that("summary.nprcgenekeeprGV counts each living offspring once", {
-  gv <- withr::with_seed(1L, reportGV(livingOffspringStudbook(), guIter = 50L))
+  gv <- livingOffspringReport()
   out <- unclass(summary(gv))
   ## helper-livingOffspring.R: 5 different living offspring; the per-animal
   ## counts add up to 9, and today's line prints 4.
