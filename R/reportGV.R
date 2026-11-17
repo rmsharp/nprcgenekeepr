@@ -80,6 +80,12 @@
 #' passed through to \code{orderReport} (internal), naming which axis's
 #' cutoff-filter is applied first when ranking. \code{NULL} (the default)
 #' resolves to \code{"gu"}, today's behavior.
+#' @param offspringPed Pedigree to count each analyzed animal's offspring in,
+#' for \code{totalOffspring}, \code{livingOffspring} and
+#' \code{nLivingOffspring}. It needs \code{id}, \code{sire} and \code{dam}
+#' columns and every analyzed animal. \code{NULL} (the default) counts in
+#' \code{ped}. The Genetic Value tab passes the pedigree it received, before
+#' cutting it to the analyzed animals and their ancestors.
 #' @return An object of class \code{nprcgenekeeprGV}: a list with elements
 #' \code{report} (a dataframe with the genetic value report, with animals
 #' ranked in order of descending value; it carries both a \code{gu} column and a
@@ -111,11 +117,11 @@
 #' records), \code{nMaleFounders} and \code{nFemaleFounders} (the counts of
 #' those founders), \code{total} (the total number of known founders), and
 #' \code{nLivingOffspring} (the number of different living animals in
-#' \code{ped} whose sire or dam is in the population; \code{summary()} prints
-#' it as Live Offspring).
+#' \code{offspringPed} whose sire or dam is in the population; \code{summary()}
+#' prints it as Live Offspring).
 #' The report's \code{totalOffspring} column counts each animal's offspring in
-#' \code{ped}, and \code{livingOffspring} those of them that are living,
-#' whether or not they are in the population. An animal is living
+#' \code{offspringPed}, and \code{livingOffspring} those of them that are
+#' living, whether or not they are in the population. An animal is living
 #' when its \code{status} is \code{"ALIVE"} or, with no \code{status} column,
 #' when it has no \code{exit} date.
 #' \code{fg}, \code{fgSE} and \code{neGD} come from a gene drop that ignores
@@ -184,7 +190,7 @@ reportGV <- function(ped, guIter = 1000L, guThresh = 1L, pop = NULL,
                      breedingAgeDefault = NULL, gestationDefault = NULL,
                      kinshipOverrides = NULL, twinRelations = NULL,
                      guCutoff = NULL, zScoreCutoff = NULL,
-                     axisPriority = NULL) {
+                     axisPriority = NULL, offspringPed = NULL) {
   # Generates a genetic value report for a provided pedigree
 
   # NEW-28 (issue #123 XARCH-5 for 'sex'): name every missing required column
@@ -209,6 +215,23 @@ reportGV <- function(ped, guIter = 1000L, guThresh = 1L, pop = NULL,
   # but its z-score would be NaN), so a smaller population stops here, before
   # kinship(), with the count.
   assertPopulationSize(length(probands), "reportGV(ped)")
+
+  # S1179 (Mark's rulings D1, D2): the offspring figures count in
+  # offspringPed, the pedigree given when it is NULL, checked here before
+  # kinship().
+  if (is.null(offspringPed)) {
+    offspringPed <- ped
+  } else {
+    assertRequiredColsPresent(
+      names(offspringPed), c("id", "sire", "dam"), "reportGV(offspringPed)"
+    )
+    missingIds <- setdiff(probands, idsAsText(offspringPed$id))
+    if (length(missingIds) > 0L) {
+      stop("nprcgenekeepr: analyzed animal(s) missing in ",
+           "reportGV(offspringPed): ", toString(missingIds), ".",
+           call. = FALSE)
+    }
+  }
 
   ## Extract genotype data if available otherwise NULL is returned.
   genotype <- getGVGenotype(ped)
@@ -292,7 +315,7 @@ reportGV <- function(ped, guIter = 1000L, guThresh = 1L, pop = NULL,
   )
 
   # Get a data.frame of offspring counts for the probands
-  offspring <- offspringCounts(probands, ped, considerPop = TRUE)
+  offspring <- offspringCounts(probands, offspringPed, considerPop = TRUE)
 
   includeCols <- intersect(getIncludeColumns(), names(ped))
 
@@ -378,10 +401,11 @@ reportGV <- function(ped, guIter = 1000L, guThresh = 1L, pop = NULL,
 
   # S1178 (Mark's ruling D2): the living offspring of the analyzed animals,
   # each once, for summary()'s Live Offspring line.
-  hasAnalyzedParent <- idsAsText(ped$sire) %in% probands |
-    idsAsText(ped$dam) %in% probands
-  nLivingOffspring <-
-    length(unique(idsAsText(ped$id)[isLivingAnimal(ped) & hasAnalyzedParent]))
+  hasAnalyzedParent <- idsAsText(offspringPed$sire) %in% probands |
+    idsAsText(offspringPed$dam) %in% probands
+  nLivingOffspring <- length(unique(
+    idsAsText(offspringPed$id)[isLivingAnimal(offspringPed) & hasAnalyzedParent]
+  ))
 
   finalData <- cbind(
     demographics, indivMeanKin, zScores, gu, guSE, offspring, parentage,

@@ -19,7 +19,8 @@ reportGV(
   twinRelations = NULL,
   guCutoff = NULL,
   zScoreCutoff = NULL,
-  axisPriority = NULL
+  axisPriority = NULL,
+  offspringPed = NULL
 )
 }
 \arguments{
@@ -95,6 +96,13 @@ default) resolves to \code{0.25}.}
 passed through to \code{orderReport} (internal), naming which axis's
 cutoff-filter is applied first when ranking. \code{NULL} (the default)
 resolves to \code{"gu"}, today's behavior.}
+
+\item{offspringPed}{Pedigree to count each analyzed animal's offspring in,
+for \code{totalOffspring}, \code{livingOffspring} and
+\code{nLivingOffspring}. It needs \code{id}, \code{sire} and \code{dam}
+columns and every analyzed animal. \code{NULL} (the default) counts in
+\code{ped}. The Genetic Value tab passes the pedigree it received, before
+cutting it to the analyzed animals and their ancestors.}
 }
 \value{
 An object of class \code{nprcgenekeeprGV}: a list with elements
@@ -128,11 +136,11 @@ and
 records), \code{nMaleFounders} and \code{nFemaleFounders} (the counts of
 those founders), \code{total} (the total number of known founders), and
 \code{nLivingOffspring} (the number of different living animals in
-\code{ped} whose sire or dam is in the population; \code{summary()} prints
-it as Live Offspring).
+\code{offspringPed} whose sire or dam is in the population; \code{summary()}
+prints it as Live Offspring).
 The report's \code{totalOffspring} column counts each animal's offspring in
-\code{ped}, and \code{livingOffspring} those of them that are living,
-whether or not they are in the population. An animal is living
+\code{offspringPed}, and \code{livingOffspring} those of them that are
+living, whether or not they are in the population. An animal is living
 when its \code{status} is \code{"ALIVE"} or, with no \code{status} column,
 when it has no \code{exit} date.
 \code{fg}, \code{fgSE} and \code{neGD} come from a gene drop that ignores
