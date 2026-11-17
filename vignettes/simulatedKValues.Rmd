@@ -1,5 +1,5 @@
 ---
-title: "Quick Example of Simulated Kinships with Partial Parentage"
+title: "Simulated Kinships with Partial Parentage"
 subtitle: "nprcgenekeepr: an R Package for the Genetic Management of Colonies"
 author: "R. Mark Sharp, Ph.D."
 date: "2026-11-12"
