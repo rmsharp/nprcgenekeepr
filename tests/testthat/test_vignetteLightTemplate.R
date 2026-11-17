@@ -129,15 +129,7 @@ test_that("every vignette that is built into inst/doc uses the light template", 
 ## render (outside R CMD check) when the two differ, comparing
 ## metadata[["title"]] with tools::vignetteInfo(<page>)[["title"]]. Mark ruled
 ## (BACKLOG item, S1180) that simulatedKValues uses the short title on both.
-
-## The title R and CRAN list for a page: its \VignetteIndexEntry, read by R's
-## own reader, the one rmarkdown's check uses. "" when the page has none.
-indexEntry <- function(lines) {
-  page <- tempfile(fileext = ".Rmd")
-  on.exit(unlink(page))
-  writeLines(lines, page)
-  tools::vignetteInfo(page)[["title"]]
-}
+## indexEntry() is in helper-pageText.R.
 
 test_that("the index-entry reader reads a header as R does", {
   header <- c("---", "title: A page", "vignette: >",

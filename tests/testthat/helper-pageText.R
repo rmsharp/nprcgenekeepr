@@ -19,7 +19,9 @@
 ## test_drawPedigreeDiagramDocs.R and test_cranVignettesChecked.R), and find a tutorial's headings and the
 ## lines of one of its sections (headingLines(), placeLines(); the same two
 ## files), and read the column headings of a DT table the app shows (dtHeadings();
-## test_modGeneticValue.R and test_modMarkerGenetics.R).
+## test_modGeneticValue.R and test_modMarkerGenetics.R), and read a vignette's
+## index entry (indexEntry(); test_vignetteLightTemplate.R and
+## test_inventoryTutorialSections.R).
 
 ## The lines of one tracked file of the source tree. The file sits outside a
 ## built package (.Rbuildignore'd or not installed), so the block skips where
@@ -28,6 +30,16 @@ sourceLines <- function(...) {
   path <- file.path(testthat::test_path("..", ".."), ...)
   skip_if_not(file.exists(path), paste(basename(path), "not present"))
   readLines(path, warn = FALSE)
+}
+
+## The title R and CRAN list for a vignette, given its lines: its
+## \VignetteIndexEntry, read by R's own reader, the one rmarkdown's title check
+## uses (S1180). "" when the page has none.
+indexEntry <- function(lines) {
+  page <- tempfile(fileext = ".Rmd")
+  on.exit(unlink(page))
+  writeLines(lines, page)
+  tools::vignetteInfo(page)[["title"]]
 }
 
 ## Lines as one line of text: backticks and asterisks dropped, underscores kept

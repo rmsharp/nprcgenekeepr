@@ -857,10 +857,8 @@ test_that("guIter's entry points to the convergence vignette, and the argument l
     nextEntry <- nextEntry[nextEntry > entryAt]
     end <- if (length(nextEntry) > 0L) nextEntry[1L] - 1L else length(prose)
     entry <- plainText(prose[entryAt:end])
-    vignette <- sourceLines("vignettes", "gvaConvergence.Rmd")
-    title <- sub("^.*\\\\VignetteIndexEntry\\{(.*)\\}.*$", "\\1",
-                 grep("VignetteIndexEntry", vignette, value = TRUE))
-    expect_length(title, 1L)
+    title <- indexEntry(sourceLines("vignettes", "gvaConvergence.Rmd"))
+    expect_true(nzchar(title))
     expectNames(entry, c("gvaConvergence", title), where = "guIter entry")
   }
   ## The paragraph that lists the further arguments says where the tutorial
@@ -1167,10 +1165,8 @@ test_that("getPotentialParents() on the shipped file lists sires only for a miss
 test_that("the Potential Parents section points to the Simulated Kinships vignette, whose createSimKinships() takes the list", {
   section <- placeLines(places$potentialParents$title, tutorialLines())
   expect_gt(length(section), 0L)
-  vignette <- sourceLines("vignettes", "simulatedKValues.Rmd")
-  title <- sub("^.*\\\\VignetteIndexEntry\\{(.*)\\}.*$", "\\1",
-               grep("VignetteIndexEntry", vignette, value = TRUE))
-  expect_length(title, 1L)
+  title <- indexEntry(sourceLines("vignettes", "simulatedKValues.Rmd"))
+  expect_true(nzchar(title))
   expectNames(plainText(sectionProse(section)), c("createSimKinships", title),
               where = "Potential Parents")
 })
