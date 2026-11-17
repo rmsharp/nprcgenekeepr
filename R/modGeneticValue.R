@@ -303,8 +303,11 @@ modGeneticValueServer <- function(id, pedigree,
           ped$population <- TRUE
         }
 
-        # Trim pedigree for analysis (adds generation if not present)
+        # Trim pedigree for analysis (adds generation if not present). S1179
+        # (Mark's rulings D1, D2): the offspring columns still count in the
+        # pedigree received, so offspring the trim drops are counted.
         incProgress(0.2, detail = "Trimming pedigree")
+        receivedPed <- ped
         ped <- trimToAnalysisPopulation(ped)
 
         incProgress(0.2, detail = "Running genetic value analysis")
@@ -329,7 +332,8 @@ modGeneticValueServer <- function(id, pedigree,
           twinRelations = twinRelations(),
           guCutoff = guCutoffChoice(),
           zScoreCutoff = zScoreCutoffChoice(),
-          axisPriority = axisPriorityChoice()
+          axisPriority = axisPriorityChoice(),
+          offspringPed = receivedPed
         )
 
         # Store full results

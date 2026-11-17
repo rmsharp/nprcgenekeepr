@@ -1853,7 +1853,7 @@ test_that("modGeneticValueServer threads speciesOverrides into reportGV (#73 Par
                         breedingAgeDefault = NULL, gestationDefault = NULL,
                         kinshipOverrides = NULL, twinRelations = NULL,
                         guCutoff = NULL, zScoreCutoff = NULL,
-                        axisPriority = NULL) {
+                        axisPriority = NULL, offspringPed = NULL) {
       captured$breedingTable <- breedingTable
       captured$gestationTable <- gestationTable
       captured$breedingAgeDefault <- breedingAgeDefault
@@ -1906,7 +1906,7 @@ test_that("modGeneticValueServer defaults to no overrides (backward compat, #73 
                         breedingAgeDefault = NULL, gestationDefault = NULL,
                         kinshipOverrides = NULL, twinRelations = NULL,
                         guCutoff = NULL, zScoreCutoff = NULL,
-                        axisPriority = NULL) {
+                        axisPriority = NULL, offspringPed = NULL) {
       captured$args <- list(breedingTable, gestationTable,
                             breedingAgeDefault, gestationDefault)
       fakeGvReport()
