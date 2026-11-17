@@ -53,11 +53,11 @@ R. Mark Sharp, Ph.D.
   tab's default Combined order (mean kinship minus genome uniqueness),
   so a script ranks animals as the app does.
 - The genetic value report's `livingOffspring` column, shown in the
-  Genetic Value tab, now counts each animal's living offspring. Before,
-  it counted the animal's offspring among the animals analyzed, alive or
-  not, so with focal animals entered it could leave out living offspring
-  or count dead ones. `offspringCounts(considerPop = TRUE)` gives the
-  same count.
+  Genetic Value tab, now counts each animal's living offspring in the
+  pedigree analyzed, whether or not those offspring were analyzed.
+  Before, it counted the animal's offspring among the animals analyzed,
+  alive or not, so it could count dead offspring.
+  `offspringCounts(considerPop = TRUE)` gives the same count.
 - `summary()` of a genetic value report counts each living offspring
   once in its Live Offspring line; before, an offspring with both
   parents analyzed counted twice. A report saved with an earlier version

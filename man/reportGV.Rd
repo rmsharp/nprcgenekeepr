@@ -127,12 +127,12 @@ and
 \code{femaleFounders} (dataframes of the known male and female founder
 records), \code{nMaleFounders} and \code{nFemaleFounders} (the counts of
 those founders), \code{total} (the total number of known founders), and
-\code{nLivingOffspring} (the number of different living animals whose sire
-or dam is in the population; \code{summary()} prints it as Live
-Offspring).
-The report's \code{livingOffspring} column counts each animal's living
-offspring, whether or not they are in the population, and
-\code{totalOffspring} all its offspring in \code{ped}. An animal is living
+\code{nLivingOffspring} (the number of different living animals in
+\code{ped} whose sire or dam is in the population; \code{summary()} prints
+it as Live Offspring).
+The report's \code{totalOffspring} column counts each animal's offspring in
+\code{ped}, and \code{livingOffspring} those of them that are living,
+whether or not they are in the population. An animal is living
 when its \code{status} is \code{"ALIVE"} or, with no \code{status} column,
 when it has no \code{exit} date.
 \code{fg}, \code{fgSE} and \code{neGD} come from a gene drop that ignores
