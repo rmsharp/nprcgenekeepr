@@ -72,6 +72,9 @@
 #' \code{birth}, \code{exit}, \code{population}, \code{first_name},
 #' \code{second_name}, \code{indivMeanKin}, \code{zScores}, \code{gu},
 #' \code{totalOffspring} and \code{livingOffspring}.
+#' Its \code{livingOffspring} values were later updated to each animal's
+#' living offspring, as \code{reportGV} now counts them; every other value is
+#' as it was made.
 #' @examples
 #' library(nprcgenekeepr)
 #' data("finalRpt")
@@ -281,6 +284,9 @@
 #'     \item save(pedWithGenotypeReport,
 #'                file = "data/pedWithGenotypeReport.RData")
 #'   }
+#' Its \code{livingOffspring} column and \code{nLivingOffspring} were later
+#' updated to what \code{reportGV} now gives, without a new gene drop; every
+#' other value is as the commands above made it.
 #'
 #' @examples
 #' pedWithGenotypeReport <- nprcgenekeepr::pedWithGenotypeReport
@@ -323,6 +329,9 @@
 #'     \item qcPedGvReport <- reportGV(nprcgenekeepr::qcPed, guIter = 10000)
 #'     \item save(qcPedGvReport, file = "data/qcPedGvReport.RData")
 #'   }
+#' Its \code{livingOffspring} column and \code{nLivingOffspring} were later
+#' updated to what \code{reportGV} now gives, without a new gene drop; every
+#' other value is as the commands above made it.
 #'
 #' @examples
 #' qcPedGvReport <- nprcgenekeepr::qcPedGvReport

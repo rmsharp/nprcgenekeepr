@@ -22,6 +22,9 @@ It is a list of three data frames: \code{highGu}, \code{lowMk} and
 \code{birth}, \code{exit}, \code{population}, \code{first_name},
 \code{second_name}, \code{indivMeanKin}, \code{zScores}, \code{gu},
 \code{totalOffspring} and \code{livingOffspring}.
+Its \code{livingOffspring} values were later updated to each animal's
+living offspring, as \code{reportGV} now counts them; every other value is
+as it was made.
 }
 \examples{
 library(nprcgenekeepr)

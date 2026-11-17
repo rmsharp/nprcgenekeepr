@@ -5,7 +5,7 @@
 \alias{pedWithGenotypeReport}
 \title{Genetic-value report for pedWithGenotype}
 \format{
-An object of class \code{list} (inherits from \code{nprcgenekeeprGV}) of length 14.
+An object of class \code{list} (inherits from \code{nprcgenekeeprGV}) of length 15.
 }
 \source{
 pedWithGenotypeReport was made with pedWithGenotype as input into
@@ -21,6 +21,9 @@ guIter = 10000)
 \item save(pedWithGenotypeReport,
 file = "data/pedWithGenotypeReport.RData")
 }
+Its \code{livingOffspring} column and \code{nLivingOffspring} were later
+updated to what \code{reportGV} now gives, without a new gene drop; every
+other value is as the commands above made it.
 }
 \usage{
 pedWithGenotypeReport

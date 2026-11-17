@@ -5,7 +5,7 @@
 \alias{qcPedGvReport}
 \title{Genetic-value report for qcPed}
 \format{
-An object of class \code{list} (inherits from \code{nprcgenekeeprGV}) of length 14.
+An object of class \code{list} (inherits from \code{nprcgenekeeprGV}) of length 15.
 }
 \usage{
 qcPedGvReport
@@ -19,6 +19,9 @@ It was created using the following commands.
 \item qcPedGvReport <- reportGV(nprcgenekeepr::qcPed, guIter = 10000)
 \item save(qcPedGvReport, file = "data/qcPedGvReport.RData")
 }
+Its \code{livingOffspring} column and \code{nLivingOffspring} were later
+updated to what \code{reportGV} now gives, without a new gene drop; every
+other value is as the commands above made it.
 }
 \examples{
 qcPedGvReport <- nprcgenekeepr::qcPedGvReport
