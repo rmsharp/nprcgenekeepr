@@ -22,7 +22,7 @@ test_that("offspringCounts() counts each proband's living offspring, analyzed or
   counts <- offspringCounts(livingOffspringProbands, ped, considerPop = TRUE)
   expect_named(counts, c("totalOffspring", "livingOffspring"))
   expect_identical(rownames(counts), livingOffspringProbands)
-  expect_identical(unname(counts$totalOffspring), c(5L, 3L, 2L, 0L, 1L))
+  expect_identical(unname(counts$totalOffspring), livingOffspringTotalExpected)
   ## Today's rule gives 2, 1, 1, 0, 0: the offspring among the analyzed
   ## animals (E, dead, counted; D, G, I and J, alive, not counted).
   expect_identical(unname(counts$livingOffspring), livingOffspringExpected)
@@ -62,7 +62,7 @@ test_that("considerPop = FALSE gives only totalOffspring", {
   ped <- livingOffspringStudbook()
   counts <- offspringCounts(livingOffspringProbands, ped)
   expect_named(counts, "totalOffspring")
-  expect_identical(unname(counts$totalOffspring), c(5L, 3L, 2L, 0L, 1L))
+  expect_identical(unname(counts$totalOffspring), livingOffspringTotalExpected)
 })
 
 test_that("the shipped genetic value results count living offspring", {

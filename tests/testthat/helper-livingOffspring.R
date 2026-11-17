@@ -57,6 +57,12 @@ livingOffspringTrimmed <- function() {
   trimToAnalysisPopulation(livingOffspringStudbook())
 }
 
+## reportGV() on the cut studbook above (seed 1, 50 iterations); further
+## arguments, such as offspringPed, go to reportGV().
+livingOffspringTrimmedReport <- function(...) {
+  withr::with_seed(1L, reportGV(livingOffspringTrimmed(), guIter = 50L, ...))
+}
+
 ## Each id's offspring in ped that isLivingAnimal() takes as alive, counted
 ## with plain vector tests (no findOffspring()), sire and dam read as text.
 countLivingOffspring <- function(ids, ped) {

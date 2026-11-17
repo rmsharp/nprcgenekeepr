@@ -1846,18 +1846,15 @@ test_that("modGeneticValueServer threads speciesOverrides into reportGV (#73 Par
 
   test_ped <- makeValidTestPed(nFounders = 6, nOffspring = 14)
   captured <- new.env(parent = emptyenv())
+  ## The stand-in takes any arguments, so a new reportGV() argument does not
+  ## break it (S1179); it reads the four species settings by exact name.
   local_mocked_bindings(
-    reportGV = function(ped, guIter = 1000L, guThresh = 1L, pop = NULL,
-                        byID = TRUE, updateProgress = NULL,
-                        breedingTable = NULL, gestationTable = NULL,
-                        breedingAgeDefault = NULL, gestationDefault = NULL,
-                        kinshipOverrides = NULL, twinRelations = NULL,
-                        guCutoff = NULL, zScoreCutoff = NULL,
-                        axisPriority = NULL, offspringPed = NULL) {
-      captured$breedingTable <- breedingTable
-      captured$gestationTable <- gestationTable
-      captured$breedingAgeDefault <- breedingAgeDefault
-      captured$gestationDefault <- gestationDefault
+    reportGV = function(ped, ...) {
+      args <- list(...)
+      captured$breedingTable <- args[["breedingTable"]]
+      captured$gestationTable <- args[["gestationTable"]]
+      captured$breedingAgeDefault <- args[["breedingAgeDefault"]]
+      captured$gestationDefault <- args[["gestationDefault"]]
       fakeGvReport()
     }
   )
@@ -1899,16 +1896,15 @@ test_that("modGeneticValueServer defaults to no overrides (backward compat, #73 
 
   test_ped <- makeValidTestPed(nFounders = 6, nOffspring = 14)
   captured <- new.env(parent = emptyenv())
+  ## Takes any arguments, as the stand-in above (S1179).
   local_mocked_bindings(
-    reportGV = function(ped, guIter = 1000L, guThresh = 1L, pop = NULL,
-                        byID = TRUE, updateProgress = NULL,
-                        breedingTable = NULL, gestationTable = NULL,
-                        breedingAgeDefault = NULL, gestationDefault = NULL,
-                        kinshipOverrides = NULL, twinRelations = NULL,
-                        guCutoff = NULL, zScoreCutoff = NULL,
-                        axisPriority = NULL, offspringPed = NULL) {
-      captured$args <- list(breedingTable, gestationTable,
-                            breedingAgeDefault, gestationDefault)
+    reportGV = function(ped, ...) {
+      args <- list(...)
+      captured$args <- lapply(
+        c("breedingTable", "gestationTable", "breedingAgeDefault",
+          "gestationDefault"),
+        function(name) args[[name]]
+      )
       fakeGvReport()
     }
   )
