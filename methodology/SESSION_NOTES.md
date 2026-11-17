@@ -9,6 +9,10 @@
 
 ## ACTIVE TASK
 
+### What Session 1183 Did
+**Deliverable:** the tutorial's 50-iteration trimmed analysis can warn under another seed (Mark's pick, option 1) (IN PROGRESS)
+**Started:** 2026-11-17. **Status:** claimed. **Ledger:** `CHANGELOG: pending` (claim entry says in progress).
+
 ### What Session 1182 Did
 **Deliverable: `methodology/HANDOFFS.md` trimmed, DONE** (picker option 1; Mark's "Force, clean day seam" first try). Claim
 `c89a21882`; trim `917eb8b90` (`--budget-bytes 65536 --force --cut 2026-11-16 --write`). Learning 1147.
