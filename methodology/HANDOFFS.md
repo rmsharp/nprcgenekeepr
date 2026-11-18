@@ -230,6 +230,20 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-16.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1189
+date: 2026-11-18
+status: pending
+active_task: IN PROGRESS -- N1 of pedkindraw's plan (gaps-and-shared-code-plan.md §5.2, ruling R99): .simulateKinship() recomputes generations after makeSimPed(), smallPed's gen corrected (8 of 17), tests pinned to them, a NEWS line (BACKLOG Up Next, READY, Effort S; Mark's pick at the reformulated picker after he said the next items coordinate with pedkindraw). Strict TDD.
+what_was_done: pending
+next_steps: pending
+key_files: R/simulateKinship.R:22-30, data/smallPed, BACKLOG.md:8-30
+gotchas: pending
+runtime_smoke: pending
+changelog_ref: CHANGELOG.md 2026-11-18 S1189 claim entry
+commit: pending
+```
+
+```handoff
 session: S1188
 date: 2026-11-18
 status: complete

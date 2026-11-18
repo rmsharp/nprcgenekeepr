@@ -5,6 +5,27 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 ## Up Next
 
+*N1-N3 are the nprcgenekeepr sessions of pedkindraw's plan
+(`/Users/rmsharp/Development/pedkindraw/docs/planning/gaps-and-shared-code-plan.md` §3.4, §5.2; rulings R98-R101),
+which Mark starts here; from S1189 they come first (Mark, 2026-11-18).*
+
+- [ ] **N1: `.simulateKinship()` passes stale generations, and `smallPed` stores 8 of 17 wrong** (READY, Effort S;
+      IN PROGRESS S1189; R99) -- `R/simulateKinship.R:22-30` calls `kinship()` with the input pedigree's `gen` after
+      `makeSimPed()` gives animals simulated parents (pedkindraw S41, the `simulatedKValues` vignette's case: 200 of
+      200 seeded draws differ from kinship2, up to 0.375; generations recomputed, 0 of 200; also in 3.0.0).
+      `smallPed$gen` differs from `findGeneration()` in 8 of 17 animals (re-measured S1189). Fix both, with the tests
+      pinned to them and a NEWS line.
+
+- [ ] **N2: named arguments for the four functions pedkindraw reordered; the drift-watch item reworded** (READY after
+      N1, Effort S; R98, R101) -- calls to `getProbandPedigree()`, `getDescendantPedigree()`, `trimPedigree()` and
+      `hasBothParents()` outside the copied code get named arguments (pedkindraw S41 counted 4 in `R/`, 6 in
+      `a2interactive.Rmd`, 2 in articles, plus tests and `tools/`); the drift-watch item below says R101 (changes to
+      the 91 copied functions start in pedkindraw) and its S1159 line goes.
+
+- [ ] **N3: nprcgenekeepr imports pedkindraw** (BLOCKED -- on CRAN accepting pedkindraw; Effort M, 2 sessions, a
+      guess; R98, R100) -- `Imports: pedkindraw`, the 22 shared exports re-exported, the 82 copied definitions and 43
+      copied test files deleted (its 7 internals and `addIdRecords()` kept), NEWS for its users.
+
 - [ ] **Earlier-snapshots follow-up after #170: build cost on a larger colony** (BLOCKED --
       needs a studbook above 3,694 rows from the owner, Effort S; #170 is closed and its other
       follow-ups shipped S1042, S1049, S1085 and S1086, see `CHANGELOG.md`) -- the cost line's

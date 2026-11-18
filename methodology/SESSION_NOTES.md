@@ -9,6 +9,9 @@
 
 ## ACTIVE TASK
 
+### What Session 1189 Did
+**Deliverable:** N1, the two faults (IN PROGRESS). **Started:** 2026-11-18. **Status:** Claimed. **Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1188 Did
 **Deliverable: the guide's 9 out-of-date pictures retaken and its two-warnings words fixed, DONE** (option 1; Mark's scope
 "The 9 out of date", Home date, wording "Use all five" and the three TDD gates, each first try). Claim `eafd54851`; RED
