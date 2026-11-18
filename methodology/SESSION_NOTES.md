@@ -10,34 +10,27 @@
 ## ACTIVE TASK
 
 ### What Session 1184 Did
-**Deliverable:** the Combined ranking is in practice genome uniqueness first (Mark's pick, option 1) (IN PROGRESS)
-**Started:** 2026-11-17. **Status:** claimed. **Ledger:** `CHANGELOG: pending` (claim entry says in progress).
+**Deliverable: the Combined ranking scores mean kinship minus genome uniqueness, each in standard deviations, DONE** (option
+1; Mark's "z-scores", the wording and the three TDD gates first try). Claim `773f1c55a`; ruling `be288947f`; RED `7b42ca02f`;
+GREEN `c8f789748`, docs `7bccb4d37` `8ebd33d39`; REFACTOR `2eb3920b0`. Learning 1149. BACKLOG item off; pictures item on.
+**Result:** `R/rankCombined.R:50-103` (`standardScore()`); 4 new blocks in `test_rankCombined.R`; 7 descriptions, NEWS.
+Suite 0 failed, check 0/0/0 (each twice); lint 0; 3 mutants red; the real app's table picture opened for Mark.
+**Handoff evaluation of S1183: 8/10.** Helped: Next named this item first; the BACKLOG item's measured figures and its
+file list. Missing: the tutorial and NEWS also describe the score (grep found them). Wrong: nothing found.
+**Self: 8/10.** + three colonies and the formula's origin measured before asking; a test per reading of the rule; mutants.
+minus: 7 files touched before the first docs commit (cap 5); two mutants first "passed" unchanged (Learning 1149 (3)).
+**Gotchas:** swap-mutants replace the attached copy too and assert the body differs (1149 (3)); drive the app from the
+scratchpad with renv's paths (1149 (4)). Not filed, for Mark: `gvaConvergence()` checks the Categorical order
+(`R/gvaConvergence.R:222`); the GV table prints raw values (`78.10000000000001`).
+**Next:** DECISION items: POSIXct `birth`, `checkParentAge()`/`getPyramidAgeDist()` with `anytime()`; READY: the guide's GV
+pictures (M); outreach, papers. 134 local commits unpushed (this close-out included).
 
-### What Session 1183 Did
-**Deliverable: the tutorial's trimmed analysis sets `set.seed(1L)` and runs 200 iterations, DONE** (option 1; Mark's
-"200 runs and a seed" and the three TDD gates first try). Claim `51234c34c`; ruling `f3767090d`; RED `616217b77`; GREEN
-`0b7afae51`; REFACTOR `b41dec756`. Learning 1148. BACKLOG item removed.
-**Result:** `vignettes/a2interactive.Rmd:808-816`; two blocks at the end of `test_inventoryTutorialSections.R`;
-`runEarlierChunks()` shared. Suite 0 failed, check 0/0/0, lint 0 (each twice); mutants red. Only `trimmedGeneticValue`'s
-outputs change on the page.
-**Handoff evaluation of S1182: 8/10.** Helped: Next listed the DECISION items in order; the stub-size gotcha; the receipt's
-ratchet hash. Missing: nothing this task needed. Wrong: "now 223,387 B" was the plain-trim limit, not the file's size.
-**Self: 8/10.** + both sample kinds measured on 2,100+ seeds before asking (seed 1 at 50 warns under the tests' kind);
-render diff; mutants for both one-part fixes. minus: the REFACTOR draft made a block skip, caught only by the skip count.
-**Gotchas:** render "Rounding", tests "Rejection" (Learning 1148 (1)); `force()` file-reading arguments before `with_dir()`,
-read skip counts (1148 (2)); diff a chunk change by rendering HTML to the scratchpad (1148 (3)).
-**Next:** DECISION items: Combined ranking, POSIXct `birth`, `checkParentAge()`/`getPyramidAgeDist()` with `anytime()`;
-outreach, papers. 126 local commits unpushed (this close-out included).
-
-### Sessions 947-1182 (condensed S950 to S1183; full record in `CHANGELOG.md` and `HANDOFFS.md`)
-S1182 (`methodology/HANDOFFS.md` trimmed to 35,383 B, `--force --cut 2026-11-16`; its gotchas are Learning 1147; hashes in
-`CHANGELOG.md`). **Gotchas kept:** a plain trim passes only while the file is under 223,387 B; price `--force` at Phase 0.
-S1181 (`getPotentialParents()` converts text and factor `birth` and `exit` dates, `convertTextDates()`; its gotchas are
-Learning 1146; hashes in `CHANGELOG.md`). **Gotchas kept:** do not redefine `convertTextDates()`; call it before `as.data.table()`.
-S1180 (`simulatedKValues.Rmd` has one title; its gotchas are Learning 1145 (3)-(4); `indexEntry()` is in `helper-pageText.R`, do not
-redefine it, "" for a page with none; hashes in `CHANGELOG.md`).
-S1179 (the Genetic Value tab's offspring counts in the studbook, `reportGV(offspringPed)`, Mark's D1-D2; its gotchas are
-Learning 1144 (2)-(4); hashes in `CHANGELOG.md`).
+### Sessions 947-1183 (condensed S950 to S1184; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1179-S1183 (Learnings 1144-1148; hashes in `CHANGELOG.md`): the Genetic Value tab's offspring counts in the studbook
+(S1179, Mark's D1-D2), one title for `simulatedKValues.Rmd` (S1180), `getPotentialParents()` converts text and factor dates
+(S1181), `HANDOFFS.md` trimmed (S1182), the tutorial's trimmed chunk seeded (S1183). **Gotchas kept:** do not redefine
+`convertTextDates()` (call it before `as.data.table()`) or `indexEntry()` (`helper-pageText.R`, "" for a page with none); a
+plain `HANDOFFS.md` trim passes only while the file is under 223,387 B, so price `--force` at Phase 0.
 S1178 (what `livingOffspring` and "Live Offspring" count, Mark's D1-D4; Learning 1143; hashes in `CHANGELOG.md`). **Gotchas kept:**
 `data-raw/updateLivingOffspringExamples.R` refuses a second run; `tools:::.check_Rd_xrefs(dir = ".")` finds links to `@noRd`
 functions; look for PPID-1 orphans before a gate run.

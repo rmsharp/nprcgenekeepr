@@ -5,34 +5,6 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 ## Up Next
 
-- [ ] **The Combined ranking is in practice genome uniqueness first** (Mark, S1167, 2026-11-14:
-      "file"; READY -- Mark ruled S1184: z-scores, Effort S) -- `rankCombined()`
-      (`R/rankCombined.R`), the Genetic Value tab's default order since S1167, ranks by
-      `indivMeanKin - gu`, but `gu` is a percentage and `indivMeanKin` a coefficient: on the
-      tutorial's 327 focal animals (200 iterations, seed 1) `gu` runs 0-88.5 and `indivMeanKin`
-      0.003-0.032, and the Combined order is identical to "highest `gu` first, lowest mean kinship
-      breaking ties" (measured S1167). Mean kinship separates only animals of equal uniqueness. The
-      genetic-value guide says the score "balances both metrics"
-      (`vignettes/articles/genetic-value-analysis.qmd:185-186`); the app's help pages
-      (`inst/extdata/ui_guidance/genetic_value.html:7`, `gvAndBgDesc.html:66`), the manual component
-      (`vignettes/manual_components/_genetic_value_analysis.Rmd:34`) and `rankCombined()`'s help
-      describe it as kinship minus uniqueness. **First step:** Mark decides between changing the
-      score (for example, both on one scale, which changes the app's default order and every tab
-      that reads it) and rewording those texts to say what the order is; a score change runs strict
-      TDD against `tests/testthat/test_rankCombined.R`'s hand-built orders. Since S1172
-      `rankCombined()`'s help example prints the first six rows of this order on the same animals
-      (`R/rankCombined.R:34-42`); a score change changes them, and the block "the rows
-      rankCombined()'s example prints are not a plain mean-kinship order" may then need a new look.
-      **Mark's ruling (S1184, first try, the recommended option): z-scores.** The score becomes mean
-      kinship minus genome uniqueness, each in standard deviations from the ranked animals' average
-      (as `reportGV()`'s `zScores` column is for kinship); a column with no spread counts 0. App and
-      scripts alike; strict TDD, then the seven descriptions above and NEWS. Measured before asking
-      (1,000 iterations, seed 1; the tutorial's 327 focal animals, the example's 332 and jmac's 339
-      living animals): today's order is exactly highest `gu` first on all three; z-scores keep 16, 16
-      and 15 of the default top 20, whose average kinship falls 14-17% and uniqueness 5-9%; `gu/100`
-      changes nothing. The formula began as a placeholder in the module scaffold (`6457a3a37`,
-      2025-12-29); the original app ranked by `reportGV()`'s tiers.
-
 - [ ] **`getPotentialParents()` gives a wrong answer for a date-time (POSIXct) `birth` column**
       (Mark, S1181, 2026-11-17: "File both"; DECISION NEEDED -- convert date-times too or stop
       with a message, Effort S) -- on the shipped `rhesusPedigree_fromCenter.csv` with `birth` as
@@ -55,6 +27,18 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       `qcStudbook()` stops on such a date, so the app never meets it; only a script calling them
       on their own does. A change may alter which formats they accept, so it is not a refactor.
       **First step:** Mark picks; then strict TDD.
+
+- [ ] **The colony-manager guide's Genetic Value pictures show the old Combined order** (filed
+      S1184 with Mark's PRE-RED->RED pick, 2026-11-17; READY, Effort M) -- S1184 changed the tab's
+      default order (`rankCombined()`: mean kinship minus genome uniqueness, each in standard
+      deviations), so `gva_first_high_value.png` and `gva_high_and_low_value.png`
+      (`vignettes/articles/colony-manager-guide.qmd:477`, `:491`) show the order before it; the
+      guide's text pins no order. Pictures taken after a "Top ranked" Breeding Groups run
+      (`vignettes/articles/colony-manager-guide-screenshots.R:491`, "ranks by genetic value") may
+      change too, so compare each retaken picture with its committed one. **First step:** a scratch
+      install (the script loads the INSTALLED package), then `NPRC_SHOT_DIR=<scratch> NOT_CRAN=true
+      Rscript vignettes/articles/colony-manager-guide-screenshots.R`; show Mark the changed pictures
+      before copying them in.
 
 - [ ] **Earlier-snapshots follow-up after #170: build cost on a larger colony** (BLOCKED --
       needs a studbook above 3,694 rows from the owner, Effort S; #170 is closed and its other
