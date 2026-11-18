@@ -6,15 +6,20 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 ## Up Next
 
 - [ ] **`getPotentialParents()` gives a wrong answer for a date-time (POSIXct) `birth` column**
-      (Mark, S1181, 2026-11-17: "File both"; DECISION NEEDED -- convert date-times too or stop
-      with a message, Effort S) -- on the shipped `rhesusPedigree_fromCenter.csv` with `birth` as
-      POSIXct the function runs with no error and lists 1,033 possible sires against 729 with real
-      dates (measured S1181): it subtracts the breeding-age floor in days
-      (`R/getPotentialParents.R:151`), and a date-time counts seconds. `convertTextDates()`
-      (`R/getPotentialParentsHelpers.R:46`, S1181) converts only text and factor `birth` and
-      `exit`; Mark kept date-times out of S1181's tests. **First step:** Mark picks converting
-      date-times there or a stop naming the column; then strict TDD in
-      `tests/testthat/test_getPotentialParents.R`.
+      (Mark, S1181, 2026-11-17: "File both"; READY -- Mark ruled S1185: convert, Effort S) -- on the
+      shipped `rhesusPedigree_fromCenter.csv` with `birth` as POSIXct the function runs with no
+      error and lists 1,033 possible sires against 729 with real dates (measured S1181): it
+      subtracts the breeding-age floor in days (`R/getPotentialParents.R:151`), and a date-time
+      counts seconds. `convertTextDates()` (`R/getPotentialParentsHelpers.R:46`, S1181) converts
+      only text and factor `birth` and `exit`; Mark kept date-times out of S1181's tests. **Mark's
+      ruling (S1185, 2026-11-17, picked first try, the recommended option): convert.**
+      `getPotentialParents()` turns date-time `birth` and `exit` into dates itself, each by the
+      column's own time zone, as it does text dates; `qcStudbook()` still refuses date-times.
+      Measured on that file: date-times give 50 animals, 1,033 sires, 1,877 dams and 40 "every
+      eligible female" lists, real dates 50, 729, 190 and 0, and converted date-times exactly the
+      real-date result in UTC, Chicago and Tokyo time (R's default `as.Date()` is UTC, a day early
+      for Tokyo midnights). `readxl::read_excel()` reads an Excel date column as UTC date-times.
+      Strict TDD in `tests/testthat/test_getPotentialParents.R`.
 
 - [ ] **`checkParentAge()` and `getPyramidAgeDist()` treat an unreadable text date as missing,
       with no message** (Mark, S1181, 2026-11-17: "File both"; DECISION NEEDED -- read text dates
