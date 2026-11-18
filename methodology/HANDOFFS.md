@@ -230,6 +230,14 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-16.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1185
+date: 2026-11-17
+status: pending
+active_task: getPotentialParents() gives a wrong answer for a date-time (POSIXct) birth column (BACKLOG Up Next, DECISION NEEDED, Effort S; Mark's pick, picker option 1): measure both choices (convert date-times, or stop naming the column), Mark decides, then strict TDD (R/getPotentialParentsHelpers.R, tests/testthat/test_getPotentialParents.R).
+what_was_done: pending
+```
+
+```handoff
 session: S1184
 date: 2026-11-17
 status: complete

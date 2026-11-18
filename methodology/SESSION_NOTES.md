@@ -9,6 +9,10 @@
 
 ## ACTIVE TASK
 
+### What Session 1185 Did
+**Deliverable:** `getPotentialParents()` and a date-time `birth` (Mark's pick, option 1) (IN PROGRESS)
+**Started:** 2026-11-17. **Status:** claimed. **Ledger:** `CHANGELOG: pending` (claim entry says in progress).
+
 ### What Session 1184 Did
 **Deliverable: the Combined ranking scores mean kinship minus genome uniqueness, each in standard deviations, DONE** (option
 1; Mark's "z-scores", the wording and the three TDD gates first try). Claim `773f1c55a`; ruling `be288947f`; RED `7b42ca02f`;
