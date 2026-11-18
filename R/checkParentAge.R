@@ -9,7 +9,10 @@
 #' information. It needs the columns \code{id}, \code{sire}, \code{dam},
 #' \code{birth} and \code{exit}; \code{species} is optional (see
 #' \code{minSireAge}). Without \code{exit} the function fails with an
-#' uninformative error.
+#' uninformative error. A \code{birth} held as text must be in the form
+#' \code{YYYY-MM-DD} (or \code{YYYYMMDD}), as \code{\link{qcStudbook}} reads
+#' it; a blank cell is a missing date, and a date that cannot be read stops
+#' with an error naming its rows.
 #' @param minSireAge numeric minimum age in years for a male to have sired an
 #' offspring. \code{NULL} (default) looks up the floor for each sire's species
 #' via \code{\link{getSpeciesMinBreedingAge}} (falling back to 2 years when the
@@ -27,14 +30,15 @@
 #' returned instead of stopping (or returning \code{sb}) when the input cannot
 #' be checked: the data frame has no rows, lacks \code{id}, \code{sire} or
 #' \code{dam}, or \code{birth} is not of class \code{Date},
-#' \code{POSIXct} or \code{character}. It does not change the result for
-#' valid input.
+#' \code{POSIXct} or \code{character}, or a \code{birth} held as text cannot
+#' be read. It does not change the result for valid input.
 #' @return A dataframe containing rows for each animal where one or more
 #' parent was younger than the minimum breeding age (\code{minSireAge} or
 #' \code{minDamAge}, or the species floor when they are \code{NULL}) at the
 #' animal's birth. It contains all of the columns
-#' in the original \code{sb} dataframe, with \code{exit} converted to
-#' character and the rows reordered, plus the following added columns:
+#' in the original \code{sb} dataframe, with \code{birth} converted to
+#' \code{Date}, \code{exit} converted to character and the rows reordered,
+#' plus the following added columns:
 #' \enumerate{
 #' \item \code{sireBirth} -- sire's birth date
 #' \item \code{sireAge} -- age of sire in years on the date indicated by

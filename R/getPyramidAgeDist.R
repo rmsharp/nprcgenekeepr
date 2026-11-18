@@ -18,6 +18,12 @@
 #' \code{character}, the error message reports that the birth column is of
 #' the wrong class.
 #'
+#' Birth and exit dates held as text are read as \code{\link{qcStudbook}}
+#' reads them, in the form \code{YYYY-MM-DD} (or \code{YYYYMMDD}); a date
+#' that cannot be read stops with an error naming its rows. A blank exit means
+#' the animal has not left; an exit of \code{"9999999999"} marks it
+#' \code{DECEASED} with an unknown exit date.
+#'
 #' The lubridate package is used here because of the way the modern Gregorian
 #' calendar is constructed, there is no straightforward arithmetic method
 #' that produces a person’s age, stated according to common usage — common
