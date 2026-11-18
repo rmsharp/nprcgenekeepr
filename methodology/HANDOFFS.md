@@ -230,6 +230,20 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-16.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1187
+date: 2026-11-18
+status: pending
+active_task: IN PROGRESS -- the colony-manager guide's Genetic Value pictures show the Combined order from before S1184 (BACKLOG Up Next, READY, Effort M; Mark's pick, picker option 1). Scratch install, retake, show Mark each changed picture before copying any in.
+what_was_done: pending
+next_steps: pending
+key_files: vignettes/articles/colony-manager-guide.qmd:477, vignettes/articles/colony-manager-guide-screenshots.R:491
+gotchas: pending
+runtime_smoke: pending
+changelog_ref: CHANGELOG.md 2026-11-18 S1187 claim entry
+commit: pending
+```
+
+```handoff
 session: S1186
 date: 2026-11-17
 status: complete

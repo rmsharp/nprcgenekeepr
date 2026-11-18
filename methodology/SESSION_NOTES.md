@@ -9,6 +9,12 @@
 
 ## ACTIVE TASK
 
+### What Session 1187 Did
+**Deliverable:** the guide's Genetic Value pictures show the Combined order from before S1184 (IN PROGRESS)
+**Started:** 2026-11-18 08:58 CST
+**Status:** Session claimed (picker option 1). Scratch install, retake, show Mark each changed picture first.
+**Ledger:** `CHANGELOG: pending` -- the claim's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+
 ### What Session 1186 Did
 **Deliverable: `checkParentAge()` and `getPyramidAgeDist()` read text dates with `convertDate()`, DONE** (option 1; Mark's D1
 "Same rule as QC", D2 "Yes, include it", the three TDD gates and the wording, each first try). Claim `16cde7c05`; rulings
