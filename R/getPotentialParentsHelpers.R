@@ -30,27 +30,41 @@ resolveMinParentAges <- function(minSireAge, minDamAge, minParentAge) {
   list(minSireAge = minSireAge, minDamAge = minDamAge)
 }
 
-#' Convert text and factor birth and exit dates to Dates
+#' Convert text, factor and date-time birth and exit dates to Dates
 #'
 #' A pedigree read by \code{read.csv()} alone holds its dates as text (S1181).
 #' The \code{birth} and \code{exit} columns that are text or factors are
 #' converted by \code{\link{convertDate}}, as \code{\link{qcStudbook}} converts
-#' them; Dates and day numbers are left alone. The conversion works on a
-#' data.frame copy, so a data.table passed in is not changed by reference.
+#' them. Date-time columns (\code{POSIXct} or \code{POSIXlt}, as
+#' \code{readxl::read_excel()} reads an Excel date column) become the day each
+#' value is in the column's own time zone, or in the session's when the column
+#' sets none (S1185). Dates and day numbers are left alone. The conversion
+#' works on a data.frame copy, so a data.table passed in is not changed by
+#' reference.
 #'
 #' @param ped the pedigree, a data.frame or data.table.
-#' @return \code{ped} unchanged when neither column is text or a factor;
-#' otherwise a data.frame with those columns as Dates. A date that cannot be
-#' read stops with an error naming the column and its rows in \code{ped}.
+#' @return \code{ped} unchanged when neither column is text, a factor or a
+#' date-time; otherwise a data.frame with those columns as Dates. A date that
+#' cannot be read stops with an error naming the column and its rows in
+#' \code{ped}.
 #' @noRd
 convertTextDates <- function(ped) {
+  dateCols <- intersect(c("birth", "exit"), names(ped))
   textDates <- Filter(
     function(col) is.character(ped[[col]]) || is.factor(ped[[col]]),
-    intersect(c("birth", "exit"), names(ped))
+    dateCols
   )
-  if (length(textDates) > 0L) {
+  dateTimes <- Filter(function(col) inherits(ped[[col]], "POSIXt"), dateCols)
+  if (length(textDates) + length(dateTimes) > 0L) {
     ped <- as.data.frame(ped)
+  }
+  if (length(textDates) > 0L) {
     ped[textDates] <- convertDate(ped[textDates])
+  }
+  for (col in dateTimes) {
+    zone <- attr(ped[[col]], "tzone")
+    zone <- if (length(zone) == 0L) "" else zone[[1L]]
+    ped[[col]] <- as.Date(ped[[col]], tz = zone)
   }
   ped
 }
