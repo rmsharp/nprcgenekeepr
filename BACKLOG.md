@@ -5,18 +5,6 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 ## Up Next
 
-- [ ] **The colony-manager guide's Genetic Value pictures show the old Combined order** (filed
-      S1184 with Mark's PRE-RED->RED pick, 2026-11-17; READY, Effort M) -- S1184 changed the tab's
-      default order (`rankCombined()`: mean kinship minus genome uniqueness, each in standard
-      deviations), so `gva_first_high_value.png` and `gva_high_and_low_value.png`
-      (`vignettes/articles/colony-manager-guide.qmd:477`, `:491`) show the order before it; the
-      guide's text pins no order. Pictures taken after a "Top ranked" Breeding Groups run
-      (`vignettes/articles/colony-manager-guide-screenshots.R:491`, "ranks by genetic value") may
-      change too, so compare each retaken picture with its committed one. **First step:** a scratch
-      install (the script loads the INSTALLED package), then `NPRC_SHOT_DIR=<scratch> NOT_CRAN=true
-      Rscript vignettes/articles/colony-manager-guide-screenshots.R`; show Mark the changed pictures
-      before copying them in.
-
 - [ ] **22 more colony-manager guide pictures differ from the app as it is now** (filed S1187 with
       Mark's scope pick, 2026-11-18; READY, Effort M) -- S1187's full run of
       `vignettes/articles/colony-manager-guide-screenshots.R` (103/103 steps) differed from the

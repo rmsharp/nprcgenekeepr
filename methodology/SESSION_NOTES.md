@@ -10,34 +10,29 @@
 ## ACTIVE TASK
 
 ### What Session 1187 Did
-**Deliverable:** the guide's Genetic Value pictures show the Combined order from before S1184 (IN PROGRESS)
-**Started:** 2026-11-18 08:58 CST
-**Status:** Session claimed (picker option 1). Scratch install, retake, show Mark each changed picture first.
-**Ledger:** `CHANGELOG: pending` -- the claim's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+**Deliverable: the guide's ranking and group pictures retaken after S1184's z-score order, DONE** (option 1; Mark's scope
+"Ranking + group" and the three TDD gates, each first try). Claim `61c43477d`; RED `74917bce9`; GREEN `069f5d4d9`, `77152a1fc`,
+`e0b529487`; REFACTOR `ae3491dff`. Learning 1152. BACKLOG item off; a new one for 22 other pictures (`BACKLOG.md:8`).
+**Result:** 3 Genetic Value pictures (new order, S1184's help text) and 6 Breeding Groups/heat-map pictures in
+`vignettes/articles/shiny_app_use/`; the sex-ratio sentence and alt text say "the two animals" (`colony-manager-guide.qmd:684`,
+`:686`; pinned `test_guideBreedingGroupsWording.R:368`, `:379`). Suite 4,827 blocks, 0 failed; check 0/0/0; lint 0; guide rendered.
+**Handoff evaluation of S1186: 8/10.** Helped: Next put this item first with "show Mark first"; its gate hashes matched.
+Missing: `gva_calculating.png` shows S1184's text too; a test pins the count. Wrong: "scratch install first" (from S1184's item).
+**Self: 7/10.** + checked which copy the app runs before installing (the step was wrong for capture); pixel-compared all 35
+pictures, so the scope question had counts. minus: Phase 0 said the gate results file was absent (zsh glob); 3 failed reader runs.
+**Gotchas:** the capture script's app `load_all()`s the working tree from the project root, but renv's installed copy is
+2.0.0.9000, so a guide render needs a scratch install (Learning 1152 (1)); the script sets no RNG seed, so every retake moves the
+group pictures (not filed, for Mark). **Next:** READY: the 22 other guide pictures (M); outreach (Mark's review); papers
+(BLOCKED on use evidence). 157 local commits unpushed (this close-out included).
 
-### What Session 1186 Did
-**Deliverable: `checkParentAge()` and `getPyramidAgeDist()` read text dates with `convertDate()`, DONE** (option 1; Mark's D1
-"Same rule as QC", D2 "Yes, include it", the three TDD gates and the wording, each first try). Claim `16cde7c05`; rulings
-`d52847c2d`; RED `e64371b93`; GREEN `85021fb03`, help `cc8e04d22`, NEWS `3b8bf9374`; REFACTOR `7a404df37`. Learning 1151. BACKLOG item off.
-**Result:** `R/checkParentAge.R:105-113` and `R/getPyramidAgeDist.R:60-81` call `convertDateColumn()` (`R/convertDate.R:193-213`,
-`@noRd`): an unreadable text date stops naming its row (`checkParentAge(reportErrors = TRUE)` gives `NULL`); US-style text
-(03-15-2001) now stops too; a blank exit cell means not left (46 ALIVE on `qcPed`, was 0). 9 new blocks; help; NEWS Input and
-Age-Sex Pyramid sections. Suite 4,827 blocks, 0 failed; check 0/0/0 (each twice); lint 0; 8 mutants red.
-**Handoff evaluation of S1185: 8/10.** Helped: Next named this item; its lines (`:103`, `:56`, `:67`) were exact; "read, not
-run" was honest. Missing: a test relied on US-style dates. Wrong: "the app never meets it" (Learning 1151 (3)).
-**Self: 8/10.** + measured what each reader got right and wrong in every column before asking, which found the blank-exit
-fault; 8 mutants red. minus: one mutant first built wrong (0 red, rebuilt); one probe crashed reading `res$` of a string.
-**Gotchas:** `getPyramidAgeDist()` reads columns by position; not filed, for Mark: an all-blank exit column read by `read.csv()`
-is logical and stops `getPyramidAgeDist()` with a class error; both functions turn a POSIXct birth into a date in UTC (read, not run).
-**Next:** READY: the guide's GV pictures (M, scratch install first); outreach (Mark's review); papers (BLOCKED on use
-evidence). 150 local commits unpushed (this close-out included).
-
-### Sessions 947-1185 (condensed S950 to S1186; full record in `CHANGELOG.md` and `HANDOFFS.md`)
-S1179-S1185 (Learnings 1144-1150; hashes in `CHANGELOG.md`): the Genetic Value tab's offspring counts in the studbook
+### Sessions 947-1186 (condensed S950 to S1187; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1179-S1186 (Learnings 1144-1151; hashes in `CHANGELOG.md`): the Genetic Value tab's offspring counts in the studbook
 (S1179, Mark's D1-D2), one title for `simulatedKValues.Rmd` (S1180), `getPotentialParents()` converts text and factor dates
 (S1181), `HANDOFFS.md` trimmed (S1182), the tutorial's trimmed chunk seeded (S1183), the Combined ranking in standard
-deviations (S1184, Mark's "z-scores"), `getPotentialParents()` converts date-times by the column's own zone (S1185).
-**Gotchas kept:** probe date comparisons under `load_all()` (lubridate, 1150 (1)); `c(NA, <Date>)` is day numbers (1150 (2));
+deviations (S1184, Mark's "z-scores"), `getPotentialParents()` converts date-times by the column's own zone (S1185),
+`checkParentAge()` and `getPyramidAgeDist()` read text dates with `convertDate()` (S1186, Mark's D1-D2).
+**Gotchas kept:** `getPyramidAgeDist()` reads columns by position; not filed, for Mark: an all-blank `read.csv()` exit column
+is logical and stops it with a class error, and both S1186 functions turn a POSIXct birth into a UTC date (read, not run); probe date comparisons under `load_all()` (lubridate, 1150 (1)); `c(NA, <Date>)` is day numbers (1150 (2));
 swap-mutants replace the attached copy too and must differ (1149 (3)); drive the app from the scratchpad with renv's paths (1149 (4)); not filed, for Mark: `gvaConvergence()` checks the
 Categorical order (`R/gvaConvergence.R:222`), the GV table prints raw values. Do not redefine
 `convertBirthExitDates()` (call it before `as.data.table()`) or `indexEntry()` (`helper-pageText.R`, "" for a page with none); a
