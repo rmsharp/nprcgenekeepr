@@ -36,9 +36,62 @@ test_that("checkParentAge allows birth column to be character", {
   ped <- qcPed
   ped$birth <- format(ped$birth, format = "%Y-%m-%d")
   expect_equal(nrow(checkParentAge(ped, minSireAge = 6L, minDamAge = 6L)), 6L)
+})
+
+## S1186 (Mark's ruling D1, "Same rule as QC"): a text birth date is read by
+## convertDate(), as qcStudbook() and getPotentialParents() read it
+## (YYYY-MM-DD or YYYYMMDD), and one it cannot read stops naming its row.
+## Before, anytime() turned an unreadable date into NA with no message.
+## textBirthPed() holds birth as read.csv() reads it: text, with blank cells
+## where the date is missing.
+textBirthPed <- function(dateFormat = "%Y-%m-%d") {
   ped <- qcPed
-  ped$birth <- format(ped$birth, format = "%m-%d-%Y")
-  expect_equal(nrow(checkParentAge(ped, minSireAge = 6L, minDamAge = 6L)), 6L)
+  ped$birth <- format(ped$birth, format = dateFormat)
+  ped$birth[is.na(ped$birth)] <- ""
+  ped
+}
+
+test_that("checkParentAge gives the same result for text and Date births", {
+  expect_identical(
+    checkParentAge(textBirthPed(), minSireAge = 10L, minDamAge = 10L),
+    checkParentAge(qcPed, minSireAge = 10L, minDamAge = 10L)
+  )
+})
+
+test_that("checkParentAge stops on a text birth it cannot read, naming the row", {
+  ## Before S1186: 60 of the 64 rows, identical to V8VU31's birth missing,
+  ## so 4 of his offspring went unchecked with no message.
+  ped <- textBirthPed()
+  badRow <- which(ped$id == "V8VU31")
+  ped$birth[badRow] <- "13/45/1990"
+  expect_error(
+    checkParentAge(ped, minSireAge = 10L, minDamAge = 10L),
+    paste0("Column 'birth' has invalid dates on row(s) ", badRow, "."),
+    fixed = TRUE
+  )
+})
+
+test_that("checkParentAge returns NULL for an unreadable text birth when asked", {
+  ped <- textBirthPed()
+  ped$birth[ped$id == "V8VU31"] <- "13/45/1990"
+  expect_null(checkParentAge(ped,
+    minSireAge = 10L, minDamAge = 10L,
+    reportErrors = TRUE
+  ))
+})
+
+test_that("checkParentAge stops on text births not in YYYY-MM-DD form", {
+  ## Before S1186 anytime() read 03-15-2001 correctly, but 15-03-2001 gave
+  ## 16 of the 64 rows (132 births unreadable, 87 read as another date).
+  for (dateFormat in c("%m-%d-%Y", "%d-%m-%Y")) {
+    expect_error(
+      checkParentAge(textBirthPed(dateFormat),
+        minSireAge = 10L, minDamAge = 10L
+      ),
+      "Column 'birth' has invalid dates on row(s) ",
+      fixed = TRUE
+    )
+  }
 })
 test_that(paste0(
   "checkParentAge returns unchanged dataframe if required ",
