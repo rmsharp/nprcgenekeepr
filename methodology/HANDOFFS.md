@@ -230,6 +230,20 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-16.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1186
+date: 2026-11-17
+status: pending
+active_task: IN PROGRESS -- checkParentAge() and getPyramidAgeDist() treat an unreadable text date as missing, with no message (BACKLOG Up Next, DECISION NEEDED, Effort S; Mark's pick, picker option 1). Measure both choices, Mark decides, then strict TDD.
+what_was_done: pending
+next_steps: pending
+key_files: R/checkParentAge.R:103, R/getPyramidAgeDist.R:56
+gotchas: pending
+runtime_smoke: pending
+changelog_ref: CHANGELOG.md 2026-11-17 S1186 claim entry
+commit: pending
+```
+
+```handoff
 session: S1185
 date: 2026-11-17
 status: complete

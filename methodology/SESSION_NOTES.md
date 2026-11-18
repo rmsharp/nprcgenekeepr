@@ -9,6 +9,12 @@
 
 ## ACTIVE TASK
 
+### What Session 1186 Did
+**Deliverable:** `checkParentAge()` and `getPyramidAgeDist()` treat an unreadable text date as missing, with no message (IN PROGRESS)
+**Started:** 2026-11-17 21:55 CST
+**Status:** Session claimed (picker option 1). Measure both choices, Mark decides, then strict TDD.
+**Ledger:** `CHANGELOG: pending` -- the claim's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+
 ### What Session 1185 Did
 **Deliverable: `getPotentialParents()` converts date-time `birth` and `exit` to dates, DONE** (option 1; Mark's "convert",
 the three TDD gates, "Add two tests" and the wording first try). Claim `d5a927624`; ruling `8659b02ce`; RED `ae826ccb5`, addendum
