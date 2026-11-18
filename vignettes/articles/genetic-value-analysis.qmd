@@ -182,9 +182,10 @@ table(rpt$value)
 
 > Scripting `reportGV()` directly, as above, always returns this categorical
 > tiered scheme. The Shiny app's Genetic Value Analysis tab defaults to a
-> different **combined score** instead (`rank(indivMeanKin - gu)`, a single
-> continuous ranking that also balances both metrics, but without discrete
-> cutoffs or tiers). Select "Categorical" from the app's Ranking Scheme
+> different **combined score** instead (mean kinship minus genome
+> uniqueness, each measured in standard deviations from the average: a
+> single continuous ranking that also balances both metrics, but without
+> discrete cutoffs or tiers). Select "Categorical" from the app's Ranking Scheme
 > control -- with its Priority axis and cutoff sub-controls -- to reproduce
 > the tiered ordering shown here. In a script, `rankCombined(rpt)` puts the
 > report in that combined order.

@@ -965,7 +965,8 @@ __reportGV__ ranks the animals it analyzes in tiers. That is the order the
 Genetic Value Analysis tab shows when its _Ranking Scheme_ is set to
 _Categorical (priority order)_. The tab's default, _Combined (kinship -
 uniqueness)_, ranks each animal by its mean kinship minus its genome
-uniqueness and puts founders of unknown origin last; __rankCombined__ puts
+uniqueness, each measured in standard deviations from the average, and puts
+founders of unknown origin last; __rankCombined__ puts
 __reportGV__'s report in that order.
 
 In the tiered order, founders with a recorded _origin_ (animals brought in)

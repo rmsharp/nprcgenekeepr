@@ -50,8 +50,14 @@ R. Mark Sharp, Ph.D.
 ## Genetic Value Analysis
 
 - `rankCombined()` puts a genetic value report in the Genetic Value
-  tab's default Combined order (mean kinship minus genome uniqueness),
-  so a script ranks animals as the app does.
+  tab's default Combined order (mean kinship minus genome uniqueness,
+  each in standard deviations from the average), so a script ranks
+  animals as the app does.
+- The Genetic Value tab's default Combined order measures mean kinship
+  and genome uniqueness in standard deviations from the average before
+  subtracting, so both count. Before, genome uniqueness, a percentage,
+  decided the order almost alone; mean kinship only separated animals
+  with equal uniqueness.
 - The Genetic Value tab's Total Offspring column counts all of each
   animal's offspring in the studbook. Before, it left out offspring that
   were not analyzed and had no analyzed descendants.
