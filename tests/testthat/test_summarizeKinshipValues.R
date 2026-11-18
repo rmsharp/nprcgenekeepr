@@ -71,15 +71,18 @@ test_that("summarizeKinshipValues makes correct structure", {
 test_that("summarizeKinshipValues summarizes kinship values correctly", {
   expect_identical(stats$id_1[10L], "A")
   expect_identical(stats$id_2[10L], "J")
-  ## Re-baselined S277: makeSimPed now preserves A's known sire Q (#31); pair
-  ## (A, J) is unrelated in every sim under this seed, so its stats are all 0.
+  ## Re-baselined S277: makeSimPed now preserves A's known sire Q (#31).
+  ## Re-baselined S1189 (N1, pedkindraw ruling R99): generations are
+  ## recomputed after each draw (checked against kinship2 in
+  ## test_simulateKinship.R), so J's drawn sire C, A's son, makes (A, J) kin
+  ## 0.125 in 3 of the 10 sims; before, J was computed before C and stayed 0.
   expect_equal(stats$min[10L], 0L)
   expect_equal(stats$secondQuartile[10L], 0L)
-  expect_equal(stats$mean[10L], 0, tolerance = 0.01)
+  expect_equal(stats$mean[10L], 0.0375, tolerance = 0.000001)
   expect_equal(stats$median[10L], 0L)
-  expect_equal(stats$thirdQuartile[10L], 0)
-  expect_equal(stats$max[10L], 0)
-  expect_equal(stats$sd[10L], 0, tolerance = 0.00001)
+  expect_equal(stats$thirdQuartile[10L], 0.125)
+  expect_equal(stats$max[10L], 0.125)
+  expect_equal(stats$sd[10L], 0.06038074, tolerance = 0.00001)
 })
 
 test_that("summarizeKinshipValues second quartile is the lower hinge, not the minimum (NEW-16)", {

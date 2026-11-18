@@ -66,8 +66,10 @@ test_that("createSimKinships creates the correct kinship matrices structure", {
   expect_equal(length(simKinships[[1L]]), 17L * 17L)
   expect_equal(nrow(simKinships[[1L]]), 17L)
   ## Re-baselined S277: makeSimPed now preserves A's known sire Q (#31),
-  ## shifting this characterization vector.
-  expect_equal(test_EN, c(0.0, 0.0, 0.125, 0.0, 0.0, 0.125, 0.0, 0.0, 0.125,
+  ## shifting this characterization vector. Re-baselined S1189 (N1, pedkindraw
+  ## ruling R99): each simulated pedigree's generations are recomputed after
+  ## the draw; test_simulateKinship.R's 200-draw kinship2 test vouches for them.
+  expect_equal(test_EN, c(0.0, 0.0, 0.125, 0.0, 0.0625, 0.125, 0.0, 0.0, 0.25,
                           0.125))
 })
 

@@ -60,7 +60,9 @@ testEN <- simKinships$meanKinship[
 
 test_that("cumulateSimKinships creates the correct kinship summary structure", {
   ## Re-baselined S277: makeSimPed now preserves A's known sire Q (#31).
-  expect_equal(testEN, 0.060000, tolerance = 0.000001)
+  ## Re-baselined S1189 (N1, pedkindraw ruling R99): generations recomputed
+  ## after each draw, checked against kinship2 in test_simulateKinship.R.
+  expect_equal(testEN, 0.093125, tolerance = 0.000001)
   expect_length(simKinships, 4L)
   expect_equal(names(simKinships), c(
     "meanKinship", "sdKinship", "minKinship",

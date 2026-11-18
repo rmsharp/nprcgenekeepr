@@ -78,8 +78,11 @@ test_that("countKinshipValues makes correct structure", {
 
 test_that("countKinshipValues counts kinship values correctly", {
   ## Re-baselined S277: makeSimPed now preserves A's known sire Q (#31).
-  expect_equal(counts$kCounts[[10L]], 10L)
-  expect_equal(counts$kValues[[7L]], c(0.125, 0.25))
+  ## Re-baselined S1189 (N1, pedkindraw ruling R99): generations recomputed
+  ## after each draw, checked against kinship2 in test_simulateKinship.R.
+  ## Pair 10 is (A, J): J's drawn sire C, A's son, now makes them kin.
+  expect_equal(counts$kCounts[[10L]], c(7L, 3L))
+  expect_equal(counts$kValues[[7L]], c(0.125, 0.1875, 0.25))
   expect_identical(as.character(counts$kIds[[3L]]), c("A", "C"))
 })
 
@@ -90,8 +93,8 @@ test_that("countKinshipValues makes correct structure", {
 })
 
 test_that("countKinshipValues counts kinship values correctly", {
-  expect_equal(cummulatedCounts$kCounts[[10]], c(14L, 6L))
-  expect_equal(cummulatedCounts$kValues[[7]], c(0.125, 0.25))
+  expect_equal(cummulatedCounts$kCounts[[10]], c(8L, 6L, 6L))
+  expect_equal(cummulatedCounts$kValues[[7]], c(0.125, 0.1875, 0.25))
   expect_identical(as.character(cummulatedCounts$kIds[[3L]]), c("A", "C"))
 })
 

@@ -33,13 +33,26 @@ nIds <- nrow(ped)
 ## of identical copies are 0.5 and the sample standard deviation is exactly 0.
 fakeKmat <- matrix(0.5, nrow = nIds, ncol = nIds)
 
+## The generations of a simulated pedigree, as N1 (S1189; pedkindraw ruling
+## R99) has .simulateKinship() compute them after the draw: findGeneration(),
+## with a parent that has no row read as unknown, as kinship() reads it.
+drawnGenerations <- function(simPed) {
+  sire <- simPed$sire
+  dam <- simPed$dam
+  sire[!sire %in% simPed$id] <- NA
+  dam[!dam %in% simPed$id] <- NA
+  findGeneration(simPed$id, sire, dam)
+}
+
 # ---------------------------------------------------------------------------
 # The helper itself
 # ---------------------------------------------------------------------------
 test_that(".simulateKinship() is kinship() of one makeSimPed() draw (NEW-50)", {
+  ## S1189 (N1): with the drawn pedigree's own generations, not the input's.
   set_seed(seed = 3L)
   simPed <- makeSimPed(ped, allSimParents)
-  expected <- kinship(simPed$id, simPed$sire, simPed$dam, simPed$gen)
+  expected <- kinship(simPed$id, simPed$sire, simPed$dam,
+                      drawnGenerations(simPed))
   set_seed(seed = 3L)
   expect_equal(.simulateKinship(ped, allSimParents), expected)
 })
@@ -163,4 +176,117 @@ test_that("cumulateSimKinships() summarizes the matrices createSimKinships() mak
   expect_equal(cumulated$meanKinship, Reduce(`+`, created) / n)
   expect_equal(cumulated$minKinship, Reduce(pmin, created))
   expect_equal(cumulated$maxKinship, Reduce(pmax, created))
+})
+
+# ---------------------------------------------------------------------------
+# N1 (S1189; pedkindraw's gaps-and-shared-code-plan.md sections 3.4 and 5.2,
+# ruling R99): a drawn parent can sit at the same or a later generation than
+# its offspring, so the input's gen column no longer fits the simulated
+# pedigree. .simulateKinship() recomputes the generations after the draw.
+# ---------------------------------------------------------------------------
+
+## The simulatedKValues vignette's own lists of possible parents.
+vignetteSimParents <- list(
+  list(id = "A", sires = "Q", dams = c("d1_1", "d1_2", "d1_3", "d1_4")),
+  list(id = "B", sires = c("s1_1", "s1_2", "s1_3"),
+       dams = c("d1_1", "d1_2", "d1_3", "d1_4")),
+  list(id = "E", sires = c("A", "C", "s1_1"), dams = c("d3_1", "B")),
+  list(id = "J", sires = c("A", "C", "s1_1"), dams = c("d3_1", "B")),
+  list(id = "K", sires = c("A", "C", "s1_1"), dams = c("d3_1", "d1_2")),
+  list(id = "N", sires = c("A", "C", "s1_2"), dams = c("d3_1", "B"))
+)
+
+test_that(".simulateKinship() agrees with kinship2 on 200 draws of the simulatedKValues case (N1)", {
+  skip_if_not_installed("kinship2")
+  ## Before S1189 all 200 differed, by up to 0.375 (measured S1189 and by
+  ## pedkindraw S41): the input's generations were passed unchanged.
+  nDiffer <- 0L
+  largest <- 0.0
+  for (seed in 1L:200L) {
+    set_seed(seed = seed)
+    kmat <- .simulateKinship(ped, vignetteSimParents)
+    set_seed(seed = seed)
+    simPed <- makeSimPed(ped, vignetteSimParents)
+    sire <- simPed$sire
+    dam <- simPed$dam
+    sire[!sire %in% simPed$id] <- NA
+    dam[!dam %in% simPed$id] <- NA
+    reference <- kinship2::kinship(simPed$id, sire, dam)
+    reference <- reference[simPed$id, simPed$id]
+    difference <- max(abs(unname(kmat) - unname(reference)))
+    if (difference > 1e-12) {
+      nDiffer <- nDiffer + 1L
+    }
+    largest <- max(largest, difference)
+  }
+  expect_identical(nDiffer, 0L, info = paste("largest difference", largest))
+})
+
+test_that(".simulateKinship() takes the generations from the drawn pedigree, not from ped$gen (N1)", {
+  backwards <- as.data.frame(ped)
+  backwards$gen <- rev(seq_len(nIds))
+  noGen <- as.data.frame(ped)
+  noGen$gen <- NULL
+  set_seed(seed = 4L)
+  simPed <- makeSimPed(ped, vignetteSimParents)
+  expected <- kinship(simPed$id, simPed$sire, simPed$dam,
+                      drawnGenerations(simPed))
+  set_seed(seed = 4L)
+  expect_equal(.simulateKinship(backwards, vignetteSimParents), expected)
+  set_seed(seed = 4L)
+  expect_equal(.simulateKinship(noGen, vignetteSimParents), expected)
+})
+
+test_that(".simulateKinship() reads a drawn parent with no row as unknown, with no warning (N1 guard)", {
+  ## Passes before and after N1: a recomputation that looked up such a parent
+  ## would warn (findGeneration) and leave B without a generation.
+  noRowParents <- list(list(id = "B", sires = "s9_9", dams = "d9_9"))
+  expect_no_warning(withParents <- .simulateKinship(ped, noRowParents))
+  expect_equal(withParents, .simulateKinship(ped, list()))
+  expect_equal(withParents["B", "B"], 0.5)
+})
+
+## A's sire Q is recorded and its dam is drawn; I is A's daughter (sire A,
+## dam J), so drawing I as A's dam makes A its own grandparent. C is A's son,
+## so N, drawing C as its sire, sits below that loop without being in it.
+loopParents <- list(
+  list(id = "A", sires = character(0L), dams = "I"),
+  list(id = "N", sires = "C", dams = character(0L))
+)
+
+test_that(".simulateKinship() stops, naming the animal and its drawn parent, when a draw makes an animal its own ancestor (N1)", {
+  expect_no_warning(
+    expect_error(
+      .simulateKinship(ped, loopParents),
+      "own ancestor: A \\(dam I\\)\\. Check the possible parents listed for A\\.$"
+    )
+  )
+  ## N's drawn sire C is below the loop, not in it, so N is not named.
+  message <- tryCatch(.simulateKinship(ped, loopParents),
+                      error = conditionMessage)
+  expect_false(grepl("N (", message, fixed = TRUE))
+})
+
+test_that(".simulateKinship() names a drawn sire, and an animal drawn as its own parent (N1)", {
+  ## B (no recorded parents) draws its son C as sire; E draws itself as dam.
+  selfAndSon <- list(
+    list(id = "B", sires = "C", dams = character(0L)),
+    list(id = "E", sires = character(0L), dams = "E")
+  )
+  expect_error(
+    .simulateKinship(ped, selfAndSon),
+    paste0("own ancestor: B \\(sire C\\), E \\(dam E\\)\\. ",
+           "Check the possible parents listed for B, E\\.$")
+  )
+})
+
+test_that("createSimKinships() and cumulateSimKinships() stop with the same message on such a draw (N1)", {
+  expect_error(
+    createSimKinships(ped, loopParents, pop = ped$id, n = 1L),
+    "own ancestor: A \\(dam I\\)"
+  )
+  expect_error(
+    cumulateSimKinships(ped, loopParents, pop = ped$id, n = 2L),
+    "own ancestor: A \\(dam I\\)"
+  )
 })
