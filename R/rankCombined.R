@@ -66,7 +66,8 @@ rankCombined <- function(report) {
     )
   }
 
-  report$rank <- rank(report$indivMeanKin - report$gu)
+  report$rank <- rank(standardScore(report$indivMeanKin) -
+                        standardScore(report$gu))
   demote <- if ("value" %in% names(report)) {
     !is.na(report$value) & report$value == valueLabels[["undetermined"]]
   } else {
@@ -75,4 +76,21 @@ rankCombined <- function(report) {
   report <- report[order(demote, report$rank), ]
   report$rank <- seq_len(nrow(report))
   report
+}
+
+#' Each value's distance from the average in standard deviations
+#'
+#' Measures over the values that are present; a missing value stays missing.
+#' When the values have no spread (all equal, or only one), every present
+#' value scores 0, so the column drops out of a difference of scores.
+#'
+#' @param x numeric vector.
+#' @return numeric vector the length of \code{x}.
+#' @noRd
+standardScore <- function(x) {
+  spread <- stats::sd(x, na.rm = TRUE)
+  if (is.na(spread) || spread == 0.0) {
+    return(ifelse(is.na(x), NA_real_, 0.0))
+  }
+  (x - mean(x, na.rm = TRUE)) / spread
 }
