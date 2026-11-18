@@ -10,33 +10,29 @@
 ## ACTIVE TASK
 
 ### What Session 1186 Did
-**Deliverable:** `checkParentAge()` and `getPyramidAgeDist()` treat an unreadable text date as missing, with no message (IN PROGRESS)
-**Started:** 2026-11-17 21:55 CST
-**Status:** Session claimed (picker option 1). Measure both choices, Mark decides, then strict TDD.
-**Ledger:** `CHANGELOG: pending` -- the claim's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+**Deliverable: `checkParentAge()` and `getPyramidAgeDist()` read text dates with `convertDate()`, DONE** (option 1; Mark's D1
+"Same rule as QC", D2 "Yes, include it", the three TDD gates and the wording, each first try). Claim `16cde7c05`; rulings
+`d52847c2d`; RED `e64371b93`; GREEN `85021fb03`, help `cc8e04d22`, NEWS `3b8bf9374`; REFACTOR `7a404df37`. Learning 1151. BACKLOG item off.
+**Result:** `R/checkParentAge.R:105-113` and `R/getPyramidAgeDist.R:60-81` call `convertDateColumn()` (`R/convertDate.R:193-213`,
+`@noRd`): an unreadable text date stops naming its row (`checkParentAge(reportErrors = TRUE)` gives `NULL`); US-style text
+(03-15-2001) now stops too; a blank exit cell means not left (46 ALIVE on `qcPed`, was 0). 9 new blocks; help; NEWS Input and
+Age-Sex Pyramid sections. Suite 4,827 blocks, 0 failed; check 0/0/0 (each twice); lint 0; 8 mutants red.
+**Handoff evaluation of S1185: 8/10.** Helped: Next named this item; its lines (`:103`, `:56`, `:67`) were exact; "read, not
+run" was honest. Missing: a test relied on US-style dates. Wrong: "the app never meets it" (Learning 1151 (3)).
+**Self: 8/10.** + measured what each reader got right and wrong in every column before asking, which found the blank-exit
+fault; 8 mutants red. minus: one mutant first built wrong (0 red, rebuilt); one probe crashed reading `res$` of a string.
+**Gotchas:** `getPyramidAgeDist()` reads columns by position; not filed, for Mark: an all-blank exit column read by `read.csv()`
+is logical and stops `getPyramidAgeDist()` with a class error; both functions turn a POSIXct birth into a date in UTC (read, not run).
+**Next:** READY: the guide's GV pictures (M, scratch install first); outreach (Mark's review); papers (BLOCKED on use
+evidence). 150 local commits unpushed (this close-out included).
 
-### What Session 1185 Did
-**Deliverable: `getPotentialParents()` converts date-time `birth` and `exit` to dates, DONE** (option 1; Mark's "convert",
-the three TDD gates, "Add two tests" and the wording first try). Claim `d5a927624`; ruling `8659b02ce`; RED `ae826ccb5`, addendum
-`110709b65`; GREEN `68a10d8ec`, docs `83c50c611`; REFACTOR `ba8e56f32`. Learning 1150. BACKLOG item off.
-**Result:** `R/getPotentialParentsHelpers.R:33-70` (`convertBirthExitDates()`, was `convertTextDates()`): POSIXct/POSIXlt become
-`as.Date(x, tz = <column's tzone>)`, the session's when none. 9 blocks in `test_getPotentialParents.R`; help and NEWS.
-Suite 0 failed, check 0/0/0 (each twice); lint 0; 4 mutants red; an Excel studbook read by `readxl` gives the real-date list.
-**Handoff evaluation of S1184: 9/10.** Helped: Next named this item; the item's measured 1,033/729, `:151` and the helper's
-line; the gotcha to call the helper before `as.data.table()`. Missing: nothing needed. Wrong: nothing found.
-**Self: 7/10.** + both choices measured in three zones and through `readxl` before asking; mutants found two unpinned lines.
-minus: a probe built `c(NA, <Date>)` (day numbers) and Claude told Mark a date-time exit was wrong; fixed at RED (1150 (2)).
-**Gotchas:** probe comparisons with the package loaded (lubridate compares date-time with date by zone, 1150 (1)); a zone
-test needs date-time `birth` with `Date` `exit` (`departureBoundaryPed()`); tzone "" and no tzone are two paths (1150 (4)).
-**Next:** DECISION: `checkParentAge()`/`getPyramidAgeDist()` with `anytime()`; READY: the guide's GV pictures (M); outreach,
-papers. 142 local commits unpushed (this close-out included).
-
-### Sessions 947-1184 (condensed S950 to S1185; full record in `CHANGELOG.md` and `HANDOFFS.md`)
-S1179-S1184 (Learnings 1144-1149; hashes in `CHANGELOG.md`): the Genetic Value tab's offspring counts in the studbook
+### Sessions 947-1185 (condensed S950 to S1186; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1179-S1185 (Learnings 1144-1150; hashes in `CHANGELOG.md`): the Genetic Value tab's offspring counts in the studbook
 (S1179, Mark's D1-D2), one title for `simulatedKValues.Rmd` (S1180), `getPotentialParents()` converts text and factor dates
 (S1181), `HANDOFFS.md` trimmed (S1182), the tutorial's trimmed chunk seeded (S1183), the Combined ranking in standard
-deviations (S1184, Mark's "z-scores"). **Gotchas kept:** swap-mutants replace the attached copy too and must differ (1149
-(3)); drive the app from the scratchpad with renv's paths (1149 (4)); not filed, for Mark: `gvaConvergence()` checks the
+deviations (S1184, Mark's "z-scores"), `getPotentialParents()` converts date-times by the column's own zone (S1185).
+**Gotchas kept:** probe date comparisons under `load_all()` (lubridate, 1150 (1)); `c(NA, <Date>)` is day numbers (1150 (2));
+swap-mutants replace the attached copy too and must differ (1149 (3)); drive the app from the scratchpad with renv's paths (1149 (4)); not filed, for Mark: `gvaConvergence()` checks the
 Categorical order (`R/gvaConvergence.R:222`), the GV table prints raw values. Do not redefine
 `convertBirthExitDates()` (call it before `as.data.table()`) or `indexEntry()` (`helper-pageText.R`, "" for a page with none); a
 plain `HANDOFFS.md` trim passes only while the file is under 223,387 B, so price `--force` at Phase 0.

@@ -5,23 +5,6 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 ## Up Next
 
-- [ ] **`checkParentAge()` and `getPyramidAgeDist()` treat an unreadable text date as missing,
-      with no message** (Mark, S1181, 2026-11-17: "File both"; IN PROGRESS S1186, Effort S) -- both read a text `birth` with `anytime()` inside `suppressWarnings()`
-      (`R/checkParentAge.R:103`, `R/getPyramidAgeDist.R:56`, and `:67` for its `exit_date`), so a
-      date it cannot read becomes `NA` silently: `checkParentAge()` given a sire's birth
-      "13/45/1990" in the shipped `rhesusPedigree_fromCenter.csv` read by `read.csv()` returns the
-      same result as with that birth missing (measured S1181; `getPyramidAgeDist()` read, not run).
-      `qcStudbook()` stops on such a date, so the app never meets it; only a script calling them
-      on their own does. A change may alter which formats they accept, so it is not a refactor.
-      **Mark's rulings (S1186, each the recommended option, first try):** D1 "Same rule as QC":
-      both read text dates with `convertDate()` (YYYY-MM-DD or YYYYMMDD); an unreadable one stops
-      naming its rows, `checkParentAge(reportErrors = TRUE)` returns `NULL`; US-style dates
-      (03-15-2001), read right today, stop too. D2 "Yes, include it": `getPyramidAgeDist()` sets
-      the status only after blank exit cells become missing (today a `read.csv()` exit column
-      with blanks marks all 46 of `qcPed`'s living animals DECEASED). Measured S1186 on `qcPed`:
-      one sire birth "13/45/1990" gives 60 of 64 rows, identical to that birth missing; day-first
-      text gives 16 of 64 (132 births unreadable, 87 read as another date). Then strict TDD.
-
 - [ ] **The colony-manager guide's Genetic Value pictures show the old Combined order** (filed
       S1184 with Mark's PRE-RED->RED pick, 2026-11-17; READY, Effort M) -- S1184 changed the tab's
       default order (`rankCombined()`: mean kinship minus genome uniqueness, each in standard
