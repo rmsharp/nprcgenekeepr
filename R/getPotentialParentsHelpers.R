@@ -48,7 +48,7 @@ resolveMinParentAges <- function(minSireAge, minDamAge, minParentAge) {
 #' cannot be read stops with an error naming the column and its rows in
 #' \code{ped}.
 #' @noRd
-convertTextDates <- function(ped) {
+convertBirthExitDates <- function(ped) {
   dateCols <- intersect(c("birth", "exit"), names(ped))
   textDates <- Filter(
     function(col) is.character(ped[[col]]) || is.factor(ped[[col]]),

@@ -100,7 +100,7 @@ getPotentialParents <- function(ped, minSireAge = NULL, minDamAge = NULL,
 
   ## Before any row is removed, so a date that cannot be read is reported by
   ## its row in the pedigree as passed in (S1181).
-  ped <- convertTextDates(ped)
+  ped <- convertBirthExitDates(ped)
   ped <- data.table::as.data.table(ped)
   ## Remove the records of automatically generated IDs. This comes first: an
   ## animal's placeholder mark is read from the whole pedigree, so a real parent
