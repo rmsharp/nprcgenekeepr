@@ -29,8 +29,15 @@ function for its default, so a script and the app rank animals the same
 way.
 
 Each animal's score is its mean kinship (\code{indivMeanKin}) minus its
-genome uniqueness (\code{gu}), and animals are ranked from the smallest
-score up. Animals that \code{\link{reportGV}} rates
+genome uniqueness (\code{gu}), each measured in standard deviations from
+the average of all the animals in \code{report}, the
+\code{"Undetermined"} ones too, as \code{\link{reportGV}}'s
+\code{zScores} column is for mean kinship. Animals are ranked from the
+smallest score up. Measured this way both values count: genome
+uniqueness is a percentage and mean kinship a much smaller coefficient,
+so their plain difference would rank animals by genome uniqueness alone.
+When every animal has the same value of one of the two, the other alone
+decides the order. Animals that \code{\link{reportGV}} rates
 \code{"Undetermined"} in its \code{value} column (founders with no
 recorded origin) come last, in score order among themselves. Animals with
 equal scores keep the order they had in \code{report}, and an animal
