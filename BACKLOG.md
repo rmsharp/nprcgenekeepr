@@ -5,23 +5,6 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 ## Up Next
 
-- [ ] **22 more colony-manager guide pictures differ from the app as it is now** (filed S1187 with
-      Mark's scope pick, 2026-11-18; READY, Effort M) -- S1187's full run of
-      `vignettes/articles/colony-manager-guide-screenshots.R` (103/103 steps) differed from the
-      committed picture in 31 of 35; S1187 copied in only the 9 ranking and group pictures. Of the
-      other 22, read: `home_tab_landing.png` says "Version 2.0.0.9000" (the app 3.0.0.9000);
-      `input_format_subtab.png`, `input_example_pedigree_xlsx.png`, `input_minParentAgeSequence.png`
-      and `opening_screen_top_red_oval.png` show the one-file genotype paragraph from before S971-S974
-      (68 px shorter); `age_plot.png` shifts as ages count to today; `ss_first_view.png`,
-      `ss_trimmed_all_plots.png` and `mate_pair_analysis_eligible_pairs.png` carry gene-drop figures
-      that vary run to run; `read_and_check_pedigree_warnings.png` and `potential_parents_results.png`
-      differ in small places (not traced). The 11 others differ by 1 px of height or a temporary file
-      name (one checked, the rest not). **Before copying any in:** check each caption's numbers
-      against the new picture (the pyramid's alt text says 123 male and 209 female; Potential Parents
-      says 1,587 animals), and show Mark the changed pictures. Run the script from the project root:
-      the app `load_all()`s the working tree there (its log says "Loading nprcgenekeepr"), so no
-      scratch install is needed.
-
 - [ ] **Earlier-snapshots follow-up after #170: build cost on a larger colony** (BLOCKED --
       needs a studbook above 3,694 rows from the owner, Effort S; #170 is closed and its other
       follow-ups shipped S1042, S1049, S1085 and S1086, see `CHANGELOG.md`) -- the cost line's

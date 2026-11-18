@@ -10,31 +10,29 @@
 ## ACTIVE TASK
 
 ### What Session 1188 Did
-**Deliverable:** the 22 other guide pictures that differ from the app (IN PROGRESS). **Started:** 2026-11-18 11:11 CST
-**Status:** Claimed (option 1). Retake, check captions, show Mark first. **Ledger:** `CHANGELOG: pending`.
+**Deliverable: the guide's 9 out-of-date pictures retaken and its two-warnings words fixed, DONE** (option 1; Mark's scope
+"The 9 out of date", Home date, wording "Use all five" and the three TDD gates, each first try). Claim `eafd54851`; RED
+`ee05e020c`; GREEN `146739fdc`, `2e006500a`, `5619cca30`; REFACTOR `4fccbdc87`. Learning 1153. BACKLOG item removed.
+**Result:** 9 pictures in `vignettes/articles/shiny_app_use/` (Home, four Input, QC Summary, Warnings, Potential Parents,
+Summary Statistics); `colony-manager-guide.qmd:242-262` says one warning (pinned `test_captureHarness.R:823-885`). The 13
+others stay. Suite 4,828 blocks, 0 failed; check 0/0/0; lint 0; guide rendered, 45 images.
+**Handoff evaluation of S1187: 7/10.** Helped: the item's caption numbers, "run from the project root", the 11 it named.
+Missing: the other 11 by name. Wrong: `read_and_check_pedigree.png` filed as "1 px or a file name" (its Warnings went 2 to 1).
+**Self: 8/10.** + read every differing crop; traced the warning (S1020) and the Home date (renv's build) before asking; seven
+picks first try. minus: a reader run stopped on my file filter; an inline-escape Rscript slip.
+**Gotchas:** retake with a scratch install of HEAD first on `R_LIBS` and `RENV_CONFIG_AUTOLOADER_ENABLED=false` set before
+`Rscript` (Learning 1153 (3)), else the Home date is renv's 2.0.0.9000 build; a guide render needs the same install. Not filed,
+for Mark: the script sets no seed (8 of S1187's 9 moved again); a QC fix that changes the example's output needs a guide grep.
+**Next:** outreach (DECISION NEEDED, Mark's review); papers (BLOCKED on use evidence); lower: the BACKLOG compression pass.
+164 local commits unpushed.
 
-### What Session 1187 Did
-**Deliverable: the guide's ranking and group pictures retaken after S1184's z-score order, DONE** (option 1; Mark's scope
-"Ranking + group" and the three TDD gates, each first try). Claim `61c43477d`; RED `74917bce9`; GREEN `069f5d4d9`, `77152a1fc`,
-`e0b529487`; REFACTOR `ae3491dff`. Learning 1152. BACKLOG item off; a new one for 22 other pictures (`BACKLOG.md:8`).
-**Result:** 3 Genetic Value pictures (new order, S1184's help text) and 6 Breeding Groups/heat-map pictures in
-`vignettes/articles/shiny_app_use/`; the sex-ratio sentence and alt text say "the two animals" (`colony-manager-guide.qmd:684`,
-`:686`; pinned `test_guideBreedingGroupsWording.R:368`, `:379`). Suite 4,827 blocks, 0 failed; check 0/0/0; lint 0; guide rendered.
-**Handoff evaluation of S1186: 8/10.** Helped: Next put this item first with "show Mark first"; its gate hashes matched.
-Missing: `gva_calculating.png` shows S1184's text too; a test pins the count. Wrong: "scratch install first" (from S1184's item).
-**Self: 7/10.** + checked which copy the app runs before installing (the step was wrong for capture); pixel-compared all 35
-pictures, so the scope question had counts. minus: Phase 0 said the gate results file was absent (zsh glob); 3 failed reader runs.
-**Gotchas:** the capture script's app `load_all()`s the working tree from the project root, but renv's installed copy is
-2.0.0.9000, so a guide render needs a scratch install (Learning 1152 (1)); the script sets no RNG seed, so every retake moves the
-group pictures (not filed, for Mark). **Next:** READY: the 22 other guide pictures (M); outreach (Mark's review); papers
-(BLOCKED on use evidence). 157 local commits unpushed (this close-out included).
-
-### Sessions 947-1186 (condensed S950 to S1187; full record in `CHANGELOG.md` and `HANDOFFS.md`)
-S1179-S1186 (Learnings 1144-1151; hashes in `CHANGELOG.md`): the Genetic Value tab's offspring counts in the studbook
+### Sessions 947-1187 (condensed S950 to S1188; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1179-S1187 (Learnings 1144-1152; hashes in `CHANGELOG.md`): the Genetic Value tab's offspring counts in the studbook
 (S1179, Mark's D1-D2), one title for `simulatedKValues.Rmd` (S1180), `getPotentialParents()` converts text and factor dates
 (S1181), `HANDOFFS.md` trimmed (S1182), the tutorial's trimmed chunk seeded (S1183), the Combined ranking in standard
 deviations (S1184, Mark's "z-scores"), `getPotentialParents()` converts date-times by the column's own zone (S1185),
-`checkParentAge()` and `getPyramidAgeDist()` read text dates with `convertDate()` (S1186, Mark's D1-D2).
+`checkParentAge()` and `getPyramidAgeDist()` read text dates with `convertDate()` (S1186, Mark's D1-D2), the guide's ranking
+and group pictures retaken (S1187; count pinned `test_guideBreedingGroupsWording.R:368`).
 **Gotchas kept:** `getPyramidAgeDist()` reads columns by position; not filed, for Mark: an all-blank `read.csv()` exit column
 is logical and stops it with a class error, and both S1186 functions turn a POSIXct birth into a UTC date (read, not run); probe date comparisons under `load_all()` (lubridate, 1150 (1)); `c(NA, <Date>)` is day numbers (1150 (2));
 swap-mutants replace the attached copy too and must differ (1149 (3)); drive the app from the scratchpad with renv's paths (1149 (4)); not filed, for Mark: `gvaConvergence()` checks the
@@ -145,7 +143,6 @@ S1121-S1126, S1128 (the kinship2-like package pedkindraw: plan `docs/planning/st
 rulings R7 and R10-R13; Learnings 1086-1093; scripts in `tools/pedigreeComparison/`; hashes in `CHANGELOG.md`). **Gotchas kept:** time on
 `top`'s idle share, not `uptime`; zsh does not split an unquoted `$list` (`bash -c`); a `formals()` entry with no default is an empty symbol;
 kinship2 is GPL and nprcgenekeepr MIT (plan section 1.3).
-S1119-S1120, S1127 (CRAN's check page, read DONE S1144; recipe in Learnings 1084-1085, 1092). **Gotchas kept:** values sit in the next `<td>`.
 S1118 (the SR3 block pinning open `BACKLOG.md` titles retired, with the tutorial pin item; Learning 1083; hashes in `CHANGELOG.md`). **Gotchas kept:**
 SR3's other block (`test_docsAuditSixRulings.R:63`) still requires "the documentation audit is finished" in the papers item; offer retiring it when that item finishes.
 S1117 (the browser and Quarto tests skip when the tool is missing; Learning 1082; hashes in `CHANGELOG.md`). **Gotchas kept:** use `skip_outcome()`,
