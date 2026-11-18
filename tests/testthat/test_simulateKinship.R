@@ -33,15 +33,22 @@ nIds <- nrow(ped)
 ## of identical copies are 0.5 and the sample standard deviation is exactly 0.
 fakeKmat <- matrix(0.5, nrow = nIds, ncol = nIds)
 
-## The generations of a simulated pedigree, as N1 (S1189; pedkindraw ruling
-## R99) has .simulateKinship() compute them after the draw: findGeneration(),
-## with a parent that has no row read as unknown, as kinship() reads it.
-drawnGenerations <- function(simPed) {
+## A simulated pedigree's sires and dams, a parent that has no row read as
+## unknown (NA), as kinship() reads it.
+parentsWithRows <- function(simPed) {
   sire <- simPed$sire
   dam <- simPed$dam
   sire[!sire %in% simPed$id] <- NA
   dam[!dam %in% simPed$id] <- NA
-  findGeneration(simPed$id, sire, dam)
+  list(sire = sire, dam = dam)
+}
+
+## The generations of a simulated pedigree, as N1 (S1189; pedkindraw ruling
+## R99) has .simulateKinship() compute them after the draw: findGeneration()
+## of parentsWithRows().
+drawnGenerations <- function(simPed) {
+  parents <- parentsWithRows(simPed)
+  findGeneration(simPed$id, parents$sire, parents$dam)
 }
 
 # ---------------------------------------------------------------------------
@@ -207,11 +214,8 @@ test_that(".simulateKinship() agrees with kinship2 on 200 draws of the simulated
     kmat <- .simulateKinship(ped, vignetteSimParents)
     set_seed(seed = seed)
     simPed <- makeSimPed(ped, vignetteSimParents)
-    sire <- simPed$sire
-    dam <- simPed$dam
-    sire[!sire %in% simPed$id] <- NA
-    dam[!dam %in% simPed$id] <- NA
-    reference <- kinship2::kinship(simPed$id, sire, dam)
+    parents <- parentsWithRows(simPed)
+    reference <- kinship2::kinship(simPed$id, parents$sire, parents$dam)
     reference <- reference[simPed$id, simPed$id]
     difference <- max(abs(unname(kmat) - unname(reference)))
     if (difference > 1e-12) {
