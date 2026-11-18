@@ -6,7 +6,7 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 ## Up Next
 
 - [ ] **The Combined ranking is in practice genome uniqueness first** (Mark, S1167, 2026-11-14:
-      "file"; DECISION NEEDED -- change the score or say what it does, Effort S) -- `rankCombined()`
+      "file"; READY -- Mark ruled S1184: z-scores, Effort S) -- `rankCombined()`
       (`R/rankCombined.R`), the Genetic Value tab's default order since S1167, ranks by
       `indivMeanKin - gu`, but `gu` is a percentage and `indivMeanKin` a coefficient: on the
       tutorial's 327 focal animals (200 iterations, seed 1) `gu` runs 0-88.5 and `indivMeanKin`
@@ -23,6 +23,15 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
       `rankCombined()`'s help example prints the first six rows of this order on the same animals
       (`R/rankCombined.R:34-42`); a score change changes them, and the block "the rows
       rankCombined()'s example prints are not a plain mean-kinship order" may then need a new look.
+      **Mark's ruling (S1184, first try, the recommended option): z-scores.** The score becomes mean
+      kinship minus genome uniqueness, each in standard deviations from the ranked animals' average
+      (as `reportGV()`'s `zScores` column is for kinship); a column with no spread counts 0. App and
+      scripts alike; strict TDD, then the seven descriptions above and NEWS. Measured before asking
+      (1,000 iterations, seed 1; the tutorial's 327 focal animals, the example's 332 and jmac's 339
+      living animals): today's order is exactly highest `gu` first on all three; z-scores keep 16, 16
+      and 15 of the default top 20, whose average kinship falls 14-17% and uniqueness 5-9%; `gu/100`
+      changes nothing. The formula began as a placeholder in the module scaffold (`6457a3a37`,
+      2025-12-29); the original app ranked by `reportGV()`'s tiers.
 
 - [ ] **`getPotentialParents()` gives a wrong answer for a date-time (POSIXct) `birth` column**
       (Mark, S1181, 2026-11-17: "File both"; DECISION NEEDED -- convert date-times too or stop
