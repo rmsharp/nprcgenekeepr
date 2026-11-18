@@ -10,30 +10,29 @@
 ## ACTIVE TASK
 
 ### What Session 1185 Did
-**Deliverable:** `getPotentialParents()` and a date-time `birth` (Mark's pick, option 1) (IN PROGRESS)
-**Started:** 2026-11-17. **Status:** claimed. **Ledger:** `CHANGELOG: pending` (claim entry says in progress).
+**Deliverable: `getPotentialParents()` converts date-time `birth` and `exit` to dates, DONE** (option 1; Mark's "convert",
+the three TDD gates, "Add two tests" and the wording first try). Claim `d5a927624`; ruling `8659b02ce`; RED `ae826ccb5`, addendum
+`110709b65`; GREEN `68a10d8ec`, docs `83c50c611`; REFACTOR `ba8e56f32`. Learning 1150. BACKLOG item off.
+**Result:** `R/getPotentialParentsHelpers.R:33-70` (`convertBirthExitDates()`, was `convertTextDates()`): POSIXct/POSIXlt become
+`as.Date(x, tz = <column's tzone>)`, the session's when none. 9 blocks in `test_getPotentialParents.R`; help and NEWS.
+Suite 0 failed, check 0/0/0 (each twice); lint 0; 4 mutants red; an Excel studbook read by `readxl` gives the real-date list.
+**Handoff evaluation of S1184: 9/10.** Helped: Next named this item; the item's measured 1,033/729, `:151` and the helper's
+line; the gotcha to call the helper before `as.data.table()`. Missing: nothing needed. Wrong: nothing found.
+**Self: 7/10.** + both choices measured in three zones and through `readxl` before asking; mutants found two unpinned lines.
+minus: a probe built `c(NA, <Date>)` (day numbers) and Claude told Mark a date-time exit was wrong; fixed at RED (1150 (2)).
+**Gotchas:** probe comparisons with the package loaded (lubridate compares date-time with date by zone, 1150 (1)); a zone
+test needs date-time `birth` with `Date` `exit` (`departureBoundaryPed()`); tzone "" and no tzone are two paths (1150 (4)).
+**Next:** DECISION: `checkParentAge()`/`getPyramidAgeDist()` with `anytime()`; READY: the guide's GV pictures (M); outreach,
+papers. 142 local commits unpushed (this close-out included).
 
-### What Session 1184 Did
-**Deliverable: the Combined ranking scores mean kinship minus genome uniqueness, each in standard deviations, DONE** (option
-1; Mark's "z-scores", the wording and the three TDD gates first try). Claim `773f1c55a`; ruling `be288947f`; RED `7b42ca02f`;
-GREEN `c8f789748`, docs `7bccb4d37` `8ebd33d39`; REFACTOR `2eb3920b0`. Learning 1149. BACKLOG item off; pictures item on.
-**Result:** `R/rankCombined.R:50-103` (`standardScore()`); 4 new blocks in `test_rankCombined.R`; 7 descriptions, NEWS.
-Suite 0 failed, check 0/0/0 (each twice); lint 0; 3 mutants red; the real app's table picture opened for Mark.
-**Handoff evaluation of S1183: 8/10.** Helped: Next named this item first; the BACKLOG item's measured figures and its
-file list. Missing: the tutorial and NEWS also describe the score (grep found them). Wrong: nothing found.
-**Self: 8/10.** + three colonies and the formula's origin measured before asking; a test per reading of the rule; mutants.
-minus: 7 files touched before the first docs commit (cap 5); two mutants first "passed" unchanged (Learning 1149 (3)).
-**Gotchas:** swap-mutants replace the attached copy too and assert the body differs (1149 (3)); drive the app from the
-scratchpad with renv's paths (1149 (4)). Not filed, for Mark: `gvaConvergence()` checks the Categorical order
-(`R/gvaConvergence.R:222`); the GV table prints raw values (`78.10000000000001`).
-**Next:** DECISION items: POSIXct `birth`, `checkParentAge()`/`getPyramidAgeDist()` with `anytime()`; READY: the guide's GV
-pictures (M); outreach, papers. 134 local commits unpushed (this close-out included).
-
-### Sessions 947-1183 (condensed S950 to S1184; full record in `CHANGELOG.md` and `HANDOFFS.md`)
-S1179-S1183 (Learnings 1144-1148; hashes in `CHANGELOG.md`): the Genetic Value tab's offspring counts in the studbook
+### Sessions 947-1184 (condensed S950 to S1185; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1179-S1184 (Learnings 1144-1149; hashes in `CHANGELOG.md`): the Genetic Value tab's offspring counts in the studbook
 (S1179, Mark's D1-D2), one title for `simulatedKValues.Rmd` (S1180), `getPotentialParents()` converts text and factor dates
-(S1181), `HANDOFFS.md` trimmed (S1182), the tutorial's trimmed chunk seeded (S1183). **Gotchas kept:** do not redefine
-`convertTextDates()` (call it before `as.data.table()`) or `indexEntry()` (`helper-pageText.R`, "" for a page with none); a
+(S1181), `HANDOFFS.md` trimmed (S1182), the tutorial's trimmed chunk seeded (S1183), the Combined ranking in standard
+deviations (S1184, Mark's "z-scores"). **Gotchas kept:** swap-mutants replace the attached copy too and must differ (1149
+(3)); drive the app from the scratchpad with renv's paths (1149 (4)); not filed, for Mark: `gvaConvergence()` checks the
+Categorical order (`R/gvaConvergence.R:222`), the GV table prints raw values. Do not redefine
+`convertBirthExitDates()` (call it before `as.data.table()`) or `indexEntry()` (`helper-pageText.R`, "" for a page with none); a
 plain `HANDOFFS.md` trim passes only while the file is under 223,387 B, so price `--force` at Phase 0.
 S1178 (what `livingOffspring` and "Live Offspring" count, Mark's D1-D4; Learning 1143; hashes in `CHANGELOG.md`). **Gotchas kept:**
 `data-raw/updateLivingOffspringExamples.R` refuses a second run; `tools:::.check_Rd_xrefs(dir = ".")` finds links to `@noRd`
@@ -46,17 +45,12 @@ before the data arrives in an observer test; `test_modInput.R:781` cites `getFoc
 S1173 (the data-ready plan `docs/planning/data-ready-signal-plan.md`, APPROVED: D1 "Message and box", D2, D3 "Don't file";
 Learning 1138; hashes in `CHANGELOG.md`). **Gotchas kept:** Breeding Groups' `runFormation()` sends only when read; 7 tabs have
 no browser test (receipts say "inference"); `dataReadyMessage()` stays hand-built.
-S1172 (`rankCombined()`'s help example shows genome uniqueness; Learning 1137; hashes in `CHANGELOG.md`). **Gotchas kept:**
-`runExampleCode()` is in `helper-pageText.R` (do not redefine it); a Combined score change moves the example's rows.
-S1171 (the Input tab sends the "data ready" signal when an uploaded file cannot be read; Learning 1136; hashes in `CHANGELOG.md`).
-**Gotchas kept:** `helper-dataReady.R` loads for every test file (do not redefine its three functions); before/after app pictures
-compare notices only at the same time after the click (they close after 10 s); `document.body.innerText` leaves out a hidden tab.
-S1170 (a Categorical Genetic Value run sends the "data ready" signal; Learning 1135; hashes in `CHANGELOG.md`). **Gotchas kept:** an
-`AppDriver` started inside the repo `load_all()`s the working tree (shinytest2 0.5.1): run before/after controls from the scratchpad.
-S1169 (the tutorial's Ranking Scheme defaults check orders the tutorial's own run; Learning 1134; hashes in `CHANGELOG.md`).
-**Gotchas kept:** a chunk mutant also fails the nearby check (a nearby value is then the default); mutant recipe in S1169's receipt.
-S1168 (`get_html_safe()` waits while a table still fetches its rows, the 11-13 `shinytest2` failure; Learning 1133; hashes in `CHANGELOG.md`).
-**Gotchas kept:** the browser tier's scratch-install recipe is in S1168's receipt; a read of an OLD table before a re-run replaces it is possible.
+S1168-S1172 (Learnings 1133-1137; hashes in `CHANGELOG.md`): `get_html_safe()` waits for a table's rows (S1168), the tutorial's
+Ranking Scheme check (S1169), "data ready" for Categorical runs and unreadable uploads (S1170-S1171), `rankCombined()`'s help
+example (S1172). **Gotchas kept:** do not redefine `runExampleCode()` (`helper-pageText.R`) or `helper-dataReady.R`'s three
+functions; an `AppDriver` started inside the repo `load_all()`s the working tree, so run controls from the scratchpad; compare
+app notices at the same time after the click (they close after 10 s); `document.body.innerText` leaves out a hidden tab; a
+chunk mutant also fails the nearby check; recipes in S1168's and S1169's receipts.
 S1167 (`rankCombined()` exported, the tab's Combined order; Learning 1132; hashes in `CHANGELOG.md`). **Gotchas kept:** `qcPed`'s and
 `pedWithGenotypeReport`'s `gu` are 0 (use the tutorial's focal animals); `rankCombined()`'s tutorial demonstration is owed (checklist).
 S1166 (the tutorial's Genomic ROH and de-identification parts; A12 finished; Learning 1131; hashes in `CHANGELOG.md`).
