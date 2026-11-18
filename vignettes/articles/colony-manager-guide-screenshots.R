@@ -194,7 +194,7 @@ do_step("click Read and Check Pedigree", {
 })
 # 6a. The page as the check leaves it (read_and_check_pedigree_warnings.png --
 #     new, S963). With only warnings found, the app opens the Warnings sub-tab
-#     itself and shows the yellow pop-up ("QC found 2 warning(s). Check the
+#     itself and shows the yellow pop-up ("QC found 1 warning(s). Check the
 #     Warnings tab."), which closes after 8 seconds. This window picture is
 #     taken before the switch to QC Summary below, while the pop-up is still
 #     showing. The step fails, so the end-of-run summary says so, if the
@@ -212,7 +212,7 @@ shot(app, "read_and_check_pedigree_warnings.png", selector = "viewport")
 do_step("switch to QC Summary sub-tab", {
   app$set_inputs(`dataInput-mainTabs` = "QC Summary")
 })
-# The check ends with a yellow pop-up ("QC found 2 warning(s). Check the
+# The check ends with a yellow pop-up ("QC found 1 warning(s). Check the
 # Warnings tab.") that stays 8 seconds in the bottom-right corner, which this
 # picture's crop to the module container cuts off mid-sentence. Wait until it
 # has closed so the picture shows the counts, not half a sentence.

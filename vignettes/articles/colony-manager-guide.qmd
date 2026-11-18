@@ -239,14 +239,12 @@ green when there are none. When the check finds errors, the app opens the
 "Errors" sub-tab for you and shows a red notice in the lower right corner,
 "QC found N error(s). Check the Errors tab." (N is the number of errors); when
 it finds only warnings, it opens the "Warnings" sub-tab and shows a yellow
-notice, "QC found 2 warning(s). Check the Warnings tab." (here 2 is the number
+notice, "QC found N warning(s). Check the Warnings tab." (N is the number
 of warnings). The notice closes by itself after a few seconds, and the sub-tab
 it names is already open; you click "QC Summary" for the counts.
 For the shipped example pedigree read as CSV, the counts are **Records
-Processed: 3,694, Errors: 0, Warnings: 2**. The first warning, "Column name case
-changed", names the two columns (`recordStatus` and `fromCenter`) whose names
-were changed to lowercase. The second, "Animals with no birth date", says that
-1,432 of the 3,694 animals (all of them founders) have no birth date, so their
+Processed: 3,694, Errors: 0, Warnings: 1**. The one warning, "Animals with no
+birth date", says that 1,432 of the 3,694 animals (all of them founders) have no birth date, so their
 age is unknown and the age-based checks and counts -- the parent-age check, the
 Age-Sex Pyramid and the breeding-age counts -- cannot use them. Another warning,
 "Animals with a death or departure before birth", appears only when a file has
@@ -255,13 +253,13 @@ how many, names the first five, and notes that their age comes out zero or
 negative. The shipped example has none, and a death or departure on the birth
 day is not flagged. A warning never stops the pedigree from being used.
 
-![QC Summary after reading and checking the example pedigree.](shiny_app_use/read_and_check_pedigree.png){fig-alt="QC Summary sub-tab showing Records Processed 3694 in a dark blue box, Errors 0 in a green box and Warnings 2 in an orange box, above a green message that the data passed quality control."}
+![QC Summary after reading and checking the example pedigree.](shiny_app_use/read_and_check_pedigree.png){fig-alt="QC Summary sub-tab showing Records Processed 3694 in a dark blue box, Errors 0 in a green box and Warnings 1 in an orange box, above a green message that the data passed quality control."}
 
 The picture below shows the Warnings sub-tab as the app opens it for this
-file: one row for each of the two warnings, with the yellow notice still on
-screen in the lower right corner.
+file: one row for its one warning, with the yellow notice still on screen in
+the lower right corner.
 
-![The Warnings sub-tab as the app opens it after reading and checking the example pedigree.](shiny_app_use/read_and_check_pedigree_warnings.png){fig-alt="Input tab with the Warnings sub-tab open, showing a table of two warnings, Column name case changed and Animals with no birth date, and a yellow notice in the lower right corner that reads QC found 2 warning(s). Check the Warnings tab."}
+![The Warnings sub-tab as the app opens it after reading and checking the example pedigree.](shiny_app_use/read_and_check_pedigree_warnings.png){fig-alt="Input tab with the Warnings sub-tab open, showing a table of one warning, Animals with no birth date, and a yellow notice in the lower right corner that reads QC found 1 warning(s). Check the Warnings tab."}
 
 In "Pedigree(s) and genotypes in one file" mode the QC Summary adds one line
 under the three boxes, saying which columns were read, how many different
