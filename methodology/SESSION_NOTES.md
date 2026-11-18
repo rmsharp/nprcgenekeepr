@@ -9,6 +9,10 @@
 
 ## ACTIVE TASK
 
+### What Session 1184 Did
+**Deliverable:** the Combined ranking is in practice genome uniqueness first (Mark's pick, option 1) (IN PROGRESS)
+**Started:** 2026-11-17. **Status:** claimed. **Ledger:** `CHANGELOG: pending` (claim entry says in progress).
+
 ### What Session 1183 Did
 **Deliverable: the tutorial's trimmed analysis sets `set.seed(1L)` and runs 200 iterations, DONE** (option 1; Mark's
 "200 runs and a seed" and the three TDD gates first try). Claim `51234c34c`; ruling `f3767090d`; RED `616217b77`; GREEN

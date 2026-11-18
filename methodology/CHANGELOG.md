@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-17 · [ad hoc] S1184 claim (in progress): the Combined ranking is in practice genome uniqueness first (BACKLOG Up Next, DECISION NEEDED, Effort S; Mark's pick, picker option 1). Measure the choices, Mark decides, then strict TDD. Phase 0 reconcile: nothing to backfill (frontier `63171da00` is HEAD, S1183's receipt complete; its cited ratchet results 9be86709c6b5 match the results file).
+
 ### 2026-11-17 · [ad hoc] S1183 DONE: the tutorial's trimmed analysis chunk sets `set.seed(1L)` and runs 200 iterations, so "Founder genome equivalents undefined" cannot reach the page whatever the chunks before it draw (claim `51234c34c`; ruling `f3767090d`; RED `616217b77`; GREEN `0b7afae51`; REFACTOR `b41dec756`). Mark's picks, each first try: option 1, "200 runs and a seed", all three TDD gates. Measured first: 31 of 100 seeds warned at 50 under the render's sample kind, 18 of 100 under the tests', 2 of 1,000 at 200. Two tests in `test_inventoryTutorialSections.R`; mutants red. Suite 510 files, 4,805 blocks, 0 failed (twice); check 0/0/0 (twice); lint 0; tarball 3,526,916 B. Learning 1148. BACKLOG item removed.
 
 ### 2026-11-17 · [ad hoc] S1183 claim (in progress): the tutorial's 50-iteration trimmed analysis can warn under another seed (BACKLOG Up Next, DECISION NEEDED, Effort S; Mark's pick, picker option 1). Measure both choices, Mark decides, then strict TDD. Phase 0 reconcile: nothing to backfill (frontier `e4f05ecc5` is HEAD, S1182's receipt complete; its cited ratchet results 9be86709c6b5 match the results file).
