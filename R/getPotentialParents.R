@@ -11,7 +11,11 @@
 #' fields are not used. This requires complete pedigree information.
 #' \code{birth} and \code{exit} may also be text in the form
 #' \code{YYYY-MM-DD}, as \code{read.csv()} reads them; such dates are
-#' converted as \code{\link{qcStudbook}()} converts them.
+#' converted as \code{\link{qcStudbook}()} converts them. They may also be
+#' date-times (\code{POSIXct} or \code{POSIXlt}), as
+#' \code{readxl::read_excel()} reads an Excel date column; each becomes the
+#' day it is in its column's time zone, or in the session's when the column
+#' sets none.
 #' @param minSireAge numeric minimum age in years for a male to be proposed
 #' as a potential sire. \code{NULL} (default) looks up the floor for each
 #' candidate's species via \code{\link{getSpeciesMinBreedingAge}} (falling

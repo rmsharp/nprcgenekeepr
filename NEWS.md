@@ -79,6 +79,10 @@ R. Mark Sharp, Ph.D.
   in a pedigree read by `read.csv()` alone. Before, text birth dates
   stopped it with a message from R's internals, and text exit dates with
   blank cells gave a wrong list with no error. Script only.
+- `getPotentialParents()` converts birth and exit dates held as
+  date-times, as `readxl::read_excel()` reads an Excel date column, each
+  to the day it is in its own time zone. Before, date-time birth dates
+  gave a wrong list with no error. Script only.
 
 ## Documentation
 
