@@ -375,9 +375,10 @@ modGeneticValueServer <- function(id, pedigree,
         # and only a report that has its mean kinship column.
         # nolint end
         # The default "combined" scheme: mean kinship minus genome uniqueness,
-        # with the "Undetermined" founders (issue #9 Slice 3, D7) ranked last.
-        # S1167: the exported rankCombined() holds the rule, so a script gets
-        # the same order the tab shows.
+        # each measured in standard deviations from the report's average
+        # (Mark's ruling S1184), with the "Undetermined" founders (issue #9
+        # Slice 3, D7) ranked last. S1167: the exported rankCombined() holds
+        # the rule, so a script gets the same order the tab shows.
         if ("indivMeanKin" %in% names(report) &&
               !identical(rankScheme(), "categorical")) {
           report <- rankCombined(report)
