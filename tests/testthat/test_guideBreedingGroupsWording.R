@@ -32,7 +32,8 @@
 ##     has six animals in the sex-ratio picture's box, so its words said six;
 ##     the S962 retake (the "1 animal" wording) had four, so they said four;
 ##     the S970 retake (the "Upload list" removal) has six, so they say six;
-##     the S973 retake (the "My own list" choice) has seven, so they say seven.
+##     the S973 retake (the "My own list" choice) has seven, so they say seven;
+##     the S1187 retake (the z-score Combined order) has two, so they say two.
 ##
 ## The first group of blocks pins what the app really does, on a nine-animal
 ## pedigree built here (two founders, their three full-brother sons, four
@@ -364,7 +365,7 @@ test_that("the sex-ratio paragraph says 6 groups and a seventh box of leftovers"
     paragraph,
     paste0("this particular run produced 6 groups, each drawn toward the ",
            "target ratio where enough candidates of each sex were available, ",
-           "and a seventh box that lists the seven animals that fit no group"),
+           "and a seventh box that lists the two animals that fit no group"),
     fixed = TRUE
   )
   expect_no_match(paragraph, "produced 7 groups", fixed = TRUE)
@@ -375,7 +376,7 @@ test_that("the sex-ratio picture's alt text says 6 groups and a seventh box", {
   pic <- pictureText(text, "breeding_group_sex_ratio_specification.png")
   expect_match(pic$alt, "showing 6 groups formed in one run", fixed = TRUE)
   expect_match(pic$alt,
-               "plus a seventh box listing the seven animals that fit no group",
+               "plus a seventh box listing the two animals that fit no group",
                fixed = TRUE)
   expect_no_match(pic$alt, "7 groups formed", fixed = TRUE)
 })
