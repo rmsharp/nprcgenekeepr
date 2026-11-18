@@ -760,8 +760,13 @@ test_that("the Direct picture is as wide as the legend picture (the same contain
 ## on screen (it stays 8 s; measured S963: 1.9 s after the click, 1.3 s of it
 ## the check itself). The owner approved the sentence, the caption and the
 ## place (after the QC Summary picture) in S963.
+##
+## S1188 (Mark's wording, all five places): since S1020 the shipped example
+## gives one warning, not two (QC no longer reports a case change for headers
+## already spelled recordStatus and fromCenter), so the retaken pictures show
+## one warning, and the guide's paragraph, sentence and two alt texts say so.
 
-guideFile <- file.path(scriptDir, "colony-manager-guide.qmd")
+guideFile <-file.path(scriptDir, "colony-manager-guide.qmd")
 warningsPicture <- "read_and_check_pedigree_warnings.png"
 qcSummaryPicture <- "read_and_check_pedigree.png"
 
@@ -822,7 +827,7 @@ test_that("the guide cites the Warnings picture once, after the QC Summary pictu
     expect_match(
       between,
       paste("The picture below shows the Warnings sub-tab as the app opens it",
-            "for this file: one row for each of the two warnings, with the",
+            "for this file: one row for its one warning, with the",
             "yellow notice still on screen in the lower right corner."),
       fixed = TRUE)
     expect_match(
@@ -833,7 +838,7 @@ test_that("the guide cites the Warnings picture once, after the QC Summary pictu
   }
 })
 
-test_that("the Warnings picture's alt text names the open sub-tab, both warnings and the notice", {
+test_that("the Warnings picture's alt text names the open sub-tab, its one warning and the notice", {
   lines <- readGuide()
   warningsAt <- guideLineOf(lines, warningsPicture)
   expect_length(warningsAt, 1L)
@@ -841,11 +846,34 @@ test_that("the Warnings picture's alt text names the open sub-tab, both warnings
     alt <- sub('.*\\{fig-alt="([^"]*)"\\}.*', "\\1", lines[[warningsAt]])
     expect_false(identical(alt, lines[[warningsAt]]), info = "has fig-alt")
     expect_match(alt, "Warnings sub-tab", fixed = TRUE)
-    expect_match(alt, "Column name case changed", fixed = TRUE)
-    expect_match(alt, "Animals with no birth date", fixed = TRUE)
-    expect_match(alt, "QC found 2 warning(s). Check the Warnings tab.",
+    expect_match(alt, "a table of one warning, Animals with no birth date",
+                 fixed = TRUE)
+    expect_false(grepl("Column name case changed", alt, fixed = TRUE))
+    expect_match(alt, "QC found 1 warning(s). Check the Warnings tab.",
                  fixed = TRUE)
     expect_match(alt, "lower right corner", fixed = TRUE)
+  }
+})
+
+test_that("the guide gives the shipped example's one warning, and the warnings notice sentence says N", {
+  lines <- readGuide()
+  text <- gsub("\\s+", " ", paste(lines, collapse = " "))
+  expect_match(text, "Records Processed: 3,694, Errors: 0, Warnings: 1**",
+               fixed = TRUE)
+  expect_match(text,
+               paste("The one warning, \"Animals with no birth date\",",
+                     "says that 1,432 of the 3,694 animals"),
+               fixed = TRUE)
+  expect_false(grepl("Column name case changed", text, fixed = TRUE))
+  expect_match(text,
+               paste("\"QC found N warning(s). Check the Warnings tab.\"",
+                     "(N is the number of warnings)"),
+               fixed = TRUE)
+  qcAt <- guideLineOf(lines, qcSummaryPicture)
+  expect_length(qcAt, 1L)
+  if (length(qcAt) == 1L) {
+    alt <- sub('.*\\{fig-alt="([^"]*)"\\}.*', "\\1", lines[[qcAt]])
+    expect_match(alt, "Warnings 1 in an orange box", fixed = TRUE)
   }
 })
 
