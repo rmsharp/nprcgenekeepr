@@ -105,11 +105,12 @@ checkParentAge <- function(sb,
   } else if (inherits(sb$birth, "character")) {
     ## A text birth date is read as qcStudbook() reads it (S1186); one that
     ## cannot be read stops naming its row, or returns NULL under reportErrors.
-    birthOnly <- data.frame(birth = sb$birth, stringsAsFactors = FALSE)
-    if (reportErrors && !is.null(convertDate(birthOnly, reportErrors = TRUE))) {
+    unreadable <- reportErrors &&
+      !is.null(convertDateColumn(sb$birth, "birth", reportErrors = TRUE))
+    if (unreadable) {
       return(NULL)
     }
-    sb$birth <- convertDate(birthOnly)$birth
+    sb$birth <- convertDateColumn(sb$birth, "birth")
   } else {
     sb$birth <- suppressWarnings(as.Date(sb$birth))
   }

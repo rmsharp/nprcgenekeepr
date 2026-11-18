@@ -60,7 +60,7 @@ getPyramidAgeDist <- function(ped = NULL) {
   } else if (class(ped$birth)[[1L]] == "character") {
     ## Text dates are read as qcStudbook() reads them (S1186); one that
     ## cannot be read stops naming its row.
-    ped$birth <- convertDate(data.frame(birth = ped$birth))$birth
+    ped$birth <- convertDateColumn(ped$birth, "birth")
   } else {
     ped$birth <- suppressWarnings(as.Date(ped$birth))
   }
@@ -72,7 +72,7 @@ getPyramidAgeDist <- function(ped = NULL) {
   } else if (class(ped$exit_date)[[1L]] == "character") {
     unknownExit <- !is.na(ped$exit_date) & ped$exit_date == "9999999999"
     ped$exit_date[unknownExit] <- NA
-    ped$exit_date <- convertDate(data.frame(exit = ped$exit_date))$exit
+    ped$exit_date <- convertDateColumn(ped$exit_date, "exit")
   } else {
     ped$exit_date <- suppressWarnings(as.Date(ped$exit_date))
   }

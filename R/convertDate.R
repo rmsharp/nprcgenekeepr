@@ -189,3 +189,25 @@ convertDate <- function(ped, timeOrigin = as.Date("1970-01-01"),
     ped
   }
 }
+
+#' Convert one date column held as text to Dates
+#'
+#' Reads \code{dates} as \code{\link{convertDate}} reads the date column
+#' named \code{column} (S1186), so a date that cannot be read stops with that
+#' column's name and its rows, the positions in \code{dates}.
+#'
+#' @param dates character vector of dates.
+#' @param column the column's name, one of \code{getDateColNames()}; it names
+#' the column in the error message.
+#' @param reportErrors passed to \code{convertDate()}: \code{TRUE} returns the
+#' rows with a date that cannot be read (\code{NULL} when there are none)
+#' instead of the dates.
+#' @return a Date vector, or with \code{reportErrors = TRUE} the rows as
+#' \code{convertDate()} reports them.
+#' @noRd
+convertDateColumn <- function(dates, column, reportErrors = FALSE) {
+  datesOnly <- data.frame(dates, stringsAsFactors = FALSE)
+  names(datesOnly) <- column
+  converted <- convertDate(datesOnly, reportErrors = reportErrors)
+  if (reportErrors) converted else converted[[column]]
+}
