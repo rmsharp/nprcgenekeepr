@@ -44,7 +44,6 @@
 #'  \code{birth}.
 #' }
 #'
-#' @importFrom anytime anytime
 #' @importFrom lubridate dyears
 #' @export
 #' @importFrom lifecycle deprecated is_present deprecate_warn
@@ -100,7 +99,13 @@ checkParentAge <- function(sb,
       stop("Birth column must be of class 'Date', 'POSIXct', or 'character'")
     }
   } else if (inherits(sb$birth, "character")) {
-    sb$birth <- suppressWarnings(anytime(sb$birth))
+    ## A text birth date is read as qcStudbook() reads it (S1186); one that
+    ## cannot be read stops naming its row, or returns NULL under reportErrors.
+    birthOnly <- data.frame(birth = sb$birth, stringsAsFactors = FALSE)
+    if (reportErrors && !is.null(convertDate(birthOnly, reportErrors = TRUE))) {
+      return(NULL)
+    }
+    sb$birth <- convertDate(birthOnly)$birth
   } else {
     sb$birth <- suppressWarnings(as.Date(sb$birth))
   }

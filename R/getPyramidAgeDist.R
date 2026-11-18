@@ -34,7 +34,6 @@
 #' which has the animal's age in years or \code{NA} if it cannot be calculated.
 #' The \code{exit} column values have been remapped to valid dates or \code{NA}.
 #'
-#' @importFrom anytime anytime
 #' @importFrom lubridate interval duration
 #' @importFrom utils read.csv
 #' @export
@@ -53,21 +52,27 @@ getPyramidAgeDist <- function(ped = NULL) {
   if (!any(inherits(ped$birth, c("Date", "POSIXct", "character")))) {
     stop("birth column must be of class 'Date', 'POSIXct', or 'character'")
   } else if (class(ped$birth)[[1L]] == "character") {
-    ped$birth <- suppressWarnings(anytime::anytime(ped$birth))
+    ## Text dates are read as qcStudbook() reads them (S1186); one that
+    ## cannot be read stops naming its row.
+    ped$birth <- convertDate(data.frame(birth = ped$birth))$birth
   } else {
     ped$birth <- suppressWarnings(as.Date(ped$birth))
   }
-  ped$status[is.na(ped$exit_date)] <- "ALIVE"
-  ped$status[!is.na(ped$exit_date) | is.na(ped$birth)] <- "DECEASED"
+  ## The status is set after the exit dates are read, so a blank exit cell
+  ## means the animal has not left (S1186); "9999999999" is an unknown exit.
+  unknownExit <- rep(FALSE, nrow(ped))
   if (!any(inherits(ped$exit_date, c("Date", "POSIXct", "character")))) {
     stop("exit_date column must be of class 'Date', 'POSIXct', or 'character'")
   } else if (class(ped$exit_date)[[1L]] == "character") {
-    ped$status[ped$exit_date == "9999999999"] <- "DECEASED"
-    ped$exit_date[!nzchar(ped$exit_date) | ped$exit_date == "9999999999"] <- NA
-    ped$exit_date <- suppressWarnings(anytime::anytime(ped$exit_date))
+    unknownExit <- !is.na(ped$exit_date) & ped$exit_date == "9999999999"
+    ped$exit_date[unknownExit] <- NA
+    ped$exit_date <- convertDate(data.frame(exit = ped$exit_date))$exit
   } else {
     ped$exit_date <- suppressWarnings(as.Date(ped$exit_date))
   }
+  ped$status[is.na(ped$exit_date)] <- "ALIVE"
+  ped$status[!is.na(ped$exit_date) | is.na(ped$birth) | unknownExit] <-
+    "DECEASED"
   ped$age[is.na(ped$exit_date) & !is.na(ped$birth)] <-
     interval(
       start = ped$birth[is.na(ped$exit_date) &
