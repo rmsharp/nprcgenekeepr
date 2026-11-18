@@ -60,6 +60,14 @@ knitr::opts_chunk$set(echo = TRUE)
   whatever the computer's language setting. Before, the choice could differ
   between computers. Ids made of capitals and digits, like the package's
   example data, get the same choice as before. Script only.
+- `createSimKinships()` and `cumulateSimKinships()` work out each simulated
+  pedigree's generations after drawing its parents. Before, an animal given a
+  parent from its own or a later generation could get wrong kinships with no
+  message (in the `simulatedKValues` vignette's example, all 200 simulated
+  pedigrees tried were wrong). Script only.
+- The example pedigree `smallPed` has correct generation numbers; 8 of its 17
+  animals had wrong ones, which made `kinship()` give 0 for two related pairs.
+  Script only.
 
 ## Age-Sex Pyramid
 
