@@ -10,32 +10,29 @@
 ## ACTIVE TASK
 
 ### What Session 1189 Did
-**Deliverable:** N1, the two faults (IN PROGRESS). **Started:** 2026-11-18. **Status:** Claimed. **Ledger:** `CHANGELOG: pending`.
+**Deliverable: N1 of pedkindraw's plan (R99), DONE** (Mark redirected the picker to pedkindraw coordination; then N1, "Plain
+stop", the three TDD gates and NEWS "Use both" first try). Claim `0a7a78714`; RED `77f60f454`, `c31a16310`; GREEN
+`55bfd3f6d`, `0e2bc137e`, `74a168f8c`; REFACTOR `2c76a9572`. Learning 1154. BACKLOG: N1 off; N2, N3, an SE item on.
+**Result:** `R/simulateKinship.R:50-120` recomputes generations after the draw and stops on a drawn loop ("A (dam I)");
+`smallPed` gen fixed (8 of 17). Against kinship2, 200 of 200 draws differed (up to 0.375), now 0. Suite 4,838 blocks,
+0 failed; check 0/0/0; lint 0. Vignette rendered for Mark (M-N mean 0.041 -> 0.323 at 500 sims).
+**Handoff evaluation of S1188: 7/10.** Accurate; its ratchet citation matched. Missing: pedkindraw's N1-N3 (defined by its
+S41 while S1188 ran), so the first picker missed Mark's direction.
+**Self: 7/10.** + re-measured pedkindraw's figures; probed each fix alone first; oracle test and 3 mutants. minus: first
+picker missed N1-N3; "N2" in option text bounced; a probe swapped only the namespace copy; a zsh word-split slip.
+**Gotchas:** swap both copies under `load_all()` (1149 (3)); pipe file lists through `xargs` in zsh; `kinship()` trusts
+`pdepth` (`R/kinship.R:147`). Not filed, for Mark: an input loop now stops with the "pdepth" message (1154 (6)).
+**Next:** N2 (named arguments; inventory by parse first), then the SE item (scope question first). For Mark: pedkindraw's
+`smallPed` fixture item is unblocked by `0e2bc137e`. 172 local commits unpushed (with this close-out).
 
-### What Session 1188 Did
-**Deliverable: the guide's 9 out-of-date pictures retaken and its two-warnings words fixed, DONE** (option 1; Mark's scope
-"The 9 out of date", Home date, wording "Use all five" and the three TDD gates, each first try). Claim `eafd54851`; RED
-`ee05e020c`; GREEN `146739fdc`, `2e006500a`, `5619cca30`; REFACTOR `4fccbdc87`. Learning 1153. BACKLOG item removed.
-**Result:** 9 pictures in `vignettes/articles/shiny_app_use/` (Home, four Input, QC Summary, Warnings, Potential Parents,
-Summary Statistics); `colony-manager-guide.qmd:242-262` says one warning (pinned `test_captureHarness.R:823-885`). The 13
-others stay. Suite 4,828 blocks, 0 failed; check 0/0/0; lint 0; guide rendered, 45 images.
-**Handoff evaluation of S1187: 7/10.** Helped: the item's caption numbers, "run from the project root", the 11 it named.
-Missing: the other 11 by name. Wrong: `read_and_check_pedigree.png` filed as "1 px or a file name" (its Warnings went 2 to 1).
-**Self: 8/10.** + read every differing crop; traced the warning (S1020) and the Home date (renv's build) before asking; seven
-picks first try. minus: a reader run stopped on my file filter; an inline-escape Rscript slip.
-**Gotchas:** retake with a scratch install of HEAD first on `R_LIBS` and `RENV_CONFIG_AUTOLOADER_ENABLED=false` set before
-`Rscript` (Learning 1153 (3)), else the Home date is renv's 2.0.0.9000 build; a guide render needs the same install. Not filed,
-for Mark: the script sets no seed (8 of S1187's 9 moved again); a QC fix that changes the example's output needs a guide grep.
-**Next:** outreach (DECISION NEEDED, Mark's review); papers (BLOCKED on use evidence); lower: the BACKLOG compression pass.
-164 local commits unpushed.
-
-### Sessions 947-1187 (condensed S950 to S1188; full record in `CHANGELOG.md` and `HANDOFFS.md`)
-S1179-S1187 (Learnings 1144-1152; hashes in `CHANGELOG.md`): the Genetic Value tab's offspring counts in the studbook
+### Sessions 947-1188 (condensed S950 to S1189; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1179-S1188 (Learnings 1144-1153; hashes in `CHANGELOG.md`): the Genetic Value tab's offspring counts in the studbook
 (S1179, Mark's D1-D2), one title for `simulatedKValues.Rmd` (S1180), `getPotentialParents()` converts text and factor dates
 (S1181), `HANDOFFS.md` trimmed (S1182), the tutorial's trimmed chunk seeded (S1183), the Combined ranking in standard
 deviations (S1184, Mark's "z-scores"), `getPotentialParents()` converts date-times by the column's own zone (S1185),
 `checkParentAge()` and `getPyramidAgeDist()` read text dates with `convertDate()` (S1186, Mark's D1-D2), the guide's ranking
-and group pictures retaken (S1187; count pinned `test_guideBreedingGroupsWording.R:368`).
+and group pictures retaken (S1187; count pinned `test_guideBreedingGroupsWording.R:368`), the guide's 9 out-of-date
+pictures and one-warning words (S1188; retake with a scratch install of HEAD first on `R_LIBS`, 1153 (3)).
 **Gotchas kept:** `getPyramidAgeDist()` reads columns by position; not filed, for Mark: an all-blank `read.csv()` exit column
 is logical and stops it with a class error, and both S1186 functions turn a POSIXct birth into a UTC date (read, not run); probe date comparisons under `load_all()` (lubridate, 1150 (1)); `c(NA, <Date>)` is day numbers (1150 (2));
 swap-mutants replace the attached copy too and must differ (1149 (3)); drive the app from the scratchpad with renv's paths (1149 (4)); not filed, for Mark: `gvaConvergence()` checks the

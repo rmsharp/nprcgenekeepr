@@ -7,20 +7,21 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 *N1-N3 are the nprcgenekeepr sessions of pedkindraw's plan
 (`/Users/rmsharp/Development/pedkindraw/docs/planning/gaps-and-shared-code-plan.md` §3.4, §5.2; rulings R98-R101),
-which Mark starts here; from S1189 they come first (Mark, 2026-11-18).*
+which Mark starts here; from S1189 they come first (Mark, 2026-11-18). N1 DONE S1189 (`CHANGELOG.md`).*
 
-- [ ] **N1: `.simulateKinship()` passes stale generations, and `smallPed` stores 8 of 17 wrong** (READY, Effort S;
-      IN PROGRESS S1189; R99) -- `R/simulateKinship.R:22-30` calls `kinship()` with the input pedigree's `gen` after
-      `makeSimPed()` gives animals simulated parents (pedkindraw S41, the `simulatedKValues` vignette's case: 200 of
-      200 seeded draws differ from kinship2, up to 0.375; generations recomputed, 0 of 200; also in 3.0.0).
-      `smallPed$gen` differs from `findGeneration()` in 8 of 17 animals (re-measured S1189). Fix both, with the tests
-      pinned to them and a NEWS line.
-
-- [ ] **N2: named arguments for the four functions pedkindraw reordered; the drift-watch item reworded** (READY after
-      N1, Effort S; R98, R101) -- calls to `getProbandPedigree()`, `getDescendantPedigree()`, `trimPedigree()` and
+- [ ] **N2: named arguments for the four functions pedkindraw reordered; the drift-watch item reworded** (READY, N1 done
+      S1189; Effort S; R98, R101) -- calls to `getProbandPedigree()`, `getDescendantPedigree()`, `trimPedigree()` and
       `hasBothParents()` outside the copied code get named arguments (pedkindraw S41 counted 4 in `R/`, 6 in
       `a2interactive.Rmd`, 2 in articles, plus tests and `tools/`); the drift-watch item below says R101 (changes to
       the 91 copied functions start in pedkindraw) and its S1159 line goes.
+
+- [ ] **Show the standard error of the mean kinship for the simulations** (Mark, S1189; READY, Effort S-M; after
+      N2, Mark's pick "After the call naming") -- the `simulatedKValues` vignette ("Simulated Kinships with Partial
+      Parentage") and `summarizeKinshipValues()` give each pair's mean and standard deviation over the simulations,
+      not how precise the mean is: SE = SD/sqrt(n). It would show how far a mean could still move with more
+      simulations, explain the gaps in the vignette's 10-, 100- and 500-simulation comparison tables, and help a
+      reader choose n. **First, the scope question for Mark:** SE in the vignette's tables only, or a new `se` column
+      from `summarizeKinshipValues()` (and perhaps a matrix from `cumulateSimKinships()`), so scripts get it too.
 
 - [ ] **N3: nprcgenekeepr imports pedkindraw** (BLOCKED -- on CRAN accepting pedkindraw; Effort M, 2 sessions, a
       guess; R98, R100) -- `Imports: pedkindraw`, the 22 shared exports re-exported, the 82 copied definitions and 43
