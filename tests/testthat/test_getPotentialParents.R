@@ -721,3 +721,118 @@ test_that("plain day numbers in birth keep giving the candidates real dates give
   numberPed$birth <- as.numeric(as.Date(numberPed$birth))
   expect_identical(getPotentialParents(numberPed), realDateCandidates)
 })
+
+## S1185 (Mark's ruling, 2026-11-17: convert). getPotentialParents() turns
+## date-time birth and exit dates (POSIXct or POSIXlt) into dates itself, each
+## the day it is in the column's own time zone, so a pedigree whose dates are
+## date-times gives the candidates real dates give. readxl::read_excel() reads
+## an Excel date column as UTC date-times. Before the fix a date-time birth
+## counted the breeding-age floor and the gestation window in seconds: on the
+## shipped file it listed 1,033 sires and 1,877 dams where real dates list 729
+## and 190. R's own as.Date() reads a date-time in UTC, the day before for a
+## Tokyo midnight and the day after for 23:50 in Chicago; the small pedigree
+## below tells the two readings apart.
+dateTimes <- function(dates, tz, time = "00:00") {
+  text <- ifelse(is.na(dates), NA_character_, paste(format(dates), time))
+  as.POSIXct(text, tz = tz, format = "%Y-%m-%d %H:%M")
+}
+## FOCAL (born 2010-01-01, both parents unknown) and four animals born in 2000.
+## M_GONE left five years before FOCAL's birth, long before its conception;
+## M_STAY never left. F_LEFT left the day before FOCAL's birth and F_STAY on
+## that day, so only F_STAY was present at the birth. With real dates the
+## sires are M_STAY and the dams F_STAY.
+departureBoundaryPed <- function() {
+  focalBirth <- as.Date("2010-01-01")
+  data.frame(
+    id = c("FOCAL", "M_GONE", "M_STAY", "F_LEFT", "F_STAY"),
+    sire = NA_character_,
+    dam = NA_character_,
+    sex = c("F", "M", "M", "F", "F"),
+    birth = c(focalBirth, rep(as.Date("2000-01-01"), 4L)),
+    exit = focalBirth + c(NA, -1826L, NA, -1L, 0L),
+    fromCenter = c(TRUE, FALSE, FALSE, FALSE, FALSE),
+    stringsAsFactors = FALSE
+  )
+}
+boundaryCandidates <- function(ped) {
+  pp <- getPotentialParents(ped,
+    minSireAge = 2, minDamAge = 2,
+    maxGestationalPeriod = 210L
+  )
+  list(sires = pp[[1L]]$sires, dams = pp[[1L]]$dams)
+}
+realBoundary <- list(sires = "M_STAY", dams = "F_STAY")
+
+test_that("date-time birth dates give the candidates real dates give (S1185)", {
+  for (tz in c("UTC", "America/Chicago", "Asia/Tokyo")) {
+    ped <- realDatePed(textDatePed())
+    ped$birth <- dateTimes(ped$birth, tz)
+    expect_s3_class(ped$birth, "POSIXct")
+    expect_identical(getPotentialParents(ped), realDateCandidates, info = tz)
+  }
+})
+
+test_that("a missing date-time birth counts as a missing birth date (S1185)", {
+  datePed <- realDatePed(textDatePed())
+  datePed$birth[2L] <- NA
+  expected <- getPotentialParents(datePed)
+  ## the missing date matters: animal 677E7M drops out
+  expect_false(identical(expected, realDateCandidates))
+  ped <- datePed
+  ped$birth <- dateTimes(datePed$birth, "UTC")
+  expect_true(is.na(ped$birth[2L]))
+  expect_identical(getPotentialParents(ped), expected)
+})
+
+test_that("a date-time exit counts by its day: animals that had left are not listed (S1185)", {
+  ## Passes before the fix: the function compares a date-time exit with a date
+  ## birth as moments in time. Once birth is a date, a Tokyo-midnight exit
+  ## read in UTC is the day before, and F_STAY would drop out.
+  expect_identical(boundaryCandidates(departureBoundaryPed()), realBoundary)
+  for (tz in c("UTC", "Asia/Tokyo")) {
+    ped <- departureBoundaryPed()
+    ped$exit <- dateTimes(ped$exit, tz)
+    expect_identical(boundaryCandidates(ped), realBoundary, info = tz)
+  }
+})
+
+test_that("a date-time birth is read as its day in the column's own time zone (S1185)", {
+  ## UTC would read the Tokyo midnights a day early (F_LEFT listed) and the
+  ## Chicago 23:50 times a day late (F_STAY dropped).
+  zones <- list(c("Asia/Tokyo", "00:00"), c("America/Chicago", "23:50"))
+  for (zone in zones) {
+    ped <- departureBoundaryPed()
+    ped$birth <- dateTimes(ped$birth, zone[[1L]], zone[[2L]])
+    expect_identical(boundaryCandidates(ped), realBoundary,
+      info = paste(zone, collapse = " ")
+    )
+  }
+})
+
+test_that("a date-time with no time zone set is read in the session's time zone (S1185)", {
+  ## Passes before the fix (moments in time, as above); read in UTC instead of
+  ## the session's zone, the births are a day early and F_LEFT is listed.
+  withr::local_timezone("Asia/Tokyo")
+  ped <- departureBoundaryPed()
+  ped$birth <- dateTimes(ped$birth, "")
+  expect_identical(attr(ped$birth, "tzone"), "")
+  expect_identical(boundaryCandidates(ped), realBoundary)
+})
+
+test_that("a POSIXlt birth column gives the candidates real dates give (S1185)", {
+  ped <- realDatePed(textDatePed())
+  ped$birth <- as.POSIXlt(dateTimes(ped$birth, "Asia/Tokyo"))
+  expect_s3_class(ped$birth, "POSIXlt")
+  expect_identical(getPotentialParents(ped), realDateCandidates)
+})
+
+test_that("a data.table caller's date-time columns are left as they were (S1185)", {
+  ped <- realDatePed(textDatePed())
+  ped$birth <- dateTimes(ped$birth, "UTC")
+  dtPed <- data.table::as.data.table(ped)
+  before <- data.table::copy(dtPed)
+  result <- getPotentialParents(dtPed)
+  expect_identical(dtPed, before)
+  expect_s3_class(dtPed$birth, "POSIXct")
+  expect_identical(result, realDateCandidates)
+})
