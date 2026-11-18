@@ -549,6 +549,12 @@ shotLineOf <- function(code, picture) {
   grep(paste0('shot\\(app, "', picture, '"'), code)
 }
 
+## The alt text of a picture's markdown line ({fig-alt="..."}); a line with
+## none comes back unchanged, so `identical(figAltOf(line), line)` means none.
+figAltOf <- function(line) {
+  sub('.*\\{fig-alt="([^"]*)"\\}.*', "\\1", line)
+}
+
 ## Width and height of a PNG, from its header (bytes 17 to 24, big-endian).
 pngSize <- function(path) {
   header <- readBin(path, "raw", 24L)
@@ -709,7 +715,7 @@ test_that("the edge-style section captions its picture as Direct and points to t
   expect_length(picture, 1L)
   if (length(picture) == 1L) {
     expect_match(picture, "Diagram Edge Style set to Direct", fixed = TRUE)
-    alt <- sub('.*fig-alt="([^"]*)".*', "\\1", picture)
+    alt <- figAltOf(picture)
     expect_match(alt, "Direct")
     expect_false(grepl("Rectilinear edge style selected", alt, fixed = TRUE))
   }
@@ -843,7 +849,7 @@ test_that("the Warnings picture's alt text names the open sub-tab, its one warni
   warningsAt <- guideLineOf(lines, warningsPicture)
   expect_length(warningsAt, 1L)
   if (length(warningsAt) == 1L) {
-    alt <- sub('.*\\{fig-alt="([^"]*)"\\}.*', "\\1", lines[[warningsAt]])
+    alt <- figAltOf(lines[[warningsAt]])
     expect_false(identical(alt, lines[[warningsAt]]), info = "has fig-alt")
     expect_match(alt, "Warnings sub-tab", fixed = TRUE)
     expect_match(alt, "a table of one warning, Animals with no birth date",
@@ -872,7 +878,7 @@ test_that("the guide gives the shipped example's one warning, and the warnings n
   qcAt <- guideLineOf(lines, qcSummaryPicture)
   expect_length(qcAt, 1L)
   if (length(qcAt) == 1L) {
-    alt <- sub('.*\\{fig-alt="([^"]*)"\\}.*', "\\1", lines[[qcAt]])
+    alt <- figAltOf(lines[[qcAt]])
     expect_match(alt, "Warnings 1 in an orange box", fixed = TRUE)
   }
 })
@@ -1008,7 +1014,7 @@ test_that("the own-list picture's alt text is the approved one", {
   ownAt <- guideLineOf(lines, ownListPicture)
   expect_length(ownAt, 1L)
   if (length(ownAt) == 1L) {
-    alt <- sub('.*\\{fig-alt="([^"]*)"\\}.*', "\\1", lines[[ownAt]])
+    alt <- figAltOf(lines[[ownAt]])
     expect_false(identical(alt, lines[[ownAt]]), info = "has fig-alt")
     expect_identical(alt, ownListAlt)
   }
