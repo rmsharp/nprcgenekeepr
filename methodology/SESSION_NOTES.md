@@ -9,6 +9,10 @@
 
 ## ACTIVE TASK
 
+### What Session 1188 Did
+**Deliverable:** the 22 other guide pictures that differ from the app (IN PROGRESS). **Started:** 2026-11-18 11:11 CST
+**Status:** Claimed (option 1). Retake, check captions, show Mark first. **Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1187 Did
 **Deliverable: the guide's ranking and group pictures retaken after S1184's z-score order, DONE** (option 1; Mark's scope
 "Ranking + group" and the three TDD gates, each first try). Claim `61c43477d`; RED `74917bce9`; GREEN `069f5d4d9`, `77152a1fc`,
