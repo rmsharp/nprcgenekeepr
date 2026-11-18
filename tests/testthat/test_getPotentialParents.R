@@ -819,6 +819,26 @@ test_that("a date-time with no time zone set is read in the session's time zone 
   expect_identical(boundaryCandidates(ped), realBoundary)
 })
 
+test_that("a date-time with no time zone attribute is read in the session's time zone (S1185)", {
+  ## Sys.time() and .POSIXct() give date-times with no "tzone" attribute at
+  ## all, which R reads in the session's zone; UTC would list F_LEFT.
+  withr::local_timezone("Asia/Tokyo")
+  ped <- departureBoundaryPed()
+  birth <- dateTimes(ped$birth, "")
+  attr(birth, "tzone") <- NULL
+  ped$birth <- birth
+  expect_null(attr(ped$birth, "tzone"))
+  expect_identical(boundaryCandidates(ped), realBoundary)
+})
+
+test_that("a POSIXlt exit column counts by its day (S1185)", {
+  ## Left as it is, a POSIXlt exit stops the function ("malformed data.table").
+  ped <- departureBoundaryPed()
+  ped$exit <- as.POSIXlt(dateTimes(ped$exit, "Asia/Tokyo"))
+  expect_s3_class(ped$exit, "POSIXlt")
+  expect_identical(boundaryCandidates(ped), realBoundary)
+})
+
 test_that("a POSIXlt birth column gives the candidates real dates give (S1185)", {
   ped <- realDatePed(textDatePed())
   ped$birth <- as.POSIXlt(dateTimes(ped$birth, "Asia/Tokyo"))
