@@ -13,6 +13,14 @@ knitr::opts_chunk$set(echo = TRUE)
 ```
 # nprcgenekeepr 3.0.0.9000 (development version)
 
+## Input
+
+- `checkParentAge()` reads birth dates held as text as `qcStudbook()` does, in
+  the form YYYY-MM-DD, and stops on one it cannot read, naming its row. Before,
+  such a date counted as missing with no message, so that parent's offspring
+  went unchecked; dates such as 03-15-2001, read before, now stop it too.
+  Script only.
+
 ## Pedigree Diagram
 
 - `makeColonyOverview()` and `drawColonyOverview()` draw a colony too large for
@@ -52,6 +60,17 @@ knitr::opts_chunk$set(echo = TRUE)
   whatever the computer's language setting. Before, the choice could differ
   between computers. Ids made of capitals and digits, like the package's
   example data, get the same choice as before. Script only.
+
+## Age-Sex Pyramid
+
+- `getPyramidAgeDist()` reads birth and exit dates held as text as
+  `qcStudbook()` does, in the form YYYY-MM-DD, and stops on one it cannot
+  read, naming its row. Before, such a date counted as missing with no
+  message, so a living animal could be counted as deceased, or a dead one aged
+  to today; dates such as 03-15-2001 now stop it too. Script only.
+- `getPyramidAgeDist()` counts an animal with a blank exit cell, as
+  `read.csv()` gives for one still present, as alive. Before, blank exit cells
+  marked every animal deceased. Script only.
 
 ## Genetic Value Analysis
 
