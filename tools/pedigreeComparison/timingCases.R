@@ -210,7 +210,9 @@ timingCases <- function() {
     ),
     timingCase(
       "npg_anc", ancestors, "nprcgenekeepr", function(p) timingInputs(p),
-      function(x) nprcgenekeepr::trimPedigree(x$probands, x$p)
+      function(x) {
+        nprcgenekeepr::trimPedigree(probands = x$probands, ped = x$p)
+      }
     ),
     timingCase(
       "pdx_anc", ancestors, "Pedixplorer",
@@ -229,7 +231,11 @@ timingCases <- function() {
     ),
     timingCase(
       "npg_desc", descendants, "nprcgenekeepr", function(p) timingInputs(p),
-      function(x) nprcgenekeepr::getDescendantPedigree(x$probands, x$p)
+      function(x) {
+        nprcgenekeepr::getDescendantPedigree(
+          probands = x$probands, ped = x$p
+        )
+      }
     ),
     timingCase(
       "pdx_desc", descendants, "Pedixplorer", function(p) timingInputs(p),

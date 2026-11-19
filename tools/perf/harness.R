@@ -298,7 +298,7 @@ groupAddAssignScenario <- function(iter, harem) {
     sb <- qcStudbook(input$raw, minSireAge = 2L, minDamAge = 2L,
                      reportChanges = FALSE, reportErrors = FALSE)
     focal <- sb$id[!(is.na(sb$sire) & is.na(sb$dam)) & is.na(sb$exit)]
-    tped <- trimPedigree(focal, sb)
+    tped <- trimPedigree(probands = focal, ped = sb)
     tk <- pedKinship(tped)
     cand <- tped$id[!is.na(tped$birth) & tped$birth < as.Date("2013-01-01") &
                       is.na(tped$exit)]

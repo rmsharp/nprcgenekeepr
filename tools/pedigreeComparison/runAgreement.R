@@ -366,7 +366,7 @@ compareLineage <- function(pedName, p, probands) {
     momx = damIdx, dadx = sireIdx
   ))
   anc <- unique(c(probands, p$id[ancIdx]))
-  r <- run(nprcgenekeepr::trimPedigree(probands, p)$id)
+  r <- run(nprcgenekeepr::trimPedigree(probands = probands, ped = p)$id)
   record(pedName, nrow(p), "probands and their ancestors", "nprcgenekeepr",
     if (r$ok && setequal(r$value, anc)) "agrees" else "differs",
     sprintf(
@@ -376,7 +376,9 @@ compareLineage <- function(pedName, p, probands) {
   )
   desc <- Pedixplorer::descendants(probands, p$id, p$sire, p$dam)
   desc <- unique(c(probands, desc))
-  r <- run(nprcgenekeepr::getDescendantPedigree(probands, p)$id)
+  r <- run(nprcgenekeepr::getDescendantPedigree(probands = probands,
+    ped = p
+  )$id)
   record(pedName, nrow(p), "probands and their descendants", "nprcgenekeepr",
     if (r$ok && setequal(r$value, desc)) "agrees" else "differs",
     sprintf(

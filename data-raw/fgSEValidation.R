@@ -40,7 +40,7 @@ focal <- breederPed$id[!(is.na(breederPed$sire) & is.na(breederPed$dam)) &
   is.na(breederPed$exit)]
 exPed <- setPopulation(ped = breederPed, ids = focal)
 probands <- exPed$id[exPed$population]
-exPed <- trimPedigree(probands, exPed,
+exPed <- trimPedigree(probands = probands, ped = exPed,
   removeUninformative = FALSE, addBackParents = FALSE
 )
 exPed$population <- getGVPopulation(exPed, NULL)
