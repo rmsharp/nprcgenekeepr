@@ -106,6 +106,7 @@ summarizeKinshipValues <- function(countedKValues) {
       next
     }
     tukeys <- fivenum(numbers)
+    pairSd <- sd(numbers)
     rows[[i]] <- data.frame(
       id_1 = countedKValues$kIds[[i]][1L],
       id_2 = countedKValues$kIds[[i]][2L],
@@ -115,8 +116,8 @@ summarizeKinshipValues <- function(countedKValues) {
       median = tukeys[3L],
       thirdQuartile = tukeys[4L],
       max = tukeys[5L],
-      sd = sd(numbers),
-      se = sd(numbers) / sqrt(length(numbers))
+      sd = pairSd,
+      se = pairSd / sqrt(length(numbers))
     )
   }
   # Bind once (O(n) instead of the previous O(n^2) rbind-in-loop). rbind()

@@ -92,17 +92,21 @@ test_that("summarizeKinshipValues summarizes kinship values correctly", {
   expect_equal(stats[["se"]][10L], 0.01909407, tolerance = 0.000001)
 })
 
+## A hand-made countKinshipValues() result: each pair's kinship values and how
+## many simulations gave each. One pair, ("X", "Y"), takes plain vectors;
+## several pairs take lists of them and their `ids`.
+countedFor <- function(values, counts, ids = list(c("X", "Y"))) {
+  if (!is.list(values)) values <- list(values)
+  if (!is.list(counts)) counts <- list(counts)
+  list(kIds = ids, kValues = values, kCounts = counts)
+}
+
 ## S1191 (Mark's scope pick "Function column + vignette"): `se` is the
 ## standard error of each pair's mean over the simulations, sd / sqrt(n), where
 ## n is that pair's number of simulations (the sum of its kCounts).
 test_that("summarizeKinshipValues gives se = sd / sqrt(number of simulations)", {
   ## numbers 0, 0, 0, 0.25: sd 0.125 over 4 simulations, so se 0.125 / 2
-  counted <- list(
-    kIds = list(c("X", "Y")),
-    kValues = list(c(0, 0.25)),
-    kCounts = list(c(3L, 1L))
-  )
-  out <- summarizeKinshipValues(counted)
+  out <- summarizeKinshipValues(countedFor(c(0, 0.25), c(3L, 1L)))
   expect_equal(out$sd[1L], 0.125)
   expect_equal(out[["se"]][1L], 0.0625)
 })
@@ -110,22 +114,16 @@ test_that("summarizeKinshipValues gives se = sd / sqrt(number of simulations)", 
 test_that("summarizeKinshipValues gives each pair the se of its own count", {
   ## The second pair has 9 simulations (eight 0s and one 0.5): sd 1/6, so
   ## se (1/6) / 3 = 1/18, not (1/6) / 2 as the first pair's 4 would give.
-  counted <- list(
-    kIds = list(c("X", "Y"), c("X", "Z")),
-    kValues = list(c(0, 0.25), c(0, 0.5)),
-    kCounts = list(c(3L, 1L), c(8L, 1L))
-  )
-  out <- summarizeKinshipValues(counted)
+  out <- summarizeKinshipValues(countedFor(
+    values = list(c(0, 0.25), c(0, 0.5)),
+    counts = list(c(3L, 1L), c(8L, 1L)),
+    ids = list(c("X", "Y"), c("X", "Z"))
+  ))
   expect_equal(out[["se"]], c(0.0625, 1 / 18))
 })
 
 test_that("summarizeKinshipValues gives se 0 when every simulation agrees", {
-  counted <- list(
-    kIds = list(c("X", "Y")),
-    kValues = list(0.25),
-    kCounts = list(5L)
-  )
-  out <- summarizeKinshipValues(counted)
+  out <- summarizeKinshipValues(countedFor(0.25, 5L))
   expect_identical(out$sd[1L], 0)
   expect_identical(out[["se"]][1L], 0)
 })
@@ -133,12 +131,7 @@ test_that("summarizeKinshipValues gives se 0 when every simulation agrees", {
 test_that("summarizeKinshipValues gives se NA, not NaN, for one simulation", {
   ## The sample standard deviation of one value is NA (sd() in base R), so
   ## the standard error is NA too.
-  counted <- list(
-    kIds = list(c("X", "Y")),
-    kValues = list(0.25),
-    kCounts = list(1L)
-  )
-  out <- summarizeKinshipValues(counted)
+  out <- summarizeKinshipValues(countedFor(0.25, 1L))
   expect_identical(nrow(out), 1L)
   expect_true(is.na(out[["se"]][1L]))
   expect_false(is.nan(out[["se"]][1L]))
@@ -150,12 +143,7 @@ test_that("summarizeKinshipValues second quartile is the lower hinge, not the mi
   # of min (fivenum[1]). Synthetic counts give numbers = c(1, 2, 3, 4, 5), whose
   # five-number summary is exactly 1, 2, 3, 4, 5 -- so the lower hinge (2)
   # differs from the minimum (1) and the mislabel is detectable.
-  counted <- list(
-    kIds = list(c("X", "Y")),
-    kValues = list(c(1, 2, 3, 4, 5)),
-    kCounts = list(c(1L, 1L, 1L, 1L, 1L))
-  )
-  out <- summarizeKinshipValues(counted)
+  out <- summarizeKinshipValues(countedFor(c(1, 2, 3, 4, 5), rep(1L, 5L)))
   expect_equal(out$min[1L], 1) # fivenum[1]
   expect_equal(out$secondQuartile[1L], 2) # fivenum[2] (lower hinge)
   expect_equal(out$median[1L], 3) # fivenum[3]
@@ -173,12 +161,7 @@ test_that("summarizeKinshipValues rejects a wrongly-shaped object", {
 })
 
 test_that("summarizeKinshipValues returns an empty data.frame when all NA", {
-  counted <- list(
-    kIds = list(c("X", "Y")),
-    kValues = list(NA_real_),
-    kCounts = list(1L)
-  )
-  out <- summarizeKinshipValues(counted)
+  out <- summarizeKinshipValues(countedFor(NA_real_, 1L))
   expect_true(is.data.frame(out))
   expect_identical(nrow(out), 0L)
 })
