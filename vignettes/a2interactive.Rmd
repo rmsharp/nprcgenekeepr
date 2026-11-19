@@ -209,7 +209,7 @@ so that it contains only those
 individuals who are in the ID list or are ancestors of those individuals.
 
 ```{r trim-pedigree}
-trimmedPed <- trimPedigree(focalAnimals, breederPed)
+trimmedPed <- trimPedigree(probands = focalAnimals, ped = breederPed)
 nrow(breederPed)
 nrow(trimmedPed)
 ```
@@ -221,7 +221,8 @@ one individual and who have no parental information.
 (_Currently genotypic information is ignored by __trimPedigree___).
 
 ```{r removed-uninformatiive-animals}
-trimmedPedInformative <- trimPedigree(focalAnimals, breederPed,
+trimmedPedInformative <- trimPedigree(
+  probands = focalAnimals, ped = breederPed,
   removeUninformative = TRUE
 )
 nrow(trimmedPedInformative)
@@ -287,14 +288,15 @@ of the focal animals in the trimmed pedigree_.
 
 ```{r added-animals, echo=FALSE, include=FALSE, eval=TRUE}
 # get-informative-and-uninformative-added-animals
-trimmedPedInformative <- trimPedigree(focalAnimals, breederPed,
+trimmedPedInformative <- trimPedigree(
+  probands = focalAnimals, ped = breederPed,
   removeUninformative = TRUE
 )
 uninformative <- trimmedPed$id[!trimmedPed$id %in% trimmedPedInformative$id]
 notFocalInTrimmedPed <- trimmedPed$id[!trimmedPed$id %in% focalAnimals]
 additionalAnimals <- nrow(trimmedPed) - length(focalAnimals)
 geneticallyInformative <-
-  nrow(trimPedigree(focalAnimals, breederPed,
+  nrow(trimPedigree(probands = focalAnimals, ped = breederPed,
     removeUninformative = TRUE
   )) -
   length(focalAnimals)
@@ -755,7 +757,7 @@ same.
 
 ```{r full-pedigree-genetic-value-summary}
 probands <- ped$id[ped$population]
-ped <- trimPedigree(probands, ped,
+ped <- trimPedigree(probands = probands, ped = ped,
   removeUninformative = FALSE,
   addBackParents = FALSE
 )
@@ -990,7 +992,9 @@ three arguments at the values __reportGV__ uses when they are left out.
 rankPed <- nprcgenekeepr::examplePedigree
 rankFocal <- rankPed$id[!(is.na(rankPed$sire) & is.na(rankPed$dam)) &
   is.na(rankPed$exit)]
-rankPed <- trimPedigree(rankFocal, setPopulation(rankPed, rankFocal))
+rankPed <- trimPedigree(
+  probands = rankFocal, ped = setPopulation(rankPed, rankFocal)
+)
 set.seed(1L)
 rankGV <- reportGV(rankPed,
   guIter = 200L,
