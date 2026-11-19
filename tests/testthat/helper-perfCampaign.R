@@ -104,7 +104,7 @@ exampleGroupInput <- local({
                        minSireAge = 2L, minDamAge = 2L,
                        reportChanges = FALSE, reportErrors = FALSE)
       focal <- sb$id[!(is.na(sb$sire) & is.na(sb$dam)) & is.na(sb$exit)]
-      ped <- trimPedigree(focal, sb)
+      ped <- trimPedigree(probands = focal, ped = sb)
       input <<- list(
         ped = ped,
         kmat = kinship(ped$id, ped$sire, ped$dam, ped$gen, sparse = FALSE),
