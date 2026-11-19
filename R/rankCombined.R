@@ -42,7 +42,7 @@
 #' library(nprcgenekeepr)
 #' focal <- as.character(nprcgenekeepr::focalAnimals$id)
 #' ped <- setPopulation(nprcgenekeepr::examplePedigree, focal)
-#' ped <- trimPedigree(focal, ped)
+#' ped <- trimPedigree(probands = focal, ped = ped)
 #' set.seed(1L)
 #' rpt <- reportGV(ped, guIter = 200L)$report
 #' combined <- rankCombined(rpt)
