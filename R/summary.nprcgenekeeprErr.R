@@ -175,9 +175,9 @@ summary.nprcgenekeeprErr <- function(object, ...) {
 #'   is.na(breederPed$dam)) &
 #'   is.na(breederPed$exit)]
 #' ped <- setPopulation(ped = breederPed, ids = focalAnimals)
-#' trimmedPed <- trimPedigree(focalAnimals, breederPed)
+#' trimmedPed <- trimPedigree(probands = focalAnimals, ped = breederPed)
 #' probands <- ped$id[ped$population]
-#' ped <- trimPedigree(probands, ped,
+#' ped <- trimPedigree(probands = probands, ped = ped,
 #'   removeUninformative = FALSE,
 #'   addBackParents = FALSE
 #' )
