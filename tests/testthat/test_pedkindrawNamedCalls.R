@@ -18,7 +18,9 @@
 ##
 ## RED phase (S1190): the first test fails on the 34 calls that pass an
 ## argument by position, and the three run tests stop at the first such call.
-## The second and third tests pass today on purpose (locks).
+## The second and third tests pass today on purpose (locks). A second RED step
+## takes helper-perfCampaign.R off the skip list: it fails on that file's own
+## call at line 107, the 35th.
 
 pedigreeFirstFunctions <- c(
   "getProbandPedigree", "getDescendantPedigree", "trimPedigree",
@@ -36,11 +38,13 @@ renamedArguments <- list(
 ## headers say "Copied from nprcgenekeepr <file>"). Ruling R101 keeps every
 ## copied file unchanged until the switch deletes it, so these calls stay in
 ## nprcgenekeepr's own order. A help page counts as the R file it is made from.
+## A file copied only in part is not skipped: pedkindraw copied lines 132-150
+## and 189-231 of helper-perfCampaign.R, so its other calls are this package's
+## own (S1190, found by the run with pedkindraw's functions swapped in).
 copiedFilesWithCalls <- c(
   "R/addBackSecondParents.R", "R/getIdsWithOneParent.R",
   "R/hasBothParents.R", "R/removeUninformativeFounders.R",
   "R/trimPedigree.R",
-  "tests/testthat/helper-perfCampaign.R",
   "tests/testthat/test_getDescendantPedigree.R",
   "tests/testthat/test_getProbandPedigree.R",
   "tests/testthat/test_kinshipHasBothParentsHelp.R",
