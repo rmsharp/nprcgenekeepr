@@ -138,6 +138,9 @@ ped[, c("id", "sire", "dam", "sex")]
 
 This is the simulation. Only the pairs whose kinship varies between the
 simulated pedigrees are counted, and the first 10 of them are printed.
+The last column, `se`, is the standard error of each pair's mean kinship: its
+standard deviation divided by the square root of the number of simulations. It
+says how far the mean could still move if many more simulations were run.
 
 Before running these simulations, take time to look at the help pages of the
 package functions used here to see what they expect as arguments and what
@@ -225,6 +228,10 @@ kable(head(stats_500[stats_500$sd > 0.0, ], 10L), longtable = TRUE) |>
 
 
 Comparing the values and variation found for the various kinship values:
+each table gives both runs' standard errors (`seKin_short`, `seKin_long`), and
+the number printed above it counts the pairs whose two means are more than
+twice their combined standard error apart, a gap chance alone makes for only
+about one pair in twenty when the standard errors are good estimates.
 
 ```{r comparison-10-500}
 stats_short <- stats_10[stats_10$sd > 0.0, ]
@@ -242,14 +249,21 @@ comparison <- data.frame(
   meanKin_short = merged$mean_short,
   meanKin_long = merged$mean_long,
   meanKinDelta = abs(merged$mean_short - merged$mean_long),
+  seKin_short = merged$se_short,
+  seKin_long = merged$se_long,
   sdKin_short = merged$sd_short,
   sdKin_long = merged$sd_long,
   sdKinDelta = abs(merged$sd_short - merged$sd_long)
 )
 
+## Pairs whose two means are more than twice their combined standard error
+## apart
+sum(comparison$meanKinDelta >
+      2.0 * sqrt(comparison$seKin_short^2L + comparison$seKin_long^2L))
+
 kable(comparison,
   longtable = TRUE,
-  digits = c(0L, 0L, 4L, 4L, 4L, 4L, 4L, 4L),
+  digits = c(0L, 0L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L),
   caption = stri_c(
     "Comparison of estimated kinships between simulations ",
     "of 10 (short) and 500 (long)"
@@ -279,14 +293,21 @@ comparison <- data.frame(
   meanKin_short = merged$mean_short,
   meanKin_long = merged$mean_long,
   meanKinDelta = abs(merged$mean_short - merged$mean_long),
+  seKin_short = merged$se_short,
+  seKin_long = merged$se_long,
   sdKin_short = merged$sd_short,
   sdKin_long = merged$sd_long,
   sdKinDelta = abs(merged$sd_short - merged$sd_long)
 )
 
+## Pairs whose two means are more than twice their combined standard error
+## apart
+sum(comparison$meanKinDelta >
+      2.0 * sqrt(comparison$seKin_short^2L + comparison$seKin_long^2L))
+
 kable(comparison,
   longtable = TRUE,
-  digits = c(0L, 0L, 4L, 4L, 4L, 4L, 4L, 4L),
+  digits = c(0L, 0L, 4L, 4L, 4L, 4L, 4L, 4L, 4L, 4L),
   caption = stri_c(
     "Comparison of estimated kinships between simulations ",
     "of 100 (short) and 500 (long)"
@@ -299,6 +320,14 @@ kable(comparison,
     font_size = 10L
   )
 ```
+
+Many more pairs differ by that much between 10 and 500 simulations than between
+100 and 500: ten simulations estimate the standard deviation itself poorly, so
+at that size the standard error is only a rough guide. The standard error falls
+with the square root of the number of simulations, so four times as many
+simulations halve it; to reach a chosen standard error, run about
+(`sd` / `se`)² simulations, using the largest `sd` among the pairs you care
+about.
 
 ### Other ways to run the simulation
 
