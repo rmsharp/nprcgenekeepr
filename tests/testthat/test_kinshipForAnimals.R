@@ -160,7 +160,7 @@ test_that(paste("kinship is computed on the set and its ancestors only,",
   ped <- examplePed()
   set <- exampleLivingIds()[1:20]
   sizes <- kinshipCallSizes(function() kinshipForAnimals(ped, set))
-  expect_identical(sizes, nrow(getProbandPedigree(set, ped)))
+  expect_identical(sizes, nrow(getProbandPedigree(probands = set, ped = ped)))
   expect_lt(sizes, nrow(ped))
 })
 
@@ -308,7 +308,8 @@ test_that(paste("an override naming animals outside the set adds those",
     suppressMessages(kinshipForAnimals(ped, set, overrides = rows))
   })
   expect_identical(sizes,
-                   nrow(getProbandPedigree(c(set, outside), ped)))
+                   nrow(getProbandPedigree(probands = c(set, outside),
+                                           ped = ped)))
 })
 
 test_that(paste("rows and columns come back in pedigree order, whatever the",

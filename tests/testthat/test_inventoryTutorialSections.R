@@ -758,7 +758,9 @@ test_that("the Ranking Scheme's three runs share one gene drop, and each order f
                       ls(env)))
     ped <- nprcgenekeepr::examplePedigree
     focal <- ped$id[!(is.na(ped$sire) & is.na(ped$dam)) & is.na(ped$exit)]
-    expect_equal(env$rankPed, trimPedigree(focal, setPopulation(ped, focal)))
+    expect_equal(env$rankPed,
+                 trimPedigree(probands = focal,
+                              ped = setPopulation(ped, focal)))
     runs <- list(rankGV = env$rankGV, rankGVMkFirst = env$rankGVMkFirst,
                  rankGVStrict = env$rankGVStrict)
     if (all(vapply(runs, inherits, logical(1L), "nprcgenekeeprGV"))) {

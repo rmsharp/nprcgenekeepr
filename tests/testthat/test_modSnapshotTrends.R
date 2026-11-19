@@ -620,7 +620,7 @@ test_that("a focal-trimmed analysis still rebuilds the whole colony (the full pe
   ## animals and their ancestors. Building from it would shrink every past
   ## population (24 to 32 animals a year here against 47 to 64).
   living <- ped$id[is.na(ped$exit)]
-  focal <- trimPedigree(tail(living, 12L), ped,
+  focal <- trimPedigree(probands = tail(living, 12L), ped = ped,
     removeUninformative = FALSE, addBackParents = FALSE
   )
   expect_lt(nrow(focal), nrow(ped))

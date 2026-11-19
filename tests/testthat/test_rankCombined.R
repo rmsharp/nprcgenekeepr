@@ -275,7 +275,7 @@ test_that("rankCombined orders a real reportGV() report: Undetermined last, scor
 varyingGuReport <- function() {
   ped <- nprcgenekeepr::examplePedigree
   focal <- ped$id[!(is.na(ped$sire) & is.na(ped$dam)) & is.na(ped$exit)]
-  ped <- trimPedigree(focal, setPopulation(ped, focal))
+  ped <- trimPedigree(probands = focal, ped = setPopulation(ped, focal))
   set.seed(1L)
   reportGV(ped, guIter = 20L)$report
 }

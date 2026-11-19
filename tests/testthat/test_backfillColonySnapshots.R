@@ -38,7 +38,7 @@ library(testthat)
 shortcutNeSexRatio <- function(ped, date) {
   ped$population <- !is.na(ped$birth) & ped$birth <= date &
     (is.na(ped$exit) | ped$exit > date)
-  trimmed <- trimPedigree(ped$id[ped$population], ped,
+  trimmed <- trimPedigree(probands = ped$id[ped$population], ped = ped,
     removeUninformative = FALSE, addBackParents = FALSE
   )
   calcNeSexRatio(trimmed)
@@ -50,8 +50,8 @@ shortcutNeSexRatio <- function(ped, date) {
 ## the Trends tab files the result under focalPopulation.
 appSnapshot <- function(ped, snapshotDate, guIter, seed) {
   living <- setPopulation(ped, ped$id[isLivingAnimal(ped)])
-  analysed <- trimPedigree(living$id[living$population], living,
-    removeUninformative = FALSE, addBackParents = FALSE
+  analysed <- trimPedigree(probands = living$id[living$population],
+    ped = living, removeUninformative = FALSE, addBackParents = FALSE
   )
   set.seed(seed)
   gv <- suppressWarnings(reportGV(analysed,
