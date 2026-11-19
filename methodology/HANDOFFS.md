@@ -230,6 +230,20 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-16.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1190
+date: 2026-11-18
+status: pending
+active_task: IN PROGRESS -- N2 of pedkindraw's plan (gaps-and-shared-code-plan.md §5.2, rulings R98 and R101): calls outside the copied code to getProbandPedigree(), getDescendantPedigree(), trimPedigree() and hasBothParents() get named arguments (inventory by parse first); the drift-watch BACKLOG item reworded to R101 and its S1159 line removed (BACKLOG Up Next, READY, Effort S; Mark's pick, picker option 1). Strict TDD.
+what_was_done: pending
+next_steps: pending
+key_files: R/kinshipForAnimals.R:44, R/modPedigree.R:399-401, R/trimToAnalysisPopulation.R:24, BACKLOG.md:8-16
+gotchas: pending
+runtime_smoke: pending
+changelog_ref: CHANGELOG.md 2026-11-18 S1190 claim entry
+commit: pending
+```
+
+```handoff
 session: S1189
 date: 2026-11-18
 status: complete

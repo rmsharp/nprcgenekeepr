@@ -9,6 +9,9 @@
 
 ## ACTIVE TASK
 
+### What Session 1190 Did
+**Deliverable:** N2, the named calls (IN PROGRESS). **Started:** 2026-11-18. **Status:** Claimed. **Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1189 Did
 **Deliverable: N1 of pedkindraw's plan (R99), DONE** (Mark redirected the picker to pedkindraw coordination; then N1, "Plain
 stop", the three TDD gates and NEWS "Use both" first try). Claim `0a7a78714`; RED `77f60f454`, `c31a16310`; GREEN
