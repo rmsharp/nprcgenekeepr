@@ -60,20 +60,20 @@ which Mark starts here; from S1189 they come first (Mark, 2026-11-18). N1 DONE S
       Research base: `docs/research/labkey-integration-options-2026-06-19.md`.
 
 - [ ] **Build a kinship2-similar standalone pedigree package from this repository's code**
-      (RECURRING -- the drift watch only, Effort S; the package's own work is carried in `rmsharp/pedkindraw`
+      (RECURRING -- a standing rule until the switch, Effort S; the package's own work is carried in `rmsharp/pedkindraw`
       from 2026-11-11, Mark's direction, and its open work goes to that repository's `methodology/BACKLOG.md`)
       -- purpose (Mark, S742): a standalone near-equivalent of kinship2 carrying this package's drawing,
       annotation and interactivity; nprcgenekeepr may use it later, not the primary goal. Phases 1-4 ran here
       (S1121-S1128); Phase 5 and Phase 6a ran in the clone at `/Users/rmsharp/Development/pedkindraw` (its
       S1-S3). The plan (`docs/planning/standalone-pedigree-package-plan.md`, rulings R1-R15 and C2), the contract
       and the comparison studies stay here, frozen; pedkindraw copies them and keeps its own copies up to date
-      (its `docs/planning/planning-handover-plan.md`). **The one duty left here** (plan section 5): a fix to a
-      function pedkindraw copied (its `tools/compareWithNprcgenekeepr.R` lists them) that is not yet mirrored
-      there gets a line in this file naming it.
-      **Not yet mirrored (S1159):** `drawPedigreeDiagram()`'s legend fill, GREEN `a85311021` and REFACTOR
-      `4283e3502`: the five sex rows open white and every outline vis.js's blue, via `color.background`
-      (pedkindraw's `R/drawPedigreeDiagram.R:162` still has `color = c(NA, NA, NA, NA, NA, ...)`; its
-      Phase 9 item renders this function).
+      (its `docs/planning/planning-handover-plan.md`). **The rule here until the switch** (R101, pedkindraw's
+      `docs/planning/gaps-and-shared-code-plan.md` section 6): a change to any of the 91 functions pedkindraw
+      copied (its `tools/compareWithNprcgenekeepr.R` lists them) starts in pedkindraw; nprcgenekeepr does not
+      change its copies, except a fix its users need before the switch, ported from pedkindraw in a session
+      Mark decides on. pedkindraw's Orient reports any commit here to a copied file. Calls outside the copies
+      name the arguments whose order pedkindraw changed (R98; `tests/testthat/test_pedkindrawNamedCalls.R`).
+      At the switch (N3 above) this item goes with the copies.
 
 - [ ] **`BACKLOG.md`'s own ledger-size housekeeping -- editorial compression, not a
       `methodology_trim.py` config** (found S518, 2026-08-11, READY, Effort L; RECURRING --
