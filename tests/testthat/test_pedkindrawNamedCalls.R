@@ -75,34 +75,16 @@ trackedSourceFiles <- function(root) {
 }
 
 ## The R code of one file, each line in its own place (other lines blank), so
-## a parse reports the file's own line numbers. Help pages give their examples,
-## \dontrun{} and \donttest{} code included (a reader copies those too).
-codeLinesOf <- function(root, file) {
+## a parse reports the file's own line numbers: an R file as it is, a .qmd or
+## .Rmd through chunkCodeLines(), and a help page's examples with their
+## \dontrun{} code kept as code (exampleLinesOf(); helper-pageText.R), since a
+## reader copies that code too.
+rCodeOfFile <- function(root, file) {
   path <- file.path(root, file)
   ext <- tolower(tools::file_ext(file))
-  if (ext == "rd") {
-    out <- tempfile(fileext = ".R")
-    on.exit(unlink(out))
-    tools::Rd2ex(tools::parse_Rd(path), out = out, commentDontrun = FALSE,
-                 commentDonttest = FALSE)
-    if (!file.exists(out)) return(character(0L))
-    return(readLines(out, warn = FALSE))
-  }
+  if (ext == "rd") return(exampleLinesOf(path, keepDontrun = TRUE))
   lines <- readLines(path, warn = FALSE)
-  if (ext == "r") return(lines)
-  inChunk <- FALSE
-  keep <- logical(length(lines))
-  for (i in seq_along(lines)) {
-    if (!inChunk && grepl("^\\s*```+\\s*\\{r", lines[[i]])) {
-      inChunk <- TRUE
-    } else if (inChunk && grepl("^\\s*```+\\s*$", lines[[i]])) {
-      inChunk <- FALSE
-    } else {
-      keep[[i]] <- inChunk
-    }
-  }
-  lines[!keep] <- ""
-  sub("^\\s*#\\|.*$", "", lines)
+  if (ext == "r") lines else chunkCodeLines(lines)
 }
 
 ## The R file a help page is made from, or the file itself for any other file.
@@ -122,7 +104,7 @@ findCalls <- function(root, files, fns) {
   pattern <- paste(fns, collapse = "|")
   rows <- list()
   for (file in files) {
-    lines <- codeLinesOf(root, file)
+    lines <- rCodeOfFile(root, file)
     if (!any(grepl(pattern, lines))) next
     record <- fileOfRecord(root, file)
     parsed <- tryCatch(parse(text = lines, keep.source = TRUE),

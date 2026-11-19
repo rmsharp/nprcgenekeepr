@@ -16,7 +16,9 @@
 ## sectionProse(), chunkOptionText(); test_snapshotTutorialSection.R and
 ## test_inventoryTutorialSections.R), split a page into its prose lines, code
 ## lines and prose paragraphs (proseLinesOf(), codeLinesOf(), proseParagraphs();
-## test_drawPedigreeDiagramDocs.R and test_cranVignettesChecked.R), and find a tutorial's headings and the
+## test_drawPedigreeDiagramDocs.R and test_cranVignettesChecked.R), and read a
+## page's R chunk code line for line (chunkCodeLines();
+## test_pedkindrawNamedCalls.R and the minParentAge scan), and find a tutorial's headings and the
 ## lines of one of its sections (headingLines(), placeLines(); the same two
 ## files), and read the column headings of a DT table the app shows (dtHeadings();
 ## test_modGeneticValue.R and test_modMarkerGenetics.R), and read a vignette's
@@ -141,11 +143,13 @@ manText <- function(topic) {
 
 ## The example code of one man page (the file `rd`), one string per line, as
 ## tools::Rd2ex() writes it: a \dontrun part stays in as "## Not run:" and
-## "##D" comment lines. A page with no example gives character(0).
-exampleLinesOf <- function(rd) {
+## "##D" comment lines, or, with `keepDontrun = TRUE`, as code a parse reads
+## (test_pedkindrawNamedCalls.R: a reader copies that code too). A page with no
+## example gives character(0).
+exampleLinesOf <- function(rd, keepDontrun = FALSE) {
   out <- tempfile(fileext = ".R")
   on.exit(unlink(out), add = TRUE)
-  suppressMessages(tools::Rd2ex(rd, out))
+  suppressMessages(tools::Rd2ex(rd, out, commentDontrun = !keepDontrun))
   if (file.exists(out)) readLines(out, warn = FALSE) else character(0L)
 }
 
@@ -222,6 +226,27 @@ proseLinesOf <- function(lines) {
 codeLinesOf <- function(lines) {
   code <- lines[insideChunk(lines) & !grepl("^```", lines)]
   code[!startsWith(trimws(code), "#|")]
+}
+
+## The R code of a .qmd or .Rmd, line for line: the lines inside its ```{r}
+## and ```{R} chunks, with every other line, the fences and the "#|" option
+## lines blank, so a parse or a scan reports the page's own line numbers. Other
+## fenced blocks (```text, ```bash) are not R code and come out blank
+## (test_pedkindrawNamedCalls.R, helper-vignette-minParentAge-scan.R).
+chunkCodeLines <- function(lines) {
+  inChunk <- FALSE
+  keep <- logical(length(lines))
+  for (i in seq_along(lines)) {
+    if (!inChunk && grepl("^\\s*```+\\s*\\{[rR][ ,}]", lines[[i]])) {
+      inChunk <- TRUE
+    } else if (inChunk && grepl("^\\s*```+\\s*$", lines[[i]])) {
+      inChunk <- FALSE
+    } else {
+      keep[[i]] <- inChunk && !startsWith(trimws(lines[[i]]), "#|")
+    }
+  }
+  lines[!keep] <- ""
+  lines
 }
 
 ## The prose paragraphs of a .qmd or .Rmd as plain text (see plainText()), one
