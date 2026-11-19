@@ -9,6 +9,9 @@
 
 ## ACTIVE TASK
 
+### What Session 1191 Did
+**Deliverable:** the standard error of the simulated mean kinship (IN PROGRESS). **Started:** 2026-11-18. **Status:** Claimed. **Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1190 Did
 **Deliverable: N2 of pedkindraw's plan (R98, R101), DONE** (Mark's picks each first try: option 1, help examples "Name
 them too", "Reading check + run tests", 3 gates, a step back to RED, "Cite the last run"). Claim `bc4035aa9`; RED
