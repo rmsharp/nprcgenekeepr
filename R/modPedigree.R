@@ -396,9 +396,10 @@ modPedigreeServer <- function(id, studbook) {
           # Include both ancestors (upward closure) and descendants (downward
           # closure) of the focal animals. Strict-lineal -- collateral
           # relatives (siblings, cousins, mates) are not included.
-          ancestors <- trimPedigree(probands, ped, removeUninformative = FALSE,
+          ancestors <- trimPedigree(probands = probands, ped = ped,
+                                    removeUninformative = FALSE,
                                     addBackParents = FALSE)
-          descendants <- getDescendantPedigree(probands, ped)
+          descendants <- getDescendantPedigree(probands = probands, ped = ped)
           ped <- ped[ped$id %in% union(ancestors$id, descendants$id), ]
         }
       }

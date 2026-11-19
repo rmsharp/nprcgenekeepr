@@ -21,7 +21,7 @@
 #' @return The trimmed pedigree, with a \code{gen} column.
 #' @noRd
 trimToAnalysisPopulation <- function(ped) {
-  ped <- trimPedigree(ped$id[ped$population], ped,
+  ped <- trimPedigree(probands = ped$id[ped$population], ped = ped,
     removeUninformative = FALSE, addBackParents = FALSE
   )
   if (!"gen" %in% names(ped)) {

@@ -41,8 +41,9 @@ kinshipForAnimals <- function(ped, ids = NULL, twinRelations = NULL,
                               overrides = NULL) {
   if (!is.null(ids)) {
     pedIds <- ped$id
-    ped <- getProbandPedigree(union(ids, c(overrides$id1, overrides$id2)),
-                              ped)
+    ped <- getProbandPedigree(
+      probands = union(ids, c(overrides$id1, overrides$id2)), ped = ped
+    )
     twinRelations <- twinRelationsForSet(twinRelations, ped$id, pedIds)
   }
   if (!is.null(ids) && nrow(ped) == 0L) {
