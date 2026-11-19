@@ -10,32 +10,29 @@
 ## ACTIVE TASK
 
 ### What Session 1190 Did
-**Deliverable:** N2, the named calls (IN PROGRESS). **Started:** 2026-11-18. **Status:** Claimed. **Ledger:** `CHANGELOG: pending`.
+**Deliverable: N2 of pedkindraw's plan (R98, R101), DONE** (Mark's picks each first try: option 1, help examples "Name
+them too", "Reading check + run tests", 3 gates, a step back to RED, "Cite the last run"). Claim `bc4035aa9`; RED
+`f09a028f5`, `ffdd8b819`; GREEN `0bedeb598` (R/), `c368c2da3`-`927345aee` (help), `1aed7d5d0` (tutorial), `c41a0d07f`
+(tests), `d75f07f6b` (tools), `1cdae181c` (BACKLOG), `f85444b7e`; REFACTOR `1bc2fcddb`. Learning 1155. BACKLOG: N2 off.
+**Result:** 35 calls to the four outside the copied code name their arguments; guard
+`tests/testthat/test_pedkindrawNamedCalls.R` (reading test, 2 locks, 3 run tests; 11 copied files skipped). With pedkindraw
+`1286b77`'s 8 changed functions swapped in, no own call fails. Suite 4,844 blocks, 0 failed; check 0/0/0; lint 0.
+**Handoff evaluation of S1189: 8/10.** Accurate; "inventory by parse first" and the swap gotcha were the method. Missing:
+that pedkindraw copied some files only in part (Learning 1155 (1)).
+**Self: 7/10.** + parse inventory first; the swapped run found a 35th call. minus: a partly copied helper skipped whole;
+a RED lock failed at RED (10 skips became 11); a zsh `set --` slip; a test shadowed a helper.
+**Gotchas:** read "only" in pedkindraw's copy headers (1155 (1)); the guard reads git-tracked files, skips off a checkout;
+at N3 retire it and update `test_getParentsOffspringHelp.R:85-95`; swap recipe: 1155 (2).
+**Next:** the standard-error item (Mark's scope question first: vignette tables only, or a `se` column from
+`summarizeKinshipValues()`). N3 waits on CRAN. 186 local commits unpushed (with this close-out).
 
-### What Session 1189 Did
-**Deliverable: N1 of pedkindraw's plan (R99), DONE** (Mark redirected the picker to pedkindraw coordination; then N1, "Plain
-stop", the three TDD gates and NEWS "Use both" first try). Claim `0a7a78714`; RED `77f60f454`, `c31a16310`; GREEN
-`55bfd3f6d`, `0e2bc137e`, `74a168f8c`; REFACTOR `2c76a9572`. Learning 1154. BACKLOG: N1 off; N2, N3, an SE item on.
-**Result:** `R/simulateKinship.R:50-120` recomputes generations after the draw and stops on a drawn loop ("A (dam I)");
-`smallPed` gen fixed (8 of 17). Against kinship2, 200 of 200 draws differed (up to 0.375), now 0. Suite 4,838 blocks,
-0 failed; check 0/0/0; lint 0. Vignette rendered for Mark (M-N mean 0.041 -> 0.323 at 500 sims).
-**Handoff evaluation of S1188: 7/10.** Accurate; its ratchet citation matched. Missing: pedkindraw's N1-N3 (defined by its
-S41 while S1188 ran), so the first picker missed Mark's direction.
-**Self: 7/10.** + re-measured pedkindraw's figures; probed each fix alone first; oracle test and 3 mutants. minus: first
-picker missed N1-N3; "N2" in option text bounced; a probe swapped only the namespace copy; a zsh word-split slip.
-**Gotchas:** swap both copies under `load_all()` (1149 (3)); pipe file lists through `xargs` in zsh; `kinship()` trusts
-`pdepth` (`R/kinship.R:147`). Not filed, for Mark: an input loop now stops with the "pdepth" message (1154 (6)).
-**Next:** N2 (named arguments; inventory by parse first), then the SE item (scope question first). For Mark: pedkindraw's
-`smallPed` fixture item is unblocked by `0e2bc137e`. 172 local commits unpushed (with this close-out).
-
-### Sessions 947-1188 (condensed S950 to S1189; full record in `CHANGELOG.md` and `HANDOFFS.md`)
-S1179-S1188 (Learnings 1144-1153; hashes in `CHANGELOG.md`): the Genetic Value tab's offspring counts in the studbook
-(S1179, Mark's D1-D2), one title for `simulatedKValues.Rmd` (S1180), `getPotentialParents()` converts text and factor dates
-(S1181), `HANDOFFS.md` trimmed (S1182), the tutorial's trimmed chunk seeded (S1183), the Combined ranking in standard
-deviations (S1184, Mark's "z-scores"), `getPotentialParents()` converts date-times by the column's own zone (S1185),
-`checkParentAge()` and `getPyramidAgeDist()` read text dates with `convertDate()` (S1186, Mark's D1-D2), the guide's ranking
-and group pictures retaken (S1187; count pinned `test_guideBreedingGroupsWording.R:368`), the guide's 9 out-of-date
-pictures and one-warning words (S1188; retake with a scratch install of HEAD first on `R_LIBS`, 1153 (3)).
+### Sessions 947-1189 (condensed S950 to S1190; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1189 (N1: simulations recompute generations per draw, `smallPed` `gen` fixed; Learning 1154). **Gotchas kept:**
+`kinship()` trusts `pdepth` (`R/kinship.R:147`); an input loop stops with the "pdepth" message, unfiled (1154 (6)).
+S1179-S1188 (Learnings 1144-1153; hashes in `CHANGELOG.md`): GV tab offspring counts (S1179), one `simulatedKValues.Rmd`
+title (S1180), `getPotentialParents()` text, factor and date-time dates (S1181, S1185), `HANDOFFS.md` trim (S1182), tutorial
+chunk seeded (S1183), Combined ranking in SDs (S1184), `convertDate()` in `checkParentAge()` and `getPyramidAgeDist()`
+(S1186), guide pictures retaken (S1187-S1188; scratch install of HEAD on `R_LIBS` first, 1153 (3)).
 **Gotchas kept:** `getPyramidAgeDist()` reads columns by position; not filed, for Mark: an all-blank `read.csv()` exit column
 is logical and stops it with a class error, and both S1186 functions turn a POSIXct birth into a UTC date (read, not run); probe date comparisons under `load_all()` (lubridate, 1150 (1)); `c(NA, <Date>)` is day numbers (1150 (2));
 swap-mutants replace the attached copy too and must differ (1149 (3)); drive the app from the scratchpad with renv's paths (1149 (4)); not filed, for Mark: `gvaConvergence()` checks the

@@ -7,16 +7,10 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 
 *N1-N3 are the nprcgenekeepr sessions of pedkindraw's plan
 (`/Users/rmsharp/Development/pedkindraw/docs/planning/gaps-and-shared-code-plan.md` §3.4, §5.2; rulings R98-R101),
-which Mark starts here; from S1189 they come first (Mark, 2026-11-18). N1 DONE S1189 (`CHANGELOG.md`).*
+which Mark starts here; from S1189 they come first (Mark, 2026-11-18). N1 DONE S1189, N2 DONE S1190 (`CHANGELOG.md`).*
 
-- [ ] **N2: named arguments for the four functions pedkindraw reordered; the drift-watch item reworded** (READY, N1 done
-      S1189; Effort S; R98, R101) -- calls to `getProbandPedigree()`, `getDescendantPedigree()`, `trimPedigree()` and
-      `hasBothParents()` outside the copied code get named arguments (pedkindraw S41 counted 4 in `R/`, 6 in
-      `a2interactive.Rmd`, 2 in articles, plus tests and `tools/`); the drift-watch item below says R101 (changes to
-      the 91 copied functions start in pedkindraw) and its S1159 line goes.
-
-- [ ] **Show the standard error of the mean kinship for the simulations** (Mark, S1189; READY, Effort S-M; after
-      N2, Mark's pick "After the call naming") -- the `simulatedKValues` vignette ("Simulated Kinships with Partial
+- [ ] **Show the standard error of the mean kinship for the simulations** (Mark, S1189; READY, Effort S-M; next:
+      N2 is done, Mark's pick "After the call naming") -- the `simulatedKValues` vignette ("Simulated Kinships with Partial
       Parentage") and `summarizeKinshipValues()` give each pair's mean and standard deviation over the simulations,
       not how precise the mean is: SE = SD/sqrt(n). It would show how far a mean could still move with more
       simulations, explain the gaps in the vignette's 10-, 100- and 500-simulation comparison tables, and help a
@@ -25,7 +19,9 @@ which Mark starts here; from S1189 they come first (Mark, 2026-11-18). N1 DONE S
 
 - [ ] **N3: nprcgenekeepr imports pedkindraw** (BLOCKED -- on CRAN accepting pedkindraw; Effort M, 2 sessions, a
       guess; R98, R100) -- `Imports: pedkindraw`, the 22 shared exports re-exported, the 82 copied definitions and 43
-      copied test files deleted (its 7 internals and `addIdRecords()` kept), NEWS for its users.
+      copied test files deleted (its 7 internals and `addIdRecords()` kept), NEWS for its users. Also retire
+      `tests/testthat/test_pedkindrawNamedCalls.R` (S1190's guard) and update `test_getParentsOffspringHelp.R:85-95`,
+      which pins nprcgenekeepr's ids-first order.
 
 - [ ] **Earlier-snapshots follow-up after #170: build cost on a larger colony** (BLOCKED --
       needs a studbook above 3,694 rows from the owner, Effort S; #170 is closed and its other
