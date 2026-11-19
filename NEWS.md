@@ -62,6 +62,10 @@ R. Mark Sharp, Ph.D.
 - The example pedigree `smallPed` has correct generation numbers; 8 of
   its 17 animals had wrong ones, which made `kinship()` give 0 for two
   related pairs. Script only.
+- `summarizeKinshipValues()` adds a column `se`, the standard error of
+  each pair's mean kinship over the simulations, which shows how far
+  that mean could still move with more simulations. The
+  `simulatedKValues` vignette shows it. Script only.
 
 ## Age-Sex Pyramid
 
