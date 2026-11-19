@@ -58,11 +58,16 @@ counts <- countKinshipValues(kValues)
 stats <- summarizeKinshipValues(counts)
 
 test_that("summarizeKinshipValues makes correct structure", {
-  expect_equal(length(stats), 9L)
+  ## S1191: `se`, the standard error of the mean, is the last column, so code
+  ## reading the first nine columns by position is unchanged.
+  ## Read it with [["se"]]: a data frame's `$se` partially matches
+  ## secondQuartile when `se` is absent, so `$` would hide a missing column.
+  expect_equal(length(stats), 10L)
   expect_equal(names(stats), c(
     "id_1", "id_2", "min", "secondQuartile",
-    "mean", "median", "thirdQuartile", "max", "sd"
+    "mean", "median", "thirdQuartile", "max", "sd", "se"
   ))
+  expect_type(stats[["se"]], "double")
 
   expect_equal(length(stats$id_1), 153)
 })
@@ -83,6 +88,60 @@ test_that("summarizeKinshipValues summarizes kinship values correctly", {
   expect_equal(stats$thirdQuartile[10L], 0.125)
   expect_equal(stats$max[10L], 0.125)
   expect_equal(stats$sd[10L], 0.06038074, tolerance = 0.00001)
+  ## S1191: the standard error of the mean over the 10 simulations, sd / sqrt(10)
+  expect_equal(stats[["se"]][10L], 0.01909407, tolerance = 0.000001)
+})
+
+## S1191 (Mark's scope pick "Function column + vignette"): `se` is the
+## standard error of each pair's mean over the simulations, sd / sqrt(n), where
+## n is that pair's number of simulations (the sum of its kCounts).
+test_that("summarizeKinshipValues gives se = sd / sqrt(number of simulations)", {
+  ## numbers 0, 0, 0, 0.25: sd 0.125 over 4 simulations, so se 0.125 / 2
+  counted <- list(
+    kIds = list(c("X", "Y")),
+    kValues = list(c(0, 0.25)),
+    kCounts = list(c(3L, 1L))
+  )
+  out <- summarizeKinshipValues(counted)
+  expect_equal(out$sd[1L], 0.125)
+  expect_equal(out[["se"]][1L], 0.0625)
+})
+
+test_that("summarizeKinshipValues gives each pair the se of its own count", {
+  ## The second pair has 9 simulations (eight 0s and one 0.5): sd 1/6, so
+  ## se (1/6) / 3 = 1/18, not (1/6) / 2 as the first pair's 4 would give.
+  counted <- list(
+    kIds = list(c("X", "Y"), c("X", "Z")),
+    kValues = list(c(0, 0.25), c(0, 0.5)),
+    kCounts = list(c(3L, 1L), c(8L, 1L))
+  )
+  out <- summarizeKinshipValues(counted)
+  expect_equal(out[["se"]], c(0.0625, 1 / 18))
+})
+
+test_that("summarizeKinshipValues gives se 0 when every simulation agrees", {
+  counted <- list(
+    kIds = list(c("X", "Y")),
+    kValues = list(0.25),
+    kCounts = list(5L)
+  )
+  out <- summarizeKinshipValues(counted)
+  expect_identical(out$sd[1L], 0)
+  expect_identical(out[["se"]][1L], 0)
+})
+
+test_that("summarizeKinshipValues gives se NA, not NaN, for one simulation", {
+  ## The sample standard deviation of one value is NA (sd() in base R), so
+  ## the standard error is NA too.
+  counted <- list(
+    kIds = list(c("X", "Y")),
+    kValues = list(0.25),
+    kCounts = list(1L)
+  )
+  out <- summarizeKinshipValues(counted)
+  expect_identical(nrow(out), 1L)
+  expect_true(is.na(out[["se"]][1L]))
+  expect_false(is.nan(out[["se"]][1L]))
 })
 
 test_that("summarizeKinshipValues second quartile is the lower hinge, not the minimum (NEW-16)", {
