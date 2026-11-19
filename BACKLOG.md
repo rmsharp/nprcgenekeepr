@@ -9,14 +9,6 @@ future plans → `ROADMAP.md`. (Methodology file model — see `SESSION_RUNNER.m
 (`/Users/rmsharp/Development/pedkindraw/docs/planning/gaps-and-shared-code-plan.md` §3.4, §5.2; rulings R98-R101),
 which Mark starts here; from S1189 they come first (Mark, 2026-11-18). N1 DONE S1189, N2 DONE S1190 (`CHANGELOG.md`).*
 
-- [ ] **Show the standard error of the mean kinship for the simulations** (Mark, S1189; READY, Effort S-M; next:
-      N2 is done, Mark's pick "After the call naming") -- the `simulatedKValues` vignette ("Simulated Kinships with Partial
-      Parentage") and `summarizeKinshipValues()` give each pair's mean and standard deviation over the simulations,
-      not how precise the mean is: SE = SD/sqrt(n). It would show how far a mean could still move with more
-      simulations, explain the gaps in the vignette's 10-, 100- and 500-simulation comparison tables, and help a
-      reader choose n. **First, the scope question for Mark:** SE in the vignette's tables only, or a new `se` column
-      from `summarizeKinshipValues()` (and perhaps a matrix from `cumulateSimKinships()`), so scripts get it too.
-
 - [ ] **N3: nprcgenekeepr imports pedkindraw** (BLOCKED -- on CRAN accepting pedkindraw; Effort M, 2 sessions, a
       guess; R98, R100) -- `Imports: pedkindraw`, the 22 shared exports re-exported, the 82 copied definitions and 43
       copied test files deleted (its 7 internals and `addIdRecords()` kept), NEWS for its users. Also retire

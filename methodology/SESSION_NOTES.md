@@ -10,28 +10,27 @@
 ## ACTIVE TASK
 
 ### What Session 1191 Did
-**Deliverable:** the standard error of the simulated mean kinship (IN PROGRESS). **Started:** 2026-11-18. **Status:** Claimed. **Ledger:** `CHANGELOG: pending`.
+**Deliverable: the standard error of each pair's mean simulated kinship, DONE** (Mark's picks each first try: the SE
+item, "Function column + vignette", 3 gates; the texts quoted in the RED->GREEN question). Claim `b9156f1b2`; RED
+`b43f81c55`; GREEN `f70f07298` (R/, man/), `e071410ea` (vignette), `071b0f568` (NEWS); REFACTOR `d14c2753e`. Learning
+1156. BACKLOG: the SE item off; Up Next has no READY code item left.
+**Result:** `summarizeKinshipValues()`'s last column `se` = sd / sqrt(n) (`R/summarizeKinshipValues.R:119-120`); the
+`simulatedKValues` comparison tables carry `seKin_short`/`seKin_long` and print the pairs more than 2 combined SE
+apart (29 at 10 vs 500, 3 at 100 vs 500). Suite 4,850 blocks, 0 failed; check 0/0/0; lint 0; 3 mutants red.
+**Handoff evaluation of S1190: 9/10.** Accurate (BACKLOG lines, the scope question, 186 commits). Missing: nothing it
+could know (the `$se` trap, Learning 1156 (1)).
+**Self: 8/10.** + measured before the scope question; R101 checked; picture before the long runs. minus: the first RED
+draft read `$se` (passed on `secondQuartile`); `run_examples()` from the scratchpad (no renv); a stray `/tmp` file.
+**Gotchas:** read new data-frame columns with `[[ ]]` (1156 (1)); column names in vignette prose as code spans (1156
+(4)); the vignette's two comparison chunks are 43-line copies (Mark left them; merging changes what readers see).
+**Next:** no READY code item in Up Next: the picker has outreach (Mark's review), papers (BLOCKED), N3 (BLOCKED on
+CRAN; pedkindraw at its S45, gap phase G4). 193 local commits unpushed (with this close-out).
 
-### What Session 1190 Did
-**Deliverable: N2 of pedkindraw's plan (R98, R101), DONE** (Mark's picks each first try: option 1, help examples "Name
-them too", "Reading check + run tests", 3 gates, a step back to RED, "Cite the last run"). Claim `bc4035aa9`; RED
-`f09a028f5`, `ffdd8b819`; GREEN `0bedeb598` (R/), `c368c2da3`-`927345aee` (help), `1aed7d5d0` (tutorial), `c41a0d07f`
-(tests), `d75f07f6b` (tools), `1cdae181c` (BACKLOG), `f85444b7e`; REFACTOR `1bc2fcddb`. Learning 1155. BACKLOG: N2 off.
-**Result:** 35 calls to the four outside the copied code name their arguments; guard
-`tests/testthat/test_pedkindrawNamedCalls.R` (reading test, 2 locks, 3 run tests; 11 copied files skipped). With pedkindraw
-`1286b77`'s 8 changed functions swapped in, no own call fails. Suite 4,844 blocks, 0 failed; check 0/0/0; lint 0.
-**Handoff evaluation of S1189: 8/10.** Accurate; "inventory by parse first" and the swap gotcha were the method. Missing:
-that pedkindraw copied some files only in part (Learning 1155 (1)).
-**Self: 7/10.** + parse inventory first; the swapped run found a 35th call. minus: a partly copied helper skipped whole;
-a RED lock failed at RED (10 skips became 11); a zsh `set --` slip; a test shadowed a helper.
-**Gotchas:** read "only" in pedkindraw's copy headers (1155 (1)); the guard reads git-tracked files, skips off a checkout;
-at N3 retire it and update `test_getParentsOffspringHelp.R:85-95`; swap recipe: 1155 (2).
-**Next:** the standard-error item (Mark's scope question first: vignette tables only, or a `se` column from
-`summarizeKinshipValues()`). N3 waits on CRAN. 186 local commits unpushed (with this close-out).
-
-### Sessions 947-1189 (condensed S950 to S1190; full record in `CHANGELOG.md` and `HANDOFFS.md`)
-S1189 (N1: simulations recompute generations per draw, `smallPed` `gen` fixed; Learning 1154). **Gotchas kept:**
-`kinship()` trusts `pdepth` (`R/kinship.R:147`); an input loop stops with the "pdepth" message, unfiled (1154 (6)).
+### Sessions 947-1190 (condensed S950 to S1191; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1189-S1190 (pedkindraw's N1, simulated generations and `smallPed`'s `gen`, and N2, 35 named calls, guard
+`test_pedkindrawNamedCalls.R`; Learnings 1154-1155). **Gotchas kept:** `kinship()` trusts `pdepth` (`R/kinship.R:147`); an
+input loop stops with the "pdepth" message, unfiled (1154 (6)); read "only" in pedkindraw's copy headers; N3's guard
+steps are in its BACKLOG item.
 S1179-S1188 (Learnings 1144-1153; hashes in `CHANGELOG.md`): GV tab offspring counts (S1179), one `simulatedKValues.Rmd`
 title (S1180), `getPotentialParents()` text, factor and date-time dates (S1181, S1185), `HANDOFFS.md` trim (S1182), tutorial
 chunk seeded (S1183), Combined ranking in SDs (S1184), `convertDate()` in `checkParentAge()` and `getPyramidAgeDist()`
