@@ -23,8 +23,14 @@ left out. The columns are as follows:
 \code{mean},
 \code{median},
 \code{thirdQuartile},
-\code{max}, and
-\code{sd}.
+\code{max},
+\code{sd}, and
+\code{se}.
+
+\code{se} is the standard error of the pair's mean kinship: \code{sd}
+divided by the square root of the number of simulations. It shows how far
+the mean could still move with more simulations, and is \code{NA}, as
+\code{sd} is, for a single simulation.
 
 The five-number-summary columns are taken from
 \code{\link[stats]{fivenum}}: \code{secondQuartile} is the lower hinge

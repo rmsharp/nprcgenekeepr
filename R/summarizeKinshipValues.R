@@ -20,8 +20,14 @@
 #'  \code{mean},
 #'  \code{median},
 #'  \code{thirdQuartile},
-#'  \code{max}, and
-#'  \code{sd}.
+#'  \code{max},
+#'  \code{sd}, and
+#'  \code{se}.
+#'
+#'  \code{se} is the standard error of the pair's mean kinship: \code{sd}
+#'  divided by the square root of the number of simulations. It shows how far
+#'  the mean could still move with more simulations, and is \code{NA}, as
+#'  \code{sd} is, for a single simulation.
 #'
 #'  The five-number-summary columns are taken from
 #'  \code{\link[stats]{fivenum}}: \code{secondQuartile} is the lower hinge
@@ -109,7 +115,8 @@ summarizeKinshipValues <- function(countedKValues) {
       median = tukeys[3L],
       thirdQuartile = tukeys[4L],
       max = tukeys[5L],
-      sd = sd(numbers)
+      sd = sd(numbers),
+      se = sd(numbers) / sqrt(length(numbers))
     )
   }
   # Bind once (O(n) instead of the previous O(n^2) rbind-in-loop). rbind()
