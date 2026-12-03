@@ -542,7 +542,7 @@ and marker-genetics tools for NPRC colonies
 > useful — happy to tailor it to whatever would be most relevant to the group.
 >
 > I am happy to help any center set up direct imports from its database, so that
-> nprcgenekeepr reads the pedigree straight from the colony records rather than from an
+> nprcgenekeepr reads the pedigree straight from colony records rather than from an
 > exported file. For centers using LabKey's Electronic Health Record (EHR), much of the
 > needed infrastructure is already built in: given a list of focal animals, the Shiny app
 > or an R script builds their pedigree from the EHR's demographics query, using a site
@@ -604,7 +604,7 @@ nprcgenekeepr 3.0.0
 > <https://rmsharp.github.io/nprcgenekeepr/articles/colony-manager-guide.html>.
 >
 > I am happy to help [Center] set up direct imports from its database, so that
-> nprcgenekeepr reads the pedigree straight from the colony records rather than from an
+> nprcgenekeepr reads the pedigree straight from colony records rather than from an
 > exported file. For centers using LabKey's Electronic Health Record (EHR), much of the
 > needed infrastructure is already built in: given a list of focal animals, the Shiny app
 > or an R script builds their pedigree from the EHR's demographics query, using a site
