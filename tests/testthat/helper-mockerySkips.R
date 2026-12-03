@@ -29,10 +29,11 @@ isTestThatCall <- function(x) {
   is.call(x) && identical(x[[1L]], as.name("test_that"))
 }
 
-## The mockery events in `x`, in source order: "use" for mockery::,
-## mockery::: or a call to a function named in `users`, and "skip" for
-## skip_if_not_installed("mockery").
-mockeryEvents <- function(x, users) {
+## The mockery events in `x`, in source order: "use" for mockery:: or
+## mockery:::, "skip" for skip_if_not_installed("mockery"), and for a call to
+## one of `functions` (as mockeryFunctions() returns them) "use", or "skip"
+## then "use" when that function skips before its own first use.
+mockeryEvents <- function(x, functions) {
   if (!is.call(x)) {
     return(character(0L))
   }
@@ -44,30 +45,37 @@ mockeryEvents <- function(x, users) {
   if (isMockerySkip(x)) {
     return("skip")
   }
-  here <- if (is.name(fn) && as.character(fn) %in% users) "use" else
-    character(0L)
+  here <- character(0L)
+  if (is.name(fn) && as.character(fn) %in% names(functions)) {
+    here <- if (functions[[as.character(fn)]] == "skip") c("skip", "use") else
+      "use"
+  }
   parts <- lapply(seq_along(x), function(i) {
     ## An empty argument, as in x[, 1], is the empty symbol: not code.
     if (is.symbol(x[[i]]) && !nzchar(as.character(x[[i]]))) {
       return(character(0L))
     }
-    mockeryEvents(x[[i]], users)
+    mockeryEvents(x[[i]], functions)
   })
   c(here, unlist(parts, use.names = FALSE))
 }
 
-## The names of the functions defined at the top level of `exprs` (name <-
-## function or name = function) whose code uses mockery, directly or through
-## a function named in `users`.
-mockeryFunctionNames <- function(exprs, users = character(0L)) {
+## The functions defined at the top level of `exprs` (name <- function or
+## name = function) whose code uses mockery, directly or through one of
+## `known`, as a vector named by function of each one's first mockery event:
+## "skip" when it skips before its own first use, else "use".
+mockeryFunctions <- function(exprs, known = character(0L)) {
   found <- character(0L)
   for (e in exprs) {
-    if (is.call(e) && is.name(e[[1L]]) &&
-          as.character(e[[1L]]) %in% c("<-", "=") &&
-          is.name(e[[2L]]) && is.call(e[[3L]]) &&
-          identical(e[[3L]][[1L]], as.name("function")) &&
-          "use" %in% mockeryEvents(e[[3L]], users)) {
-      found <- c(found, as.character(e[[2L]]))
+    if (!(is.call(e) && is.name(e[[1L]]) &&
+            as.character(e[[1L]]) %in% c("<-", "=") &&
+            is.name(e[[2L]]) && is.call(e[[3L]]) &&
+            identical(e[[3L]][[1L]], as.name("function")))) {
+      next
+    }
+    events <- mockeryEvents(e[[3L]], known)
+    if ("use" %in% events) {
+      found[[as.character(e[[2L]])]] <- events[[1L]]
     }
   }
   found
@@ -76,7 +84,8 @@ mockeryFunctionNames <- function(exprs, users = character(0L)) {
 ## The tests of one file that use mockery, as mockeryTests() returns them.
 mockeryTestsInFile <- function(file, sharedFunctions) {
   exprs <- parse(file, keep.source = TRUE)
-  users <- c(sharedFunctions, mockeryFunctionNames(exprs, sharedFunctions))
+  ## The file's own definitions come first, so they win over a helper's.
+  functions <- c(mockeryFunctions(exprs, sharedFunctions), sharedFunctions)
   firstLines <- vapply(attr(exprs, "srcref"), function(s) s[[1L]], integer(1L))
   fileSkipped <- FALSE
   rows <- list()
@@ -88,7 +97,7 @@ mockeryTestsInFile <- function(file, sharedFunctions) {
     if (!isTestThatCall(e)) {
       next
     }
-    events <- mockeryEvents(e, users)
+    events <- mockeryEvents(e, functions)
     if (!"use" %in% events) {
       next
     }
@@ -107,8 +116,8 @@ mockeryTestsInFile <- function(file, sharedFunctions) {
 ## defined at the top of one of `helperFiles` or of the test's own file.
 mockeryTests <- function(files, helperFiles = character(0L)) {
   sharedFunctions <- unlist(lapply(helperFiles, function(file) {
-    mockeryFunctionNames(parse(file, keep.source = TRUE))
-  }), use.names = FALSE)
+    mockeryFunctions(parse(file, keep.source = TRUE))
+  }))
   rows <- lapply(files, mockeryTestsInFile, sharedFunctions = sharedFunctions)
   found <- do.call(rbind, rows)
   if (is.null(found)) {
