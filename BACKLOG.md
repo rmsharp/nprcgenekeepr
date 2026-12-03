@@ -82,24 +82,27 @@ which Mark starts here; from S1189 they come first (Mark, 2026-11-18). N1 DONE S
       what is still open in an item as written; (6) re-read the compressed result end to end.
 
 ## Outreach
-- [ ] **NPRC outreach & announcement plan** (DECISION NEEDED -- Mark's review of the Working Group
-      email and the send timing; Effort N/A, not a coding task) -- plan with drafts:
+- [ ] **NPRC outreach & announcement plan** (BLOCKED -- the Working Group email waits on Dr.
+      Corinna Ross's reply naming who to contact (Mark wrote to her 2026-12-03); then DECISION
+      NEEDED -- Mark's open items below; Effort N/A, not a coding task) -- plan with drafts:
       `docs/planning/nprc-outreach-announcement-plan.md` (S413; 3.0.0 text S1112; S1160 filled the
       CRAN date, 2026-11-01, checked the drafts against the published 3.0.0, and added a question
-      asking each center whether it uses the package, which the papers need). **Sent:** Mark sent
-      the first colony-manager email (A2) on 2026-11-12, to Texas Biomed (send log, end of the
-      plan's §7). **Still before each send:** Mark's review of the Working Group email (A), the
-      greeting and signature lines, and a re-check of the contact list, still as of 2026-07-28
-      (owner's rulings S1112 and S1160). Two
-      items remain genuinely unresolved after dedicated research, not just undone: the
-      Working Group's current (2026) chair could not be confirmed (recommended action:
-      ask `support@nhprc.org` directly, see the plan's §3/§8); and a colony-manager
-      contact could not be named at 3 of 7 centers (Southwest, Tulane, Washington --
-      the role is undocumented by name on each center's own site). **Next steps are
-      owner-executed, real-world actions** (review/edit the drafts, confirm exact
-      recipients, send) per the plan's own §7 -- pick this up in a future session only
-      if the owner wants help drafting a specific follow-up, not as a general "send the
-      emails" coding task.
+      asking each center whether it uses the package, which the papers need; S1192 added to both
+      drafts a paragraph citing the Working Group's 2015 recommendations and one offering Mark's
+      help with direct LabKey EHR imports). **Sent:** A2 to Texas Biomed on 2026-11-12; a note to
+      Dr. Ross, SNPRC's director, on 2026-12-03, asking who to contact about the Working Group,
+      since Jeffrey Rogers's contact information is stale (send log at the end of the plan's §7;
+      §8 item 1). **Open before the Working Group send:** the recipient and greeting (her answer),
+      the send timing, the signature line, whether to ask to be listed on the Working Group's
+      resources page, whether to keep "(MIT license)" (3.0.0 still holds the kinship2-derived
+      code; A2 says it too), and A2's "Together, these" opening (Claude suggested "nprcgenekeepr
+      calculates"). **Before each A2 send:** the greeting and signature lines and a re-check of
+      the contact list, still as of 2026-07-28 (owner's rulings S1112 and S1160). A colony-manager
+      contact could not be named at 3 of 7 centers (Southwest, Tulane, Washington -- the role is
+      undocumented by name on each center's own site). **Next steps are owner-executed,
+      real-world actions** (review/edit the drafts, confirm exact recipients, send) per the plan's
+      own §7 -- pick this up in a future session only if the owner wants help drafting a specific
+      follow-up, not as a general "send the emails" coding task.
 
 - [ ] **Develop paper(s) for peer-reviewed journals** (owner-requested 2026-09-26; scoping DONE
       S1113; BLOCKED -- on Mark finding out whether any center uses the package; Effort L,

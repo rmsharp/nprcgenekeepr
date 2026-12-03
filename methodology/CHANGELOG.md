@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-03 · [ad hoc] S1192 DONE: NPRC outreach review (Mark's pick): both drafts cite the Working Group's own 2015 recommendations ("all of the pedigree-based metrics", checked at tag v3.0.0; the Working Group hosts the identical PDF) and offer Mark's help with direct LabKey EHR imports (`b10f1c129`, `ed1aa4107`, `c9919efe1`, `b1d9d6981`). Recipient decided by Mark: Jeffrey Rogers's contacts are stale, so he asks Corinna Ross, SNPRC's director, who to contact (`1ffccddba`); Mark sent her a note Claude drafted on 2026-12-03, logged (`7dd8ecd7e`). The Working Group email waits on her reply; four items open. Learning 1157.
+
 ### 2026-12-03 · [ad hoc] S1192 claim (in progress): NPRC outreach: Mark's review of the Working Group email (A) and the send timing (BACKLOG Outreach, DECISION NEEDED; Mark's pick, picker option 4). Plan: `docs/planning/nprc-outreach-announcement-plan.md`. Not a code task.
 
 ## 2026-11

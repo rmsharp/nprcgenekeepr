@@ -10,26 +10,21 @@
 ## ACTIVE TASK
 
 ### What Session 1192 Did
-**Deliverable:** NPRC outreach: Mark's review of the Working Group email (A) and send timing (IN PROGRESS). **Started:** 2026-12-03. **Ledger:** `CHANGELOG: pending`.
+**Deliverable: NPRC outreach review, the Working Group email (A) (Mark's pick, picker option 4): two paragraphs in
+both drafts, the recipient decided, a note to Dr. Ross sent; the email waits on her reply.** Claim `7f3cfc14f`; plan
+`b10f1c129` (the WG's 2015 recommendations, "all of the pedigree-based metrics"), `ed1aa4107`, `c9919efe1`, `b1d9d6981`
+(direct LabKey EHR imports), `1ffccddba` (Mark asks Corinna Ross, SNPRC), `7dd8ecd7e` (send log). Learning 1157.
+**Handoff evaluation of S1191: 9/10.** Accurate; the stub fit (70 B left). Missing: nothing it could know.
+**Self: 7/10.** + every outward claim checked at tag `v3.0.0`; the WG's public copy of the PDF found. minus: three
+status nudges; the shorthand "still open" line drew "Explain".
+**Gotchas:** pedkindraw's "for an nprcgenekeepr session" items sit outside its section (1157 (1)); check outward
+text at the released tag (1157 (3)); the PDF is public, `.gitignore:57`/`.Rbuildignore:117` say unpublished.
+**Next:** outreach waits on Dr. Ross. Picker: pedkindraw's items (layout crash port-or-wait, browser-close error,
+record the rest), papers and N3 BLOCKED (pedkindraw's CRAN answer about 11-14 Dec). 201 local commits unpushed.
 
-### What Session 1191 Did
-**Deliverable: the standard error of each pair's mean simulated kinship, DONE** (Mark's picks each first try: the SE
-item, "Function column + vignette", 3 gates; the texts quoted in the RED->GREEN question). Claim `b9156f1b2`; RED
-`b43f81c55`; GREEN `f70f07298` (R/, man/), `e071410ea` (vignette), `071b0f568` (NEWS); REFACTOR `d14c2753e`. Learning
-1156. BACKLOG: the SE item off; Up Next has no READY code item left.
-**Result:** `summarizeKinshipValues()`'s last column `se` = sd / sqrt(n) (`R/summarizeKinshipValues.R:119-120`); the
-`simulatedKValues` comparison tables carry `seKin_short`/`seKin_long` and print the pairs more than 2 combined SE
-apart (29 at 10 vs 500, 3 at 100 vs 500). Suite 4,850 blocks, 0 failed; check 0/0/0; lint 0; 3 mutants red.
-**Handoff evaluation of S1190: 9/10.** Accurate (BACKLOG lines, the scope question, 186 commits). Missing: nothing it
-could know (the `$se` trap, Learning 1156 (1)).
-**Self: 8/10.** + measured before the scope question; R101 checked; picture before the long runs. minus: the first RED
-draft read `$se` (passed on `secondQuartile`); `run_examples()` from the scratchpad (no renv); a stray `/tmp` file.
-**Gotchas:** read new data-frame columns with `[[ ]]` (1156 (1)); column names in vignette prose as code spans (1156
-(4)); the vignette's two comparison chunks are 43-line copies (Mark left them; merging changes what readers see).
-**Next:** no READY code item in Up Next: the picker has outreach (Mark's review), papers (BLOCKED), N3 (BLOCKED on
-CRAN; pedkindraw at its S45, gap phase G4). 193 local commits unpushed (with this close-out).
-
-### Sessions 947-1190 (condensed S950 to S1191; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1191 (condensed S950 to S1192; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1191 (`summarizeKinshipValues()`'s `se` column, the `simulatedKValues` vignette's SE comparison; Learning 1156).
+**Gotchas kept:** read new data-frame columns with `[[ ]]` (1156 (1)); vignette column names as code spans (1156 (4)).
 S1189-S1190 (pedkindraw's N1, simulated generations and `smallPed`'s `gen`, and N2, 35 named calls, guard
 `test_pedkindrawNamedCalls.R`; Learnings 1154-1155). **Gotchas kept:** `kinship()` trusts `pdepth` (`R/kinship.R:147`); an
 input loop stops with the "pdepth" message, unfiled (1154 (6)); read "only" in pedkindraw's copy headers; N3's guard
