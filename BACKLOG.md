@@ -13,7 +13,28 @@ which Mark starts here; from S1189 they come first (Mark, 2026-11-18). N1 DONE S
       guess; R98, R100) -- `Imports: pedkindraw`, the 22 shared exports re-exported, the 82 copied definitions and 43
       copied test files deleted (its 7 internals and `addIdRecords()` kept), NEWS for its users. Also retire
       `tests/testthat/test_pedkindrawNamedCalls.R` (S1190's guard) and update `test_getParentsOffspringHelp.R:85-95`,
-      which pins nprcgenekeepr's ids-first order.
+      which pins nprcgenekeepr's ids-first order. Decide whether `tests/testthat/helper-live-render-positions.R` goes
+      too: pedkindraw copied it whole, its one test user here is the copied `test_positionMatingUnitForest.R`, and
+      `test_helper_live_render_positions_noChrome.R`, `_teardown.R` and `_timeout.R` test the helper itself. If it
+      stays, port pedkindraw's `.closeChrome()`: the close at `:126` can print "Unhandled promise error: Chromote:
+      timed out waiting for response to command Browser.close" after the tests run in RStudio (pedkindraw S105,
+      R177); `_teardown.R:75` requires today's `chromeParent$close()` call.
+
+- [ ] **Tests that call mockery error where it is not installed** (READY, Effort S; pedkindraw S95, R167; counted
+      here S1193) -- `tests/testthat/test_isAddedRecord.R`'s five tests that use mockery (`:113`, `:129`, `:143`,
+      `:158`, `:175`) have no `skip_if_not_installed("mockery")`, so off CRAN without mockery they error instead of
+      skipping (testthat 3.3.2 turns a missing package into a skip only on CRAN); pedkindraw's copy guards its three.
+      N3 does not settle it: nprcgenekeepr keeps its own `isAddedRecord()` (R100), so this file stays. Same class,
+      not read test by test: `test_getKinshipWithMaleStatus.R`, `test_isBreedingAgeFemale.R`, `test_notifyProgress.R`,
+      `test_qcStudbook.R`, `test_simulateKinship.R` and `helper-walkPedigree.R` call `mockery::` with no such check.
+
+- [ ] **The timing runners record each run's end as its `started` time** (READY, Effort S; pedkindraw S80-S81, R156;
+      checked here S1193) -- `tools/pedigreeComparison/runTiming.R:79`, `runDrawingTiming.R:129` and
+      `runVersionTiming.R:93` build a run's row after the run returns, so `started` in `results/timingRuns.csv`,
+      `results/drawingTimingRuns.csv` and `results/version/versionRuns.csv` is each run's end, and the window that
+      `summarizeTiming.R:86-87` and `summarizeDrawingTiming.R:110-111` print begins at the first run's end. The idle
+      share is read before the launch, so it is right. pedkindraw's copy records the launch time (its
+      `tools/timing/timingHarness.R`, `launched`). N3 does not touch these tools; it matters when a study is run again.
 
 - [ ] **Earlier-snapshots follow-up after #170: build cost on a larger colony** (BLOCKED --
       needs a studbook above 3,694 rows from the owner, Effort S; #170 is closed and its other
