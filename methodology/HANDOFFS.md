@@ -230,6 +230,20 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-16.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1193
+date: 2026-12-03
+status: pending
+active_task: IN PROGRESS -- record in BACKLOG.md the two pedkindraw notes for nprcgenekeepr that the switch to pedkindraw does not settle (test_isAddedRecord.R's missing mockery check; the timing script's started column), plus a line in the N3 item to check whether the browser test helper goes with the copies (Mark's pick "Record the two leftovers"). Documents only.
+what_was_done: pending
+next_steps: pending
+key_files: BACKLOG.md:9-14 (N3 item), /Users/rmsharp/Development/pedkindraw/methodology/BACKLOG.md:299-337 and :413-417 (the source notes)
+gotchas: pending
+runtime_smoke: pending
+changelog_ref: CHANGELOG.md 2026-12-03 S1193 claim entry
+commit: pending
+```
+
+```handoff
 session: S1192
 date: 2026-12-03
 status: complete

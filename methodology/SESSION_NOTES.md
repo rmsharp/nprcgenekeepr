@@ -9,6 +9,9 @@
 
 ## ACTIVE TASK
 
+### What Session 1193 Did
+**Deliverable:** record in BACKLOG the two pedkindraw notes the switch leaves (IN PROGRESS). **Started:** 2026-12-03. **Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1192 Did
 **Deliverable: NPRC outreach review, the Working Group email (A) (Mark's pick, picker option 4): two paragraphs in
 both drafts, the recipient decided, a note to Dr. Ross sent; the email waits on her reply.** Claim `7f3cfc14f`; plan
