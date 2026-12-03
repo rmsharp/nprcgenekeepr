@@ -111,6 +111,7 @@ test_that("isAddedRecord equals the inline expression it replaces", {
 ## checks the caller follows the stub. A control with the real rule comes first.
 
 test_that("convertDate asks isAddedRecord which rows to set aside", {
+  skip_if_not_installed("mockery")
   ped <- data.frame(
     id = c("a", "b", "c"),
     birth = c("2001-01-05", "notadate", "2003-03-07"),
@@ -127,6 +128,7 @@ test_that("convertDate asks isAddedRecord which rows to set aside", {
 })
 
 test_that("removeDuplicates asks isAddedRecord which rows to leave out", {
+  skip_if_not_installed("mockery")
   ped <- data.frame(
     id = c("a", "a", "b"), recordStatus = rep("original", 3L),
     stringsAsFactors = FALSE
@@ -141,6 +143,7 @@ test_that("removeDuplicates asks isAddedRecord which rows to leave out", {
 })
 
 test_that("removeUnknownAnimals asks isAddedRecord which rows to remove", {
+  skip_if_not_installed("mockery")
   ped <- data.frame(
     id = c("a", "b", "c"), recordStatus = rep("original", 3L),
     stringsAsFactors = FALSE
@@ -156,6 +159,7 @@ test_that("removeUnknownAnimals asks isAddedRecord which rows to remove", {
 })
 
 test_that("correctParentSex asks isAddedRecord which parents to leave out", {
+  skip_if_not_installed("mockery")
   id <- c("a", "b", "c")
   sire <- c(NA, NA, "b")
   dam <- c(NA, NA, NA)
@@ -175,6 +179,7 @@ test_that("correctParentSex asks isAddedRecord which parents to leave out", {
 test_that(paste0(
   "correctParentSex gives isAddedRecord the row count for a NULL status"
 ), {
+  skip_if_not_installed("mockery")
   id <- c("a", "b", "c")
   helper <- mockery::mock(rep(FALSE, 3L))
   mockery::stub(correctParentSex, "isAddedRecord", helper)
