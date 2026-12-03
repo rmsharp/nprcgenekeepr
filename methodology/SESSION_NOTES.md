@@ -9,6 +9,9 @@
 
 ## ACTIVE TASK
 
+### What Session 1192 Did
+**Deliverable:** NPRC outreach: Mark's review of the Working Group email (A) and send timing (IN PROGRESS). **Started:** 2026-12-03. **Ledger:** `CHANGELOG: pending`.
+
 ### What Session 1191 Did
 **Deliverable: the standard error of each pair's mean simulated kinship, DONE** (Mark's picks each first try: the SE
 item, "Function column + vignette", 3 gates; the texts quoted in the RED->GREEN question). Claim `b9156f1b2`; RED

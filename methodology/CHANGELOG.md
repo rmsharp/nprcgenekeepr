@@ -32,6 +32,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 Losslessness is proved by [`methodology/archive/CHANGELOG-through-2026-10-27.md.verify.sh`](archive/CHANGELOG-through-2026-10-27.md.verify.sh), which re-derives L1/L2/L3 from git; run it rather
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
+## 2026-12
+
+### 2026-12-03 · [ad hoc] S1192 claim (in progress): NPRC outreach: Mark's review of the Working Group email (A) and the send timing (BACKLOG Outreach, DECISION NEEDED; Mark's pick, picker option 4). Plan: `docs/planning/nprc-outreach-announcement-plan.md`. Not a code task.
+
 ## 2026-11
 
 ### 2026-11-18 · [ad hoc] S1191 DONE: `summarizeKinshipValues()` returns `se`, the standard error of each pair's mean simulated kinship (sd / sqrt(n)), as its last column; the `simulatedKValues` vignette's comparison tables show both runs' SE and count pairs more than 2 combined SE apart (29 at 10 vs 500, 3 at 100 vs 500); NEWS line (claim `b9156f1b2`; RED `b43f81c55`; GREEN `f70f07298`, `e071410ea`, `071b0f568`; REFACTOR `d14c2753e`). Mark's picks each first try: the SE item, "Function column + vignette", the three gates (texts quoted in the RED->GREEN question). Suite 4,850 blocks, 0 failed; check 0/0/0; lint 0; tarball 3,550,434 B. Learning 1156. BACKLOG: the SE item off.
