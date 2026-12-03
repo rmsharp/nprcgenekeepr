@@ -396,6 +396,7 @@ Every email Mark sends, newest first. Wording Mark adds to a draft is not copied
 
 | Date | Draft | Recipient | Center | What was sent | Reply |
 |---|---|---|---|---|---|
+| 2026-12-03 | Note to Dr. Ross (drafted in S1192, not an appendix) | Corinna (Cory) Ross, PhD, Professor and Director of SNPRC | Texas Biomedical Research Institute (host of Southwest NPRC) | A short note: the package and its version 1.0 funding (P51 RR13986, P51 OD011092), CRAN's 3.0.0 of 2026-11-01, the wish to tell the NHP Genetics and Genomics Working Group since the package calculates all of the pedigree-based metrics in the group's 2015 recommendations, that the group's page names no chair and Jeffrey Rogers's contact information is out of date; it asks who would be the best person to contact. Reported to Claude in S1192; any wording Mark changed is not recorded. | none yet |
 | 2026-11-12 | A2 | Francisco Daniel Nicolalde, Director of Computational Research Services | Texas Biomedical Research Institute (host of Southwest NPRC) | Appendix A2 with `[Center]` filled in, plus Mark's own opening paragraph offering help setting up the authentication that lets nprcgenekeepr read directly from the center's LabKey EHR; signed without an affiliation line. Reported to Claude in S1160. | none yet |
 
 ## 8. Risks / open decisions ("dragons" — not all phases are equally risky)
@@ -407,7 +408,8 @@ Every email Mark sends, newest first. Wording Mark adds to a draft is not copied
    Mark:** neither yet. Rogers's contact information is stale; Mark asks Corinna (Cory)
    Ross, Professor and Director of SNPRC at Texas Biomed, who the best person to contact
    is, and Appendix A's recipient and greeting follow her answer. (The consortium's contact
-   page spells her name "Corinna", checked 2026-12-03.)
+   page spells her name "Corinna", checked 2026-12-03.) Mark wrote to her on 2026-12-03 (send
+   log, §7); her reply is awaited.
 2. **Contact information may be stale — now confirmed as a live pattern, not just a
    risk.** Background research (§6) confirmed 4 of 7 centers have renamed themselves
    within roughly the last year (Emory, Washington, Tulane fully; California's site
@@ -477,7 +479,8 @@ Every email Mark sends, newest first. Wording Mark adds to a draft is not copied
       from `study.demographics`, the app's focal-animal upload, the site configuration file,
       API-key or `.netrc` sign-in, checked at `v3.0.0`); A after the demo offer, A2 after "It runs
       either" (Mark's pick "Both emails"). Recipient: Mark asks Corinna (Cory) Ross, SNPRC's
-      director, who to contact (§8 item 1). Greeting, signature and timing still open.
+      director, who to contact (§8 item 1); Mark sent her a short note on 2026-12-03 (send log).
+      Greeting, signature and timing still open.
 
 ---
 
