@@ -14,7 +14,8 @@ re-check owed at send time; text checked against 3.0.0 (S1160); Mark sent one co
 (Phase 2) before it is sent
 **Owner:** R. Mark Sharp, Ph.D. (package maintainer)
 **Sessions:** S413 (2026-07-28, the plan and roster); S1112 (2026-10-31, the text for 3.0.0);
-S1160 (2026-11-12, the CRAN date, the check against 3.0.0, the package-use question)
+S1160 (2026-11-12, the CRAN date, the check against 3.0.0, the package-use question); S1192
+(2026-12-03, the Working Group's 2015 recommendations cited in both drafts)
 **Deliverable type:** Planning session per `SESSION_RUNNER.md` §Planning Sessions — this
 document is the deliverable; sending any correspondence is a separate, owner-executed
 action outside this session (see §8, item 5).
@@ -454,6 +455,14 @@ Every email Mark sends, newest first. Wording Mark adds to a draft is not copied
       re-checked (owner's pick, S1160: contacts at send time). Mark sent the first A2 email on
       2026-11-12; the send log at the end of §7 records it, with the recipient's name (owner's
       pick, S1160).
+- [x] S1192: both drafts (A and A2) gained a paragraph, worded and placed by Mark, citing the
+      Working Group's own recommendations of February 2015 (the repository's
+      `inst/extdata/reference/Master_Genetic_metrics_2_14_15.pdf`; the Working Group's page
+      links the identical file, SHA-256 `4d25cea3...c883cc`, checked 2026-12-03). Its claims
+      were checked against the code at tag `v3.0.0`: every pedigree-based metric in the
+      document is calculated; the marker measures it anticipates (segregating sites,
+      nucleotide diversity, marker-based ancestry) are not, hence "pedigree-based"
+      (Mark's pick). Recipient, greeting, signature and timing still open.
 
 ---
 
@@ -504,6 +513,19 @@ and marker-genetics tools for NPRC colonies
 > - Genetic-Health Trends: dated colony snapshots showing whether genetic health is
 >   improving or eroding
 >
+> Together, these calculate all of the pedigree-based metrics in the Working Group's own
+> February 2015 recommendations, "Recommendations for the genetic management of nonhuman
+> primate colonies at the National Primate Research Centers"
+> (<https://www.nprcresearch.org/research/attachment/Master_Genetic_metrics_2_14_15.pdf>).
+> For ranking animals: mean kinship, its z-score and genome uniqueness. For forming
+> breeding groups: a kinship cutoff between candidates, not applied between two females,
+> so matrilines can stay together. For reporting colony genetic health: grand mean kinship
+> and genome uniqueness with their skewness and kurtosis, founder genome equivalents, and
+> the gene diversity retained from the founders, which the Genetic-Health Trends tab
+> follows over time. The marker tools add the marker-based measures the recommendations
+> anticipate: kinship, observed and expected heterozygosity, parentage checks and
+> allele-frequency differences between centers.
+>
 > It's free to install (`install.packages("nprcgenekeepr")`), documented at
 > <https://rmsharp.github.io/nprcgenekeepr/>, and the source is on GitHub at
 > <https://github.com/rmsharp/nprcgenekeepr>. Two pages there may be of particular
@@ -542,6 +564,19 @@ nprcgenekeepr 3.0.0
 > windows); (3) plots an age-by-sex pyramid of
 > the living colony for a quick demographic check; and (4) proposes breeding groups
 > that respect sex-ratio/harem constraints while maximizing genetic diversity.
+>
+> Together, these calculate all of the pedigree-based metrics in the NPRC Genetics and
+> Genomics Working Group's February 2015 recommendations, "Recommendations for the genetic
+> management of nonhuman primate colonies at the National Primate Research Centers"
+> (<https://www.nprcresearch.org/research/attachment/Master_Genetic_metrics_2_14_15.pdf>).
+> For ranking animals: mean kinship, its z-score and genome uniqueness. For forming
+> breeding groups: a kinship cutoff between candidates, not applied between two females,
+> so matrilines can stay together. For reporting colony genetic health: grand mean kinship
+> and genome uniqueness with their skewness and kurtosis, founder genome equivalents, and
+> the gene diversity retained from the founders, which the Genetic-Health Trends tab
+> follows over time. The marker tools add the marker-based measures the recommendations
+> anticipate: kinship, observed and expected heterozygosity, parentage checks and
+> allele-frequency differences between centers.
 >
 > Version 3.0.0, new on CRAN, adds an interactive pedigree diagram and a Genetic-Health
 > Trends tab that shows from dated colony snapshots whether genetic health is improving
