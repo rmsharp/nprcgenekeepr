@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-03 · [ad hoc] S1193 DONE: pedkindraw's seven notes for nprcgenekeepr sorted by whether the switch (N3) settles them (Mark's pick "Record the two leftovers"). `BACKLOG.md` gains two READY items, re-counted at HEAD: `test_isAddedRecord.R`'s five mockery tests lack `skip_if_not_installed("mockery")` (pedkindraw said three; six more files likewise), and all three timing runners write each run's end as `started` (pedkindraw named one). N3 gains a line: decide whether `helper-live-render-positions.R` goes; if it stays, port pedkindraw's `.closeChrome()` (`5a5f41004`). Learning 1158.
+
 ### 2026-12-03 · [ad hoc] S1193 claim (in progress): record in `BACKLOG.md` the two pedkindraw notes for nprcgenekeepr that the switch to pedkindraw leaves (the missing `mockery` check in `test_isAddedRecord.R`; the timing script's `started` column), and a line in the N3 item on the browser test helper (Mark's pick "Record the two leftovers"). Documents only.
 
 ### 2026-12-03 · [ad hoc] S1192 DONE: NPRC outreach review (Mark's pick): both drafts cite the Working Group's own 2015 recommendations ("all of the pedigree-based metrics", checked at tag v3.0.0; the Working Group hosts the identical PDF) and offer Mark's help with direct LabKey EHR imports (`b10f1c129`, `ed1aa4107`, `c9919efe1`, `b1d9d6981`). Recipient decided by Mark: Jeffrey Rogers's contacts are stale, so he asks Corinna Ross, SNPRC's director, who to contact (`1ffccddba`); Mark sent her a note Claude drafted on 2026-12-03, logged (`7dd8ecd7e`). The Working Group email waits on her reply; four items open. Learning 1157.

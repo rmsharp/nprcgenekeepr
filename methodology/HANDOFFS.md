@@ -232,16 +232,19 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S1193
 date: 2026-12-03
-status: pending
-active_task: IN PROGRESS -- record in BACKLOG.md the two pedkindraw notes for nprcgenekeepr that the switch to pedkindraw does not settle (test_isAddedRecord.R's missing mockery check; the timing script's started column), plus a line in the N3 item to check whether the browser test helper goes with the copies (Mark's pick "Record the two leftovers"). Documents only.
-what_was_done: pending
-next_steps: pending
-key_files: BACKLOG.md:9-14 (N3 item), /Users/rmsharp/Development/pedkindraw/methodology/BACKLOG.md:299-337 and :413-417 (the source notes)
-gotchas: pending
-runtime_smoke: pending
-changelog_ref: CHANGELOG.md 2026-12-03 S1193 claim entry
-commit: pending
+status: complete
+self_score: 8
+predecessor_score: 8
+active_task: DONE -- pedkindraw's seven notes for nprcgenekeepr sorted by whether the switch (N3, nprcgenekeepr imports pedkindraw and deletes its copies) settles them; the two it leaves are recorded as READY items in BACKLOG.md and the N3 item gains a line on the browser test helper (Mark's pick "Record the two leftovers", after he asked "Which of these options would be needed if we refactored so that pedkindraw was used?"). Documents only.
+what_was_done: Claim 21d4f908f. Work 5a5f41004: BACKLOG.md:23-29 "Tests that call mockery error where it is not installed" (test_isAddedRecord.R's five mockery tests at :113, :129, :143, :158, :175 have no skip_if_not_installed("mockery"); testthat 3.3.2's test_code() skips a packageNotFoundError only on CRAN; R100 keeps isAddedRecord(), so the file stays at N3; six more files call mockery:: with no such check); BACKLOG.md:31-37 "The timing runners record each run's end as its started time" (runTiming.R:79, runDrawingTiming.R:129, runVersionTiming.R:93; three results CSVs; the windows summarizeTiming.R:86-87 and summarizeDrawingTiming.R:110-111 print); BACKLOG.md:16-21 in N3 (decide whether helper-live-render-positions.R goes; its one test user is the copied test_positionMatingUnitForest.R; noChrome, teardown and timeout tests read the helper; if it stays, port pedkindraw's .closeChrome(), and _teardown.R:75 changes with it). pedkindraw's notes said three mockery tests and one runner: re-counted here. Settled by N3 and not recorded: the layout crash, the help sentence, the tie order, the vacuous test, the edition-3 notes on copied tests. Learning 1158.
+next_steps: Phase 0 picker: (1) the mockery skips (READY, S, tests only, strict TDD; BACKLOG.md:23-29; decide first whether the six same-class files join), (2) the timing runners' started column (READY, S, tools only; BACKLOG.md:31-37; the saved CSVs keep end times unless relabelled), (3) outreach only if Dr. Ross has replied (BLOCKED otherwise), (4) the layout-crash port only if script users need it before N3. N3 waits on CRAN's answer for pedkindraw (uploaded 2026-11-29, expected about 11-14 December); papers BLOCKED on use evidence. Say in each picker option whether N3 settles it. 204 local commits unpushed.
+key_files: BACKLOG.md:12-21 (N3 with the helper line), BACKLOG.md:23-29 (mockery), BACKLOG.md:31-37 (timing), tests/testthat/test_isAddedRecord.R:113, tools/pedigreeComparison/runTiming.R:79, tests/testthat/helper-live-render-positions.R:126, tests/testthat/test_helper_live_render_positions_teardown.R:75, /Users/rmsharp/Development/pedkindraw/methodology/BACKLOG.md:114 (its items for nprcgenekeepr; others at :292-:337 and :413)
+gotchas: A sibling repo's note about this repo is a lead, not a count: re-count at HEAD here (Learning 1158 (2)). macOS grep -E has no \s: filter comment lines with [[:space:]] (1158 (3)). R100 keeps nprcgenekeepr's own isAddedRecord(), so test_isAddedRecord.R stays though pedkindraw copied it. SESSION_NOTES.md is 44,461 B of 45,000: the next stub fits; its close-out must condense S1193's block. The perfBudget tests only check that BACKLOG.md exists; its readers are test_docsAuditLooseEnds.R and test_docsAuditSixRulings.R.
+runtime_smoke: n/a -- docs-only: BACKLOG.md and the ledgers changed; no R code, help, vignette, tool or app file. BACKLOG readers test_docsAuditLooseEnds.R and test_docsAuditSixRulings.R 14 blocks, 0 failed; ledger readers (test_archivePointersResolve.R, test_contextBudgetLedgers.R, test_handoffsReceiptPlacement.R, test_workflowPathsIgnore.R, test_contributingGuide.R) re-run at close-out (counts in the close-out commit message). Gates: quality_ratchet: 12/12 pass · 0 fail · 0 unmeasured · results 9be86709c6b5 · manifest d26a8cecc699 (S1179's idle run at a04196e8c, cited: every file this session changed is .Rbuildignore'd, BACKLOG.*.md and methodology/, and no tools/perf scenario reads them); changelog_entries_over_limit re-run at close-out.
+changelog_ref: CHANGELOG.md 2026-12-03 S1193 DONE entry
+commit: 5a5f41004
 ```
+Self 8/10. Plus: every claim recorded was re-counted at HEAD in this repository rather than copied from pedkindraw's notes, which found five mockery tests where the note said three, two more timing runners with the same fault, a third test of the helper, and the summaries that print the shifted window; Mark's clarifying question was answered with a measured table and the re-posed picker was taken first try; SESSION_NOTES.md left with room for the next stub. Minus: the first picker did not say which items the pending switch settles, so it bounced once; a comment filter with \s (no such class in macOS grep -E) dropped two BACKLOG readers until a recount; two of my own cites (the helper's users, the teardown line) were wrong in the first draft and fixed before the commit.
 
 ```handoff
 session: S1192

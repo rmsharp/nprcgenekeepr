@@ -10,22 +10,18 @@
 ## ACTIVE TASK
 
 ### What Session 1193 Did
-**Deliverable:** record in BACKLOG the two pedkindraw notes the switch leaves (IN PROGRESS). **Started:** 2026-12-03. **Ledger:** `CHANGELOG: pending`.
+**Deliverable: the two pedkindraw notes the switch (N3) leaves, recorded in `BACKLOG.md:23-37`, and a test-helper line
+in N3 (`:16-21`; Mark's pick "Record the two leftovers"), DONE.** Claim `21d4f908f`; work `5a5f41004`. Learning 1158.
+**Evaluation of S1192: 8/10.** Accurate; missing which pedkindraw items N3 settles (Mark asked before picking).
+**Self: 8/10.** + claims re-counted at HEAD (5 mockery tests, not 3; 3 runners, not 1). minus: first picker bounced.
+**Gotchas:** re-count a sibling repo's note (1158 (2)); no `\s` in macOS `grep -E` (1158 (3)); condense S1193 first.
+**Next:** mockery skips, timing `started` (both READY, S); outreach if Dr. Ross replied; N3 (CRAN answer about 11-14
+Dec) and papers BLOCKED. 204 local commits unpushed.
 
-### What Session 1192 Did
-**Deliverable: NPRC outreach review, the Working Group email (A) (Mark's pick, picker option 4): two paragraphs in
-both drafts, the recipient decided, a note to Dr. Ross sent; the email waits on her reply.** Claim `7f3cfc14f`; plan
-`b10f1c129` (the WG's 2015 recommendations, "all of the pedigree-based metrics"), `ed1aa4107`, `c9919efe1`, `b1d9d6981`
-(direct LabKey EHR imports), `1ffccddba` (Mark asks Corinna Ross, SNPRC), `7dd8ecd7e` (send log). Learning 1157.
-**Handoff evaluation of S1191: 9/10.** Accurate; the stub fit (70 B left). Missing: nothing it could know.
-**Self: 7/10.** + every outward claim checked at tag `v3.0.0`; the WG's public copy of the PDF found. minus: three
-status nudges; the shorthand "still open" line drew "Explain".
-**Gotchas:** pedkindraw's "for an nprcgenekeepr session" items sit outside its section (1157 (1)); check outward
-text at the released tag (1157 (3)); the PDF is public, `.gitignore:57`/`.Rbuildignore:117` say unpublished.
-**Next:** outreach waits on Dr. Ross. Picker: pedkindraw's items (layout crash port-or-wait, browser-close error,
-record the rest), papers and N3 BLOCKED (pedkindraw's CRAN answer about 11-14 Dec). 201 local commits unpushed.
-
-### Sessions 947-1191 (condensed S950 to S1192; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1192 (condensed S950 to S1193; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1192 (NPRC outreach: both drafts cite the Working Group's 2015 recommendations and offer help with LabKey EHR
+imports; Mark asked Corinna Ross, SNPRC, who to contact; Learning 1157). **Gotchas kept:** check outward text at tag
+`v3.0.0` (1157 (3)); the 2015 PDF is public, though `.gitignore:57` and `.Rbuildignore:117` say unpublished.
 S1191 (`summarizeKinshipValues()`'s `se` column, the `simulatedKValues` vignette's SE comparison; Learning 1156).
 **Gotchas kept:** read new data-frame columns with `[[ ]]` (1156 (1)); vignette column names as code spans (1156 (4)).
 S1189-S1190 (pedkindraw's N1, simulated generations and `smallPed`'s `gen`, and N2, 35 named calls, guard
