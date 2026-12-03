@@ -15,7 +15,8 @@ re-check owed at send time; text checked against 3.0.0 (S1160); Mark sent one co
 **Owner:** R. Mark Sharp, Ph.D. (package maintainer)
 **Sessions:** S413 (2026-07-28, the plan and roster); S1112 (2026-10-31, the text for 3.0.0);
 S1160 (2026-11-12, the CRAN date, the check against 3.0.0, the package-use question); S1192
-(2026-12-03, the Working Group's 2015 recommendations cited in both drafts)
+(2026-12-03, the Working Group's 2015 recommendations and an offer of help with direct
+LabKey EHR imports, both drafts)
 **Deliverable type:** Planning session per `SESSION_RUNNER.md` §Planning Sessions — this
 document is the deliverable; sending any correspondence is a separate, owner-executed
 action outside this session (see §8, item 5).
@@ -462,7 +463,11 @@ Every email Mark sends, newest first. Wording Mark adds to a draft is not copied
       were checked against the code at tag `v3.0.0`: every pedigree-based metric in the
       document is calculated; the marker measures it anticipates (segregating sites,
       nucleotide diversity, marker-based ancestry) are not, hence "pedigree-based"
-      (Mark's pick). Recipient, greeting, signature and timing still open.
+      (Mark's pick). A second paragraph, Mark's request, offers his help setting up direct
+      database imports and says what 3.0.0 builds in for a LabKey EHR (`getLkDirectRelatives()`
+      from `study.demographics`, the app's focal-animal upload, the site configuration file,
+      API-key or `.netrc` sign-in, checked at `v3.0.0`); A after the demo offer, A2 after "It runs
+      either" (Mark's pick "Both emails"). Recipient, greeting, signature and timing still open.
 
 ---
 
@@ -536,6 +541,15 @@ and marker-genetics tools for NPRC colonies
 > I'd be glad to give a short demo at an upcoming Working Group call if that would be
 > useful — happy to tailor it to whatever would be most relevant to the group.
 >
+> I would also be glad to help any center set up direct imports from its database, so that
+> nprcgenekeepr reads the pedigree straight from the colony records rather than from an
+> exported file. For centers using LabKey's Electronic Health Record (EHR), much of the
+> needed infrastructure is already built in: given a list of focal animals, the Shiny app
+> or an R script builds their pedigree from the EHR's demographics query, using a site
+> configuration file for the server address and folder, with sign-in by API key or a
+> .netrc file. I can help with the parts that differ by center: the account and API key,
+> the server settings, and a first test against your center's server.
+>
 > I'd also like to know whether any of your centers use nprcgenekeepr now, or have used
 > it before. If yours does, a sentence or two on what you use it for would help me a
 > great deal; please also say whether I may mention that use in a journal article about
@@ -588,6 +602,15 @@ nprcgenekeepr 3.0.0
 > license fee (MIT license, free on CRAN), and can optionally read directly from a
 > LabKey EHR pedigree if your center uses one. A practical walkthrough is here:
 > <https://rmsharp.github.io/nprcgenekeepr/articles/colony-manager-guide.html>.
+>
+> I would also be glad to help [Center] set up direct imports from its database, so that
+> nprcgenekeepr reads the pedigree straight from the colony records rather than from an
+> exported file. For centers using LabKey's Electronic Health Record (EHR), much of the
+> needed infrastructure is already built in: given a list of focal animals, the Shiny app
+> or an R script builds their pedigree from the EHR's demographics query, using a site
+> configuration file for the server address and folder, with sign-in by API key or a
+> .netrc file. I can help with the parts that differ by center: the account and API key,
+> the server settings, and a first test against your center's server.
 >
 > Does [Center] use nprcgenekeepr now, or has it used it before? If so, a sentence or two
 > on what you use it for would help me a great deal; please also say whether I may
