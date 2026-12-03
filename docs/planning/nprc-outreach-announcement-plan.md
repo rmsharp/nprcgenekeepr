@@ -5,7 +5,8 @@
 > 2026-11-01**, and its `NEWS.md` is the one at tag `v3.0.0`. In S1160 the drafts were checked against those release
 > notes, the date was filled in, and every link returned 200 on 2026-11-12.
 > **Before sending:** (1) re-check the contact list, which is still "as of 2026-07-28" (owner's rulings S1112 and S1160:
-> re-check at send time, section 8 item 2); (2) choose the Working Group recipient (section 8 item 1) and confirm Jon
+> re-check at send time, section 8 item 2); (2) choose the Working Group recipient (section 8 item 1: Mark first asks
+> Corinna Ross, SNPRC's director, who to contact, S1192) and confirm Jon
 > Hennebold's address (section 6); (3) fill the greeting and signature lines in Appendices A and A2.
 
 **Status:** DRAFT — CRAN published 3.0.0 on 2026-11-01 (Phase 0 DONE); contact roster from S413,
@@ -85,7 +86,9 @@ uniqueness ranking, breeding-group design).
   attached, nine years stale. **Do not cite anyone as "current chair" in outreach.**
   Recommended first move: email the Working Group's own published contact,
   `support@nhprc.org`, and ask directly who currently chairs it, rather than addressing
-  a named individual who may no longer hold the role (see §8 item 1).
+  a named individual who may no longer hold the role (see §8 item 1). **Superseded
+  S1192 (2026-12-03):** Mark now considers all of Rogers's contact information stale and
+  will ask Corinna (Cory) Ross, Director of SNPRC, who the best person to contact is.
 - **General fallback contact:** `support@nhprc.org` (published on the Working Group's
   own page).
 - **Named individual contact identified:** **Dr. Martha Lyke**, Staff Scientist, Cole
@@ -205,7 +208,9 @@ below), but expect federal/consortium-level references to lag behind — see §8
 
 **Unresolved after dedicated research — see §3.** Jeffrey Rogers (`jr13@bcm.edu`) was
 the last confirmed chair (2025); no 2026 source confirms or denies this. **Recommended
-action: email `support@nhprc.org` and ask, rather than assume.**
+action: email `support@nhprc.org` and ask, rather than assume.** **S1192 (2026-12-03), Mark:**
+all of Rogers's contact information is stale; Mark will ask Corinna (Cory) Ross, Director of
+SNPRC (Southwest roster below), who the best person to contact is.
 
 ### California National Primate Research Center
 
@@ -398,7 +403,11 @@ Every email Mark sends, newest first. Wording Mark adds to a draft is not copied
 1. **Working Group chair unconfirmed.** If background research doesn't resolve who
    currently chairs the group, the fallback is the general `support@nhprc.org`
    address — lower-signal than a named individual. **Decision needed (owner):** send to
-   the general address now, or hold for a confirmed name.
+   the general address now, or hold for a confirmed name. **Decided S1192 (2026-12-03),
+   Mark:** neither yet. Rogers's contact information is stale; Mark asks Corinna (Cory)
+   Ross, Professor and Director of SNPRC at Texas Biomed, who the best person to contact
+   is, and Appendix A's recipient and greeting follow her answer. (The consortium's contact
+   page spells her name "Corinna", checked 2026-12-03.)
 2. **Contact information may be stale — now confirmed as a live pattern, not just a
    risk.** Background research (§6) confirmed 4 of 7 centers have renamed themselves
    within roughly the last year (Emory, Washington, Tulane fully; California's site
@@ -467,7 +476,8 @@ Every email Mark sends, newest first. Wording Mark adds to a draft is not copied
       database imports and says what 3.0.0 builds in for a LabKey EHR (`getLkDirectRelatives()`
       from `study.demographics`, the app's focal-animal upload, the site configuration file,
       API-key or `.netrc` sign-in, checked at `v3.0.0`); A after the demo offer, A2 after "It runs
-      either" (Mark's pick "Both emails"). Recipient, greeting, signature and timing still open.
+      either" (Mark's pick "Both emails"). Recipient: Mark asks Corinna (Cory) Ross, SNPRC's
+      director, who to contact (§8 item 1). Greeting, signature and timing still open.
 
 ---
 
