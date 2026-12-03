@@ -16,7 +16,11 @@
 ## RED phase (S1194): every test here fails, since mockeryTests() does not
 ## exist yet. With it, the suite test fails on 15 tests in 6 files:
 ## test_isAddedRecord.R's five (pedkindraw S95, recorded S1193) and ten more
-## counted S1194, each confirmed by a run with mockery hidden.
+## counted S1194, each confirmed by a run with mockery hidden. A second RED
+## step (S1194, Mark's pick "Add a test, then fix the checker") adds the test
+## that a function which skips before its own use of mockery guards the tests
+## that call it: the first checker flagged the two callers of elapsedText()
+## (test_docsAuditSlice6eMinorFixes.R), which skip there with mockery hidden.
 
 ## A temporary R file holding `lines`, removed when the calling test ends.
 fixtureFile <- function(lines, env = parent.frame()) {
@@ -193,6 +197,30 @@ test_that("a same-file function counts only in the file that defines it", {
   found <- mockeryTests(c(first, second))
   expect_identical(found$file, basename(first))
   expect_true(found$guarded)
+})
+
+test_that("a function that skips before it uses mockery guards its callers", {
+  helper <- fixtureFile(c(
+    "stubShared <- function() {",
+    "  skip_if_not_installed(\"mockery\")",
+    "  mockery::mock(1L)",
+    "}"
+  ))
+  path <- fixtureFile(c(
+    "stubHere <- function() {",
+    "  skip_if_not_installed(\"mockery\")",
+    "  mockery::mock(2L)",
+    "}",
+    "test_that(\"a\", {",
+    "  stubHere()",
+    "})",
+    "test_that(\"b\", {",
+    "  stubShared()",
+    "})"
+  ))
+  found <- mockeryTests(path, helperFiles = helper)
+  expect_identical(found$line, c(5L, 8L))
+  expect_identical(found$guarded, c(TRUE, TRUE))
 })
 
 test_that("the scan finds the suite's own mockery tests", {
