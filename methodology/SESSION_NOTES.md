@@ -9,6 +9,13 @@
 
 ## ACTIVE TASK
 
+### What Session 1194 Did
+**Deliverable:** mockery tests skip, not error, where mockery is not installed (`BACKLOG.md:23-29`; Mark's
+pick, picker option 1) (IN PROGRESS)
+**Started:** 2026-12-03
+**Status:** Session claimed. Work beginning.
+**Ledger:** `CHANGELOG: pending` (claim entry in progress; Phase 3F records the rest).
+
 ### What Session 1193 Did
 **Deliverable: the two pedkindraw notes the switch (N3) leaves, recorded in `BACKLOG.md:23-37`, and a test-helper line
 in N3 (`:16-21`; Mark's pick "Record the two leftovers"), DONE.** Claim `21d4f908f`; work `5a5f41004`. Learning 1158.

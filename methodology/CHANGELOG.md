@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-03 · [ad hoc] S1194 claim (in progress): the tests that call mockery skip, rather than error, where mockery is not installed (`tests/testthat/test_isAddedRecord.R`'s five; whether the six same-class files join is Mark's call before RED) (BACKLOG Up Next, READY, Effort S; Mark's pick, picker option 1). Phase 0 reconcile: nothing to backfill (frontier `f60c7dfaa` is HEAD; S1193's receipt complete, its gate citation matches). CI: last 10 `master` runs green. pedkindraw not on CRAN (404).
+
 ### 2026-12-03 · [ad hoc] S1193 DONE: pedkindraw's seven notes for nprcgenekeepr sorted by whether the switch (N3) settles them (Mark's pick "Record the two leftovers"). `BACKLOG.md` gains two READY items, re-counted at HEAD: `test_isAddedRecord.R`'s five mockery tests lack `skip_if_not_installed("mockery")` (pedkindraw said three; six more files likewise), and all three timing runners write each run's end as `started` (pedkindraw named one). N3 gains a line: decide whether `helper-live-render-positions.R` goes; if it stays, port pedkindraw's `.closeChrome()` (`5a5f41004`). Learning 1158.
 
 ### 2026-12-03 · [ad hoc] S1193 claim (in progress): record in `BACKLOG.md` the two pedkindraw notes for nprcgenekeepr that the switch to pedkindraw leaves (the missing `mockery` check in `test_isAddedRecord.R`; the timing script's `started` column), and a line in the N3 item on the browser test helper (Mark's pick "Record the two leftovers"). Documents only.
