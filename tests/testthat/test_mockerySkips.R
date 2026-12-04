@@ -231,5 +231,8 @@ test_that("the scan finds the suite's own mockery tests", {
 test_that("every test that uses mockery skips first where it is missing", {
   found <- mockeryTests(suiteTestFiles, helperFiles = suiteHelperFiles)
   unguarded <- found[!found$guarded, ]
-  expect_identical(paste0(unguarded$file, ":", unguarded$line), character(0L))
+  ## sprintf(), not paste0(): with no rows paste0() still gives ":". As one
+  ## string, a failure names each test as file:line.
+  expect_identical(toString(sprintf("%s:%d", unguarded$file, unguarded$line)),
+                   "")
 })
