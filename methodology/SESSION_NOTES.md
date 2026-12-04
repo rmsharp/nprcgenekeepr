@@ -9,6 +9,11 @@
 
 ## ACTIVE TASK
 
+### What Session 1195 Did
+**Deliverable:** timing runners record launch time as `started` (`BACKLOG.md:23-29`; picker 1) (IN PROGRESS)
+**Started:** 2026-12-04
+**Ledger:** `CHANGELOG: pending` (claim entry; Phase 3F records the rest).
+
 ### What Session 1194 Did
 **Deliverable: tests that use mockery skip where it is not installed, DONE (Mark's picks "All 15 in 6 files", "Check
 that reads test files").** `skip_if_not_installed("mockery")` first in 15 tests in 6 files; guard

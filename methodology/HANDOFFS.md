@@ -230,6 +230,15 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-16.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1195
+date: 2026-12-04
+status: pending
+active_task: IN PROGRESS -- the three timing runners record each run's launch time as `started`, not its end (BACKLOG.md:23-29, READY, Effort S; Mark's pick, picker option 1). Strict TDD.
+what_was_done: pending
+commit: pending
+```
+
+```handoff
 session: S1194
 date: 2026-12-03
 status: complete
