@@ -20,7 +20,9 @@
 ## (each case and input's two digests and the verdict), and
 ## <out>/versionMachine.txt (the busiest processes at the start and the end).
 ## <out> defaults to results/version/ beside this script; the kept results go
-## to VALUES_DIR, outside the repository.
+## to VALUES_DIR, outside the repository. Each run's started is the time
+## runLimited() launched it (S1195); a versionRuns.csv written before
+## 2026-12-04 holds each run's end there instead.
 # nolint start: undesirable_function_linter.
 source(file.path("tools", "pedigreeComparison", "comparisonFormats.R"))
 source(file.path("tools", "pedigreeComparison", "timingHarness.R"))
@@ -83,14 +85,8 @@ runOnce <- function(k, input, version, kind) {
   r <- runLimited(script, c(libs[[version]], k$id, input, extra),
     timeLimit = timeLimit, memLimit = memLimit
   )
-  rows$runs[[length(rows$runs) + 1L]] <- data.frame(
-    case = k$id, computation = k$computation, input = input,
-    version = version, kind = kind, idle = quiet$idle,
-    memFree = quiet$memFree, load = quiet$load, status = r$status,
-    message = r$message, seconds = r$seconds, heapPeakMb = r$heapPeakMb,
-    preRssMb = r$preRssMb, maxRssMb = r$maxRssBytes / 1048576.0,
-    realSeconds = r$realSeconds, loaded = paste(r$loaded, collapse = ","),
-    started = format(Sys.time(), "%Y-%m-%d %H:%M:%S")
+  rows$runs[[length(rows$runs) + 1L]] <- versionRunRow(
+    k, input, version, kind, quiet, r
   )
   save()
   r

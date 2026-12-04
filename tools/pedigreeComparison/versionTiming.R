@@ -2,9 +2,9 @@
 ## against today's clean-room code, each installed in its own scratch library
 ## and timed in fresh processes by the Phase 1 harness (timingHarness.R). The
 ## cases and their inputs, the run order, the kept results and their
-## comparison, and the side-by-side table. Needs comparisonFormats.R,
-## timingHarness.R, tools/perf/harness.R and timingCases.R sourced first; the
-## tests are in tests/test_versionTiming.R.
+## comparison, each run's row, and the side-by-side table. Needs
+## comparisonFormats.R, timingHarness.R, tools/perf/harness.R and
+## timingCases.R sourced first; the tests are in tests/test_versionTiming.R.
 
 ## The helpers come from the files sourced first, which lintr cannot see.
 # nolint start: object_usage_linter.
@@ -177,6 +177,24 @@ outputVerdict <- function(oldDigest, newDigest, diff) {
     text <- paste0(text, "; differs in ", toString(diff$differs))
   }
   text
+}
+
+## ---- each run's row (S1195) -------------------------------------------------
+
+## The row runVersionTiming.R writes for one run of case k on `input` with
+## `version`: the idle share, free memory and load waitForQuiet() returned
+## (`quiet`) and runLimited()'s figures (`r`), started when runLimited()
+## launched the run.
+versionRunRow <- function(k, input, version, kind, quiet, r) {
+  data.frame(
+    case = k$id, computation = k$computation, input = input,
+    version = version, kind = kind, idle = quiet$idle,
+    memFree = quiet$memFree, load = quiet$load, status = r$status,
+    message = r$message, seconds = r$seconds, heapPeakMb = r$heapPeakMb,
+    preRssMb = r$preRssMb, maxRssMb = r$maxRssBytes / 1048576.0,
+    realSeconds = r$realSeconds, loaded = paste(r$loaded, collapse = ","),
+    started = format(r$launched, "%Y-%m-%d %H:%M:%S")
+  )
 }
 
 ## ---- the side-by-side table -------------------------------------------------

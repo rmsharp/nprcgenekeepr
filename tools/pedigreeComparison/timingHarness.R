@@ -230,6 +230,8 @@ childError <- function(err) {
 ## startMarker, as "memory" when its resident memory passes memLimit bytes
 ## (polled), and as "error" when it never starts within loadLimit seconds.
 ## heapCap (bytes, or NULL for none) becomes the child's R_MAX_VSIZE.
+## `launched` is the clock time just before the child starts (S1195), the
+## moment its realSeconds count from.
 runLimited <- function(script, args = character(), timeLimit = 120.0,
                        memLimit = 32.0e9, heapCap = memLimit, wd = getwd(),
                        poll = 0.1, loadLimit = 300.0,
@@ -240,6 +242,7 @@ runLimited <- function(script, args = character(), timeLimit = 120.0,
   if (!is.null(heapCap)) {
     env <- c(env, R_MAX_VSIZE = format(heapCap, scientific = FALSE))
   }
+  launched <- Sys.time()
   ## macOS's time: its -l report gives the peak resident memory in bytes.
   # nolint next: absolute_path_linter, nonportable_path_linter.
   p <- processx::process$new("/usr/bin/time",
@@ -307,6 +310,7 @@ runLimited <- function(script, args = character(), timeLimit = 120.0,
     heapPeakMb = if (ok) timing$heapPeakMb else NA_real_,
     preRssMb = if (ok) timing$preRssMb else NA_real_,
     loaded = if (ok) timing$loaded else character(),
-    maxRssBytes = report$maxRssBytes, realSeconds = report$realSeconds
+    maxRssBytes = report$maxRssBytes, realSeconds = report$realSeconds,
+    launched = launched
   )
 }
