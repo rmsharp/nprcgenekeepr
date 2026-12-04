@@ -54,6 +54,7 @@ test_that("a blank sex is never counted, even with a known age or a listed id", 
 ## stub for the animals with no age. A control with the real rule comes first.
 
 test_that("isBreedingAgeFemale asks isCountedMotherWithoutBirthDate about animals with no age", {
+  skip_if_not_installed("mockery")
   ids <- c("a", "b", "c")
   sex <- c("F", "F", "F")
   age <- c(5, NA, NA)

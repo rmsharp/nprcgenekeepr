@@ -295,6 +295,7 @@ test_that("a male with no age stays out of the mates even when damIds lists his 
 ## follows the stub. A control with the real rule comes first.
 
 test_that("getKinshipWithMaleStatus asks isBreedingAgeFemale which females count", {
+  skip_if_not_installed("mockery")
   ids <- c("f1", "f2", "m1")
   group <- makeGroup(ids, c("F", "F", "M"), c(4, NA, 6))
   kmat <- makeKmat(ids, list(c("f1", "m1")))

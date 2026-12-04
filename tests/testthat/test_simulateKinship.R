@@ -124,6 +124,7 @@ test_that(".simulateKinship() leaves the pedigree it is given unchanged (NEW-50)
 # Both functions call the helper
 # ---------------------------------------------------------------------------
 test_that("createSimKinships() calls the helper once per simulation (NEW-50)", {
+  skip_if_not_installed("mockery")
   helper <- mockery::mock(fakeKmat, cycle = TRUE)
   mockery::stub(createSimKinships, ".simulateKinship", helper)
   result <- createSimKinships(ped, allSimParents,
@@ -140,6 +141,7 @@ test_that("createSimKinships() calls the helper once per simulation (NEW-50)", {
 })
 
 test_that("cumulateSimKinships() calls the helper once per simulation (NEW-50)", {
+  skip_if_not_installed("mockery")
   helper <- mockery::mock(fakeKmat, cycle = TRUE)
   mockery::stub(cumulateSimKinships, ".simulateKinship", helper)
   result <- cumulateSimKinships(ped, allSimParents,
@@ -157,6 +159,7 @@ test_that("cumulateSimKinships() calls the helper once per simulation (NEW-50)",
 })
 
 test_that("neither function calls the helper when n is 0 (NEW-50)", {
+  skip_if_not_installed("mockery")
   helper <- mockery::mock(fakeKmat, cycle = TRUE)
   mockery::stub(createSimKinships, ".simulateKinship", helper)
   mockery::stub(cumulateSimKinships, ".simulateKinship", helper)

@@ -441,6 +441,7 @@ test_that("qcStudbook minParentAge alias emits a deprecation warning", {
 ## data.frame, simulating a hypothetical future internal fault reaching line
 ## 316, rather than reproducing any bug this codebase actually exhibits.
 test_that("qcStudbook's line-316 guard fires on a contrived internal fault (issue #123 / XARCH-5 Dragon 2)", {
+  skip_if_not_installed("mockery")
   mockery::stub(qcStudbook, "removeDuplicates", function(sb, ...) {
     sb$sex <- NULL
     sb

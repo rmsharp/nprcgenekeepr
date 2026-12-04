@@ -193,6 +193,7 @@ test_that("groupAddAssign sends one argument-free call per iteration", {
 ## first.
 
 test_that("geneDrop sends its progress calls through notifyProgress", {
+  skip_if_not_installed("mockery")
   nAnimals <- nrow(nprcgenekeepr::lacy1989Ped)
   rec <- makeRecorder()
   helper <- mockery::mock(NULL, cycle = TRUE)
@@ -209,6 +210,7 @@ test_that("geneDrop sends its progress calls through notifyProgress", {
 })
 
 test_that("reportGV sends its three step messages through notifyProgress", {
+  skip_if_not_installed("mockery")
   rec <- makeRecorder()
   helper <- mockery::mock(NULL, cycle = TRUE)
   mockery::stub(reportGV, "notifyProgress", helper)
@@ -230,6 +232,7 @@ test_that("reportGV sends its three step messages through notifyProgress", {
 })
 
 test_that("convertRelationships sends its per-pair call via notifyProgress", {
+  skip_if_not_installed("mockery")
   rec <- makeRecorder()
   helper <- mockery::mock(NULL, cycle = TRUE)
   mockery::stub(convertRelationships, "notifyProgress", helper)
@@ -245,6 +248,7 @@ test_that("convertRelationships sends its per-pair call via notifyProgress", {
 })
 
 test_that("groupAddAssign sends its per-iteration call via notifyProgress", {
+  skip_if_not_installed("mockery")
   skip_if_not(exists("pedWithGenotypeReport"))
   rec <- makeRecorder()
   helper <- mockery::mock(NULL, cycle = TRUE)
