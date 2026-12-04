@@ -342,6 +342,71 @@ test_that("rows keep the case order, then the order inputs first appear", {
   expect_identical(t$input, c("synthetic_1000", "synthetic_300", "exampleTrim"))
 })
 
+## ---- each run's row (S1195) -------------------------------------------------
+
+## A run's row keeps the saved versionRuns.csv's columns, and its started is
+## the time runLimited() launched the run, not the time the row was made
+## (the run's end, in the files written before 2026-12-04).
+savedRunColumns <- names(utils::read.csv(
+  file.path("..", "results", "version", "versionRuns.csv"),
+  nrows = 1L
+))
+launchedAt <- as.POSIXct("2026-11-23 12:00:00")
+versionRun <- list(
+  status = "ok", message = "", seconds = 0.25, heapPeakMb = 1.5,
+  preRssMb = 60.0, maxRssBytes = 104857600.0, realSeconds = 1.4,
+  loaded = c("nprcgenekeepr", "Matrix"), launched = launchedAt
+)
+quietAt <- list(idle = 85.5, memFree = 52.0, load = 2.9)
+kinCase <- list(id = "npg_kin", computation = "Kinship")
+
+test_that("versionRunRow() writes versionRuns.csv's columns", {
+  row <- versionRunRow(kinCase, "synthetic_300", "3.0.0", "measured",
+    quietAt, versionRun
+  )
+  expect_named(row, savedRunColumns)
+  expect_identical(nrow(row), 1L)
+  expect_identical(row$case, "npg_kin")
+  expect_identical(row$computation, "Kinship")
+  expect_identical(row$input, "synthetic_300")
+  expect_identical(row$version, "3.0.0")
+  expect_identical(row$kind, "measured")
+  expect_identical(c(row$idle, row$memFree, row$load), c(85.5, 52.0, 2.9))
+  expect_identical(row$seconds, 0.25)
+  expect_identical(row$maxRssMb, 100.0)
+  expect_identical(row$realSeconds, 1.4)
+  expect_identical(row$loaded, "nprcgenekeepr,Matrix")
+  expect_identical(row$started, "2026-11-23 12:00:00")
+})
+
+test_that("a failed run's row is started at its launch too", {
+  failed <- modifyList(versionRun, list(
+    status = "time", message = "over 120 s after the call started",
+    seconds = NA_real_, heapPeakMb = NA_real_, preRssMb = NA_real_,
+    loaded = character()
+  ))
+  row <- versionRunRow(kinCase, "synthetic_3000", "new", "warm-up", quietAt,
+    failed
+  )
+  expect_identical(row$status, "time")
+  expect_true(is.na(row$seconds))
+  expect_identical(row$loaded, "")
+  expect_identical(row$started, "2026-11-23 12:00:00")
+})
+
+test_that("runVersionTiming.R's rows come from versionRunRow()", {
+  tokens <- utils::getParseData(parse(
+    file.path("..", "runVersionTiming.R"),
+    keep.source = TRUE
+  ))
+  calls <- tokens$text[tokens$token == "SYMBOL_FUNCTION_CALL"]
+  arguments <- tokens$text[tokens$token == "SYMBOL_SUB"]
+  expect_true("versionRunRow" %in% calls)
+  expect_false("started" %in% arguments,
+    label = "an argument named started in runVersionTiming.R"
+  )
+})
+
 ## ---- with an installed nprcgenekeepr (NPG_LIB) ------------------------------
 
 

@@ -324,6 +324,45 @@ test_that("an R error is 'error' with its message", {
   expect_match(r$message, "boom")
 })
 
+## A run's launch (S1195): the clock time just before runLimited() starts the
+## child, which runVersionTiming.R writes as the run's started.
+test_that("runLimited() returns the clock time it launched the child", {
+  f <- childScript(c(
+    "Sys.sleep(2)", startLine,
+    # nolint next: nonportable_path_linter.
+    "cat('TIMING seconds=0.01 heapPeakMb=0 preRssMb=50 loaded=\\n')"
+  ))
+  before <- Sys.time()
+  r <- timedRun(f, timeLimit = 10.0, memLimit = 8e9)
+  after <- Sys.time()
+  expect_identical(r$status, "ok")
+  expect_s3_class(r$launched, "POSIXct")
+  expect_gte(as.numeric(r$launched), as.numeric(before))
+  ## The child slept 2 s, so it was launched at least 2 s before the call
+  ## returned, and its realSeconds fit between its launch and the return.
+  sinceLaunch <- as.numeric(after) - as.numeric(r$launched)
+  expect_gte(sinceLaunch, 2.0)
+  expect_gte(sinceLaunch, r$realSeconds - 0.05)
+})
+
+test_that("a stopped run and a failed run return their launch times too", {
+  before <- Sys.time()
+  stopped <- timedRun(childScript(c(startLine, "Sys.sleep(8)")),
+    timeLimit = 1.0, memLimit = 8e9
+  )
+  failed <- timedRun(childScript(c(startLine, "stop('boom')")),
+    timeLimit = 10.0, memLimit = 8e9
+  )
+  after <- Sys.time()
+  expect_identical(c(stopped$status, failed$status), c("time", "error"))
+  expect_s3_class(stopped$launched, "POSIXct")
+  expect_s3_class(failed$launched, "POSIXct")
+  ## In order: the second was launched after the first had been stopped.
+  expect_gte(as.numeric(stopped$launched), as.numeric(before))
+  expect_gte(as.numeric(failed$launched) - as.numeric(stopped$launched), 1.0)
+  expect_lte(as.numeric(failed$launched), as.numeric(after))
+})
+
 ## ---- the cases ------------------------------------------------------------
 
 packages <- c("kinship2", "Pedixplorer", "BGmisc", "nprcgenekeepr")
