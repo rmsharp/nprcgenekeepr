@@ -20,7 +20,7 @@ isMockerySkip <- function(x) {
   if ("pkg" %in% argNames) {
     return(identical(args[["pkg"]], "mockery"))
   }
-  unnamed <- args[argNames == ""]
+  unnamed <- args[!nzchar(argNames)]
   length(unnamed) > 0L && identical(unnamed[[1L]], "mockery")
 }
 

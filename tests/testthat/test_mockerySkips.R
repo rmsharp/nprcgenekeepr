@@ -27,17 +27,22 @@ fixtureFile <- function(lines, env = parent.frame()) {
   withr::local_tempfile(lines = lines, fileext = ".R", .local_envir = env)
 }
 
-suiteTestFiles <- list.files(testthat::test_path(),
-                             pattern = "^test.*[.]R$", full.names = TRUE)
-suiteHelperFiles <- list.files(testthat::test_path(),
-                               pattern = "^helper.*[.]R$", full.names = TRUE)
+## The lines of a fixture test named `name` whose code is the lines in `...`,
+## each indented two spaces.
+fixtureTest <- function(name, ...) {
+  c(sprintf("test_that(\"%s\", {", name), paste0("  ", c(...)), "})")
+}
+
+## Every top-level test in this folder that uses mockery, scanned once.
+suiteMockeryTests <- mockeryTests(
+  list.files(testthat::test_path(), pattern = "^test.*[.]R$",
+             full.names = TRUE),
+  helperFiles = list.files(testthat::test_path(), pattern = "^helper.*[.]R$",
+                           full.names = TRUE)
+)
 
 test_that("mockeryTests() flags a test that uses mockery with no skip", {
-  path <- fixtureFile(c(
-    "test_that(\"a\", {",
-    "  m <- mockery::mock(1L)",
-    "})"
-  ))
+  path <- fixtureFile(fixtureTest("a", "m <- mockery::mock(1L)"))
   found <- mockeryTests(path)
   expect_identical(found$file, basename(path))
   expect_identical(found$line, 1L)
@@ -47,10 +52,8 @@ test_that("mockeryTests() flags a test that uses mockery with no skip", {
 test_that("mockeryTests() passes a test whose skip comes first", {
   path <- fixtureFile(c(
     "x <- 1L",
-    "test_that(\"a\", {",
-    "  skip_if_not_installed(\"mockery\")",
-    "  m <- mockery::mock(1L)",
-    "})"
+    fixtureTest("a", "skip_if_not_installed(\"mockery\")",
+                "m <- mockery::mock(1L)")
   ))
   found <- mockeryTests(path)
   expect_identical(found$line, 2L)
@@ -58,12 +61,9 @@ test_that("mockeryTests() passes a test whose skip comes first", {
 })
 
 test_that("mockeryTests() flags a test whose skip comes after its first use", {
-  path <- fixtureFile(c(
-    "test_that(\"a\", {",
-    "  m <- mockery::mock(1L)",
-    "  skip_if_not_installed(\"mockery\")",
-    "  mockery::expect_called(m, 0L)",
-    "})"
+  path <- fixtureFile(fixtureTest(
+    "a", "m <- mockery::mock(1L)", "skip_if_not_installed(\"mockery\")",
+    "mockery::expect_called(m, 0L)"
   ))
   expect_false(mockeryTests(path)$guarded)
 })
@@ -71,12 +71,8 @@ test_that("mockeryTests() flags a test whose skip comes after its first use", {
 test_that("mockeryTests() accepts a skip at the top of the file", {
   path <- fixtureFile(c(
     "skip_if_not_installed(\"mockery\")",
-    "test_that(\"a\", {",
-    "  mockery::mock(1L)",
-    "})",
-    "test_that(\"b\", {",
-    "  mockery::mock(2L)",
-    "})"
+    fixtureTest("a", "mockery::mock(1L)"),
+    fixtureTest("b", "mockery::mock(2L)")
   ))
   found <- mockeryTests(path)
   expect_identical(found$line, c(2L, 5L))
@@ -85,13 +81,9 @@ test_that("mockeryTests() accepts a skip at the top of the file", {
 
 test_that("a skip at the top of the file guards only the tests below it", {
   path <- fixtureFile(c(
-    "test_that(\"a\", {",
-    "  mockery::mock(1L)",
-    "})",
+    fixtureTest("a", "mockery::mock(1L)"),
     "skip_if_not_installed(\"mockery\")",
-    "test_that(\"b\", {",
-    "  mockery::mock(2L)",
-    "})"
+    fixtureTest("b", "mockery::mock(2L)")
   ))
   found <- mockeryTests(path)
   expect_identical(found$line, c(1L, 5L))
@@ -99,52 +91,37 @@ test_that("a skip at the top of the file guards only the tests below it", {
 })
 
 test_that("mockeryTests() does not count a skip for another package", {
-  path <- fixtureFile(c(
-    "test_that(\"a\", {",
-    "  skip_if_not_installed(\"withr\")",
-    "  mockery::mock(1L)",
-    "})"
+  path <- fixtureFile(fixtureTest(
+    "a", "skip_if_not_installed(\"withr\")", "mockery::mock(1L)"
   ))
   expect_false(mockeryTests(path)$guarded)
 })
 
 test_that("mockeryTests() accepts the skip with pkg = or single quotes", {
   path <- fixtureFile(c(
-    "test_that(\"a\", {",
-    "  skip_if_not_installed(pkg = \"mockery\")",
-    "  mockery::mock(1L)",
-    "})",
-    "test_that(\"b\", {",
-    "  skip_if_not_installed('mockery')",
-    "  mockery::mock(2L)",
-    "})"
+    fixtureTest("a", "skip_if_not_installed(pkg = \"mockery\")",
+                "mockery::mock(1L)"),
+    fixtureTest("b", "skip_if_not_installed('mockery')", "mockery::mock(2L)")
   ))
   expect_identical(mockeryTests(path)$guarded, c(TRUE, TRUE))
 })
 
 test_that("mockeryTests() ignores mockery named in a comment or a string", {
-  path <- fixtureFile(c(
-    "test_that(\"a\", {",
-    "  ## mockery::mock() is not called here",
-    "  x <- \"mockery::stub\"",
-    "  expect_identical(x, \"mockery::stub\")",
-    "})"
+  path <- fixtureFile(fixtureTest(
+    "a", "## mockery::mock() is not called here", "x <- \"mockery::stub\"",
+    "expect_identical(x, \"mockery::stub\")"
   ))
   expect_identical(nrow(mockeryTests(path)), 0L)
 })
 
 test_that("mockeryTests() leaves out a test that does not use mockery", {
-  path <- fixtureFile(c(
-    "test_that(\"a\", {",
-    "  expect_true(TRUE)",
-    "})"
-  ))
+  path <- fixtureFile(fixtureTest("a", "expect_true(TRUE)"))
   found <- mockeryTests(path)
   expect_identical(nrow(found), 0L)
   expect_named(found, c("file", "line", "guarded"))
 })
 
-test_that("mockeryTests() counts a call to a helper-file function using mockery", {
+test_that("a call to a helper-file function using mockery counts as a use", {
   helper <- fixtureFile(c(
     "expectCalledOnce <- function(m) {",
     "  mockery::expect_called(m, 1L)",
@@ -152,28 +129,20 @@ test_that("mockeryTests() counts a call to a helper-file function using mockery"
     "plainHelper <- function(x) x"
   ))
   path <- fixtureFile(c(
-    "test_that(\"a\", {",
-    "  expectCalledOnce(m)",
-    "})",
-    "test_that(\"b\", {",
-    "  skip_if_not_installed(\"mockery\")",
-    "  expectCalledOnce(m)",
-    "})",
-    "test_that(\"c\", {",
-    "  plainHelper(1L)",
-    "})"
+    fixtureTest("a", "expectCalledOnce(m)"),
+    fixtureTest("b", "skip_if_not_installed(\"mockery\")",
+                "expectCalledOnce(m)"),
+    fixtureTest("c", "plainHelper(1L)")
   ))
   found <- mockeryTests(path, helperFiles = helper)
   expect_identical(found$line, c(1L, 4L))
   expect_identical(found$guarded, c(FALSE, TRUE))
 })
 
-test_that("mockeryTests() counts a call to a same-file function using mockery", {
+test_that("a call to a same-file function using mockery counts as a use", {
   path <- fixtureFile(c(
     "stubIt <- function() mockery::mock(1L)",
-    "test_that(\"a\", {",
-    "  stubIt()",
-    "})"
+    fixtureTest("a", "stubIt()")
   ))
   found <- mockeryTests(path)
   expect_identical(found$line, 2L)
@@ -183,16 +152,11 @@ test_that("mockeryTests() counts a call to a same-file function using mockery", 
 test_that("a same-file function counts only in the file that defines it", {
   first <- fixtureFile(c(
     "stubIt <- function() mockery::mock(1L)",
-    "test_that(\"a\", {",
-    "  skip_if_not_installed(\"mockery\")",
-    "  stubIt()",
-    "})"
+    fixtureTest("a", "skip_if_not_installed(\"mockery\")", "stubIt()")
   ))
   second <- fixtureFile(c(
     "stubIt <- function() 1L",
-    "test_that(\"b\", {",
-    "  stubIt()",
-    "})"
+    fixtureTest("b", "stubIt()")
   ))
   found <- mockeryTests(c(first, second))
   expect_identical(found$file, basename(first))
@@ -211,12 +175,8 @@ test_that("a function that skips before it uses mockery guards its callers", {
     "  skip_if_not_installed(\"mockery\")",
     "  mockery::mock(2L)",
     "}",
-    "test_that(\"a\", {",
-    "  stubHere()",
-    "})",
-    "test_that(\"b\", {",
-    "  stubShared()",
-    "})"
+    fixtureTest("a", "stubHere()"),
+    fixtureTest("b", "stubShared()")
   ))
   found <- mockeryTests(path, helperFiles = helper)
   expect_identical(found$line, c(5L, 8L))
@@ -224,13 +184,11 @@ test_that("a function that skips before it uses mockery guards its callers", {
 })
 
 test_that("the scan finds the suite's own mockery tests", {
-  found <- mockeryTests(suiteTestFiles, helperFiles = suiteHelperFiles)
-  expect_true("test_isAddedRecord.R" %in% found$file)
+  expect_true("test_isAddedRecord.R" %in% suiteMockeryTests$file)
 })
 
 test_that("every test that uses mockery skips first where it is missing", {
-  found <- mockeryTests(suiteTestFiles, helperFiles = suiteHelperFiles)
-  unguarded <- found[!found$guarded, ]
+  unguarded <- suiteMockeryTests[!suiteMockeryTests$guarded, ]
   ## sprintf(), not paste0(): with no rows paste0() still gives ":". As one
   ## string, a failure names each test as file:line.
   expect_identical(toString(sprintf("%s:%d", unguarded$file, unguarded$line)),
