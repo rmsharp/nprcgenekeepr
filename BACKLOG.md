@@ -20,14 +20,6 @@ which Mark starts here; from S1189 they come first (Mark, 2026-11-18). N1 DONE S
       timed out waiting for response to command Browser.close" after the tests run in RStudio (pedkindraw S105,
       R177); `_teardown.R:75` requires today's `chromeParent$close()` call.
 
-- [ ] **Tests that call mockery error where it is not installed** (READY, Effort S; pedkindraw S95, R167; counted
-      here S1193) -- `tests/testthat/test_isAddedRecord.R`'s five tests that use mockery (`:113`, `:129`, `:143`,
-      `:158`, `:175`) have no `skip_if_not_installed("mockery")`, so off CRAN without mockery they error instead of
-      skipping (testthat 3.3.2 turns a missing package into a skip only on CRAN); pedkindraw's copy guards its three.
-      N3 does not settle it: nprcgenekeepr keeps its own `isAddedRecord()` (R100), so this file stays. Same class,
-      not read test by test: `test_getKinshipWithMaleStatus.R`, `test_isBreedingAgeFemale.R`, `test_notifyProgress.R`,
-      `test_qcStudbook.R`, `test_simulateKinship.R` and `helper-walkPedigree.R` call `mockery::` with no such check.
-
 - [ ] **The timing runners record each run's end as its `started` time** (READY, Effort S; pedkindraw S80-S81, R156;
       checked here S1193) -- `tools/pedigreeComparison/runTiming.R:79`, `runDrawingTiming.R:129` and
       `runVersionTiming.R:93` build a run's row after the run returns, so `started` in `results/timingRuns.csv`,
