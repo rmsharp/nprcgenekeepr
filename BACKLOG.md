@@ -20,14 +20,6 @@ which Mark starts here; from S1189 they come first (Mark, 2026-11-18). N1 DONE S
       timed out waiting for response to command Browser.close" after the tests run in RStudio (pedkindraw S105,
       R177); `_teardown.R:75` requires today's `chromeParent$close()` call.
 
-- [ ] **The timing runners record each run's end as its `started` time** (READY, Effort S; pedkindraw S80-S81, R156;
-      checked here S1193) -- `tools/pedigreeComparison/runTiming.R:79`, `runDrawingTiming.R:129` and
-      `runVersionTiming.R:93` build a run's row after the run returns, so `started` in `results/timingRuns.csv`,
-      `results/drawingTimingRuns.csv` and `results/version/versionRuns.csv` is each run's end, and the window that
-      `summarizeTiming.R:86-87` and `summarizeDrawingTiming.R:110-111` print begins at the first run's end. The idle
-      share is read before the launch, so it is right. pedkindraw's copy records the launch time (its
-      `tools/timing/timingHarness.R`, `launched`). N3 does not touch these tools; it matters when a study is run again.
-
 - [ ] **Earlier-snapshots follow-up after #170: build cost on a larger colony** (BLOCKED --
       needs a studbook above 3,694 rows from the owner, Effort S; #170 is closed and its other
       follow-ups shipped S1042, S1049, S1085 and S1086, see `CHANGELOG.md`) -- the cost line's

@@ -10,27 +10,21 @@
 ## ACTIVE TASK
 
 ### What Session 1195 Did
-**Deliverable:** timing runners record launch time as `started` (`BACKLOG.md:23-29`; picker 1) (IN PROGRESS)
-**Started:** 2026-12-04
-**Ledger:** `CHANGELOG: pending` (claim entry; Phase 3F records the rest).
+**Deliverable: the version comparison records each run's launch as `started`, DONE (Mark's picks "Version script
+only", "Leave them, add a note", "Row functions, tested").** `runLimited()` returns `launched`
+(`tools/pedigreeComparison/timingHarness.R:249`); `versionRunRow()` (`versionTiming.R:188`) writes it. Claim
+`cfb9bf6da`; RED `a0b240a2a`; GREEN `2c957ebb7`; REFACTOR `2817c3c09`. Learning 1160.
+**S1194: 8/10. Self: 7/10** (frozen-copies fact came late; a no-limit idle wait sat 23 h).
+**Gotchas:** the other two runners keep end times on purpose (Mark); a non-timing check skips the wait (1160 (2)).
+**Next:** no READY code item: N3 (CRAN ~11-14 Dec), outreach if Dr. Ross replied. 219 commits unpushed.
 
-### What Session 1194 Did
-**Deliverable: tests that use mockery skip where it is not installed, DONE (Mark's picks "All 15 in 6 files", "Check
-that reads test files").** `skip_if_not_installed("mockery")` first in 15 tests in 6 files; guard
-`tests/testthat/test_mockerySkips.R` (checker in `helper-mockerySkips.R`). Claim `1abc25fc4`; TDD `71024a3c9`..`764aebbc6`
-(all in the receipt). Learning 1159.
-**Evaluation of S1193: 8/10.** Counts right; `helper-walkPedigree.R` is no gap (its callers skip).
-**Self: 7/10.** + scan and hidden run both 15; suite 4,865/0/0; check 0/0/0. minus: two steps back to RED from my tests.
-**Gotchas:** run a RED "list is empty" check on empty input (1159 (1)); hide a package via `.Library` (1159 (3));
-pedkindraw's Orient will report `test_isAddedRecord.R` (copied) changed: expected. Stub under 300 B; condense S1194.
-**Next:** timing `started` (READY, S, `BACKLOG.md:23-29`); outreach if Dr. Ross replied; N3 (CRAN about 11-14 Dec) and
-papers BLOCKED. 214 local commits unpushed.
-
-### Sessions 947-1193 (condensed S950 to S1194; full record in `CHANGELOG.md` and `HANDOFFS.md`)
-S1189-S1193 (Learnings 1154-1158): pedkindraw's N1 (simulated generations, `smallPed`'s `gen`) and N2 (35 named
+### Sessions 947-1194 (condensed S950 to S1195; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1189-S1194 (Learnings 1154-1159): pedkindraw's N1 (simulated generations, `smallPed`'s `gen`) and N2 (35 named
 calls, guard `test_pedkindrawNamedCalls.R`) (S1189-S1190); `summarizeKinshipValues()`'s `se` column (S1191); outreach
 drafts cite the 2015 recommendations, Mark asked Corinna Ross who to contact (S1192); pedkindraw's notes sorted by
-whether N3 settles them (S1193). **Gotchas kept:** `kinship()` trusts `pdepth` (`R/kinship.R:147`); an input loop stops
+whether N3 settles them (S1193); mockery tests skip where it is not installed, guard `test_mockerySkips.R` (S1194).
+**Gotchas kept:** run a RED "list is empty" check on empty input; hide a package via `.Library` (1159 (1), (3));
+`kinship()` trusts `pdepth` (`R/kinship.R:147`); an input loop stops
 with the "pdepth" message, unfiled (1154 (6)); read "only" in pedkindraw's copy headers;
 `[[ ]]` for new data-frame columns (1156 (1)); vignette column names as code spans (1156 (4)); check
 outward text at tag `v3.0.0` (1157 (3)); the 2015 PDF is public, though `.gitignore:57` and `.Rbuildignore:117` say
