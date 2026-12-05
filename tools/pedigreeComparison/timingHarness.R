@@ -132,11 +132,15 @@ waitForQuiet <- function(idleFloor = 50.0, maxWait = 600.0, memFloor = 0.0,
   }
 }
 
+## The clock time as text, to the second: the heading machineNote() writes
+## and the started column versionRunRow() writes.
+timeStamp <- function(t = Sys.time()) format(t, "%Y-%m-%d %H:%M:%S")
+
 ## The busiest processes now, appended to `file` (started anew at "start").
 machineNote <- function(label, file) {
   top <- system("ps -Ao pcpu,etime,comm -r", intern = TRUE)[1L:11L]
   cat(c(
-    paste("##", label, format(Sys.time(), "%Y-%m-%d %H:%M:%S")),
+    paste("##", label, timeStamp()),
     system("uptime", intern = TRUE), paste("idle", currentIdle(), "%"),
     top, ""
   ), file = file, sep = "\n", append = !identical(label, "start"))
@@ -252,16 +256,16 @@ runLimited <- function(script, args = character(), timeLimit = 120.0,
   h <- p$as_ps_handle()
   out <- character()
   t0 <- proc.time()[["elapsed"]]
-  started <- NA_real_
+  callStarted <- NA_real_
   stopped <- NA_character_
   while (p$is_alive()) {
     p$poll_io(as.integer(poll * 1000.0))
     out <- c(out, p$read_output_lines())
     now <- proc.time()[["elapsed"]]
-    if (is.na(started) && startMarker %in% out) started <- now
-    if (!is.na(started) && now - started > timeLimit) {
+    if (is.na(callStarted) && startMarker %in% out) callStarted <- now
+    if (!is.na(callStarted) && now - callStarted > timeLimit) {
       stopped <- "time"
-    } else if (is.na(started) && now - t0 > loadLimit) {
+    } else if (is.na(callStarted) && now - t0 > loadLimit) {
       stopped <- "load"
     } else if (childRss(h) > memLimit) {
       stopped <- "memory"

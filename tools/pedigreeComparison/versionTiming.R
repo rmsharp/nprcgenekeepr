@@ -193,7 +193,7 @@ versionRunRow <- function(k, input, version, kind, quiet, r) {
     message = r$message, seconds = r$seconds, heapPeakMb = r$heapPeakMb,
     preRssMb = r$preRssMb, maxRssMb = r$maxRssBytes / 1048576.0,
     realSeconds = r$realSeconds, loaded = paste(r$loaded, collapse = ","),
-    started = format(r$launched, "%Y-%m-%d %H:%M:%S")
+    started = timeStamp(r$launched)
   )
 }
 
