@@ -9,6 +9,11 @@
 
 ## ACTIVE TASK
 
+### What Session 1196 Did
+**Deliverable:** NPRC outreach: the Working Group email ready for Mark, from Dr. Ross's reply (picker 3) (IN PROGRESS)
+**Started:** 2026-12-14
+**Ledger:** `CHANGELOG: pending` (claim entry; Phase 3F records the rest).
+
 ### What Session 1195 Did
 **Deliverable: the version comparison records each run's launch as `started`, DONE (Mark's picks "Version script
 only", "Leave them, add a note", "Row functions, tested").** `runLimited()` returns `launched`

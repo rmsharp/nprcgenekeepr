@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-14 · [ad hoc] S1196 claim (in progress): NPRC outreach, the Working Group email (`docs/planning/nprc-outreach-announcement-plan.md` Appendix A) made ready for Mark to send from Dr. Corinna Ross's reply and his open items (BACKLOG Outreach, Mark's pick, picker option 3). Not a coding task. Phase 0 reconcile: nothing to backfill (frontier `4c73e3bf2` is HEAD). CI: last 10 `master` runs green. pedkindraw not on CRAN (in its new-package queue since 2026-11-29). Methodology fork 4 commits ahead on `SESSION_RUNNER.md` (reported, not synced).
+
 ### 2026-12-05 · [ad hoc] S1195 DONE: the version comparison records each run's launch as `started`, not its end (Mark's picks "Version script only", "Row functions, tested"). `runLimited()` returns `launched` (`tools/pedigreeComparison/timingHarness.R`); `versionRunRow()` (`versionTiming.R`) writes it; `runVersionTiming.R` calls it, its header noting older files hold end times. REFACTOR: `callStarted`, `timeStamp()`. Claim `cfb9bf6da`; RED `a0b240a2a`; GREEN `2c957ebb7`; REFACTOR `2817c3c09`. Tool tests 33/38/24, 0 failed; lint 0; the real script on `npg_layout` (no idle wait, scratch copy, 8 runs): each row's started is its launch. Learning 1160. BACKLOG: the item off.
 
 ### 2026-12-05 · [ad hoc] S1195 decision (Mark): `runTiming.R` and `runDrawingTiming.R` keep writing each run's end as `started`: their kinship2/Pedixplorer studies are frozen here and pedkindraw's copies already record the launch (its S81, S83). The three saved CSVs keep their end times ("Leave them, add a note"); a correction would move the reports' quoted windows by at most a minute.

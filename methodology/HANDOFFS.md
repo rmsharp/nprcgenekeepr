@@ -230,6 +230,15 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-16.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1196
+date: 2026-12-14
+status: pending
+active_task: IN PROGRESS -- NPRC outreach: the Working Group email (docs/planning/nprc-outreach-announcement-plan.md Appendix A) made ready for Mark to send, from Dr. Corinna Ross's reply and Mark's open items (BACKLOG Outreach item; Mark's pick, picker option 3). Not a coding task; no TDD phase.
+what_was_done: pending
+commit: pending
+```
+
+```handoff
 session: S1195
 date: 2026-12-05
 status: complete
