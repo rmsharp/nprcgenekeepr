@@ -1,7 +1,8 @@
 # LabKey Integration Letter Plan: candidate strategies for a letter to Josh Eckels
 
-> **Status (S1197, 2026-12-14).** DRAFT, awaiting Mark's picks (section 6). Next session drafts the letter from
-> them (section 7.1). Nothing has been sent to LabKey.
+> **Status (S1197, 2026-12-14).** APPROVED for the letter: Mark picked the strategies the letter proposes (section
+> 6), as Claude recommended (section 4). Next session drafts the letter from them (section 7.1). Nothing has been
+> sent to LabKey.
 
 **Owner:** R. Mark Sharp, Ph.D. (package maintainer)
 **Sessions:** S1196 (2026-12-14, Mark's request for the letter, planning first); S1197 (2026-12-14, this plan;
@@ -33,11 +34,12 @@ strategies can be proposed". This plan:
 
 It decides nothing about code. Each strategy Mark and Josh agree on later gets its own BACKLOG item and plan.
 
-**Why now.** (1) Mark is to present to the NPRC Genetics, Genomics, and New Model Development Working Group in early
-2027 (2027-01-15 offered). He has offered to connect to SNPRC's LabKey EHR beforehand for the live demonstration
-(`docs/planning/nprc-outreach-announcement-plan.md`, send log). (2) In September 2026 LabKey reworked the EHR's kinship
-calculation (section 2.2), work that overlaps nprcgenekeepr's. (3) The June note's deferred items need a live or test
-LabKey server, and LabKey may be able to help with one.
+**Why now.** (1) Mark has accepted an invitation to present to the NPRC Genetics, Genomics, and New Model
+Development Working Group in early 2027 (2027-01-15 offered, not yet confirmed). He has offered to connect to
+SNPRC's LabKey EHR beforehand for the live demonstration (`docs/planning/nprc-outreach-announcement-plan.md`, send
+log). (2) In September 2026 LabKey reworked the EHR's kinship calculation (section 2.2), work that overlaps
+nprcgenekeepr's. (3) The June note's deferred items need a live or test LabKey server, and LabKey may be able to
+help with one.
 
 ---
 
@@ -58,8 +60,8 @@ LabKey server, and LabKey may be able to help with one.
 
 What nprcgenekeepr computes that the EHR's own job (section 2.2) does not, all exported: `reportGV()` (mean kinship,
 z-scores, genome uniqueness by gene drop, value and rank), `groupAddAssign()` (breeding groups), `qcStudbook()`
-(studbook checks), `calcFE()` and `calcFG()` (founder equivalents and founder genome equivalents), `backfillColonySnapshots()` (past colony
-snapshots).
+(studbook checks), `calcFE()` and `calcFG()` (founder equivalents and founder genome equivalents) and
+`backfillColonySnapshots()` (past colony snapshots).
 
 ### 2.2 LabKey (public sources, read 2026-12-14)
 
@@ -187,15 +189,15 @@ animals' families.
 
 **Who does what.** LabKey: a query that takes a list of ids, or advice. The EHR's descendant drawing already asks
 the server for one animal's offspring (`study.demographicsOffspring` filtered by id, `PedigreeDown.r`).
-nprcgenekeepr: change `getPedigreeSource()`. The June
-note warns that a simple id filter does not return the connected family that the R walk builds.
+nprcgenekeepr: change `getPedigreeSource()`. The June note warns that a simple id filter does not return the
+connected family that the R walk builds.
 
 **Value.** Uncertain. Seven columns for 62,757 animals is a modest download, and nobody has timed a pull on a real
 server. Claude's view: hold this until a pull has been timed.
 
 ### S5. Version and sign-in guidance (questions only)
 
-Two questions (Q5, Q6). Which LabKey versions do the primate centers run, and so which Rlabkey version should
+Questions Q5 and Q6. Which LabKey versions do the primate centers run, and so which Rlabkey version should
 nprcgenekeepr require? For an EHR holding protected health data, does LabKey recommend a personal API key in a
 `.netrc` file for scripts, or session keys? Are API keys usually turned on at the centers? Nothing changes here until
 these are answered. Then the work is small: the `DESCRIPTION` floor and the sign-in documentation.
@@ -238,8 +240,8 @@ also overlaps S2, since the server could compute the report instead. Claude's vi
 
 ## 4. Claude's recommendation for the letter
 
-A short letter, about one page: who Mark is and how nprcgenekeepr is used at the centers; the coming Working Group
-talk; two concrete ideas; two practical questions; and a request for a call.
+A short letter, about one page: who Mark is and what nprcgenekeepr does; the coming Working Group talk; two concrete
+ideas; two practical questions; and a request for a call.
 
 1. **Propose S1** (one pedigree query). It is small for LabKey and useful to any outside tool, and Mark can offer to
    write it.
@@ -270,7 +272,18 @@ something. S5 and S6 unblock the deferred items. S4's value is unmeasured, and S
 
 ## 6. Mark's picks
 
-*(To be recorded in S1197, from Mark's answer to the question of which strategies the letter proposes.)*
+S1197, 2026-12-14. Asked "Which ideas should the letter to Josh Eckels (LabKey) propose?" (several could be picked),
+Mark picked the three Claude recommended:
+
+1. **"One shared pedigree query"**: S1. Question Q1.
+2. **"Genetic value in the nightly job"**: S2, using the kinship the job already computes (S3). It states the memory
+   limit plainly and offers to measure first. Questions Q2-Q4.
+3. **"Questions: versions, sign-in, test server"**: S5 and S6, asked as questions. Questions Q5-Q7.
+
+Not picked, so they stay out of the letter and are kept for a call: S4 (fetch only the focal animals' families) and
+S7 (results written back into the EHR). Q8, the open question about what LabKey would change on its side, was not
+part of the question. It is the BACKLOG item's own suggested first step, so Claude will draft it as the letter's
+closing question, and Mark can drop it.
 
 ---
 

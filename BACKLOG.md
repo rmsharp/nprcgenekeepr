@@ -40,13 +40,16 @@ which Mark starts here; from S1189 they come first (Mark, 2026-11-18). N1 DONE S
       with the client-side connected-component walk).
 
 - [ ] **Work with LabKey (Josh Eckels) to update the LabKey integration** (owner-requested
-      2026-09-26; READY -- Mark asked in S1196, 2026-12-14, for a letter asking Josh Eckels
-      whether he sees an opportunity for greater integration with LabKey (Mark has his work
-      address), and judged that planning comes first, so the letter can propose integration
-      strategies: next session, a short plan of candidate strategies from the research base below,
-      then the letter for Mark to send; Effort M, a guess; the deferred technical work still needs a
-      live LabKey server, which Mark's offer to connect to SNPRC's LabKey EHR before his Working
-      Group talk may provide, see the Outreach item; not a coding task until scoped) -- companion to
+      2026-09-26; READY -- the letter: Mark asked in S1196, 2026-12-14, for a letter asking Josh
+      Eckels whether he sees an opportunity for greater integration with LabKey (Mark has his work
+      address). Its plan is DONE (S1197): `docs/planning/labkey-integration-letter-plan.md`, seven
+      candidate strategies, and Mark picked the three the letter proposes (its section 6: one
+      shared pedigree query; genetic value in the EHR's nightly kinship job, using the kinship it
+      already computes; questions on versions, sign-in and a test server). Next session: draft the
+      letter for Mark to send (plan section 7.1), then BLOCKED on Josh's reply; Effort S, a guess;
+      the deferred technical work still needs a live LabKey server, which Mark's offer to connect
+      to SNPRC's LabKey EHR before his Working Group talk, or a test server (plan S6), may provide;
+      not a coding task until scoped) -- companion to
       "Act on the LabKey integration research recommendations" above, which records what is DONE
       (Recs #1-#5), what is unobserved (the live ONPRC/SNPRC server version) and what was
       deferred pending per-center confirmation (server-side filtering / `executeSql`, consuming
