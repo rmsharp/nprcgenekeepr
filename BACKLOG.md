@@ -40,24 +40,21 @@ which Mark starts here; from S1189 they come first (Mark, 2026-11-18). N1 DONE S
       with the client-side connected-component walk).
 
 - [ ] **Work with LabKey (Josh Eckels) to update the LabKey integration** (owner-requested
-      2026-09-26; READY -- the letter: Mark asked in S1196, 2026-12-14, for a letter asking Josh
-      Eckels whether he sees an opportunity for greater integration with LabKey (Mark has his work
-      address). Its plan is DONE (S1197): `docs/planning/labkey-integration-letter-plan.md`, seven
-      candidate strategies, and Mark picked the three the letter proposes (its section 6: one
-      shared pedigree query; genetic value in the EHR's nightly kinship job, using the kinship it
-      already computes; questions on versions, sign-in and a test server). Next session: draft the
-      letter for Mark to send (plan section 7.1), then BLOCKED on Josh's reply; Effort S, a guess;
-      the deferred technical work still needs a live LabKey server, which Mark's offer to connect
-      to SNPRC's LabKey EHR before his Working Group talk, or a test server (plan S6), may provide;
-      not a coding task until scoped) -- companion to
-      "Act on the LabKey integration research recommendations" above, which records what is DONE
-      (Recs #1-#5), what is unobserved (the live ONPRC/SNPRC server version) and what was
-      deferred pending per-center confirmation (server-side filtering / `executeSql`, consuming
-      the centers' `study.Pedigree` / `ehr.kinship` queries, a non-LabKey EHR provider). Nothing
-      in this repository records any contact with LabKey yet. **Suggested first step (the
-      owner's):** talk with Josh Eckels about the current LabKey API and `Rlabkey` direction and
-      what he would change or add on the LabKey side, using the deferred questions from that item
-      as the agenda; then decide which package changes follow and file each as its own item.
+      2026-09-26; BLOCKED -- on Josh's reply to Mark's letter, sent 2026-12-15 (S1198); then a
+      session with Mark on the reply, Effort S, a guess; not a coding task until scoped) -- plan and
+      send log: `docs/planning/labkey-integration-letter-plan.md` (S1197-S1198). The letter proposed
+      one shared pedigree query (plan S1, Mark offered a pull request), genetic value in the EHR's
+      nightly kinship job using the kinship it already computes (S2 with S3; the 31.5 GB stated as
+      unmeasured arithmetic, with an offer to measure first) and Mark's own addition, pedkindraw
+      for the EHR's `Pedigree.r` drawing report; it asked about LabKey versions and the Rlabkey
+      floor, script sign-in, a test EHR server (S5, S6) and what LabKey would change on its side.
+      Kept for a later conversation: fetching only the focal animals' families (S4) and writing
+      results back into the EHR (S7). **After the reply** (plan section 7.2): each strategy Mark
+      and Josh agree on gets its own BACKLOG item and planning session. The deferred technical
+      work in "Act on the LabKey integration research recommendations" above (server-side
+      filtering / `executeSql`, the centers' `study.Pedigree` / `ehr.kinship` queries, a
+      non-LabKey EHR provider) still needs a live LabKey server, which a test server (S6) or
+      Mark's offer to connect to SNPRC's LabKey EHR before his Working Group talk may provide.
       Research base: `docs/research/labkey-integration-options-2026-06-19.md`.
 
 - [ ] **Build a kinship2-similar standalone pedigree package from this repository's code**

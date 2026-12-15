@@ -1,12 +1,12 @@
 # LabKey Integration Letter Plan: candidate strategies for a letter to Josh Eckels
 
-> **Status (S1197, 2026-12-14).** APPROVED for the letter: Mark picked the strategies the letter proposes (section
-> 6), as Claude recommended (section 4). Next session drafts the letter from them (section 7.1). Nothing has been
-> sent to LabKey.
+> **Status (S1198, 2026-12-15).** LETTER SENT: Mark sent the letter to Josh Eckels (section 8), proposing S1 and S2
+> with S3 and asking S5 and S6, as picked in section 6, plus a third idea Mark added, pedkindraw (section 8). Waiting
+> on Josh's reply (section 7.2).
 
 **Owner:** R. Mark Sharp, Ph.D. (package maintainer)
 **Sessions:** S1196 (2026-12-14, Mark's request for the letter, planning first); S1197 (2026-12-14, this plan;
-Mark's scope pick "Two sessions": the plan now, the letter next)
+Mark's scope pick "Two sessions": the plan now, the letter next); S1198 (2026-12-14 to 15, the letter, sent)
 **Deliverable type:** planning session (`methodology/SESSION_RUNNER.md` §Planning Sessions, with
 `methodology/workstreams/ARCHITECTURE_WORKSTREAM.md`). No code changes.
 **BACKLOG item:** "Work with LabKey (Josh Eckels) to update the LabKey integration". Its companion, "Act on the
@@ -289,7 +289,7 @@ closing question, and Mark can drop it.
 
 ## 7. Next sessions
 
-### 7.1 The letter (next session; one session)
+### 7.1 The letter (S1198, DONE: sent, section 8)
 
 - **Input:** section 6, and this plan re-read at the start.
 - **Steps:** Claude drafts the letter as plain paragraphs in the chat (no quote bars or inline markers; changes are
@@ -312,7 +312,7 @@ come back, which is Mark's call.
 
 | Date | What | To | Notes |
 |---|---|---|---|
-| | | | |
+| 2026-12-15 | Letter (Claude's S1198 draft, edited by Mark), from Mark's own email | Josh Eckels, LabKey | Reported sent to Claude at 00:14 CST on 2026-12-15: Claude's second draft with Mark's two changes (an opening line recalling his earlier work with Josh at SNPRC, and the closing line). Asks whether Josh sees an opportunity for closer integration; mentions the Working Group's invitation (no date) and the offer to connect to SNPRC's LabKey EHR beforehand, and #1198. Describes today's LabKey use (one whole-table `selectRows()`, API key or `.netrc`, nothing written back). Three ideas, "you may have others": (1) S1, offering a pull request; (2) S2 with S3, asking how ONPRC's `GeneticValue` list is filled, the 31.5 GB stated as arithmetic, unmeasured, with an offer to measure first; (3) added by Mark: pedkindraw, a clean-room alternative to kinship2 under the MIT license, submitted to CRAN, same kinship values as kinship2 in about the same time with about two-thirds of the memory at 30,000 animals (`docs/research/pedigree-package-comparison-2026-11.md` finding 11, `docs/research/cleanroom-vs-3.0.0-comparison-2026-11.md` section 1), noting #1198 already took kinship2 out of the kinship job and offering pedkindraw's drawings for the EHR's `Pedigree.r` report, which still loads kinship2 (read on `develop` 2026-12-15). Questions Q5-Q7 and Q8; closes "contact me at your convenience" (no call proposed). S4 and S7 not mentioned. | none yet |
 
 ---
 
