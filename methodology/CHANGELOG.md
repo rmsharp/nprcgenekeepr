@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-14 · [ad hoc] S1198 claim (in progress): the letter to Josh Eckels (LabKey), drafted as plain paragraphs for Mark to send himself (BACKLOG "Work with LabKey (Josh Eckels)", Mark's pick, picker option 1; plan `docs/planning/labkey-integration-letter-plan.md` section 7.1). Not a coding task. Phase 0 reconcile: nothing to backfill (frontier `7c83ac35c` is HEAD). CI: last 10 `master` runs green. pedkindraw still in CRAN's new-package queue. Methodology sync preview: 9 files (reported, not synced).
+
 ### 2026-12-14 · [ad hoc] S1197 DONE: the LabKey integration letter plan, `docs/planning/labkey-integration-letter-plan.md` (Mark's pick, picker option 1; scope pick "Two sessions"). It checks the June research note against HEAD and LabKey's public sources read 2026-12-14 (Rlabkey 3.5.1; PR #1198's per-family kinship job without kinship2, 2,773-62,757 animals; the EHR's pedigree reports need a `study.Pedigree` each center defines; ONPRC's `GeneticValue` list) and offers seven strategies with who does what, cost and risk. Work `6ef1f0b20`, `334d21864`; BACKLOG's Josh Eckels item now READY for the letter. Learning 1162.
 
 ### 2026-12-14 · [ad hoc] S1197 decision (Mark): the letter to Josh Eckels proposes one shared pedigree query (S1) and genetic value in the EHR's nightly kinship job using the kinship it already computes (S2 with S3), and asks about LabKey versions, sign-in and a test server (S5, S6), the three Claude recommended (plan section 6). Faster pulls (S4) and write-back (S7) are kept for a call. Plan and letter are two sessions.

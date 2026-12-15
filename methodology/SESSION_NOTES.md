@@ -9,23 +9,21 @@
 
 ## ACTIVE TASK
 
-### What Session 1197 Did
-**Deliverable: the LabKey integration letter plan, DONE (picker 1; Mark's "Two sessions").**
-`docs/planning/labkey-integration-letter-plan.md`: seven strategies from LabKey sources read 2026-12-14 (Rlabkey 3.5.1,
-PR #1198's kinship job); Mark picked three for the letter (§6). Claim `360ff8040`; work `6ef1f0b20`, `334d21864`.
-**S1196: 9/10. Self: 8/10** (three draft claims wrong until each source was read; Q8 over-attributed, fixed). L1162.
-**Gotchas:** no email addresses in the plan; Eric's date unconfirmed; S2's 31.5 GB is arithmetic, unmeasured.
-**Next:** the letter as plain paragraphs (plan §7.1, `BACKLOG.md:42`); talk prep after Eric (`:98`); N3 once CRAN
-lists pedkindraw; methodology sync READY (9 files, not in BACKLOG).
+### What Session 1198 Did
+**Deliverable:** the letter to Josh Eckels (LabKey), drafted for Mark to send (picker 1; plan §7.1) (IN PROGRESS)
+**Started:** 2026-12-14
+**Ledger:** `CHANGELOG: pending` (claim entry; Phase 3F records the rest).
 
-### Sessions 947-1196 (condensed S950 to S1197; full record in `CHANGELOG.md` and `HANDOFFS.md`)
-S1189-S1196 (Learnings 1154-1161): pedkindraw's N1 (simulated generations, `smallPed`'s `gen`) and N2 (35 named
+### Sessions 947-1197 (condensed S950 to S1198; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1189-S1197 (Learnings 1154-1162): pedkindraw's N1 (simulated generations, `smallPed`'s `gen`) and N2 (35 named
 calls, guard `test_pedkindrawNamedCalls.R`) (S1189-S1190); `summarizeKinshipValues()`'s `se` column (S1191); outreach
 drafts cite the 2015 recommendations, Mark asked Corinna Ross who to contact (S1192); pedkindraw's notes sorted by
 whether N3 settles them (S1193); mockery tests skip where it is not installed, guard `test_mockerySkips.R` (S1194);
 the version comparison records each run's launch as `started` (S1195; the other two runners keep end times, Mark);
-Eric Vallender's Working Group invited Mark to talk, his acceptance sent (S1196, plan send log `:413`).
-**Gotchas kept:** public repo: no addresses or phone numbers from Mark's pasted threads (1161); run a RED "list is
+Eric Vallender's Working Group invited Mark to talk, his acceptance sent (S1196, plan send log `:413`); the LabKey
+letter plan, Mark picked three of seven ideas (S1197, `docs/planning/labkey-integration-letter-plan.md` §6).
+**Gotchas kept:** public repo: no addresses or phone numbers from Mark's pasted threads (1161); the plan's 31.5 GB is
+arithmetic, unmeasured (1162); run a RED "list is
 empty" check on empty input; hide a package via `.Library` (1159 (1), (3));
 `kinship()` trusts `pdepth` (`R/kinship.R:147`); an input loop stops
 with the "pdepth" message, unfiled (1154 (6)); read "only" in pedkindraw's copy headers;

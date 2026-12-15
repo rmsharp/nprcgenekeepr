@@ -230,6 +230,15 @@ Losslessness is proved by [`methodology/archive/HANDOFFS-through-2026-11-16.md.v
 than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ```handoff
+session: S1198
+date: 2026-12-14
+status: pending
+active_task: IN PROGRESS -- the letter to Josh Eckels (LabKey), drafted as plain paragraphs for Mark to send himself (BACKLOG.md "Work with LabKey (Josh Eckels)" item; Mark's pick, picker option 1; docs/planning/labkey-integration-letter-plan.md section 7.1, from section 6's picks). Not a coding task, no TDD phase.
+what_was_done: pending
+commit: pending
+```
+
+```handoff
 session: S1197
 date: 2026-12-14
 status: complete
