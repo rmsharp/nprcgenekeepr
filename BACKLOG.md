@@ -40,8 +40,13 @@ which Mark starts here; from S1189 they come first (Mark, 2026-11-18). N1 DONE S
       with the client-side connected-component walk).
 
 - [ ] **Work with LabKey (Josh Eckels) to update the LabKey integration** (owner-requested
-      2026-09-26; BLOCKED -- needs the owner to make contact, and the deferred technical work also
-      needs a live LabKey server; Effort M, not a coding task until scoped) -- companion to
+      2026-09-26; READY -- Mark asked in S1196, 2026-12-14, for a letter asking Josh Eckels
+      whether he sees an opportunity for greater integration with LabKey (Mark has his work
+      address), and judged that planning comes first, so the letter can propose integration
+      strategies: next session, a short plan of candidate strategies from the research base below,
+      then the letter for Mark to send; Effort M, a guess; the deferred technical work still needs a
+      live LabKey server, which Mark's offer to connect to SNPRC's LabKey EHR before his Working
+      Group talk may provide, see the Outreach item; not a coding task until scoped) -- companion to
       "Act on the LabKey integration research recommendations" above, which records what is DONE
       (Recs #1-#5), what is unobserved (the live ONPRC/SNPRC server version) and what was
       deferred pending per-center confirmation (server-side filtering / `executeSql`, consuming
@@ -87,27 +92,29 @@ which Mark starts here; from S1189 they come first (Mark, 2026-11-18). N1 DONE S
       what is still open in an item as written; (6) re-read the compressed result end to end.
 
 ## Outreach
-- [ ] **NPRC outreach & announcement plan** (BLOCKED -- the Working Group email waits on Dr.
-      Corinna Ross's reply naming who to contact (Mark wrote to her 2026-12-03); then DECISION
-      NEEDED -- Mark's open items below; Effort N/A, not a coding task) -- plan with drafts:
-      `docs/planning/nprc-outreach-announcement-plan.md` (S413; 3.0.0 text S1112; S1160 filled the
-      CRAN date, 2026-11-01, checked the drafts against the published 3.0.0, and added a question
-      asking each center whether it uses the package, which the papers need; S1192 added to both
-      drafts a paragraph citing the Working Group's 2015 recommendations and one offering Mark's
-      help with direct LabKey EHR imports). **Sent:** A2 to Texas Biomed on 2026-11-12; a note to
-      Dr. Ross, SNPRC's director, on 2026-12-03, asking who to contact about the Working Group,
-      since Jeffrey Rogers's contact information is stale (send log at the end of the plan's §7;
-      §8 item 1). **Open before the Working Group send:** the recipient and greeting (her answer),
-      the send timing, the signature line, whether to ask to be listed on the Working Group's
-      resources page, whether to keep "(MIT license)" (3.0.0 still holds the kinship2-derived
-      code; A2 says it too), and A2's "Together, these" opening (Claude suggested "nprcgenekeepr
-      calculates"). **Before each A2 send:** the greeting and signature lines and a re-check of
-      the contact list, still as of 2026-07-28 (owner's rulings S1112 and S1160). A colony-manager
-      contact could not be named at 3 of 7 centers (Southwest, Tulane, Washington -- the role is
-      undocumented by name on each center's own site). **Next steps are owner-executed,
-      real-world actions** (review/edit the drafts, confirm exact recipients, send) per the plan's
-      own §7 -- pick this up in a future session only if the owner wants help drafting a specific
-      follow-up, not as a general "send the emails" coding task.
+- [ ] **NPRC outreach & announcement plan** (BLOCKED -- on Eric Vallender's answer on the talk's
+      date, length and format: on 2026-12-14 Mark accepted his invitation to present to the Working
+      Group and offered its meeting of 2027-01-15 and talks of about 15, 30 or 45 minutes; then
+      READY: prepare the talk with Mark, Effort M, a guess; not a coding task) -- plan with drafts:
+      `docs/planning/nprc-outreach-announcement-plan.md` (S413; 3.0.0 text S1112; S1160 the CRAN
+      date and a question asking each center whether it uses the package, which the papers need;
+      S1192 the group's 2015 recommendations and Mark's help with direct LabKey EHR imports; S1196
+      the chair and the talk). **Sent:** A2 to Texas Biomed on 2026-11-12; a note to Dr. Ross,
+      SNPRC's director, on 2026-12-03, who added Eric Vallender (Texas Biomed); he chairs the
+      group, now the Genetics, Genomics, and New Model Development Working Group (third Fridays,
+      2:00 Central); Mark's reply accepting the talk on 2026-12-14 (send log at the end of the
+      plan's §7). **The talk:** the plan's Appendix C is the 15-minute core; Mark wants it to say
+      the gestation table covers 14 species (`speciesGestation`), kept out of the reply; Mark
+      offered to connect to SNPRC's LabKey EHR beforehand for the live demonstration (if SNPRC
+      agrees, that is the live LabKey server the two delayed LabKey items wait on). Appendix A was
+      not sent; it may serve as a pre-read or a follow-up (change the group's name first). **Still
+      open:** whether to ask Eric about listing the package on the group's resources page; whether
+      A2 keeps "(MIT license)" (3.0.0 still holds the kinship2-derived code); A2's "Together, these"
+      opening (Claude suggested "nprcgenekeepr calculates"). **Before each A2 send:** the greeting
+      and signature lines and a re-check of the contact list, still as of 2026-07-28 (owner's
+      rulings S1112 and S1160); the roster's Tulane entry still names Eric Vallender (plan §6). A
+      colony-manager contact could not be named at 3 of 7 centers (Southwest, Tulane, Washington).
+      Every send is Mark's own action (plan §8 item 5).
 
 - [ ] **Develop paper(s) for peer-reviewed journals** (owner-requested 2026-09-26; scoping DONE
       S1113; BLOCKED -- on Mark finding out whether any center uses the package; Effort L,

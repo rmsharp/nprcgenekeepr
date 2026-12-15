@@ -1,23 +1,26 @@
 # NPRC Outreach & Announcement Plan — nprcgenekeepr 3.0.0
 
-> **Status banner (S1160, 2026-11-12).** Mark sent the first email on 2026-11-12 (the send log at the end of §7);
-> the rest is still a DRAFT. CRAN published **3.0.0 on
-> 2026-11-01**, and its `NEWS.md` is the one at tag `v3.0.0`. In S1160 the drafts were checked against those release
-> notes, the date was filled in, and every link returned 200 on 2026-11-12.
-> **Before sending:** (1) re-check the contact list, which is still "as of 2026-07-28" (owner's rulings S1112 and S1160:
-> re-check at send time, section 8 item 2); (2) choose the Working Group recipient (section 8 item 1: Mark first asks
-> Corinna Ross, SNPRC's director, who to contact, S1192) and confirm Jon
-> Hennebold's address (section 6); (3) fill the greeting and signature lines in Appendices A and A2.
+> **Status banner (S1196, 2026-12-14).** The Working Group's chair, Eric Vallender (Texas Biomed), invited Mark to
+> present an update on the package, and Mark accepted on 2026-12-14: he offered the group's meeting of Friday
+> 2027-01-15 at 2:00 Central, talks of about 15, 30 or 45 minutes, and to work with SNPRC beforehand to connect to its
+> LabKey EHR for the live demonstration (send log, §7). Eric's answer on the date, length and format is awaited, then
+> the talk is prepared (Appendix C). The Appendix A announcement was never sent; the talk replaces it as the first
+> Working Group contact. Earlier: Mark sent A2 to Texas Biomed on 2026-11-12; CRAN published **3.0.0 on 2026-11-01**,
+> its `NEWS.md` the one at tag `v3.0.0`, and S1160 checked the drafts against it (every link returned 200 on 2026-11-12).
+> **Before any further send:** (1) re-check the contact list, which is still "as of 2026-07-28" (owner's rulings S1112
+> and S1160: re-check at send time, section 8 item 2) and confirm Jon Hennebold's address (section 6); (2) fill the
+> greeting and signature lines in Appendix A2.
 
 **Status:** DRAFT — CRAN published 3.0.0 on 2026-11-01 (Phase 0 DONE); contact roster from S413,
 re-check owed at send time; text checked against 3.0.0 (S1160); Mark sent one colony-manager email
-(A2) on 2026-11-12 (send log, §7); the Working Group email (A) awaits owner review & sign-off
-(Phase 2) before it is sent
+(A2) on 2026-11-12, and on 2026-12-14 accepted the Working Group chair's invitation to present (send
+log, §7); the talk awaits the chair's answer on date, length and format, then preparation (Appendix C)
 **Owner:** R. Mark Sharp, Ph.D. (package maintainer)
 **Sessions:** S413 (2026-07-28, the plan and roster); S1112 (2026-10-31, the text for 3.0.0);
 S1160 (2026-11-12, the CRAN date, the check against 3.0.0, the package-use question); S1192
 (2026-12-03, the Working Group's 2015 recommendations and an offer of help with direct
-LabKey EHR imports, both drafts)
+LabKey EHR imports, both drafts); S1196 (2026-12-14, the chair found through Dr. Ross, and
+Mark's reply accepting his invitation to present)
 **Deliverable type:** Planning session per `SESSION_RUNNER.md` §Planning Sessions — this
 document is the deliverable; sending any correspondence is a separate, owner-executed
 action outside this session (see §8, item 5).
@@ -74,7 +77,7 @@ The natural home audience: geneticists and genomics staff across the 7 centers d
 the kind of colony-genetics work this package automates (studbook QC, kinship/genome-
 uniqueness ranking, breeding-group design).
 
-- **Leadership status (researched exhaustively, still unresolved):** Jeffrey Rogers
+- **Leadership status (unresolved by the S413 research; resolved S1196, at the end of this item):** Jeffrey Rogers
   (Associate Professor, Molecular and Human Genetics, Baylor College of Medicine; Core
   Scientist, Wisconsin NPRC; `jr13@bcm.edu`) chaired this group and was still affiliated
   with it as of 2025 (owner confirmation). A dedicated background research pass
@@ -89,6 +92,12 @@ uniqueness ranking, breeding-group design).
   a named individual who may no longer hold the role (see §8 item 1). **Superseded
   S1192 (2026-12-03):** Mark now considers all of Rogers's contact information stale and
   will ask Corinna (Cory) Ross, Director of SNPRC, who the best person to contact is.
+  **Resolved S1196 (2026-12-14):** Dr. Ross did not know who leads the group and added Eric
+  Vallender (Texas Biomed), who takes part in it, to her reply. Eric wrote that he chairs the
+  group, now named the **Genetics, Genomics, and New Model Development Working Group**;
+  Rogers stepped down as chair a couple of years ago and is still heavily involved, and his
+  address is the `jr13@bcm.edu` above. The group meets on the third Friday of each month at
+  2:00 Central.
 - **General fallback contact:** `support@nhprc.org` (published on the Working Group's
   own page).
 - **Named individual contact identified:** **Dr. Martha Lyke**, Staff Scientist, Cole
@@ -206,7 +215,10 @@ below), but expect federal/consortium-level references to lag behind — see §8
 
 ### Working Group leadership (Tier 1)
 
-**Unresolved after dedicated research — see §3.** Jeffrey Rogers (`jr13@bcm.edu`) was
+**Resolved S1196 (2026-12-14) — see §3:** Eric Vallender, Texas Biomedical Research Institute,
+chairs the group, now the Genetics, Genomics, and New Model Development Working Group; Jeffrey
+Rogers stepped down as chair a couple of years ago, and Eric gave `jr13@bcm.edu` as his address.
+Earlier record: **Unresolved after dedicated research — see §3.** Jeffrey Rogers (`jr13@bcm.edu`) was
 the last confirmed chair (2025); no 2026 source confirms or denies this. **Recommended
 action: email `support@nhprc.org` and ask, rather than assume.** **S1192 (2026-12-03), Mark:**
 all of Rogers's contact information is stale; Mark will ask Corinna (Cory) Ross, Director of
@@ -322,7 +334,9 @@ SNPRC (Southwest roster below), who the best person to contact is.
   deliberately not used).
 - **Genetics/Tier-1 contact:** Eric Vallender, PhD — Director, Genetics and Genome
   Banking Core (maintains the colony's DNA/pedigree archive); `evallender@tulane.edu`.
-  Directly relevant to a genetics-focused pitch.
+  Directly relevant to a genetics-focused pitch. **S1196 (2026-12-14): likely out of date.** Eric
+  Vallender wrote from a Texas Biomed address as the Working Group's chair (§3); whether he
+  still holds this Tulane role, and who does, was not checked. Re-check before any Tulane send.
 - **Also relevant:** Pyone Pyone Aye, PhD — Director of Collaborative Research,
   `paye@tulane.edu` (matches the contact the consortium page itself listed).
 
@@ -379,11 +393,11 @@ one is known (e.g. a confirmed Working Group call).
 | Phase | What DONE looks like | Notes |
 |---|---|---|
 | **0. CRAN lists 3.0.0** | CRAN's package page shows 3.0.0, and the date and version in the drafts are filled in. | **DONE:** CRAN published 3.0.0 on 2026-11-01; the date was filled in S1160. |
-| **1. Confirm the roster** | Working Group chair confirmed (or a documented best-available fallback), and a named colony-manager and/or head-veterinarian contact identified for all 7 centers, each with a source. | **DONE in S413; re-check owed at send time** (§8 item 2). WG chair: no confirmable name — documented fallback (`support@nhprc.org`) in place. Head-veterinarian-equivalent found for all 7 centers; colony-manager found for 4/7, honestly reported not-found for the other 3 (§6). |
-| **2. Owner review & sign-off** | Owner has read and edited the draft correspondence (Appendices A/A2), confirmed exact recipients, and approved send order (Working Group first, per §5). | Owner-only step — cannot be delegated. S1160: A2 sent by Mark on 2026-11-12 with his own opening paragraph; A not yet reviewed. |
-| **3. Initial outreach — Working Group** | Email sent to the confirmed Working Group contact; either a reply received or a 2–3 week follow-up date reached with no reply. | First send, per §5 item 1. |
+| **1. Confirm the roster** | Working Group chair confirmed (or a documented best-available fallback), and a named colony-manager and/or head-veterinarian contact identified for all 7 centers, each with a source. | **DONE in S413; re-check owed at send time** (§8 item 2). WG chair: no confirmable name — documented fallback (`support@nhprc.org`) in place; S1196: Eric Vallender, found through Dr. Ross. Head-veterinarian-equivalent found for all 7 centers; colony-manager found for 4/7, honestly reported not-found for the other 3 (§6). |
+| **2. Owner review & sign-off** | Owner has read and edited the draft correspondence (Appendices A/A2), confirmed exact recipients, and approved send order (Working Group first, per §5). | Owner-only step — cannot be delegated. S1160: A2 sent by Mark on 2026-11-12 with his own opening paragraph; A not sent (S1196: the talk replaces it). |
+| **3. Initial outreach — Working Group** | Email sent to the confirmed Working Group contact; either a reply received or a 2–3 week follow-up date reached with no reply. | First send, per §5 item 1. **S1196:** the chair, reached through Dr. Ross, invited Mark to present an update (send log below); Appendix A was not sent. |
 | **4. Per-center outreach** | Practitioner email (Appendix A2) sent to Tier 2/3 contacts at all 7 centers; replies/no-replies logged. | Per §5 item 2; can run in parallel with Phase 3 follow-up waiting, not necessarily strictly sequential. **Started 2026-11-12:** 1 of 7 centers (send log below). |
-| **5. Offer & deliver a demo** | If the Working Group or any individual center responds positively, a short demo (Appendix C) is scheduled and delivered, or explicitly declined. | Highest-leverage tactic per §5 item 3. |
+| **5. Offer & deliver a demo** | If the Working Group or any individual center responds positively, a short demo (Appendix C) is scheduled and delivered, or explicitly declined. | Highest-leverage tactic per §5 item 3. **S1196 (2026-12-14):** Mark accepted the Working Group chair's invitation and offered the meeting of 2027-01-15, talks of about 15, 30 or 45 minutes, and a LabKey connection with SNPRC beforehand for the live demonstration; the chair's answer is awaited. |
 | **6. Follow-up & log** | Responses and any resulting adoption/feedback are tracked; genuine feature requests or bug reports feed into the normal GitHub-issue workflow, not a separate channel. | Closes the loop back into the project's existing process. |
 
 Phases 2 onward are **owner-executed, real-world-calendar actions** (sending email,
@@ -396,7 +410,8 @@ Every email Mark sends, newest first. Wording Mark adds to a draft is not copied
 
 | Date | Draft | Recipient | Center | What was sent | Reply |
 |---|---|---|---|---|---|
-| 2026-12-03 | Note to Dr. Ross (drafted in S1192, not an appendix) | Corinna (Cory) Ross, PhD, Professor and Director of SNPRC | Texas Biomedical Research Institute (host of Southwest NPRC) | A short note: the package and its version 1.0 funding (P51 RR13986, P51 OD011092), CRAN's 3.0.0 of 2026-11-01, the wish to tell the NHP Genetics and Genomics Working Group since the package calculates all of the pedigree-based metrics in the group's 2015 recommendations, that the group's page names no chair and Jeffrey Rogers's contact information is out of date; it asks who would be the best person to contact. Reported to Claude in S1192; any wording Mark changed is not recorded. | none yet |
+| 2026-12-14 | Reply to Eric Vallender (drafted in S1196, not an appendix) | Eric Vallender, chair of the Genetics, Genomics, and New Model Development Working Group | Texas Biomedical Research Institute (host of Southwest NPRC) | Accepts the invitation to present an update on nprcgenekeepr, thanking Dr. Ross for the introduction. Offers the group's meeting of Friday 2027-01-15, 2:00 Central, as Mark's earliest date (a later month otherwise) and three versions, open to suggestions: about 15 minutes (what the package does, how it calculates the pedigree-based metrics in the 2015 recommendations, what 3.0.0 adds); about 30 (plus a live demonstration in the Shiny app on the example colony: studbook error checks, the pedigree diagram, genetic value ranking, breeding groups); about 45 (plus the marker genetics and MHC haplotype reports, Genetic-Health Trends, reading a pedigree from a LabKey EHR, and discussion). Offers to work with SNPRC before the meeting to connect nprcgenekeepr to its LabKey EHR for the live demonstration, using whatever data SNPRC is comfortable showing. Asks which length suits, what to show or skip, how the meeting is held and whether screen sharing works. Sent as drafted (Mark's edits made in S1196). | none yet |
+| 2026-12-03 | Note to Dr. Ross (drafted in S1192, not an appendix) | Corinna (Cory) Ross, PhD, Professor and Director of SNPRC | Texas Biomedical Research Institute (host of Southwest NPRC) | A short note: the package and its version 1.0 funding (P51 RR13986, P51 OD011092), CRAN's 3.0.0 of 2026-11-01, the wish to tell the NHP Genetics and Genomics Working Group since the package calculates all of the pedigree-based metrics in the group's 2015 recommendations, that the group's page names no chair and Jeffrey Rogers's contact information is out of date; it asks who would be the best person to contact. Reported to Claude in S1192; any wording Mark changed is not recorded. | 2026-12-12, Dr. Ross: she did not know who currently leads the group and added Eric Vallender (Texas Biomed), who takes part in it, to the thread. 2026-12-14, Eric: he chairs the group, now the Genetics, Genomics, and New Model Development Working Group; Rogers stepped down as chair a couple of years ago and is still heavily involved (address `jr13@bcm.edu`); the group meets on the third Friday of the month at 2:00 Central; he invited Mark to present an update on nprcgenekeepr. Shown to Claude in S1196. |
 | 2026-11-12 | A2 | Francisco Daniel Nicolalde, Director of Computational Research Services | Texas Biomedical Research Institute (host of Southwest NPRC) | Appendix A2 with `[Center]` filled in, plus Mark's own opening paragraph offering help setting up the authentication that lets nprcgenekeepr read directly from the center's LabKey EHR; signed without an affiliation line. Reported to Claude in S1160. | none yet |
 
 ## 8. Risks / open decisions ("dragons" — not all phases are equally risky)
@@ -409,7 +424,10 @@ Every email Mark sends, newest first. Wording Mark adds to a draft is not copied
    Ross, Professor and Director of SNPRC at Texas Biomed, who the best person to contact
    is, and Appendix A's recipient and greeting follow her answer. (The consortium's contact
    page spells her name "Corinna", checked 2026-12-03.) Mark wrote to her on 2026-12-03 (send
-   log, §7); her reply is awaited.
+   log, §7); her reply is awaited. **Resolved S1196 (2026-12-14):** Dr. Ross added Eric
+   Vallender, who chairs the group (renamed the Genetics, Genomics, and New Model Development
+   Working Group) and invited Mark to present; Mark accepted the same day (send log, §7). The
+   general address is not needed.
 2. **Contact information may be stale — now confirmed as a live pattern, not just a
    risk.** Background research (§6) confirmed 4 of 7 centers have renamed themselves
    within roughly the last year (Emory, Washington, Tulane fully; California's site
@@ -488,6 +506,10 @@ Every email Mark sends, newest first. Wording Mark adds to a draft is not copied
 
 > **Before sending:** confirm the actual recipient (§8 item 1), and personalize the
 > greeting. This is a draft for the owner to edit, not a final send-ready text.
+>
+> **S1196 (2026-12-14): not sent.** The group's chair invited Mark to present instead (send
+> log, §7). This text may serve as a pre-read or a follow-up after the talk; first change the
+> group's name to the Genetics, Genomics, and New Model Development Working Group.
 
 **Subject:** nprcgenekeepr 3.0.0 now on CRAN — open-source pedigree QC, breeding-group
 and marker-genetics tools for NPRC colonies
@@ -667,6 +689,13 @@ interactively or embed it in an existing pipeline.
 Source: github.com/rmsharp/nprcgenekeepr · Contact: R. Mark Sharp (rmsharp@me.com)
 
 ## Appendix C — Presentation / demo outline (~15–20 minutes)
+
+> **S1196 (2026-12-14):** Mark offered the Working Group's chair three lengths, about 15, 30 and
+> 45 minutes (send log, §7); this outline is the 15-minute core, and the reply lists what the
+> longer versions add. Mark wants the talk, not the reply, to say that the gestation and
+> breeding-age table covers 14 primate species (`speciesGestation`, among them common marmoset,
+> squirrel monkey and owl monkey), which fits the group's new model development. If SNPRC
+> agrees, the live demonstration reads a pedigree from SNPRC's LabKey EHR, connected beforehand.
 
 1. **Hook (2 min):** the Vinson & Raboin (2015) *JAALAS* method — likely already known
    to this audience — is now a maintained, free, CRAN-published tool, not a one-off
