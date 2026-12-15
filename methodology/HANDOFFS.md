@@ -232,11 +232,33 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S1197
 date: 2026-12-14
-status: pending
-active_task: IN PROGRESS -- a plan of candidate LabKey integration strategies for Mark's letter to Josh Eckels (BACKLOG.md "Work with LabKey (Josh Eckels)" item; Mark's pick, picker option 1; Mark's scope pick "Two sessions": the plan this session, the letter next). Planning session; not a coding task, no TDD phase.
-what_was_done: pending
-commit: pending
+status: complete
+self_score: 8
+predecessor_score: 9
+active_task: DONE -- the LabKey integration letter plan, docs/planning/labkey-integration-letter-plan.md, APPROVED for the letter (BACKLOG "Work with LabKey (Josh Eckels)"; Mark's pick, picker option 1; his scope pick "Two sessions": the plan this session, the letter next). Planning session; no code, no TDD phase. The BACKLOG item stays open, READY for the letter.
+what_was_done: Claim 360ff8040. Read the June research note whole, the code's LabKey path at HEAD, and public LabKey sources on 2026-12-14: Rlabkey 3.5.1 (CRAN page; NEWS from the 3.5.1 tarball read as text); LabKey/ehrModules develop (the genetic calculations job runs populateInbreeding.r and populateKinship.r only, GeneticCalculationsRTask.java:107-108; PR #1198, merged 2026-09-21, per-family kinship without kinship2, 2,773-62,757 animals, 16 s at 11 GB; the pedigree reports read a study.Pedigree query the base module does not define; EHR_App is a demo module); LabKey/onprcEHRModules (GeneticValueRanking reads lists.GeneticValue); Josh Eckels's account labkey-jeckels and his EHR demographics commits. Work 6ef1f0b20: the plan (section 2 what exists, section 3 strategies S1-S7 with who does what, cost and risk, section 4 recommendation, section 5 questions Q1-Q8, section 7 the letter session, section 9 facts checked and not). Work 334d21864: Mark's multi-select picks in section 6 (S1 one shared pedigree query; S2 with S3 genetic value in the nightly job; S5 and S6 questions; S4 and S7 kept for a call), BACKLOG item repointed. Learning 1162. Three draft claims corrected by reading their sources before Mark saw the plan (visPedigree reports, the parentage split, #1233).
+next_steps: Phase 0 picker: (1) the letter to Josh Eckels (BACKLOG.md:42, READY): re-read docs/planning/labkey-integration-letter-plan.md, then draft it per section 7.1 from section 6's picks as plain paragraphs in the chat (no quote bars; changes listed after): about one page, who Mark is and what nprcgenekeepr does, the Working Group talk, S1 (offer a pull request), S2 with S3 (state the 31.5 GB arithmetic and offer to measure first), questions Q5-Q7, Q8 as the closing question (Mark may drop it), a request for a call; Mark sends it himself; record the date and the strategies in section 8, no addresses; BACKLOG item then BLOCKED on Josh's reply. (2) The methodology sync (READY, not in BACKLOG): bin/sync --dry-run --force listed 9 files on 2026-12-14; re-apply the trimmer's local patch afterwards (docs/conventions/CLOSEOUT_CHECKLISTS.md). (3) N3 once CRAN lists pedkindraw (newbies/ queue since 2026-11-29; page "not found" on 2026-12-14). (4) Outreach talk prep once Eric Vallender answers (BACKLOG.md:98); ask Mark whether he has. Papers and earlier-snapshots stay BLOCKED; the LabKey research recommendations stay delayed.
+key_files: docs/planning/labkey-integration-letter-plan.md:273 (section 6, Mark's picks), docs/planning/labkey-integration-letter-plan.md:241 (section 4, the letter's shape), docs/planning/labkey-integration-letter-plan.md:258 (section 5, questions Q1-Q8), docs/planning/labkey-integration-letter-plan.md:292 (section 7.1, the letter session), BACKLOG.md:42 (the Josh Eckels item), R/reportGV.R:240 (dense kinship, the S2 memory risk), R/getDemographics.R:45 (the one LabKey read)
+gotchas: The repository is public: the plan and the send log take no email addresses (Mark has Josh's work address). Eric Vallender has not confirmed the 2027-01-15 talk; the letter should say "invited" or "planned", not a fixed date, unless Mark reports an answer. S2's 31.5 GB is n-squared times 8 bytes at 62,757 animals (arithmetic), not a measurement; nprcgenekeepr's time and memory at that size are unmeasured. The parentage-by-center facts come from the June note section 4.2-4.3, not re-read on GitHub (its executive summary oversimplifies SNPRC). The stored gate results are still S1179's run (12/12, results 9be86709c6b5); 76 measured files changed since S1179, so the next session that changes one owes a full run on an idle machine. SESSION_NOTES.md is 44,837 B of 45,000: the next close-out must condense S1197's block.
+runtime_smoke: n/a -- docs-only (docs/planning, BACKLOG.md, PROJECT_LEARNINGS.md and the ledgers; no R code, app or package file changed). BACKLOG readers test_docsAuditLooseEnds.R and test_docsAuditSixRulings.R 14 blocks, 0 failed (after the BACKLOG edit); no test reads docs/planning/ generally; ledger readers re-run at close-out (counts in the close-out commit message). Gates: quality_ratchet: 12/12 pass · 0 fail · 0 unmeasured · results 9be86709c6b5 · manifest d26a8cecc699 (S1179's run at a04196e8c, cited: this session changed no file a gate measures; --status re-read 2026-12-14).
+changelog_ref: CHANGELOG.md 2026-12-14 S1197 DONE and decision entries
+commit: 334d21864
 ```
+
+S1197 report (proxy for the spoken Phase 3G report). Mark picked the LabKey letter and chose two sessions, the plan
+first. The plan checks the June research note against the code at HEAD and against LabKey's public sources as of
+today: LabKey rewrote the EHR's nightly kinship job in September (PR #1198), which became the letter's hook. Mark
+picked the three ideas Claude recommended: one shared pedigree query, genetic value in that nightly job using its
+kinship, and questions on versions, sign-in and a test server. The letter is drafted next session.
+Self 8/10. +: every outside claim in the plan cites the file, pull request or page read today, and section 9 lists what
+was not checked; the memory risk of the genetic value idea was stated from the code (R/reportGV.R:240) with its
+arithmetic, not assumed away; Mark answered both questions first try. -: three claims in the first draft came from a
+file name, an executive summary and a commit list and were wrong until each source was read (caught before Mark saw
+it); the picks record first credited section 4 with Q8, which it never mentioned; the deepest reasoning mode could not
+be set from inside the session (Planning Sessions asks for it).
+S1196's handoff 9/10: its next_steps put the letter first with the research note and told this session to ask "one
+session or two" at the scope question, which is exactly what happened; its privacy gotcha shaped the plan's send log.
+It could not foresee that Rlabkey and LabKey's kinship job had both moved since June.
 
 ```handoff
 session: S1196

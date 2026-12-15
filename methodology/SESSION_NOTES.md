@@ -10,10 +10,13 @@
 ## ACTIVE TASK
 
 ### What Session 1197 Did
-**Deliverable:** a plan of candidate LabKey integration strategies for Mark's letter to Josh Eckels (picker 1;
-letter next session, Mark's pick) (IN PROGRESS)
-**Started:** 2026-12-14
-**Ledger:** `CHANGELOG: pending` (claim entry; Phase 3F records the rest).
+**Deliverable: the LabKey integration letter plan, DONE (picker 1; Mark's "Two sessions").**
+`docs/planning/labkey-integration-letter-plan.md`: seven strategies from LabKey sources read 2026-12-14 (Rlabkey 3.5.1,
+PR #1198's kinship job); Mark picked three for the letter (§6). Claim `360ff8040`; work `6ef1f0b20`, `334d21864`.
+**S1196: 9/10. Self: 8/10** (three draft claims wrong until each source was read; Q8 over-attributed, fixed). L1162.
+**Gotchas:** no email addresses in the plan; Eric's date unconfirmed; S2's 31.5 GB is arithmetic, unmeasured.
+**Next:** the letter as plain paragraphs (plan §7.1, `BACKLOG.md:42`); talk prep after Eric (`:98`); N3 once CRAN
+lists pedkindraw; methodology sync READY (9 files, not in BACKLOG).
 
 ### Sessions 947-1196 (condensed S950 to S1197; full record in `CHANGELOG.md` and `HANDOFFS.md`)
 S1189-S1196 (Learnings 1154-1161): pedkindraw's N1 (simulated generations, `smallPed`'s `gen`) and N2 (35 named
