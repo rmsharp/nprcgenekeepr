@@ -34,6 +34,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-15 · [ad hoc] S1198 DONE: the letter to Josh Eckels (LabKey), drafted by Claude from the plan's section 6 picks, reviewed again after Mark's edits, and sent by Mark from his own email (reported 2026-12-15). Recorded in `docs/planning/labkey-integration-letter-plan.md` (banner, section 7.1 DONE, section 8 send log; no addresses). The BACKLOG item is now BLOCKED on Josh's reply. Work `4c1141590`. Learning 1163.
+
+### 2026-12-15 · [ad hoc] S1198 decision (Mark): the letter as sent adds a third idea of Mark's, pedkindraw (a clean-room alternative to kinship2), pitched by Claude's review at the EHR's `Pedigree.r` drawing report because LabKey's #1198 already took kinship2 out of the kinship job. Mark also added an opening line on his earlier work with Josh at SNPRC, and replaced the call request with "contact me at your convenience".
+
 ### 2026-12-14 · [ad hoc] S1198 claim (in progress): the letter to Josh Eckels (LabKey), drafted as plain paragraphs for Mark to send himself (BACKLOG "Work with LabKey (Josh Eckels)", Mark's pick, picker option 1; plan `docs/planning/labkey-integration-letter-plan.md` section 7.1). Not a coding task. Phase 0 reconcile: nothing to backfill (frontier `7c83ac35c` is HEAD). CI: last 10 `master` runs green. pedkindraw still in CRAN's new-package queue. Methodology sync preview: 9 files (reported, not synced).
 
 ### 2026-12-14 · [ad hoc] S1197 DONE: the LabKey integration letter plan, `docs/planning/labkey-integration-letter-plan.md` (Mark's pick, picker option 1; scope pick "Two sessions"). It checks the June research note against HEAD and LabKey's public sources read 2026-12-14 (Rlabkey 3.5.1; PR #1198's per-family kinship job without kinship2, 2,773-62,757 animals; the EHR's pedigree reports need a `study.Pedigree` each center defines; ONPRC's `GeneticValue` list) and offers seven strategies with who does what, cost and risk. Work `6ef1f0b20`, `334d21864`; BACKLOG's Josh Eckels item now READY for the letter. Learning 1162.

@@ -10,9 +10,11 @@
 ## ACTIVE TASK
 
 ### What Session 1198 Did
-**Deliverable:** the letter to Josh Eckels (LabKey), drafted for Mark to send (picker 1; plan §7.1) (IN PROGRESS)
-**Started:** 2026-12-14
-**Ledger:** `CHANGELOG: pending` (claim entry; Phase 3F records the rest).
+**Deliverable: the letter to Josh Eckels (LabKey), sent by Mark 2026-12-15, DONE (picker 1).** Recorded in the plan's
+§8 send log; `BACKLOG.md:42` now BLOCKED on Josh's reply. Claim `b54103ac6`; work `4c1141590`. Learning 1163.
+**S1197: 9/10. Self: 8/10** (first draft over a page; review found Mark's pedkindraw pitch moot for the kinship job).
+**Gotchas:** the outreach plan holds Jeffrey Rogers's address (S413, pushed; S1196 added 3, unpushed); Mark told, no ruling.
+**Next:** talk prep once Eric answers (`BACKLOG.md:95`); N3 once CRAN lists pedkindraw (`:12`); methodology sync READY.
 
 ### Sessions 947-1197 (condensed S950 to S1198; full record in `CHANGELOG.md` and `HANDOFFS.md`)
 S1189-S1197 (Learnings 1154-1162): pedkindraw's N1 (simulated generations, `smallPed`'s `gen`) and N2 (35 named
