@@ -232,11 +232,29 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 ```handoff
 session: S1196
 date: 2026-12-14
-status: pending
-active_task: IN PROGRESS -- NPRC outreach: the Working Group email (docs/planning/nprc-outreach-announcement-plan.md Appendix A) made ready for Mark to send, from Dr. Corinna Ross's reply and Mark's open items (BACKLOG Outreach item; Mark's pick, picker option 3). Not a coding task; no TDD phase.
-what_was_done: pending
-commit: pending
+status: complete
+self_score: 8
+predecessor_score: 9
+active_task: DONE -- the NPRC Working Group invites a talk: Mark's reply accepting it was sent on 2026-12-14 and the email thread is recorded in docs/planning/nprc-outreach-announcement-plan.md (BACKLOG Outreach item; Mark's pick, picker option 3; not a coding task, no TDD phase). The Outreach item stays open: BLOCKED on Eric Vallender's answer on the talk's date, length and format, then READY to prepare the talk. Mid-session Mark asked for a letter to Josh Eckels (LabKey), recorded for the next session.
+what_was_done: Claim cdd6dbb5c. Mark pasted the thread: Dr. Ross (2026-12-12) did not know who leads the group and added Eric Vallender (Texas Biomed); Eric (2026-12-14) chairs it, now the Genetics, Genomics, and New Model Development Working Group, meets third Fridays at 2:00 Central, and invited Mark to present. Claude drafted a reply (2027-01-15 checked as January's third Friday with cal; three lengths, 15/30/45 minutes; the 14 species counted in speciesGestation); Mark asked for three edits (the species paragraph out, kept for the talk; a LabKey connection with SNPRC before the meeting in; "but am open to suggestions"), and sent the next version as written. Work c3f631ec3: the plan's banner, status and sessions lines, sections 3 and 6 (the Working Group entry resolved, the Tulane entry flagged likely out of date), section 7 (timeline Phases 1, 2, 3, 5; send log: the two replies and Mark's reply), section 8 item 1, Appendices A (not sent) and C (the species note); BACKLOG.md's Outreach item rewritten and the Josh Eckels LabKey item READY; PROJECT_LEARNINGS.md Learning 1161. Close-out commit: SESSION_NOTES.md, HANDOFFS.md, CHANGELOG.md.
+next_steps: Phase 0 picker: (1) the Josh Eckels LabKey letter (BACKLOG.md:42, READY, Mark's request this session): a short plan of candidate integration strategies drawn from docs/research/labkey-integration-options-2026-06-19.md (its deferred items: server-side filtering or executeSql, consuming the centers' study.Pedigree and ehr.kinship queries, where Rlabkey is going), then the letter for Mark to send; Mark judged planning comes first, so ask at the scope question whether the plan and the letter are one session or two. (2) The methodology sync (READY, not in BACKLOG): bin/sync --dry-run --force lists 9 files; the trimmer's local patch goes back on afterwards (docs/conventions/CLOSEOUT_CHECKLISTS.md). (3) N3 once CRAN lists pedkindraw (in CRAN's incoming newbies/ queue since 2026-11-29 19:25; its page 404 on 2026-12-14). (4) Outreach: prepare the talk once Eric answers; ask Mark whether he has. Papers and earlier-snapshots stay BLOCKED; LabKey research recommendations stay delayed (its live server may come from SNPRC). 222 local commits unpushed.
+key_files: docs/planning/nprc-outreach-announcement-plan.md:413 (send log, Mark's reply), docs/planning/nprc-outreach-announcement-plan.md:3 (status banner), docs/planning/nprc-outreach-announcement-plan.md:691 (Appendix C and its S1196 note), docs/planning/nprc-outreach-announcement-plan.md:335 (Tulane entry, flagged at :337), BACKLOG.md:42 (Josh Eckels item), BACKLOG.md:95 (Outreach item), docs/research/labkey-integration-options-2026-06-19.md:1 (research base for the letter)
+gotchas: The repository is public: from Mark's pasted email threads record names, roles, dates and what was asked, never email addresses, street addresses or phone numbers (this thread held his home address and mobile number); Mark has Josh Eckels's work address. The roster's Tulane entry still lists Eric Vallender (likely out of date; not checked). Eric has not confirmed 2027-01-15 or a length: do not record the talk as scheduled until Mark reports his answer. The stored gate results are S1179's run at a04196e8c; 76 files under R/, tests/ and vignettes/ changed since (S1180-S1195, each citing that run), so the next session that changes a measured file owes a full run on an idle machine. SESSION_NOTES.md is 44,810 B of 45,000: the next close-out must condense S1196's block.
+runtime_smoke: n/a -- docs-only (docs/planning, BACKLOG.md, PROJECT_LEARNINGS.md and the ledgers; no R code, app or package file changed). Readers of the changed files: test_originFundingWording.R 17, test_docsAuditLooseEnds.R 10, test_docsAuditSixRulings.R 4 blocks, 0 failed (re-run after the last BACKLOG.md edit); at close-out with the 4 ledger readers: 7 files, 67 blocks, 0 failed, 0 errors. Gates: quality_ratchet: 12/12 pass · 0 fail · 0 unmeasured · results 9be86709c6b5 · manifest d26a8cecc699 (S1179's run at a04196e8c, cited: this session changed no file a gate measures); changelog_entry_limit at close-out: 0 over (205 entries).
+changelog_ref: CHANGELOG.md 2026-12-14 S1196 DONE and decision entries
+commit: c3f631ec3
 ```
+
+S1196 report (proxy for the spoken Phase 3G report). Mark picked outreach; Dr. Ross's reply had brought in Eric Vallender, the
+Working Group's chair, who invited Mark to present. Claude drafted the acceptance, Mark edited it in one round and sent it,
+and the plan now records the thread without any private contact detail. Mid-session Mark asked for a letter to Josh
+Eckels at LabKey; by his own judgment it needs planning first, so it is the next session's first option.
+Self 8/10. +: every number in the option text and the draft was measured first (CRAN's queue, the 9-file sync preview,
+the third Friday, the 14 species); the draft went out after one round of Mark's edits; the private thread's addresses and
+phone number stayed out of the public plan. -: the roster's stale Tulane entry for Eric surfaced only through the privacy
+grep, not by searching the roster for his name before recording; the first draft carried a paragraph Mark moved to the talk.
+S1195's handoff 9/10: its next_steps matched the state exactly (the CRAN check by URL, "outreach only if Dr. Ross has
+replied", the 45,000 B notes limit); it could not foresee the methodology fork's 2026-12-12/13 merge.
 
 ```handoff
 session: S1195

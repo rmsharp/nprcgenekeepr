@@ -10,24 +10,21 @@
 ## ACTIVE TASK
 
 ### What Session 1196 Did
-**Deliverable:** NPRC outreach: the Working Group email ready for Mark, from Dr. Ross's reply (picker 3) (IN PROGRESS)
-**Started:** 2026-12-14
-**Ledger:** `CHANGELOG: pending` (claim entry; Phase 3F records the rest).
+**Deliverable: the Working Group invites a talk; Mark's reply sent and the thread recorded, DONE (picker 3).** Dr. Ross
+added Eric Vallender (Texas Biomed), chair of the renamed Genetics, Genomics, and New Model Development Working Group;
+Mark accepted, offering 2027-01-15, 15/30/45 minutes and SNPRC LabKey beforehand (plan send log,
+`docs/planning/nprc-outreach-announcement-plan.md:413`). Claim `cdd6dbb5c`; work `c3f631ec3`. Learning 1161.
+**S1195: 9/10. Self: 8/10** (roster's stale Tulane entry for Eric found only by a privacy grep).
+**Gotchas:** public repo: no addresses or phone numbers from Mark's pasted threads; LabKey letter: Mark has the address.
+**Next:** Josh Eckels LabKey letter, planning first (`BACKLOG.md:42`); talk prep after Eric (`:95`); N3 once CRAN
+lists pedkindraw (queued since 2026-11-29); methodology sync READY (9 files, fork 4 commits ahead; not in BACKLOG).
 
-### What Session 1195 Did
-**Deliverable: the version comparison records each run's launch as `started`, DONE (Mark's picks "Version script
-only", "Leave them, add a note", "Row functions, tested").** `runLimited()` returns `launched`
-(`tools/pedigreeComparison/timingHarness.R:249`); `versionRunRow()` (`versionTiming.R:188`) writes it. Claim
-`cfb9bf6da`; RED `a0b240a2a`; GREEN `2c957ebb7`; REFACTOR `2817c3c09`. Learning 1160.
-**S1194: 8/10. Self: 7/10** (frozen-copies fact came late; a no-limit idle wait sat 23 h).
-**Gotchas:** the other two runners keep end times on purpose (Mark); a non-timing check skips the wait (1160 (2)).
-**Next:** no READY code item: N3 (CRAN ~11-14 Dec), outreach if Dr. Ross replied. 219 commits unpushed.
-
-### Sessions 947-1194 (condensed S950 to S1195; full record in `CHANGELOG.md` and `HANDOFFS.md`)
-S1189-S1194 (Learnings 1154-1159): pedkindraw's N1 (simulated generations, `smallPed`'s `gen`) and N2 (35 named
+### Sessions 947-1195 (condensed S950 to S1196; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1189-S1195 (Learnings 1154-1160): pedkindraw's N1 (simulated generations, `smallPed`'s `gen`) and N2 (35 named
 calls, guard `test_pedkindrawNamedCalls.R`) (S1189-S1190); `summarizeKinshipValues()`'s `se` column (S1191); outreach
 drafts cite the 2015 recommendations, Mark asked Corinna Ross who to contact (S1192); pedkindraw's notes sorted by
-whether N3 settles them (S1193); mockery tests skip where it is not installed, guard `test_mockerySkips.R` (S1194).
+whether N3 settles them (S1193); mockery tests skip where it is not installed, guard `test_mockerySkips.R` (S1194);
+the version comparison records each run's launch as `started` (S1195; the other two runners keep end times, Mark).
 **Gotchas kept:** run a RED "list is empty" check on empty input; hide a package via `.Library` (1159 (1), (3));
 `kinship()` trusts `pdepth` (`R/kinship.R:147`); an input loop stops
 with the "pdepth" message, unfiled (1154 (6)); read "only" in pedkindraw's copy headers;
