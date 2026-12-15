@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-14 · [ad hoc] S1197 claim (in progress): a plan of candidate LabKey integration strategies for Mark's letter to Josh Eckels (BACKLOG "Work with LabKey (Josh Eckels)", Mark's pick, picker option 1; his scope pick: two sessions, the plan now and the letter next). Planning; not a coding task. Phase 0 reconcile: nothing to backfill (frontier `0e6cc9db5` is HEAD). CI: last 10 `master` runs green. pedkindraw still in CRAN's new-package queue (since 2026-11-29). Methodology sync preview: 9 files (reported, not synced).
+
 ### 2026-12-14 · [ad hoc] S1196 DONE: the NPRC Working Group invites a talk (Mark's pick, picker option 3). Dr. Ross added Eric Vallender (Texas Biomed), chair of the group, now the Genetics, Genomics, and New Model Development Working Group, who invited Mark to present. Claude drafted the acceptance; Mark made three edits and sent it on 2026-12-14 (offered 2027-01-15, talks of about 15, 30 or 45 minutes, a LabKey connection with SNPRC beforehand). `c3f631ec3`: `docs/planning/nprc-outreach-announcement-plan.md` records the thread (send log, sections 3, 6, 7, 8, Appendices A and C; no private contact details); BACKLOG Outreach item BLOCKED on Eric's answer, then READY to prepare the talk. Claim `cdd6dbb5c`. Learning 1161.
 
 ### 2026-12-14 · [ad hoc] S1196 decision (Mark): the "Work with LabKey (Josh Eckels)" item, delayed since 2026-10-22, is back: Mark asked for a letter asking Josh Eckels whether he sees an opportunity for greater integration with LabKey, with planning first so the letter can propose integration strategies, in another session. `BACKLOG.md` item now READY; the next picker leads with it.
