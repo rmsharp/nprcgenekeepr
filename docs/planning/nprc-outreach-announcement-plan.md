@@ -1,11 +1,14 @@
 # NPRC Outreach & Announcement Plan — nprcgenekeepr 3.0.0
 
-> **Status banner (S1196, 2026-12-14).** The Working Group's chair, Eric Vallender (Texas Biomed), invited Mark to
+> **Status banner (S1199, 2026-12-16).** The Working Group's chair, Eric Vallender (Texas Biomed), invited Mark to
 > present an update on the package, and Mark accepted on 2026-12-14: he offered the group's meeting of Friday
 > 2027-01-15 at 2:00 Central, talks of about 15, 30 or 45 minutes, and to work with SNPRC beforehand to connect to its
-> LabKey EHR for the live demonstration (send log, §7). Eric's answer on the date, length and format is awaited, then
-> the talk is prepared (Appendix C). The Appendix A announcement was never sent; the talk replaces it as the first
-> Working Group contact. Earlier: Mark sent A2 to Texas Biomed on 2026-11-12; CRAN published **3.0.0 on 2026-11-01**,
+> LabKey EHR for the live demonstration. Eric answered (shown to Claude in S1199): the group discusses scheduling
+> Mark at its next meeting, tentatively for **Friday 2027-02-19**; he named no length or format; and he offered to put
+> Mark in touch with Texas Biomed's LabKey staff to see what integration is doable (send log, §7). S1199 is preparing
+> the talk as slides with speaker notes for all three lengths (Appendix C), kept as a private page for Mark, not in this
+> repository. The Appendix A announcement was never sent; the talk replaces it as the first Working Group contact.
+> Earlier: Mark sent A2 to Texas Biomed on 2026-11-12; CRAN published **3.0.0 on 2026-11-01**,
 > its `NEWS.md` the one at tag `v3.0.0`, and S1160 checked the drafts against it (every link returned 200 on 2026-11-12).
 > **Before any further send:** (1) re-check the contact list, which is still "as of 2026-07-28" (owner's rulings S1112
 > and S1160: re-check at send time, section 8 item 2) and confirm Jon Hennebold's address (section 6); (2) fill the
@@ -14,13 +17,14 @@
 **Status:** DRAFT — CRAN published 3.0.0 on 2026-11-01 (Phase 0 DONE); contact roster from S413,
 re-check owed at send time; text checked against 3.0.0 (S1160); Mark sent one colony-manager email
 (A2) on 2026-11-12, and on 2026-12-14 accepted the Working Group chair's invitation to present (send
-log, §7); the talk awaits the chair's answer on date, length and format, then preparation (Appendix C)
+log, §7); the chair proposed 2027-02-19, tentatively, and named no length, so S1199 is preparing all three (Appendix C)
 **Owner:** R. Mark Sharp, Ph.D. (package maintainer)
 **Sessions:** S413 (2026-07-28, the plan and roster); S1112 (2026-10-31, the text for 3.0.0);
 S1160 (2026-11-12, the CRAN date, the check against 3.0.0, the package-use question); S1192
 (2026-12-03, the Working Group's 2015 recommendations and an offer of help with direct
 LabKey EHR imports, both drafts); S1196 (2026-12-14, the chair found through Dr. Ross, and
-Mark's reply accepting his invitation to present)
+Mark's reply accepting his invitation to present); S1199 (2026-12-16, the chair's answer and
+the talk's slides)
 **Deliverable type:** Planning session per `SESSION_RUNNER.md` §Planning Sessions — this
 document is the deliverable; sending any correspondence is a separate, owner-executed
 action outside this session (see §8, item 5).
@@ -410,7 +414,7 @@ Every email Mark sends, newest first. Wording Mark adds to a draft is not copied
 
 | Date | Draft | Recipient | Center | What was sent | Reply |
 |---|---|---|---|---|---|
-| 2026-12-14 | Reply to Eric Vallender (drafted in S1196, not an appendix) | Eric Vallender, chair of the Genetics, Genomics, and New Model Development Working Group | Texas Biomedical Research Institute (host of Southwest NPRC) | Accepts the invitation to present an update on nprcgenekeepr, thanking Dr. Ross for the introduction. Offers the group's meeting of Friday 2027-01-15, 2:00 Central, as Mark's earliest date (a later month otherwise) and three versions, open to suggestions: about 15 minutes (what the package does, how it calculates the pedigree-based metrics in the 2015 recommendations, what 3.0.0 adds); about 30 (plus a live demonstration in the Shiny app on the example colony: studbook error checks, the pedigree diagram, genetic value ranking, breeding groups); about 45 (plus the marker genetics and MHC haplotype reports, Genetic-Health Trends, reading a pedigree from a LabKey EHR, and discussion). Offers to work with SNPRC before the meeting to connect nprcgenekeepr to its LabKey EHR for the live demonstration, using whatever data SNPRC is comfortable showing. Asks which length suits, what to show or skip, how the meeting is held and whether screen sharing works. Sent as drafted (Mark's edits made in S1196). | none yet |
+| 2026-12-14 | Reply to Eric Vallender (drafted in S1196, not an appendix) | Eric Vallender, chair of the Genetics, Genomics, and New Model Development Working Group | Texas Biomedical Research Institute (host of Southwest NPRC) | Accepts the invitation to present an update on nprcgenekeepr, thanking Dr. Ross for the introduction. Offers the group's meeting of Friday 2027-01-15, 2:00 Central, as Mark's earliest date (a later month otherwise) and three versions, open to suggestions: about 15 minutes (what the package does, how it calculates the pedigree-based metrics in the 2015 recommendations, what 3.0.0 adds); about 30 (plus a live demonstration in the Shiny app on the example colony: studbook error checks, the pedigree diagram, genetic value ranking, breeding groups); about 45 (plus the marker genetics and MHC haplotype reports, Genetic-Health Trends, reading a pedigree from a LabKey EHR, and discussion). Offers to work with SNPRC before the meeting to connect nprcgenekeepr to its LabKey EHR for the live demonstration, using whatever data SNPRC is comfortable showing. Asks which length suits, what to show or skip, how the meeting is held and whether screen sharing works. Sent as drafted (Mark's edits made in S1196). | Shown to Claude in S1199 (2026-12-16), Eric: the group will discuss getting Mark scheduled when it meets on Friday (2026-12-18, the group's third Friday; the date is inferred), tentatively February 19th (2027-02-19, also a third Friday). He named no length or format. He would like to put Mark in touch with Texas Biomed's LabKey staff to get nprcgenekeepr integrated, and offered to put them all together to see what is doable: Daniel Nicolalde, Director of Computational Research Services since September, with LabKey experience at Wisconsin (Mark sent him A2 on 2026-11-12, row below), and a new colony administrator with LabKey experience who starts in the new role in the new year (name not recorded here). |
 | 2026-12-03 | Note to Dr. Ross (drafted in S1192, not an appendix) | Corinna (Cory) Ross, PhD, Professor and Director of SNPRC | Texas Biomedical Research Institute (host of Southwest NPRC) | A short note: the package and its version 1.0 funding (P51 RR13986, P51 OD011092), CRAN's 3.0.0 of 2026-11-01, the wish to tell the NHP Genetics and Genomics Working Group since the package calculates all of the pedigree-based metrics in the group's 2015 recommendations, that the group's page names no chair and Jeffrey Rogers's contact information is out of date; it asks who would be the best person to contact. Reported to Claude in S1192; any wording Mark changed is not recorded. | 2026-12-12, Dr. Ross: she did not know who currently leads the group and added Eric Vallender (Texas Biomed), who takes part in it, to the thread. 2026-12-14, Eric: he chairs the group, now the Genetics, Genomics, and New Model Development Working Group; Rogers stepped down as chair a couple of years ago and is still heavily involved (address `jr13@bcm.edu`); the group meets on the third Friday of the month at 2:00 Central; he invited Mark to present an update on nprcgenekeepr. Shown to Claude in S1196. |
 | 2026-11-12 | A2 | Francisco Daniel Nicolalde, Director of Computational Research Services | Texas Biomedical Research Institute (host of Southwest NPRC) | Appendix A2 with `[Center]` filled in, plus Mark's own opening paragraph offering help setting up the authentication that lets nprcgenekeepr read directly from the center's LabKey EHR; signed without an affiliation line. Reported to Claude in S1160. | none yet |
 
