@@ -9,14 +9,16 @@
 
 ## ACTIVE TASK
 
-### What Session 1198 Did
-**Deliverable: the letter to Josh Eckels (LabKey), sent by Mark 2026-12-15, DONE (picker 1).** Recorded in the plan's
-§8 send log; `BACKLOG.md:42` now BLOCKED on Josh's reply. Claim `b54103ac6`; work `4c1141590`. Learning 1163.
-**S1197: 9/10. Self: 8/10** (first draft over a page; review found Mark's pedkindraw pitch moot for the kinship job).
-**Gotchas:** the outreach plan holds Jeffrey Rogers's address (S413, pushed; S1196 added 3, unpushed); Mark told, no ruling.
-**Next:** talk prep once Eric answers (`BACKLOG.md:95`); N3 once CRAN lists pedkindraw (`:12`); methodology sync READY.
+### What Session 1199 Did
+**Deliverable:** the Working Group talk: a slide deck with speaker notes, the 15-minute core plus the 30- and
+45-minute add-ons (Eric named no length), and Eric's reply recorded (IN PROGRESS; Mark's pick, picker option 1).
+**Started:** 2026-12-16 13:47 CST
+**Status:** Session claimed. Work beginning.
+**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
 
-### Sessions 947-1197 (condensed S950 to S1198; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+### Sessions 947-1198 (condensed S950 to S1199; full record in `CHANGELOG.md` and `HANDOFFS.md`)
+S1198: the letter to Josh Eckels, sent by Mark 2026-12-15 (plan `labkey-integration-letter-plan.md` §8; Learning 1163).
+**Gotchas kept:** the outreach plan holds Jeffrey Rogers's address (S413 pushed; S1196's 3 unpushed); Mark told, no ruling.
 S1189-S1197 (Learnings 1154-1162): pedkindraw's N1 (simulated generations, `smallPed`'s `gen`) and N2 (35 named
 calls, guard `test_pedkindrawNamedCalls.R`) (S1189-S1190); `summarizeKinshipValues()`'s `se` column (S1191); outreach
 drafts cite the 2015 recommendations, Mark asked Corinna Ross who to contact (S1192); pedkindraw's notes sorted by
