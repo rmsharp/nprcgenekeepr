@@ -21,7 +21,11 @@ checkParentAge(
   A dataframe containing a table of pedigree and demographic
   information. It needs the columns `id`, `sire`, `dam`, `birth` and
   `exit`; `species` is optional (see `minSireAge`). Without `exit` the
-  function fails with an uninformative error.
+  function fails with an uninformative error. A `birth` held as text
+  must be in the form `YYYY-MM-DD` (or `YYYYMMDD`), as
+  [`qcStudbook`](https://github.com/rmsharp/nprcgenekeepr/reference/qcStudbook.md)
+  reads it; a blank cell is a missing date, and a date that cannot be
+  read stops with an error naming its rows.
 
 - minSireAge:
 
@@ -51,17 +55,17 @@ checkParentAge(
   logical value. If `TRUE`, `NULL` is returned instead of stopping (or
   returning `sb`) when the input cannot be checked: the data frame has
   no rows, lacks `id`, `sire` or `dam`, or `birth` is not of class
-  `Date`, `POSIXct` or `character`. It does not change the result for
-  valid input.
+  `Date`, `POSIXct` or `character`, or a `birth` held as text cannot be
+  read. It does not change the result for valid input.
 
 ## Value
 
 A dataframe containing rows for each animal where one or more parent was
 younger than the minimum breeding age (`minSireAge` or `minDamAge`, or
 the species floor when they are `NULL`) at the animal's birth. It
-contains all of the columns in the original `sb` dataframe, with `exit`
-converted to character and the rows reordered, plus the following added
-columns:
+contains all of the columns in the original `sb` dataframe, with `birth`
+converted to `Date`, `exit` converted to character and the rows
+reordered, plus the following added columns:
 
 1.  `sireBirth` – sire's birth date
 

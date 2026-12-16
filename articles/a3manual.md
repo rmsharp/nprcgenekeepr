@@ -491,11 +491,12 @@ The left panel contains controls for configuring the analysis:
   itself (choices 1-5, default 4).
 
 - **Ranking Scheme**: “Combined (kinship - uniqueness)” (the default)
-  ranks animals by mean kinship minus genome uniqueness. “Categorical
-  (priority order)” sorts animals into tiers instead and shows three
-  more controls: the priority axis (genome uniqueness first or mean
-  kinship first), the high-uniqueness cutoff (default 10), and the
-  low-kinship z-score cutoff (default 0.25).
+  ranks animals by mean kinship minus genome uniqueness, each measured
+  in standard deviations from the average. “Categorical (priority
+  order)” sorts animals into tiers instead and shows three more
+  controls: the priority axis (genome uniqueness first or mean kinship
+  first), the high-uniqueness cutoff (default 10), and the low-kinship
+  z-score cutoff (default 0.25).
 
 - **Kinship Overrides (optional)**: Upload a CSV or Excel file with the
   columns `id1`, `id2` and `kinship` to replace the pedigree-derived

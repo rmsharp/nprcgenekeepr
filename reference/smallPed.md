@@ -6,7 +6,7 @@ structure(list(id = c("A", "B", "C", "D", "E", "F", "G", "H", "I", "J",
 "D", "A", "A", NA, NA, "C", "A", NA, NA, "M", NA), dam = c(NA, NA, "B",
 "B", NA, "E", "E", "B", "J", NA, NA, "K", "N", NA, NA, "O", NA), sex =
 c("M", "F", "M", "M", "F", "F", "F", "M", "F", "F", "F", "F", "M", "F",
-"F", "F", "M"), gen = c(1, 1, 2, 2, 1, 3, 3, 2, 2, 1, 1, 2, 1, 1, 2, 3,
+"F", "F", "M"), gen = c(1, 0, 2, 2, 0, 3, 3, 2, 2, 0, 0, 3, 2, 0, 0, 3,
 0), population = c(TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE,
 TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE)), .Names = c("id",
 "sire", "dam", "sex", "gen", "population"), row.names = c(NA, -17L),

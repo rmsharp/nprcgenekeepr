@@ -45,7 +45,7 @@
     <li><a class="dropdown-item" href="../articles/kinship2-fidelity-validation.html">Fidelity Validation Against kinship2</a></li>
     <li><a class="dropdown-item" href="../articles/offline-focal-animal-workflow.html">Building a Focal-Animal Pedigree Offline</a></li>
     <li><a class="dropdown-item" href="../articles/pedigree-diagram.html">The Pedigree Diagram Tab</a></li>
-    <li><a class="dropdown-item" href="../articles/simulatedKValues.html">Quick Example of Simulated Kinships with Partial Parentage</a></li>
+    <li><a class="dropdown-item" href="../articles/simulatedKValues.html">Simulated Kinships with Partial Parentage</a></li>
     <li><a class="dropdown-item" href="../articles/studbook-quality-control.html">Studbook Quality Control</a></li>
   </ul>
 </li>
@@ -239,7 +239,7 @@ the second counts the number of rows where the value was set to
 trim the pedigree so that it contains only those individuals who are in
 the ID list or are ancestors of those individuals.</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">trimmedPed</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/trimPedigree.html">trimPedigree</a></span><span class="op">(</span><span class="va">focalAnimals</span>, <span class="va">breederPed</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">trimmedPed</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/trimPedigree.html">trimPedigree</a></span><span class="op">(</span>probands <span class="op">=</span> <span class="va">focalAnimals</span>, ped <span class="op">=</span> <span class="va">breederPed</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">breederPed</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## [1] 3694</span></span></code></pre>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
@@ -252,7 +252,8 @@ individual and who have no parental information. (<em>Currently
 genotypic information is ignored by
 <strong>trimPedigree</strong></em>).</p>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">trimmedPedInformative</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/trimPedigree.html">trimPedigree</a></span><span class="op">(</span><span class="va">focalAnimals</span>, <span class="va">breederPed</span>,</span>
+<code class="sourceCode R"><span><span class="va">trimmedPedInformative</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/trimPedigree.html">trimPedigree</a></span><span class="op">(</span></span>
+<span>  probands <span class="op">=</span> <span class="va">focalAnimals</span>, ped <span class="op">=</span> <span class="va">breederPed</span>,</span>
 <span>  removeUninformative <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">trimmedPedInformative</span><span class="op">)</span></span></code></pre></div>
@@ -774,11 +775,14 @@ version 3.0.0, with no focal animals entered, the Pedigree Browser takes
 the living animals as the population: those whose status is ALIVE, or,
 in a pedigree with no status column, those with no exit date.
 <strong>setPopulation</strong> still flags every animal when given no
-IDs, so to match the application give it the IDs of the living
-animals.</p>
+IDs, so to match the application give it the IDs of the living animals.
+The application also passes the untrimmed pedigree to
+<strong>reportGV</strong> as <code>offspringPed</code>, so the offspring
+columns count every offspring in the studbook, not only those left after
+the trim; the call below does the same.</p>
 <div class="sourceCode" id="cb69"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">probands</span> <span class="op">&lt;-</span> <span class="va">ped</span><span class="op">$</span><span class="va">id</span><span class="op">[</span><span class="va">ped</span><span class="op">$</span><span class="va">population</span><span class="op">]</span></span>
-<span><span class="va">ped</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/trimPedigree.html">trimPedigree</a></span><span class="op">(</span><span class="va">probands</span>, <span class="va">ped</span>,</span>
+<span><span class="va">ped</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/trimPedigree.html">trimPedigree</a></span><span class="op">(</span>probands <span class="op">=</span> <span class="va">probands</span>, ped <span class="op">=</span> <span class="va">ped</span>,</span>
 <span>  removeUninformative <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  addBackParents <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -787,16 +791,22 @@ for <em>ped</em>, but you may often want to use non-default values. The
 principal arguments are described below. Further arguments
 (<strong>updateProgress</strong>, <code>breedingTable</code>,
 <code>gestationTable</code>, <code>breedingAgeDefault</code>,
-<code>gestationDefault</code>, <code>kinshipOverrides</code>,
-<strong>twinRelations</strong>, <code>guCutoff</code>,
-<code>zScoreCutoff</code> and <code>axisPriority</code>) are described
-in <code><a href="../reference/reportGV.html">?reportGV</a></code>.</p>
+<code>gestationDefault</code> and <strong>twinRelations</strong>) are
+described in <code><a href="../reference/reportGV.html">?reportGV</a></code>. The tutorial shows
+<code>guCutoff</code>, <code>zScoreCutoff</code> and
+<code>axisPriority</code> under <em>Ranking Scheme</em> and
+<code>kinshipOverrides</code> under <em>Kinship Overrides</em>, both
+below.</p>
 <ul>
 <li><p><strong>ped</strong> Pedigree information in data.frame
 format</p></li>
 <li><p><strong>guIter</strong> Integer indicating the number of
-iterations for the gene-drop analysis. Default is 1000
-iterations</p></li>
+iterations for the gene-drop analysis. Default is 1000 iterations. How
+many iterations are enough depends on the pedigree: the vignette
+<em>Gene-Drop Iteration Convergence</em>
+(<code><a href="../articles/gvaConvergence.html">vignette("gvaConvergence", package = "nprcgenekeepr")</a></code>)
+shows how <strong>gvaConvergence</strong> finds the number for
+yours.</p></li>
 <li><p><strong>guThresh</strong> Integer indicating the threshold number
 of animals for defining a unique allele. Default considers an allele
 “unique” if it is found in only 1 animal.</p></li>
@@ -813,7 +823,8 @@ individual (homozygous alleles will be counted as 1).</p></li>
 <span>  guIter <span class="op">=</span> <span class="fl">50L</span>,</span>
 <span>  guThresh <span class="op">=</span> <span class="fl">3L</span>,</span>
 <span>  byID <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  updateProgress <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  updateProgress <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  offspringPed <span class="op">=</span> <span class="va">breederPed</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">geneticValue</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## The genetic value report </span></span>
@@ -823,15 +834,16 @@ individual (homozygous alleles will be counted as 1).</p></li>
 <span><span class="co">## Total Founders: 263 </span></span>
 <span><span class="co">## Founder Equivalents: 241.84 </span></span>
 <span><span class="co">## Founder Genome Equivalents: 164.01 +/- 0.04 </span></span>
-<span><span class="co">## Live Offspring: 4052 </span></span>
+<span><span class="co">## Live Offspring: 327 </span></span>
 <span><span class="co">## High Value Individuals: 1593 </span></span>
 <span><span class="co">## Low Value Individuals: 729</span></span></code></pre>
 <p>What happens if we limit our analysis to the trimmed pedigree?
 Remember that the trimmed pedigree still contains all of the genetic
 information that the full pedigree has for the focal animals.</p>
 <div class="sourceCode" id="cb72"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">trimmedGeneticValue</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/reportGV.html">reportGV</a></span><span class="op">(</span><span class="va">trimmedPed</span>,</span>
-<span>  guIter <span class="op">=</span> <span class="fl">50L</span>,</span>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1L</span><span class="op">)</span></span>
+<span><span class="va">trimmedGeneticValue</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/reportGV.html">reportGV</a></span><span class="op">(</span><span class="va">trimmedPed</span>,</span>
+<span>  guIter <span class="op">=</span> <span class="fl">200L</span>,</span>
 <span>  guThresh <span class="op">=</span> <span class="fl">3L</span>,</span>
 <span>  byID <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  updateProgress <span class="op">=</span> <span class="cn">NULL</span></span>
@@ -843,10 +855,10 @@ information that the full pedigree has for the focal animals.</p>
 <span><span class="co">## Female Founders: 17</span></span>
 <span><span class="co">## Total Founders: 20 </span></span>
 <span><span class="co">## Founder Equivalents: 109.67 </span></span>
-<span><span class="co">## Founder Genome Equivalents: 47.49 +/- 0.32 </span></span>
-<span><span class="co">## Live Offspring: 321 </span></span>
-<span><span class="co">## High Value Individuals: 233 </span></span>
-<span><span class="co">## Low Value Individuals: 94</span></span></code></pre>
+<span><span class="co">## Founder Genome Equivalents: 48.05 +/- 0.15 </span></span>
+<span><span class="co">## Live Offspring: 235 </span></span>
+<span><span class="co">## High Value Individuals: 237 </span></span>
+<span><span class="co">## Low Value Individuals: 90</span></span></code></pre>
 <p>Three of the summary’s lines need a word of explanation.
 <em>Individuals in Pedigree</em> counts the animals analyzed: here the
 327 focal animals, not the 704 animals of the trimmed pedigree.
@@ -854,11 +866,8 @@ information that the full pedigree has for the focal animals.</p>
 stand-ins generated for unknown parents, while <em>Founder
 Equivalents</em> and <em>Founder Genome Equivalents</em> count every
 animal with both parents unknown as a founder, so they can exceed the
-founder count (see <code><a href="../reference/reportGV.html">?reportGV</a></code>). <em>Live Offspring</em> adds
-up, over the animals analyzed, each one’s offspring that are also among
-the animals analyzed, alive or not; an offspring whose sire and dam were
-both analyzed counts once for each, which is why the whole pedigree’s
-count above is larger than its number of animals.</p>
+founder count (see <code><a href="../reference/reportGV.html">?reportGV</a></code>). <em>Live Offspring</em>
+counts the living animals whose sire or dam was analyzed, each once.</p>
 <p>It is clear that limiting your analysis to the animals of interest
 reduces the effort required to examine the animals of interest.</p>
 <div class="section level3">
@@ -922,10 +931,10 @@ passed down from them.</p>
 of code.</p>
 <div class="sourceCode" id="cb78"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">trimmedGeneticValue</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">##  [1] "report"          "kinship"         "gu"              "fe"             </span></span>
-<span><span class="co">##  [5] "fg"              "fgSE"            "neGD"            "neSexRatio"     </span></span>
-<span><span class="co">##  [9] "neVariance"      "maleFounders"    "femaleFounders"  "nMaleFounders"  </span></span>
-<span><span class="co">## [13] "nFemaleFounders" "total"</span></span></code></pre>
+<pre><code><span><span class="co">##  [1] "report"           "kinship"          "gu"               "fe"              </span></span>
+<span><span class="co">##  [5] "fg"               "fgSE"             "neGD"             "neSexRatio"      </span></span>
+<span><span class="co">##  [9] "neVariance"       "maleFounders"     "femaleFounders"   "nMaleFounders"   </span></span>
+<span><span class="co">## [13] "nFemaleFounders"  "total"            "nLivingOffspring"</span></span></code></pre>
 <p>The <em>report</em> object (an R dataframe) can in-turn be
 examined.</p>
 <div class="sourceCode" id="cb80"><pre class="downlit sourceCode r">
@@ -1006,8 +1015,8 @@ lines are included.</p>
 <td align="left">BLLUWW</td>
 <td align="right">0.00329</td>
 <td align="right">-2.30</td>
-<td align="right">92</td>
-<td align="right">2.618615</td>
+<td align="right">86.75</td>
+<td align="right">1.564264</td>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="left">one unknown parent</td>
@@ -1027,8 +1036,8 @@ lines are included.</p>
 <td align="left">SUFWJI</td>
 <td align="right">0.00951</td>
 <td align="right">-1.18</td>
-<td align="right">90</td>
-<td align="right">2.857143</td>
+<td align="right">86.25</td>
+<td align="right">1.582628</td>
 <td align="right">1</td>
 <td align="right">1</td>
 <td align="left">one unknown parent</td>
@@ -1037,6 +1046,27 @@ lines are included.</p>
 <td align="right">2</td>
 </tr>
 <tr class="odd">
+<td align="left">3MMZD4</td>
+<td align="left">M</td>
+<td align="right">12.2</td>
+<td align="left">2007-03-24</td>
+<td align="left">NA</td>
+<td align="left">TRUE</td>
+<td align="left"></td>
+<td align="left">K7900I</td>
+<td align="left">5W3NTM</td>
+<td align="right">0.00536</td>
+<td align="right">-1.93</td>
+<td align="right">77.00</td>
+<td align="right">2.031164</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="left">known</td>
+<td align="left">FALSE</td>
+<td align="left">High Value</td>
+<td align="right">3</td>
+</tr>
+<tr class="even">
 <td align="left">1SPLS8</td>
 <td align="left">F</td>
 <td align="right">7.9</td>
@@ -1048,16 +1078,16 @@ lines are included.</p>
 <td align="left">142GKP</td>
 <td align="right">0.01066</td>
 <td align="right">-0.97</td>
-<td align="right">84</td>
-<td align="right">3.331973</td>
+<td align="right">77.25</td>
+<td align="right">1.765011</td>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="left">one unknown parent</td>
 <td align="left">FALSE</td>
 <td align="left">High Value</td>
-<td align="right">3</td>
+<td align="right">4</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">WK89I9</td>
 <td align="left">F</td>
 <td align="right">21.1</td>
@@ -1069,29 +1099,8 @@ lines are included.</p>
 <td align="left">KZX47Z</td>
 <td align="right">0.01212</td>
 <td align="right">-0.71</td>
-<td align="right">80</td>
-<td align="right">3.499271</td>
-<td align="right">0</td>
-<td align="right">0</td>
-<td align="left">one unknown parent</td>
-<td align="left">FALSE</td>
-<td align="left">High Value</td>
-<td align="right">4</td>
-</tr>
-<tr class="odd">
-<td align="left">8YP6PA</td>
-<td align="left">M</td>
-<td align="right">5.0</td>
-<td align="left">2014-07-04</td>
-<td align="left">NA</td>
-<td align="left">TRUE</td>
-<td align="left"></td>
-<td align="left">UD26S6</td>
-<td align="left">PU7RSG</td>
-<td align="right">0.01208</td>
-<td align="right">-0.72</td>
-<td align="right">77</td>
-<td align="right">3.559982</td>
+<td align="right">75.50</td>
+<td align="right">1.771848</td>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="left">one unknown parent</td>
@@ -1111,8 +1120,8 @@ lines are included.</p>
 <td align="left">TH7HTY</td>
 <td align="right">0.00373</td>
 <td align="right">-2.23</td>
-<td align="right">74</td>
-<td align="right">3.568570</td>
+<td align="right">73.50</td>
+<td align="right">1.769010</td>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="left">known</td>
@@ -1132,8 +1141,8 @@ lines are included.</p>
 <td align="left">PI4VHT</td>
 <td align="right">0.01173</td>
 <td align="right">-0.78</td>
-<td align="right">74</td>
-<td align="right">3.568570</td>
+<td align="right">73.75</td>
+<td align="right">1.769986</td>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="left">one unknown parent</td>
@@ -1142,22 +1151,22 @@ lines are included.</p>
 <td align="right">7</td>
 </tr>
 <tr class="even">
-<td align="left">R6HV9A</td>
+<td align="left">8YP6PA</td>
 <td align="left">M</td>
-<td align="right">22.1</td>
-<td align="left">1997-05-13</td>
+<td align="right">5.0</td>
+<td align="left">2014-07-04</td>
 <td align="left">NA</td>
 <td align="left">TRUE</td>
 <td align="left"></td>
-<td align="left">HPSHXC</td>
-<td align="left">BCJJKN</td>
-<td align="right">0.00625</td>
-<td align="right">-1.77</td>
-<td align="right">73</td>
-<td align="right">4.783048</td>
+<td align="left">UD26S6</td>
+<td align="left">PU7RSG</td>
+<td align="right">0.01208</td>
+<td align="right">-0.72</td>
+<td align="right">71.75</td>
+<td align="right">1.757164</td>
 <td align="right">0</td>
 <td align="right">0</td>
-<td align="left">known</td>
+<td align="left">one unknown parent</td>
 <td align="left">FALSE</td>
 <td align="left">High Value</td>
 <td align="right">8</td>
@@ -1174,8 +1183,8 @@ lines are included.</p>
 <td align="left">WFQENR</td>
 <td align="right">0.01139</td>
 <td align="right">-0.84</td>
-<td align="right">71</td>
-<td align="right">3.525418</td>
+<td align="right">70.50</td>
+<td align="right">1.743257</td>
 <td align="right">0</td>
 <td align="right">0</td>
 <td align="left">one unknown parent</td>
@@ -1184,22 +1193,22 @@ lines are included.</p>
 <td align="right">9</td>
 </tr>
 <tr class="even">
-<td align="left">3MMZD4</td>
-<td align="left">M</td>
-<td align="right">12.2</td>
-<td align="left">2007-03-24</td>
+<td align="left">CHK1ZX</td>
+<td align="left">F</td>
+<td align="right">7.8</td>
+<td align="left">2011-09-06</td>
 <td align="left">NA</td>
 <td align="left">TRUE</td>
 <td align="left"></td>
-<td align="left">K7900I</td>
-<td align="left">5W3NTM</td>
-<td align="right">0.00536</td>
-<td align="right">-1.93</td>
-<td align="right">70</td>
-<td align="right">4.040610</td>
+<td align="left">U8Z49E</td>
+<td align="left">3SKITJ</td>
+<td align="right">0.01175</td>
+<td align="right">-0.78</td>
+<td align="right">70.00</td>
+<td align="right">1.736397</td>
 <td align="right">0</td>
 <td align="right">0</td>
-<td align="left">known</td>
+<td align="left">one unknown parent</td>
 <td align="left">FALSE</td>
 <td align="left">High Value</td>
 <td align="right">10</td>
@@ -1252,6 +1261,187 @@ corresponding z-scores is shown in the next code chunk.</p>
 <em>z-scores</em> is left as an exercise.</p>
 </div>
 <div class="section level3">
+<h3 id="ranking-scheme">Ranking Scheme<a class="anchor" aria-label="anchor" href="#ranking-scheme"></a>
+</h3>
+<p><strong>reportGV</strong> ranks the animals it analyzes in tiers.
+That is the order the Genetic Value Analysis tab shows when its
+<em>Ranking Scheme</em> is set to <em>Categorical (priority order)</em>.
+The tab’s default, <em>Combined (kinship - uniqueness)</em>, ranks each
+animal by its mean kinship minus its genome uniqueness, each measured in
+standard deviations from the average, and puts founders of unknown
+origin last; <strong>rankCombined</strong> puts
+<strong>reportGV</strong>’s report in that order.</p>
+<p>In the tiered order, founders with a recorded <em>origin</em>
+(animals brought in) come first. Next come the animals whose genome
+uniqueness is above <code>guCutoff</code>, and then, of the animals
+left, those whose mean-kinship z-score is at or below
+<code>zScoreCutoff</code>. All of these are rated <em>High Value</em>.
+The rest are <em>Low Value</em>, ranked by z-score, while founders with
+no recorded origin are <em>Undetermined</em> and get no rank.
+<code>axisPriority = "mk"</code> lets the low-kinship tier take its
+animals before the high-uniqueness tier, so an animal that qualifies for
+both is placed by its mean kinship.</p>
+<p>The example uses the colony the tutorial reads at its start, shipped
+with the package as <strong>examplePedigree</strong>, and the same focal
+animals: living animals with at least one recorded parent. None of them
+is a founder, so every one is ranked. Genome uniqueness comes from a
+gene drop, a random simulation, so each call below first sets the same
+seed with <strong>set.seed</strong>. The runs then share one gene drop
+and differ only in how they rank. The first call spells out the three
+arguments at the values <strong>reportGV</strong> uses when they are
+left out.</p>
+<div class="sourceCode" id="cb88"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">rankPed</span> <span class="op">&lt;-</span> <span class="fu">nprcgenekeepr</span><span class="fu">::</span><span class="va"><a href="../reference/examplePedigree.html">examplePedigree</a></span></span>
+<span><span class="va">rankFocal</span> <span class="op">&lt;-</span> <span class="va">rankPed</span><span class="op">$</span><span class="va">id</span><span class="op">[</span><span class="op">!</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">rankPed</span><span class="op">$</span><span class="va">sire</span><span class="op">)</span> <span class="op">&amp;</span> <span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">rankPed</span><span class="op">$</span><span class="va">dam</span><span class="op">)</span><span class="op">)</span> <span class="op">&amp;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">rankPed</span><span class="op">$</span><span class="va">exit</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="va">rankPed</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/trimPedigree.html">trimPedigree</a></span><span class="op">(</span></span>
+<span>  probands <span class="op">=</span> <span class="va">rankFocal</span>, ped <span class="op">=</span> <span class="fu"><a href="../reference/setPopulation.html">setPopulation</a></span><span class="op">(</span><span class="va">rankPed</span>, <span class="va">rankFocal</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1L</span><span class="op">)</span></span>
+<span><span class="va">rankGV</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/reportGV.html">reportGV</a></span><span class="op">(</span><span class="va">rankPed</span>,</span>
+<span>  guIter <span class="op">=</span> <span class="fl">200L</span>,</span>
+<span>  guThresh <span class="op">=</span> <span class="fl">3L</span>,</span>
+<span>  byID <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  updateProgress <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  guCutoff <span class="op">=</span> <span class="fl">10.0</span>,</span>
+<span>  zScoreCutoff <span class="op">=</span> <span class="fl">0.25</span>,</span>
+<span>  axisPriority <span class="op">=</span> <span class="st">"gu"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">rankGV</span><span class="op">$</span><span class="va">report</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"id"</span>, <span class="st">"gu"</span>, <span class="st">"zScores"</span>, <span class="st">"value"</span>, <span class="st">"rank"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">##       id    gu    zScores      value rank</span></span>
+<span><span class="co">## 1 KZM9RB 89.25 -2.3044922 High Value    1</span></span>
+<span><span class="co">## 2 CLSVU6 86.25 -1.1796107 High Value    2</span></span>
+<span><span class="co">## 3 1SPLS8 81.00 -0.9714998 High Value    3</span></span>
+<span><span class="co">## 4 3MMZD4 78.75 -1.9312870 High Value    4</span></span>
+<span><span class="co">## 5 WK89I9 77.00 -0.7077708 High Value    5</span></span>
+<span><span class="co">## 6 8YP6PA 72.00 -0.7154549 High Value    6</span></span></code></pre>
+<p>With mean kinship first, the same animals are ranked by z-score
+instead.</p>
+<div class="sourceCode" id="cb90"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1L</span><span class="op">)</span></span>
+<span><span class="va">rankGVMkFirst</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/reportGV.html">reportGV</a></span><span class="op">(</span><span class="va">rankPed</span>,</span>
+<span>  guIter <span class="op">=</span> <span class="fl">200L</span>,</span>
+<span>  guThresh <span class="op">=</span> <span class="fl">3L</span>,</span>
+<span>  byID <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  updateProgress <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  axisPriority <span class="op">=</span> <span class="st">"mk"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">rankGVMkFirst</span><span class="op">$</span><span class="va">report</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"id"</span>, <span class="st">"gu"</span>, <span class="st">"zScores"</span>, <span class="st">"value"</span>, <span class="st">"rank"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">##       id    gu   zScores      value rank</span></span>
+<span><span class="co">## 1 KZM9RB 89.25 -2.304492 High Value    1</span></span>
+<span><span class="co">## 2 01QRQ4 70.75 -2.225909 High Value    2</span></span>
+<span><span class="co">## 3 G2GYST 66.50 -2.016622 High Value    3</span></span>
+<span><span class="co">## 4 3MMZD4 78.75 -1.931287 High Value    4</span></span>
+<span><span class="co">## 5 RVHVTZ 61.50 -1.917683 High Value    5</span></span>
+<span><span class="co">## 6 Q8U9LB 65.00 -1.876467 High Value    6</span></span></code></pre>
+<p>Of the 327 animals, only 96 keep their place. Raising
+<code>guCutoff</code> and lowering <code>zScoreCutoff</code> narrows
+both tiers, so fewer animals are rated <em>High Value</em>.</p>
+<div class="sourceCode" id="cb92"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1L</span><span class="op">)</span></span>
+<span><span class="va">rankGVStrict</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/reportGV.html">reportGV</a></span><span class="op">(</span><span class="va">rankPed</span>,</span>
+<span>  guIter <span class="op">=</span> <span class="fl">200L</span>,</span>
+<span>  guThresh <span class="op">=</span> <span class="fl">3L</span>,</span>
+<span>  byID <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  updateProgress <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  guCutoff <span class="op">=</span> <span class="fl">30.0</span>,</span>
+<span>  zScoreCutoff <span class="op">=</span> <span class="op">-</span><span class="fl">0.5</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span></span>
+<span>  default <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">rankGV</span><span class="op">$</span><span class="va">report</span><span class="op">$</span><span class="va">value</span><span class="op">)</span>,</span>
+<span>  stricter <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">rankGVStrict</span><span class="op">$</span><span class="va">report</span><span class="op">$</span><span class="va">value</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">##          High Value Low Value</span></span>
+<span><span class="co">## default         234        93</span></span>
+<span><span class="co">## stricter        145       182</span></span></code></pre>
+</div>
+<div class="section level3">
+<h3 id="kinship-overrides">Kinship Overrides<a class="anchor" aria-label="anchor" href="#kinship-overrides"></a>
+</h3>
+<p>Outside information, such as genotyping, can show that two animals
+are more closely related than the pedigree records.
+<strong>readKinshipOverrides</strong> reads such values from a CSV or
+Excel file with the columns <em>id1</em>, <em>id2</em> and
+<em>kinship</em>, where <em>kinship</em> is the kinship coefficient, not
+the relatedness (twice the kinship). The table goes to
+<strong>reportGV</strong> as <code>kinshipOverrides</code>, which puts
+each value into the kinship matrix before mean kinship is worked out;
+the Genetic Value Analysis tab takes the same file. The example says
+that the two top-ranked animals above, which the pedigree gives no
+common ancestor, are half siblings, writes that to a temporary file, and
+runs the analysis again with the same seed.</p>
+<div class="sourceCode" id="cb94"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">overridePair</span> <span class="op">&lt;-</span> <span class="va">rankGV</span><span class="op">$</span><span class="va">report</span><span class="op">$</span><span class="va">id</span><span class="op">[</span><span class="fl">1L</span><span class="op">:</span><span class="fl">2L</span><span class="op">]</span></span>
+<span><span class="va">overrideFile</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".csv"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/write.table.html" class="external-link">write.csv</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>id1 <span class="op">=</span> <span class="va">overridePair</span><span class="op">[</span><span class="fl">1L</span><span class="op">]</span>, id2 <span class="op">=</span> <span class="va">overridePair</span><span class="op">[</span><span class="fl">2L</span><span class="op">]</span>, kinship <span class="op">=</span> <span class="fl">0.125</span><span class="op">)</span>,</span>
+<span>  <span class="va">overrideFile</span>,</span>
+<span>  row.names <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">overrides</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/readKinshipOverrides.html">readKinshipOverrides</a></span><span class="op">(</span><span class="va">overrideFile</span><span class="op">)</span></span>
+<span><span class="va">overrides</span></span></code></pre></div>
+<pre><code><span><span class="co">##      id1    id2 kinship</span></span>
+<span><span class="co">## 1 KZM9RB CLSVU6   0.125</span></span></code></pre>
+<div class="sourceCode" id="cb96"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1L</span><span class="op">)</span></span>
+<span><span class="va">overriddenGV</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/reportGV.html">reportGV</a></span><span class="op">(</span><span class="va">rankPed</span>,</span>
+<span>  guIter <span class="op">=</span> <span class="fl">200L</span>,</span>
+<span>  guThresh <span class="op">=</span> <span class="fl">3L</span>,</span>
+<span>  byID <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  updateProgress <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  kinshipOverrides <span class="op">=</span> <span class="va">overrides</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">## 1 kinship override(s) applied.</span></span></code></pre>
+<div class="sourceCode" id="cb98"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/unlink.html" class="external-link">unlink</a></span><span class="op">(</span><span class="va">overrideFile</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  id <span class="op">=</span> <span class="va">overridePair</span>,</span>
+<span>  meanKinshipBefore <span class="op">=</span> <span class="va">rankGV</span><span class="op">$</span><span class="va">report</span><span class="op">$</span><span class="va">indivMeanKin</span><span class="op">[</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/match.html" class="external-link">match</a></span><span class="op">(</span><span class="va">overridePair</span>, <span class="va">rankGV</span><span class="op">$</span><span class="va">report</span><span class="op">$</span><span class="va">id</span><span class="op">)</span></span>
+<span>  <span class="op">]</span>,</span>
+<span>  meanKinshipAfter <span class="op">=</span> <span class="va">overriddenGV</span><span class="op">$</span><span class="va">report</span><span class="op">$</span><span class="va">indivMeanKin</span><span class="op">[</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/match.html" class="external-link">match</a></span><span class="op">(</span><span class="va">overridePair</span>, <span class="va">overriddenGV</span><span class="op">$</span><span class="va">report</span><span class="op">$</span><span class="va">id</span><span class="op">)</span></span>
+<span>  <span class="op">]</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">##       id meanKinshipBefore meanKinshipAfter</span></span>
+<span><span class="co">## 1 KZM9RB       0.003292539      0.003674802</span></span>
+<span><span class="co">## 2 CLSVU6       0.009512525      0.009933014</span></span></code></pre>
+<p>The pair’s kinship is now 0.125 where the pedigree gave none, and
+each animal’s mean kinship rises. Every other kinship value is
+unchanged.</p>
+</div>
+<div class="section level3">
+<h3 id="skewness-and-kurtosis">Skewness and Kurtosis<a class="anchor" aria-label="anchor" href="#skewness-and-kurtosis"></a>
+</h3>
+<p>Beside the usual summary of mean kinship and of genome uniqueness,
+the Summary Statistics tab gives two numbers for the shape of each
+spread across the analyzed animals: skewness
+(<strong>calcSkewness</strong>), which is positive when a few animals
+with unusually high values stretch the upper tail, and excess kurtosis
+(<strong>calcKurtosis</strong>), which is above zero when the tails are
+heavier than those of a normal distribution. They describe the spread,
+not the colony’s genetic health. The next chunk gives both for the first
+run above.</p>
+<div class="sourceCode" id="cb100"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">distributionShape</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  measure <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Mean kinship"</span>, <span class="st">"Genome uniqueness"</span><span class="op">)</span>,</span>
+<span>  skewness <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="../reference/calcSkewness.html">calcSkewness</a></span><span class="op">(</span><span class="va">rankGV</span><span class="op">$</span><span class="va">report</span><span class="op">$</span><span class="va">indivMeanKin</span><span class="op">)</span>,</span>
+<span>    <span class="fu"><a href="../reference/calcSkewness.html">calcSkewness</a></span><span class="op">(</span><span class="va">rankGV</span><span class="op">$</span><span class="va">report</span><span class="op">$</span><span class="va">gu</span><span class="op">)</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  kurtosis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="../reference/calcKurtosis.html">calcKurtosis</a></span><span class="op">(</span><span class="va">rankGV</span><span class="op">$</span><span class="va">report</span><span class="op">$</span><span class="va">indivMeanKin</span><span class="op">)</span>,</span>
+<span>    <span class="fu"><a href="../reference/calcKurtosis.html">calcKurtosis</a></span><span class="op">(</span><span class="va">rankGV</span><span class="op">$</span><span class="va">report</span><span class="op">$</span><span class="va">gu</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">distributionShape</span></span></code></pre></div>
+<pre><code><span><span class="co">##             measure  skewness   kurtosis</span></span>
+<span><span class="co">## 1      Mean kinship 0.2407794 -0.4068307</span></span>
+<span><span class="co">## 2 Genome uniqueness 1.0810279  0.1248809</span></span></code></pre>
+<p>Genome uniqueness is the more skewed of the two: a minority of
+animals with high genome uniqueness stretches its upper tail.</p>
+</div>
+<div class="section level3">
 <h3 id="x-chromosome-kinship">X-Chromosome Kinship<a class="anchor" aria-label="anchor" href="#x-chromosome-kinship"></a>
 </h3>
 <p>By default <strong>kinship</strong> gives the autosomal kinship
@@ -1264,7 +1454,7 @@ the order of <em>id</em>, using the package’s <code>"M"</code> and
 <code>"F"</code> codes (any other value, <code>NA</code> included,
 counts as unknown). An animal of unknown sex that has recorded parents
 gets <code>NA</code> kinship with everyone.</p>
-<div class="sourceCode" id="cb88"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb102"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">xPed</span> <span class="op">&lt;-</span> <span class="fu">nprcgenekeepr</span><span class="fu">::</span><span class="va"><a href="../reference/smallPed.html">smallPed</a></span></span>
 <span><span class="va">xPed</span><span class="op">$</span><span class="va">gen</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/findGeneration.html">findGeneration</a></span><span class="op">(</span><span class="va">xPed</span><span class="op">$</span><span class="va">id</span>, <span class="va">xPed</span><span class="op">$</span><span class="va">sire</span>, <span class="va">xPed</span><span class="op">$</span><span class="va">dam</span><span class="op">)</span></span>
 <span><span class="va">autosomeKmat</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/kinship.html">kinship</a></span><span class="op">(</span><span class="va">xPed</span><span class="op">$</span><span class="va">id</span>, <span class="va">xPed</span><span class="op">$</span><span class="va">sire</span>, <span class="va">xPed</span><span class="op">$</span><span class="va">dam</span>, <span class="va">xPed</span><span class="op">$</span><span class="va">gen</span><span class="op">)</span></span>
@@ -1275,7 +1465,7 @@ gets <code>NA</code> kinship with everyone.</p>
 <pre><code><span><span class="co">##   sex autosome   x</span></span>
 <span><span class="co">## 1   M      0.5 1.0</span></span>
 <span><span class="co">## 2   F      0.5 0.5</span></span></code></pre>
-<div class="sourceCode" id="cb90"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb104"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">xPairs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  first <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"D"</span>, <span class="st">"E"</span><span class="op">)</span>, second <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"C"</span>, <span class="st">"C"</span>, <span class="st">"F"</span>, <span class="st">"F"</span><span class="op">)</span>,</span>
 <span>  relation <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"father and son"</span>, <span class="st">"mother and son"</span>, <span class="st">"father and daughter"</span>,</span>
@@ -1326,7 +1516,7 @@ the snapshot records them and the result does not carry them.
 order; it writes nothing. The date is fixed here only so that the
 printed values are the same each time the document is built; leave it
 out to date the snapshot today.</p>
-<div class="sourceCode" id="cb92"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb106"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1L</span><span class="op">)</span></span>
 <span><span class="va">snapshotPed</span> <span class="op">&lt;-</span> <span class="va">qcPed</span></span>
 <span><span class="va">snapshotGV</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/reportGV.html">reportGV</a></span><span class="op">(</span><span class="va">snapshotPed</span>, guIter <span class="op">=</span> <span class="fl">50L</span>, guThresh <span class="op">=</span> <span class="fl">1L</span><span class="op">)</span></span>
@@ -1358,7 +1548,7 @@ rebuilt ones.</p>
 <p>Before the gene drop is spent,
 <strong>previewBackfillSupport</strong> gives the counts each date rests
 on, without the analysis.</p>
-<div class="sourceCode" id="cb94"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb108"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1L</span><span class="op">)</span></span>
 <span><span class="va">earlierDates</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2005-01-01"</span>, <span class="st">"2008-01-01"</span>, <span class="st">"2010-01-01"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">backfillPreview</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/previewBackfillSupport.html">previewBackfillSupport</a></span><span class="op">(</span><span class="va">snapshotPed</span>, dates <span class="op">=</span> <span class="va">earlierDates</span><span class="op">)</span></span>
@@ -1371,7 +1561,7 @@ on, without the analysis.</p>
 <span><span class="co">## 1    89.53488</span></span>
 <span><span class="co">## 2    91.13924</span></span>
 <span><span class="co">## 3    90.47619</span></span></code></pre>
-<div class="sourceCode" id="cb96"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb110"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">earlierSnapshots</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/backfillColonySnapshots.html">backfillColonySnapshots</a></span><span class="op">(</span><span class="va">snapshotPed</span>,</span>
 <span>  dates <span class="op">=</span> <span class="va">earlierDates</span>,</span>
 <span>  guIter <span class="op">=</span> <span class="fl">50L</span>, guThresh <span class="op">=</span> <span class="fl">1L</span>, existingHistory <span class="op">=</span> <span class="va">snapshotHistory</span></span>
@@ -1412,13 +1602,13 @@ or Excel) but does not check it, and it leaves the dates as text.
 <strong>checkSnapshotHistory</strong> checks the structure and the
 values, stops with a message that names the problem, and otherwise
 returns the history with the dates as dates.</p>
-<div class="sourceCode" id="cb98"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb112"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">historyFile</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".csv"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/write.table.html" class="external-link">write.csv</a></span><span class="op">(</span><span class="va">snapshotHistory</span>, <span class="va">historyFile</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="va">readBack</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/readSnapshotHistory.html">readSnapshotHistory</a></span><span class="op">(</span><span class="va">historyFile</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/class.html" class="external-link">class</a></span><span class="op">(</span><span class="va">readBack</span><span class="op">$</span><span class="va">snapshotDate</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## [1] "character"</span></span></code></pre>
-<div class="sourceCode" id="cb100"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb114"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">checkedHistory</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/checkSnapshotHistory.html">checkSnapshotHistory</a></span><span class="op">(</span><span class="va">readBack</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/class.html" class="external-link">class</a></span><span class="op">(</span><span class="va">checkedHistory</span><span class="op">$</span><span class="va">snapshotDate</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## [1] "Date"</span></span></code></pre>
@@ -1433,14 +1623,14 @@ compared with each other. A history that holds both recorded and rebuilt
 rows therefore needs to be told which series; without
 <em>membershipRule</em> the function stops and names the rules it
 finds.</p>
-<div class="sourceCode" id="cb102"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb116"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mixedRuleMessage</span> <span class="op">&lt;-</span> <span class="kw"><a href="https://rdrr.io/r/base/conditions.html" class="external-link">tryCatch</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="../reference/calcSnapshotDeltas.html">calcSnapshotDeltas</a></span><span class="op">(</span><span class="va">checkedHistory</span>, from <span class="op">=</span> <span class="st">"2005-01-01"</span>, to <span class="op">=</span> <span class="st">"2010-01-01"</span><span class="op">)</span>,</span>
 <span>  error <span class="op">=</span> <span class="va">conditionMessage</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">mixedRuleMessage</span></span></code></pre></div>
 <pre><code><span><span class="co">## [1] "Snapshot history holds several membershipRule values (reconstructedLiving, wholePedigree); pass 'membershipRule' to pick the series to compare."</span></span></code></pre>
-<div class="sourceCode" id="cb104"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb118"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">deltas</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/calcSnapshotDeltas.html">calcSnapshotDeltas</a></span><span class="op">(</span><span class="va">checkedHistory</span>,</span>
 <span>  from <span class="op">=</span> <span class="st">"2005-01-01"</span>, to <span class="op">=</span> <span class="st">"2010-01-01"</span>,</span>
 <span>  membershipRule <span class="op">=</span> <span class="st">"reconstructedLiving"</span></span>
@@ -1473,7 +1663,7 @@ draws every metric column). <em>ncol</em> sets how many columns of
 panels to draw: three keeps these three panels side by side, and a
 narrow figure needs fewer, so that each panel stays wide enough for its
 title.</p>
-<div class="sourceCode" id="cb106"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb120"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">trendPlot</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/plotSnapshotTrends.html">plotSnapshotTrends</a></span><span class="op">(</span><span class="va">checkedHistory</span>,</span>
 <span>                                metrics <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"fe"</span>, <span class="st">"fg"</span>, <span class="st">"meanGu"</span><span class="op">)</span>, ncol <span class="op">=</span> <span class="fl">3L</span><span class="op">)</span></span>
 <span><span class="va">trendPlot</span></span></code></pre></div>
@@ -1528,7 +1718,7 @@ whether to <strong>Include kinship in display of groups</strong>.</li>
 decisions are arguments of the function <strong>groupAddAssign</strong>.
 A complete description of the function and its arguments is available
 using the code shown below.</p>
-<div class="sourceCode" id="cb107"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb121"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="op">?</span><span class="va">groupAddAssign</span></span></code></pre></div>
 <p>Below are the principal function parameters, as its help page
 describes them. The function has further parameters
@@ -1540,7 +1730,12 @@ the items <strong>group</strong>, <strong>score</strong>,
 <strong>candidates</strong> (up to <code>maxCandidates</code> distinct
 candidate solutions, best first) and, when <strong>withKin</strong> is
 <strong>TRUE</strong>, <code>groupKin</code>; see
-<code><a href="../reference/groupAddAssign.html">?groupAddAssign</a></code> for their descriptions.</p>
+<code><a href="../reference/groupAddAssign.html">?groupAddAssign</a></code> for their descriptions. The parts
+<em>Comparing the Groupings Kept</em> and <em>Exhaustive
+Enumeration</em>, at the end of this section, show
+<strong>candidates</strong> and <strong>exhaustive</strong>;
+<em>Ancestry Rules While Forming Groups</em>, after the mate-pair
+section, shows <strong>ancestryRules</strong>.</p>
 <ul>
 <li><p><strong>candidates</strong> Character vector of IDs of the
 animals available for use in forming the groups. The animals that may be
@@ -1598,7 +1793,7 @@ candidates, groups, and iterations fairly small.</p>
 <p>We will get first some animal IDs to use for our candidates by
 selecting animals at least 2 years old at the time this pedigree was
 sampled (01-01-2015) that are still in the colony.</p>
-<div class="sourceCode" id="cb108"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb122"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">candidates</span> <span class="op">&lt;-</span> <span class="va">trimmedPed</span><span class="op">$</span><span class="va">id</span><span class="op">[</span><span class="va">trimmedPed</span><span class="op">$</span><span class="va">birth</span> <span class="op">&lt;</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2013-01-01"</span><span class="op">)</span> <span class="op">&amp;</span></span>
 <span>  <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">trimmedPed</span><span class="op">$</span><span class="va">birth</span><span class="op">)</span> <span class="op">&amp;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">trimmedPed</span><span class="op">$</span><span class="va">exit</span><span class="op">)</span><span class="op">]</span></span>
@@ -1620,7 +1815,7 @@ that no sex ratio is imposed.</p>
 done by setting <strong>harem</strong> to <code>TRUE</code>. Setting
 <code>iter</code> to 100 or more gives a better chance of finding the
 best groups.</p>
-<div class="sourceCode" id="cb110"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb124"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">haremGrp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/groupAddAssign.html">groupAddAssign</a></span><span class="op">(</span></span>
 <span>  kmat <span class="op">=</span> <span class="va">trimmedGeneticValue</span><span class="op">[[</span><span class="st">"kinship"</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>  ped <span class="op">=</span> <span class="va">trimmedPed</span>,</span>
@@ -1676,7 +1871,7 @@ it is a lone <code>NA</code>, which is not an animal (the next section
 shows what it holds when a sex ratio is set).</p>
 <p>We can identify and list the males in each group with the following
 code.</p>
-<div class="sourceCode" id="cb112"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb126"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply</a></span><span class="op">(</span><span class="va">haremGrp</span><span class="op">$</span><span class="va">group</span>, <span class="kw">function</span><span class="op">(</span><span class="va">ids</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">ids</span><span class="op">[</span><span class="va">ids</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="va">trimmedPed</span><span class="op">$</span><span class="va">id</span><span class="op">[</span><span class="va">trimmedPed</span><span class="op">$</span><span class="va">sex</span> <span class="op">==</span> <span class="st">"M"</span><span class="op">]</span><span class="op">]</span></span>
 <span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
@@ -1705,7 +1900,7 @@ breeding group.</p>
 <p>We can also see the number of animals and the sex ratios created in
 each group. Since these are harem groups the sex ratios are determined
 by the number of animals in the individual groups.</p>
-<div class="sourceCode" id="cb114"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb128"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">lines</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply</a></span><span class="op">(</span><span class="va">haremGrp</span><span class="op">$</span><span class="va">group</span>, <span class="kw">function</span><span class="op">(</span><span class="va">ids</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span></span>
 <span>    <span class="st">"Count: "</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">ids</span><span class="op">)</span>, <span class="st">" Sex Ratio: "</span>,</span>
@@ -1730,7 +1925,7 @@ included in the six groups.</p>
 formed. This is done by setting <strong>sexRatio</strong> to the desired
 number of females per male (here 9, with <strong>harem</strong> left at
 its default of <strong>FALSE</strong>).</p>
-<div class="sourceCode" id="cb116"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb130"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sexRatioGrp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/groupAddAssign.html">groupAddAssign</a></span><span class="op">(</span></span>
 <span>  kmat <span class="op">=</span> <span class="va">trimmedGeneticValue</span><span class="op">[[</span><span class="st">"kinship"</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>  ped <span class="op">=</span> <span class="va">trimmedPed</span>,</span>
@@ -1796,7 +1991,7 @@ it holds the 95 candidates that were not placed in any of the six
 groups.</p>
 <p>Again we can identify and list the males in each group with the
 following code.</p>
-<div class="sourceCode" id="cb118"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb132"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply</a></span><span class="op">(</span><span class="va">sexRatioGrp</span><span class="op">$</span><span class="va">group</span>, <span class="kw">function</span><span class="op">(</span><span class="va">ids</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">ids</span><span class="op">[</span><span class="va">ids</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="va">trimmedPed</span><span class="op">$</span><span class="va">id</span><span class="op">[</span><span class="va">trimmedPed</span><span class="op">$</span><span class="va">sex</span> <span class="op">==</span> <span class="st">"M"</span><span class="op">]</span><span class="op">]</span></span>
 <span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
@@ -1831,7 +2026,7 @@ following code.</p>
 <span><span class="co">## [73] "3P9BX6" "7D09WH" "DGZLV3" "S63QDN" "ZW2X4N"</span></span></code></pre>
 <p>We can also see the number of animals and the sex ratios created in
 each group.</p>
-<div class="sourceCode" id="cb120"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb134"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">lines</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply</a></span><span class="op">(</span><span class="va">sexRatioGrp</span><span class="op">$</span><span class="va">group</span>, <span class="kw">function</span><span class="op">(</span><span class="va">ids</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span></span>
 <span>    <span class="st">"Count: "</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">ids</span><span class="op">)</span>, <span class="st">" Sex Ratio: "</span>,</span>
@@ -1848,6 +2043,107 @@ each group.</p>
 <span><span class="co">## [1] "Count: 95 Sex Ratio: 0.23"</span></span></code></pre>
 <p>Examination of this table shows that of the 184 females 166 are
 included in the six groups.</p>
+</div>
+<div class="section level3">
+<h3 id="comparing-the-groupings-kept">Comparing the Groupings Kept<a class="anchor" aria-label="anchor" href="#comparing-the-groupings-kept"></a>
+</h3>
+<p>Each call of <strong>groupAddAssign</strong> keeps more than one
+grouping. The <strong>candidates</strong> item of its result (not the
+argument of the same name, which lists the animals to place) holds up to
+<code>maxCandidates</code> different groupings, 5 unless you ask for
+another number; the app’s <strong>Candidates to retain</strong> is the
+same setting. They are listed best first. A grouping’s
+<strong>score</strong> is the size of its smallest group, so two
+groupings can have the same score and still place different animals. The
+<strong>group</strong> and <strong>score</strong> items used above are
+those of the first grouping, so a colony manager can look past it to
+another that suits the animals’ housing or history better.</p>
+<p>The call below repeats the sex-ratio call with
+<code>maxCandidates</code> raised above its default. It sets the seed
+first, so the tutorial shows the same groupings each time it is
+built.</p>
+<div class="sourceCode" id="cb136"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1L</span><span class="op">)</span></span>
+<span><span class="va">keptGrp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/groupAddAssign.html">groupAddAssign</a></span><span class="op">(</span></span>
+<span>  kmat <span class="op">=</span> <span class="va">trimmedGeneticValue</span><span class="op">[[</span><span class="st">"kinship"</span><span class="op">]</span><span class="op">]</span>,</span>
+<span>  ped <span class="op">=</span> <span class="va">trimmedPed</span>,</span>
+<span>  candidates <span class="op">=</span> <span class="va">candidates</span>,</span>
+<span>  iter <span class="op">=</span> <span class="fl">10L</span>,</span>
+<span>  numGp <span class="op">=</span> <span class="fl">6L</span>,</span>
+<span>  sexRatio <span class="op">=</span> <span class="fl">9.0</span>,</span>
+<span>  maxCandidates <span class="op">=</span> <span class="fl">10L</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">keptScores</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="va">keptGrp</span><span class="op">$</span><span class="va">candidates</span>, <span class="kw">function</span><span class="op">(</span><span class="va">kept</span><span class="op">)</span> <span class="va">kept</span><span class="op">$</span><span class="va">score</span>,</span>
+<span>                     <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">numeric</a></span><span class="op">(</span><span class="fl">1L</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">keptScores</span></span></code></pre></div>
+<pre><code><span><span class="co">##  [1] 25 25 25 25 25 25 22 20 19 16</span></span></code></pre>
+<p>10 groupings were kept, and 6 of them share the best score. The table
+below gives the size of each group in the first two groupings; its last
+row counts the animals each left unused. The last line confirms that
+<strong>group</strong> is the first grouping.</p>
+<div class="sourceCode" id="cb138"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">groupSizes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">keptGrp</span><span class="op">$</span><span class="va">candidates</span>, <span class="fl">2L</span><span class="op">)</span>,</span>
+<span>                     <span class="kw">function</span><span class="op">(</span><span class="va">kept</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/lengths.html" class="external-link">lengths</a></span><span class="op">(</span><span class="va">kept</span><span class="op">$</span><span class="va">group</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">groupSizes</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"first"</span>, <span class="st">"second"</span><span class="op">)</span></span>
+<span><span class="va">groupSizes</span></span></code></pre></div>
+<pre><code><span><span class="co">##      first second</span></span>
+<span><span class="co">## [1,]    29     35</span></span>
+<span><span class="co">## [2,]    25     25</span></span>
+<span><span class="co">## [3,]    25     25</span></span>
+<span><span class="co">## [4,]    25     25</span></span>
+<span><span class="co">## [5,]    25     25</span></span>
+<span><span class="co">## [6,]    32     25</span></span>
+<span><span class="co">## [7,]   119    120</span></span></code></pre>
+<div class="sourceCode" id="cb140"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="va">keptGrp</span><span class="op">$</span><span class="va">group</span>, <span class="va">keptGrp</span><span class="op">$</span><span class="va">candidates</span><span class="op">[[</span><span class="fl">1L</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">group</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">## [1] TRUE</span></span></code></pre>
+</div>
+<div class="section level3">
+<h3 id="exhaustive-enumeration">Exhaustive Enumeration<a class="anchor" aria-label="anchor" href="#exhaustive-enumeration"></a>
+</h3>
+<p>A random search can miss the largest group when there are few
+candidates and many of them are related. With
+<strong>exhaustive</strong> set to <code>TRUE</code>,
+<strong>groupAddAssign</strong> instead lists every maximal group: every
+group of animals the random search would accept together, to which no
+other candidate can be added. It draws nothing at random, so it needs no
+seed. The app’s <strong>Exhaustive enumeration mode</strong> is the same
+search.</p>
+<p>It forms a single group, so <strong>numGp</strong> stays at its
+default, <strong>harem</strong> at <code>FALSE</code> and
+<strong>sexRatio</strong> at its default of none. It refuses more
+candidates than <code>maxExhaustiveCandidates</code> (20 by default) and
+stops after <code>exhaustiveTimeLimit</code> seconds (10 by default).
+The time it needs grows quickly with the number of candidates, so the
+call below uses only the first few of the tutorial’s candidates.</p>
+<div class="sourceCode" id="cb142"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">fewCandidates</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">candidates</span>, <span class="fl">12L</span><span class="op">)</span></span>
+<span><span class="va">exhaustiveGrp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/groupAddAssign.html">groupAddAssign</a></span><span class="op">(</span></span>
+<span>  kmat <span class="op">=</span> <span class="va">trimmedGeneticValue</span><span class="op">[[</span><span class="st">"kinship"</span><span class="op">]</span><span class="op">]</span>,</span>
+<span>  ped <span class="op">=</span> <span class="va">trimmedPed</span>,</span>
+<span>  candidates <span class="op">=</span> <span class="va">fewCandidates</span>,</span>
+<span>  exhaustive <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">exhaustiveGrp</span><span class="op">$</span><span class="va">exhaustive</span></span></code></pre></div>
+<pre><code><span><span class="co">## [1] TRUE</span></span></code></pre>
+<div class="sourceCode" id="cb144"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">exhaustiveGrp</span><span class="op">$</span><span class="va">examined</span></span></code></pre></div>
+<pre><code><span><span class="co">## [1] 3</span></span></code></pre>
+<div class="sourceCode" id="cb146"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">exhaustiveGrp</span><span class="op">$</span><span class="va">retentionRule</span></span></code></pre></div>
+<pre><code><span><span class="co">## [1] "top-5 by score (min group size), N = 3"</span></span></code></pre>
+<div class="sourceCode" id="cb148"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="va">exhaustiveGrp</span><span class="op">$</span><span class="va">candidates</span>, <span class="kw">function</span><span class="op">(</span><span class="va">kept</span><span class="op">)</span> <span class="va">kept</span><span class="op">$</span><span class="va">score</span>, <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">numeric</a></span><span class="op">(</span><span class="fl">1L</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">## [1] 10  9  9</span></span></code></pre>
+<p>The result has three more items than a random search gives:
+<strong>exhaustive</strong> is <code>TRUE</code> when the search
+finished inside its time limit, <strong>examined</strong> is the number
+of maximal groups found, and <code>retentionRule</code> says which of
+them <strong>candidates</strong> keeps, the best
+<code>maxCandidates</code> by score. Here the search finished, found 3
+maximal groups among 12 candidates, and the largest holds 10 animals. A
+random search of the same candidates can match that size but never
+exceed it.</p>
 </div>
 </div>
 <div class="section level2">
@@ -1875,7 +2171,7 @@ the kinship matrix, so six pairs come back below and the
 <em>excluded</em> table is empty. A full call against all 280 candidates
 would return one row per opposite-sex, age-eligible pair, which runs
 into the tens of thousands.</p>
-<div class="sourceCode" id="cb122"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb150"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">smallCandidates</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">candidates</span>, <span class="fl">8L</span><span class="op">)</span></span>
 <span><span class="va">trimmedPed</span><span class="op">[</span><span class="va">trimmedPed</span><span class="op">$</span><span class="va">id</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="va">smallCandidates</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"id"</span>, <span class="st">"sex"</span>, <span class="st">"age"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
 <pre><code><span><span class="co">##          id sex  age</span></span>
@@ -1887,25 +2183,25 @@ into the tens of thousands.</p>
 <span><span class="co">## 2072 HLQ9SY   M 26.1</span></span>
 <span><span class="co">## 2234 XFWVVX   F 28.0</span></span>
 <span><span class="co">## 2337 6X6BG9   F 22.1</span></span></code></pre>
-<div class="sourceCode" id="cb124"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb152"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">matePairs</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/reportMatePairs.html">reportMatePairs</a></span><span class="op">(</span><span class="va">trimmedPed</span>, <span class="va">trimmedGeneticValue</span><span class="op">[[</span><span class="st">"kinship"</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>                              geneticValues <span class="op">=</span> <span class="va">trimmedGeneticValue</span>,</span>
 <span>                              populationIds <span class="op">=</span> <span class="va">smallCandidates</span><span class="op">)</span></span>
 <span><span class="va">matePairs</span><span class="op">$</span><span class="va">pairs</span></span></code></pre></div>
 <pre><code><span><span class="co">##   sireId  damId  kinship markerKinship sireIndivMeanKin sireGu damIndivMeanKin</span></span>
-<span><span class="co">## 1 HLQ9SY 01QRQ4 0.000000            NA       0.01162094     34     0.003727064</span></span>
-<span><span class="co">## 2 HLQ9SY CLSVU6 0.000000            NA       0.01162094     34     0.009512525</span></span>
-<span><span class="co">## 3 HLQ9SY 1SPLS8 0.000000            NA       0.01162094     34     0.010663266</span></span>
-<span><span class="co">## 4 HLQ9SY 5IAFMK 0.000000            NA       0.01162094     34     0.021478402</span></span>
-<span><span class="co">## 5 HLQ9SY XFWVVX 0.000000            NA       0.01162094     34     0.011650809</span></span>
-<span><span class="co">## 6 HLQ9SY 6X6BG9 0.015625            NA       0.01162094     34     0.023037318</span></span>
+<span><span class="co">## 1 HLQ9SY 01QRQ4 0.000000            NA       0.01162094     29     0.003727064</span></span>
+<span><span class="co">## 2 HLQ9SY CLSVU6 0.000000            NA       0.01162094     29     0.009512525</span></span>
+<span><span class="co">## 3 HLQ9SY 1SPLS8 0.000000            NA       0.01162094     29     0.010663266</span></span>
+<span><span class="co">## 4 HLQ9SY 5IAFMK 0.000000            NA       0.01162094     29     0.021478402</span></span>
+<span><span class="co">## 5 HLQ9SY XFWVVX 0.000000            NA       0.01162094     29     0.011650809</span></span>
+<span><span class="co">## 6 HLQ9SY 6X6BG9 0.015625            NA       0.01162094     29     0.023037318</span></span>
 <span><span class="co">##   damGu</span></span>
-<span><span class="co">## 1    74</span></span>
-<span><span class="co">## 2    90</span></span>
-<span><span class="co">## 3    84</span></span>
-<span><span class="co">## 4    28</span></span>
-<span><span class="co">## 5    24</span></span>
-<span><span class="co">## 6    13</span></span></code></pre>
+<span><span class="co">## 1 73.50</span></span>
+<span><span class="co">## 2 86.25</span></span>
+<span><span class="co">## 3 77.25</span></span>
+<span><span class="co">## 4 21.75</span></span>
+<span><span class="co">## 5 21.50</span></span>
+<span><span class="co">## 6 17.75</span></span></code></pre>
 <p>With only one male in this slice, every eligible pair shares the same
 sire, so <em>sireIndivMeanKin</em>/<em>sireGu</em> are identical across
 rows (both come from <em>trimmedGeneticValue</em>’s report for that one
@@ -1916,7 +2212,7 @@ genotype matrix was supplied to this call.</p>
 records why in the <em>excluded</em> table – useful when a curator
 already knows a particular animal is unavailable this cycle, independent
 of age or sex eligibility.</p>
-<div class="sourceCode" id="cb126"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb154"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">matePairsExcluded</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/reportMatePairs.html">reportMatePairs</a></span><span class="op">(</span><span class="va">trimmedPed</span>, <span class="va">trimmedGeneticValue</span><span class="op">[[</span><span class="st">"kinship"</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>                                      geneticValues <span class="op">=</span> <span class="va">trimmedGeneticValue</span>,</span>
 <span>                                      populationIds <span class="op">=</span> <span class="va">smallCandidates</span>,</span>
@@ -1945,7 +2241,7 @@ the reason <code>"ancestry rule"</code> – here “block” means “not listed
 as eligible”, not “never placed together”. A <em>flag</em> rule keeps
 the pair in <em>pairs</em> and annotates it. The pedigree must carry an
 <em>ancestry</em> column, which the example pedigree below does.</p>
-<div class="sourceCode" id="cb128"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb156"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ancPed</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/qcStudbook.html">qcStudbook</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"examples"</span>, <span class="st">"example_ancestry_pedigree.csv"</span>,</span>
 <span>                       package <span class="op">=</span> <span class="st">"nprcgenekeepr"</span><span class="op">)</span>,</span>
@@ -1962,7 +2258,7 @@ the pair in <em>pairs</em> and annotates it. The pedigree must carry an
 <span><span class="co">## 2    INDIAN    HYBRID    block</span></span>
 <span><span class="co">## 3    INDIAN   UNKNOWN     flag</span></span>
 <span><span class="co">## 4    INDIAN     OTHER     flag</span></span></code></pre>
-<div class="sourceCode" id="cb130"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb158"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ancMatePairs</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/reportMatePairs.html">reportMatePairs</a></span><span class="op">(</span><span class="va">ancPed</span>, <span class="va">ancKmat</span>, ancestryRules <span class="op">=</span> <span class="va">ancestryRules</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">ancMatePairs</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## [1] "pairs"            "excluded"         "ancestryCoverage"</span></span></code></pre>
@@ -1975,7 +2271,7 @@ the pair in <em>pairs</em> and annotates it. The pedigree must carry an
 <code>NA</code> for a pair no rule matches. Here the only rows with a
 rule are the three flagged pairs; the five blocked pairs are in
 <em>excluded</em>.</p>
-<div class="sourceCode" id="cb132"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb160"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ancMatePairs</span><span class="op">$</span><span class="va">pairs</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">ancMatePairs</span><span class="op">$</span><span class="va">pairs</span><span class="op">$</span><span class="va">ancestryRule</span><span class="op">)</span>,</span>
 <span>                   <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"sireId"</span>, <span class="st">"damId"</span>, <span class="st">"ancestryRule"</span>, <span class="st">"ancestrySeverity"</span>,</span>
 <span>                     <span class="st">"ancestryStatus"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
@@ -1983,7 +2279,7 @@ rule are the three flagged pairs; the five blocked pairs are in
 <span><span class="co">## 9      I1    U1 INDIAN-UNKNOWN             flag      violation</span></span>
 <span><span class="co">## 11     O1    I2   INDIAN-OTHER             flag      violation</span></span>
 <span><span class="co">## 20     A1    U1 INDIAN-UNKNOWN             flag      violation</span></span></code></pre>
-<div class="sourceCode" id="cb134"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb162"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ancMatePairs</span><span class="op">$</span><span class="va">excluded</span></span></code></pre></div>
 <pre><code><span><span class="co">##   sireId damId        reason   ancestryRule</span></span>
 <span><span class="co">## 1     C1    I2 ancestry rule CHINESE-INDIAN</span></span>
@@ -1997,7 +2293,7 @@ level (<em>n</em>) and whether any rule names it (<em>covered</em>). A
 level with animals but <code>covered = FALSE</code> – here JAPANESE – is
 one no rule speaks to, which is worth a second look before relying on
 the rules as complete.</p>
-<div class="sourceCode" id="cb136"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb164"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ancMatePairs</span><span class="op">$</span><span class="va">ancestryCoverage</span></span></code></pre></div>
 <pre><code><span><span class="co">##   ancestry n covered</span></span>
 <span><span class="co">## 1  CHINESE 2    TRUE</span></span>
@@ -2011,7 +2307,7 @@ the rules as complete.</p>
 <em>ancestry2</em> columns (unordered, case-insensitive). The blocked
 pairs then return to <em>pairs</em>, marked <code>"overridden"</code>,
 rather than silently reappearing.</p>
-<div class="sourceCode" id="cb138"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb166"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">overriddenMatePairs</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/reportMatePairs.html">reportMatePairs</a></span><span class="op">(</span></span>
 <span>  <span class="va">ancPed</span>, <span class="va">ancKmat</span>, ancestryRules <span class="op">=</span> <span class="va">ancestryRules</span>,</span>
 <span>  overriddenRules <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>ancestry1 <span class="op">=</span> <span class="st">"CHINESE"</span>, ancestry2 <span class="op">=</span> <span class="st">"INDIAN"</span><span class="op">)</span><span class="op">)</span></span>
@@ -2019,7 +2315,7 @@ rather than silently reappearing.</p>
 <pre><code><span><span class="co">## </span></span>
 <span><span class="co">## overridden  violation       &lt;NA&gt; </span></span>
 <span><span class="co">##          3          3         17</span></span></code></pre>
-<div class="sourceCode" id="cb140"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb168"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">overriddenMatePairs</span><span class="op">$</span><span class="va">excluded</span><span class="op">$</span><span class="va">reason</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## </span></span>
 <span><span class="co">## ancestry rule </span></span>
@@ -2045,7 +2341,7 @@ rule, <em>block</em> and <em>flag</em> rules alike, and a
 of the grouped animals sit at that level (<em>n</em>) and whether any
 rule names it (<em>covered</em>). An id that is not in the pedigree
 stops the function.</p>
-<div class="sourceCode" id="cb142"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb170"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">formedGroups</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"C1"</span>, <span class="st">"I1"</span>, <span class="st">"J1"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"I2"</span>, <span class="st">"U1"</span>, <span class="st">"H1"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">ancViolations</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/reportAncestryViolations.html">reportAncestryViolations</a></span><span class="op">(</span><span class="va">formedGroups</span>, <span class="va">ancPed</span>, <span class="va">ancestryRules</span><span class="op">)</span></span>
 <span><span class="va">ancViolations</span><span class="op">$</span><span class="va">violations</span></span></code></pre></div>
@@ -2053,7 +2349,7 @@ stops the function.</p>
 <span><span class="co">## 1     1  I1  C1    INDIAN   CHINESE CHINESE-INDIAN    block violation</span></span>
 <span><span class="co">## 2     2  I2  H1    INDIAN    HYBRID  HYBRID-INDIAN    block violation</span></span>
 <span><span class="co">## 3     2  I2  U1    INDIAN   UNKNOWN INDIAN-UNKNOWN     flag violation</span></span></code></pre>
-<div class="sourceCode" id="cb144"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb172"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ancViolations</span><span class="op">$</span><span class="va">coverage</span></span></code></pre></div>
 <pre><code><span><span class="co">##   ancestry n covered</span></span>
 <span><span class="co">## 1  CHINESE 1    TRUE</span></span>
@@ -2074,7 +2370,7 @@ reports its pairs, with the status <code>"overridden"</code> in place of
 <code>"violation"</code>, so nothing is dropped silently. A row that
 matches no rule in the rules table is an error, so a typo cannot
 override nothing.</p>
-<div class="sourceCode" id="cb146"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb174"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ancViolationsOverridden</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/reportAncestryViolations.html">reportAncestryViolations</a></span><span class="op">(</span></span>
 <span>  <span class="va">formedGroups</span>, <span class="va">ancPed</span>, <span class="va">ancestryRules</span>,</span>
 <span>  overriddenRules <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>ancestry1 <span class="op">=</span> <span class="st">"CHINESE"</span>, ancestry2 <span class="op">=</span> <span class="st">"INDIAN"</span><span class="op">)</span><span class="op">)</span></span>
@@ -2084,6 +2380,149 @@ override nothing.</p>
 <span><span class="co">## 2     2  I2  H1    INDIAN    HYBRID  HYBRID-INDIAN    block  violation</span></span>
 <span><span class="co">## 3     2  I2  U1    INDIAN   UNKNOWN INDIAN-UNKNOWN     flag  violation</span></span></code></pre>
 </div>
+<div class="section level3">
+<h3 id="ancestry-rules-while-forming-groups">Ancestry Rules While Forming Groups<a class="anchor" aria-label="anchor" href="#ancestry-rules-while-forming-groups"></a>
+</h3>
+<p><strong>reportAncestryViolations</strong> checks groups that already
+exist. <strong>groupAddAssign</strong> can apply the same rules while it
+forms groups: given <strong>ancestryRules</strong>, it never places the
+two animals of a <em>block</em> rule in one group, just as it keeps
+related animals apart. A <em>flag</em> rule does not change the search,
+so a flagged pair can still share a group, and the report lists it. The
+pedigree must carry an <em>ancestry</em> column.</p>
+<p>The calls below form two groups from the 10 animals of the ancestry
+pedigree, first without the rules and then with them. Each call starts
+from the same seed, so the rules are the only difference between the
+two.</p>
+<div class="sourceCode" id="cb176"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1L</span><span class="op">)</span></span>
+<span><span class="va">ancGroupsNoRules</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/groupAddAssign.html">groupAddAssign</a></span><span class="op">(</span></span>
+<span>  candidates <span class="op">=</span> <span class="va">ancPed</span><span class="op">$</span><span class="va">id</span>,</span>
+<span>  kmat <span class="op">=</span> <span class="va">ancKmat</span>,</span>
+<span>  ped <span class="op">=</span> <span class="va">ancPed</span>,</span>
+<span>  iter <span class="op">=</span> <span class="fl">100L</span>,</span>
+<span>  numGp <span class="op">=</span> <span class="fl">2L</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1L</span><span class="op">)</span></span>
+<span><span class="va">ancGroups</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/groupAddAssign.html">groupAddAssign</a></span><span class="op">(</span></span>
+<span>  candidates <span class="op">=</span> <span class="va">ancPed</span><span class="op">$</span><span class="va">id</span>,</span>
+<span>  kmat <span class="op">=</span> <span class="va">ancKmat</span>,</span>
+<span>  ped <span class="op">=</span> <span class="va">ancPed</span>,</span>
+<span>  iter <span class="op">=</span> <span class="fl">100L</span>,</span>
+<span>  numGp <span class="op">=</span> <span class="fl">2L</span>,</span>
+<span>  ancestryRules <span class="op">=</span> <span class="va">ancestryRules</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">ancGroupsNoRules</span><span class="op">$</span><span class="va">group</span></span></code></pre></div>
+<pre><code><span><span class="co">## [[1]]</span></span>
+<span><span class="co">## [1] "J2" "U1" "I2" "I1" "H1"</span></span>
+<span><span class="co">## </span></span>
+<span><span class="co">## [[2]]</span></span>
+<span><span class="co">## [1] "C2" "C1" "A1" "J1" "O1"</span></span>
+<span><span class="co">## </span></span>
+<span><span class="co">## [[3]]</span></span>
+<span><span class="co">## [1] NA</span></span></code></pre>
+<div class="sourceCode" id="cb178"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">ancGroups</span><span class="op">$</span><span class="va">group</span></span></code></pre></div>
+<pre><code><span><span class="co">## [[1]]</span></span>
+<span><span class="co">## [1] "O1" "I1" "U1" "I2"</span></span>
+<span><span class="co">## </span></span>
+<span><span class="co">## [[2]]</span></span>
+<span><span class="co">## [1] "C2" "J2" "J1" "C1"</span></span>
+<span><span class="co">## </span></span>
+<span><span class="co">## [[3]]</span></span>
+<span><span class="co">## [1] "A1" "H1"</span></span></code></pre>
+<p>As before, the last element of each list holds the animals left
+unused, so the checks below leave it out.</p>
+<div class="sourceCode" id="cb180"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">ancGroupCheckNoRules</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/reportAncestryViolations.html">reportAncestryViolations</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">ancGroupsNoRules</span><span class="op">$</span><span class="va">group</span>, <span class="op">-</span><span class="fl">1L</span><span class="op">)</span>, <span class="va">ancPed</span>, <span class="va">ancestryRules</span><span class="op">)</span></span>
+<span><span class="va">ancGroupCheck</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/reportAncestryViolations.html">reportAncestryViolations</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">ancGroups</span><span class="op">$</span><span class="va">group</span>, <span class="op">-</span><span class="fl">1L</span><span class="op">)</span>, <span class="va">ancPed</span>, <span class="va">ancestryRules</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">ancGroupCheckNoRules</span><span class="op">$</span><span class="va">violations</span><span class="op">$</span><span class="va">severity</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">## </span></span>
+<span><span class="co">## block  flag </span></span>
+<span><span class="co">##     4     3</span></span></code></pre>
+<div class="sourceCode" id="cb182"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">ancGroupCheck</span><span class="op">$</span><span class="va">violations</span></span></code></pre></div>
+<pre><code><span><span class="co">##   group id1 id2 ancestry1 ancestry2           rule severity    status</span></span>
+<span><span class="co">## 1     1  I1  U1    INDIAN   UNKNOWN INDIAN-UNKNOWN     flag violation</span></span>
+<span><span class="co">## 2     1  I2  U1    INDIAN   UNKNOWN INDIAN-UNKNOWN     flag violation</span></span>
+<span><span class="co">## 3     1  I1  O1    INDIAN     OTHER   INDIAN-OTHER     flag violation</span></span>
+<span><span class="co">## 4     1  I2  O1    INDIAN     OTHER   INDIAN-OTHER     flag violation</span></span></code></pre>
+<p>Without the rules, 4 pairs named by a <em>block</em> rule share a
+group. With them none does; any pair the second report lists, 4 here, is
+one a <em>flag</em> rule names.</p>
+</div>
+</div>
+<div class="section level2">
+<h2 id="potential-parents">Potential Parents<a class="anchor" aria-label="anchor" href="#potential-parents"></a>
+</h2>
+<p>Some animals born at the center have a sire or a dam that was never
+recorded. <strong>getPotentialParents</strong> lists, for each of them,
+the animals that could be the missing parent, as the app’s
+<strong>Potential Parents</strong> tab does. A possible sire is a male
+old enough to breed who had not left the colony before the animal was
+conceived. A possible dam is a female old enough to breed who was
+present at the birth and did not deliver another offspring within a
+gestation period of it; when some such females gave birth near that
+time, only they are listed. The breeding ages and the gestation period
+come from the pedigree’s <em>species</em> column when it has one, with
+fallbacks when it does not (see <code><a href="../reference/getPotentialParents.html">?getPotentialParents</a></code>).</p>
+<p>The function looks only at animals marked as born at the center,
+those whose <em>fromCenter</em> value is <code>TRUE</code>, and a
+pedigree without that column gives <code>NULL</code>. It converts
+<em>birth</em> and <em>exit</em> dates held as text, as in a pedigree
+read by <strong>read.csv</strong> alone, the way
+<strong>qcStudbook</strong> does. The package ships its rhesus example
+pedigree with a <em>fromCenter</em> column, so the code below reads that
+file through <strong>qcStudbook</strong>.</p>
+<div class="sourceCode" id="cb184"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">fcPed</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/qcStudbook.html">qcStudbook</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"examples"</span>, <span class="st">"rhesusPedigree_fromCenter.csv"</span>,</span>
+<span>                       package <span class="op">=</span> <span class="st">"nprcgenekeepr"</span><span class="op">)</span>,</span>
+<span>           stringsAsFactors <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>,</span>
+<span>  minSireAge <span class="op">=</span> <span class="fl">2</span>, minDamAge <span class="op">=</span> <span class="fl">2</span>, reportChanges <span class="op">=</span> <span class="cn">FALSE</span>, reportErrors <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">fcPed</span><span class="op">$</span><span class="va">fromCenter</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">## </span></span>
+<span><span class="co">## TRUE </span></span>
+<span><span class="co">##  375</span></span></code></pre>
+<div class="sourceCode" id="cb186"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">potentialParents</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/getPotentialParents.html">getPotentialParents</a></span><span class="op">(</span><span class="va">fcPed</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">potentialParents</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">## [1] 50</span></span></code></pre>
+<div class="sourceCode" id="cb188"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">potentialParents</span><span class="op">[[</span><span class="fl">1L</span><span class="op">]</span><span class="op">]</span></span></code></pre></div>
+<pre><code><span><span class="co">## $id</span></span>
+<span><span class="co">## [1] "1X40V5"</span></span>
+<span><span class="co">## </span></span>
+<span><span class="co">## $sires</span></span>
+<span><span class="co">## [1] "CAN12C"</span></span>
+<span><span class="co">## </span></span>
+<span><span class="co">## $dams</span></span>
+<span><span class="co">## [1] "6XYG9B" "79QBRD" "KNIBZ7" "P2VQJR"</span></span>
+<span><span class="co">## </span></span>
+<span><span class="co">## $damBasis</span></span>
+<span><span class="co">## [1] "provenBreeder"</span></span></code></pre>
+<div class="sourceCode" id="cb190"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="va">potentialParents</span>, <span class="kw">function</span><span class="op">(</span><span class="va">entry</span><span class="op">)</span> <span class="va">entry</span><span class="op">$</span><span class="va">damBasis</span>, <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">character</a></span><span class="op">(</span><span class="fl">1L</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>      useNA <span class="op">=</span> <span class="st">"ifany"</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">## </span></span>
+<span><span class="co">## provenBreeder          &lt;NA&gt; </span></span>
+<span><span class="co">##            40            10</span></span></code></pre>
+<p>50 animals get an entry. Each gives the animal’s <em>id</em>, its
+possible <em>sires</em> and <em>dams</em> (empty for a parent already
+recorded) and <code>damBasis</code>: <code>"provenBreeder"</code> when
+the dams are females who gave birth near that time,
+<code>"eligibleFemale"</code> when there were none and every eligible
+female is listed, and <code>NA</code> when no dam is listed. A parent
+recorded under a stand-in ID for an unknown animal, one
+<strong>qcStudbook</strong> marks in its <em>placeholder</em> column,
+counts as missing. An animal without a birth date gets no entry and is
+never listed as a parent; 85 of the file’s animals have none.</p>
+<p>The list is the form <strong>createSimKinships</strong> takes. It
+simulates the kinships the possible parents could give, and the vignette
+<em>Simulated Kinships with Partial Parentage</em> shows that next
+step.</p>
 </div>
 <div class="section level2">
 <h2 id="pedigree-errors">Pedigree Errors<a class="anchor" aria-label="anchor" href="#pedigree-errors"></a>
@@ -2091,7 +2530,7 @@ override nothing.</p>
 <p>As stated earlier you can see which types of errors are detected by
 <em>qcStudbook</em> by looking at names returned by
 <em>getEmptyErrorLst()</em> as shown below.</p>
-<div class="sourceCode" id="cb148"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb192"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="fu"><a href="../reference/getEmptyErrorLst.html">getEmptyErrorLst</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##  [1] "failedDatabaseConnection" "missingColumns"          </span></span>
 <span><span class="co">##  [3] "invalidDateRows"          "suspiciousParents"       </span></span>
@@ -2173,7 +2612,7 @@ date of the <em>d2</em> and the birth dates of her offspring. Obviously
 dates or IDs may be incorrect.</p>
 <p>This is the pedigree. <em>(We will discuss the column names
 shortly.)</em></p>
-<div class="sourceCode" id="cb150"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb194"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="fu">nprcgenekeepr</span><span class="fu">::</span><span class="va"><a href="../reference/pedOne.html">pedOne</a></span><span class="op">)</span></span></code></pre></div>
 <table class="table">
 <thead><tr class="header">
@@ -2246,11 +2685,11 @@ shortly.)</em></p>
 studbook format, we are going to get an error message and the creation
 of a file in the R sessions temporary directory that lists the records
 that have generated the errors.</p>
-<div class="sourceCode" id="cb151"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb195"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pedOne</span> <span class="op">&lt;-</span> <span class="fu">nprcgenekeepr</span><span class="fu">::</span><span class="va"><a href="../reference/pedOne.html">pedOne</a></span> <span class="co"># put it in the local environment</span></span>
 <span><span class="va">ped</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/qcStudbook.html">qcStudbook</a></span><span class="op">(</span><span class="va">pedOne</span>, minSireAge <span class="op">=</span> <span class="fl">0.0</span>, minDamAge <span class="op">=</span> <span class="fl">0.0</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `qcStudbook()`:</span></span></span>
-<span><span class="co">## <span style="color: #BBBB00;">!</span> Parents with low age at birth of offspring are listed in /tmp/RtmpVFCvRz/lowParentAge.csv.</span></span></code></pre>
+<span><span class="co">## <span style="color: #BBBB00;">!</span> Parents with low age at birth of offspring are listed in /tmp/RtmpXE9BjR/lowParentAge.csv.</span></span></code></pre>
 <p>The contents of <em>lowParentAge.csv</em> is shown below.</p>
 <table class="table">
 <colgroup>
@@ -2331,7 +2770,7 @@ reported.</p>
 <p>We can remove the errors by changing the birth dates of <em>o4</em>
 from 2006-04-13 to 2015-09-16 and of <em>d2</em> from 2015-09-16 to
 2006-04-13.</p>
-<div class="sourceCode" id="cb153"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb197"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pedOne</span><span class="op">$</span><span class="va">birth_date</span><span class="op">[</span><span class="va">pedOne</span><span class="op">$</span><span class="va">ego_id</span> <span class="op">==</span> <span class="st">"o4"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2015-09-16"</span><span class="op">)</span></span>
 <span><span class="va">pedOne</span><span class="op">$</span><span class="va">birth_date</span><span class="op">[</span><span class="va">pedOne</span><span class="op">$</span><span class="va">ego_id</span> <span class="op">==</span> <span class="st">"d2"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2006-04-13"</span><span class="op">)</span></span></code></pre></div>
 <p>Note the changes made to the column names between the original
@@ -2339,13 +2778,13 @@ from 2006-04-13 to 2015-09-16 and of <em>d2</em> from 2015-09-16 to
 we get from <strong>qcStudbook</strong>. We have chosen to limit the
 displayed pedigree by selecting the <em>ego_id</em>’s and <em>id</em>’s
 in <strong>pedOne</strong> and <strong>ped</strong> respectively.</p>
-<div class="sourceCode" id="cb154"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb198"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ped</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/qcStudbook.html">qcStudbook</a></span><span class="op">(</span><span class="va">pedOne</span>, minSireAge <span class="op">=</span> <span class="fl">0.0</span>, minDamAge <span class="op">=</span> <span class="fl">0.0</span><span class="op">)</span></span>
 <span><span class="va">ped</span><span class="op">[</span><span class="va">ped</span><span class="op">$</span><span class="va">id</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"s2"</span>, <span class="st">"d2"</span>, <span class="st">"o3"</span>, <span class="st">"o4"</span><span class="op">)</span>, <span class="op">]</span></span></code></pre></div>
 <pre><code><span><span class="co">##   id sire  dam sex gen      birth exit  age recordStatus placeholder</span></span>
-<span><span class="co">## 2 d2 &lt;NA&gt; &lt;NA&gt;   F   0 2006-04-13 &lt;NA&gt; 20.6     original       FALSE</span></span>
-<span><span class="co">## 4 s2 &lt;NA&gt; &lt;NA&gt;   M   0 2006-06-19 &lt;NA&gt; 20.4     original       FALSE</span></span>
-<span><span class="co">## 7 o3   s2   d2   F   1 2012-04-11 &lt;NA&gt; 14.6     original       FALSE</span></span>
+<span><span class="co">## 2 d2 &lt;NA&gt; &lt;NA&gt;   F   0 2006-04-13 &lt;NA&gt; 20.7     original       FALSE</span></span>
+<span><span class="co">## 4 s2 &lt;NA&gt; &lt;NA&gt;   M   0 2006-06-19 &lt;NA&gt; 20.5     original       FALSE</span></span>
+<span><span class="co">## 7 o3   s2   d2   F   1 2012-04-11 &lt;NA&gt; 14.7     original       FALSE</span></span>
 <span><span class="co">## 8 o4   s2   d2   M   1 2015-09-16 &lt;NA&gt; 11.2     original       FALSE</span></span></code></pre>
 <p>However, the preferred method of creating the standardized studbook
 format with <strong>qcStudbook</strong> is to examine all errors found
@@ -2353,7 +2792,7 @@ and correcting them before proceeding. This is done by explicitly
 requesting that all aspects inconsistent with the studbook format be
 identified by setting <em>reportChanges</em> and <em>reportErrors</em>
 to <code>TRUE</code>.</p>
-<div class="sourceCode" id="cb156"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb200"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">errorList</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/qcStudbook.html">qcStudbook</a></span><span class="op">(</span><span class="va">pedOne</span>,</span>
 <span>  minSireAge <span class="op">=</span> <span class="fl">0.0</span>, minDamAge <span class="op">=</span> <span class="fl">0.0</span>, reportChanges <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  reportErrors <span class="op">=</span> <span class="cn">TRUE</span></span>
@@ -2377,7 +2816,7 @@ report them by setting <em>reportChanges</em> to <code>FALSE</code>, as
 shown here. For this illustration, we are going to bring back the
 original copy of <strong>pedOne</strong> to see how the suspicious
 parents are reported by the <strong>summary</strong> function.</p>
-<div class="sourceCode" id="cb158"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb202"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pedOne</span> <span class="op">&lt;-</span> <span class="fu">nprcgenekeepr</span><span class="fu">::</span><span class="va"><a href="../reference/pedOne.html">pedOne</a></span></span>
 <span><span class="va">errorList</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/qcStudbook.html">qcStudbook</a></span><span class="op">(</span><span class="va">pedOne</span>,</span>
 <span>  minSireAge <span class="op">=</span> <span class="fl">0L</span>, minDamAge <span class="op">=</span> <span class="fl">0L</span>, reportChanges <span class="op">=</span> <span class="cn">FALSE</span>,</span>
@@ -2422,25 +2861,25 @@ on a pedigree that has a loop in it. We are continuing to use the
 example pedigree that comes with the software,
 <em>ExamplePedigree.csv</em>, which is held in memory as
 <code>breederPed</code>.</p>
-<div class="sourceCode" id="cb160"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb204"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">exampleTree</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/createPedTree.html">createPedTree</a></span><span class="op">(</span><span class="va">breederPed</span><span class="op">)</span></span>
 <span><span class="va">exampleLoops</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/findLoops.html">findLoops</a></span><span class="op">(</span><span class="va">exampleTree</span><span class="op">)</span></span></code></pre></div>
 <p>You can count the animals checked, the animals that are in loops, and
 the total of the per-animal loop counts returned by
 <strong>countLoops</strong> with the following code.</p>
-<div class="sourceCode" id="cb161"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb205"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Animals checked:"</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">exampleLoops</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## Animals checked: 3694</span></span></code></pre>
-<div class="sourceCode" id="cb163"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb207"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Animals in loops:"</span>, <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="va">exampleLoops</span><span class="op">)</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## Animals in loops: 145</span></span></code></pre>
-<div class="sourceCode" id="cb165"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb209"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">nLoops</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/countLoops.html">countLoops</a></span><span class="op">(</span><span class="va">exampleLoops</span>, <span class="va">exampleTree</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Total of per-animal loop counts:"</span>, <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="va">nLoops</span><span class="op">[</span><span class="va">nLoops</span> <span class="op">&gt;</span> <span class="fl">0L</span><span class="op">]</span><span class="op">)</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## Total of per-animal loop counts: 258</span></span></code></pre>
 <p>You can list the first 10 sets of ids, sires and dams in loops with
 the following line of code:</p>
-<div class="sourceCode" id="cb167"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb211"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">loopIds</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">exampleLoops</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="va">exampleLoops</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="va">breederPed</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/match.html" class="external-link">match</a></span><span class="op">(</span><span class="va">loopIds</span>, <span class="va">breederPed</span><span class="op">$</span><span class="va">id</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"id"</span>, <span class="st">"sire"</span>, <span class="st">"dam"</span><span class="op">)</span><span class="op">]</span><span class="op">[</span><span class="fl">1L</span><span class="op">:</span><span class="fl">10L</span>, <span class="op">]</span></span></code></pre></div>
 <pre><code><span><span class="co">##          id   sire    dam</span></span>
@@ -2488,13 +2927,13 @@ trait you care about; without it every animal counts as unaffected.
 <em>genotyped</em> is a logical vector with one value per row of the
 pedigree, <code>NA</code> not allowed. Suppose only the animals still
 living, those with no exit date, are genotyped:</p>
-<div class="sourceCode" id="cb169"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb213"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">genotyped</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">qcPed</span><span class="op">$</span><span class="va">exit</span><span class="op">)</span></span>
 <span><span class="va">shrinkResult</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/shrinkPedigree.html">shrinkPedigree</a></span><span class="op">(</span><span class="va">qcPed</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"id"</span>, <span class="st">"sire"</span>, <span class="st">"dam"</span><span class="op">)</span><span class="op">]</span>, <span class="va">genotyped</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="va">shrinkResult</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"pedSizeOriginal"</span>, <span class="st">"pedSizeIntermed"</span>, <span class="st">"pedSizeFinal"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## pedSizeOriginal pedSizeIntermed    pedSizeFinal </span></span>
 <span><span class="co">##             280             258              44</span></span></code></pre>
-<div class="sourceCode" id="cb171"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb215"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/lengths.html" class="external-link">lengths</a></span><span class="op">(</span><span class="va">shrinkResult</span><span class="op">$</span><span class="va">idList</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##   unavail noninform  affected </span></span>
 <span><span class="co">##        19         3       214</span></span></code></pre>
@@ -2506,7 +2945,7 @@ order of removal, and <em>bitSize</em> records the bit size before any
 trimming, after the first two trims, and after each round of the third.
 The default <em>maxBits</em> is 16; a smaller budget asks the third trim
 to go further.</p>
-<div class="sourceCode" id="cb173"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb217"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">shrinkResultSmall</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/shrinkPedigree.html">shrinkPedigree</a></span><span class="op">(</span><span class="va">qcPed</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"id"</span>, <span class="st">"sire"</span>, <span class="st">"dam"</span><span class="op">)</span><span class="op">]</span>, <span class="va">genotyped</span>,</span>
 <span>                                    maxBits <span class="op">=</span> <span class="fl">8L</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>default <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">shrinkResult</span><span class="op">$</span><span class="va">ped</span><span class="op">)</span>, smaller <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">shrinkResultSmall</span><span class="op">$</span><span class="va">ped</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
@@ -2546,7 +2985,7 @@ unrelated.) You would normally read this from a CSV file with
 the start of this tutorial; here we build a small example directly, for
 a parent (<em>P</em>), her offspring (<em>C</em>), and an unrelated
 founder (<em>U</em>), genotyped at 10 biallelic loci.</p>
-<div class="sourceCode" id="cb175"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb219"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">markerGenotype</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="st">"P"</span>, <span class="fl">10L</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="st">"C"</span>, <span class="fl">10L</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="st">"U"</span>, <span class="fl">10L</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  locus <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"L"</span>, <span class="fl">1L</span><span class="op">:</span><span class="fl">10L</span><span class="op">)</span>, <span class="fl">3L</span><span class="op">)</span>,</span>
@@ -2571,7 +3010,7 @@ pivots the checked long-format table into the wide <em>id</em> x
 cell per individual/locus combination (e.g. <code>"A/B"</code>), or
 <code>NA</code> where that individual has no genotype call at that
 locus.</p>
-<div class="sourceCode" id="cb176"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb220"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">markerGenotype</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/checkMarkerGenotypeFile.html">checkMarkerGenotypeFile</a></span><span class="op">(</span><span class="va">markerGenotype</span><span class="op">)</span></span>
 <span><span class="va">genotypeMatrix</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/buildMarkerGenotypeMatrix.html">buildMarkerGenotypeMatrix</a></span><span class="op">(</span><span class="va">markerGenotype</span><span class="op">)</span></span>
 <span><span class="va">genotypeMatrix</span></span></code></pre></div>
@@ -2590,7 +3029,7 @@ PLINK2, and <code>SNPRelate::snpgdsIBDKING</code>. It never looks at
 recorded parentage, so it is useful as an independent cross-check on the
 pedigree-based kinship computed by
 <strong>kinship</strong>/<strong>reportGV</strong> above.</p>
-<div class="sourceCode" id="cb178"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb222"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">markerKmat</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/markerKinship.html">markerKinship</a></span><span class="op">(</span><span class="va">genotypeMatrix</span><span class="op">)</span></span>
 <span><span class="va">markerKmat</span></span></code></pre></div>
 <pre><code><span><span class="co">##     P    C    U</span></span>
@@ -2617,7 +3056,7 @@ heterozygosity diagnostic. Both take the same <em>genotypeMatrix</em>
 shape as <strong>markerKinship</strong>. This example uses three animals
 (<em>X</em>, <em>Y</em>, <em>Z</em>) genotyped at 4 loci, with
 <em>Y</em> missing a call at <em>L4</em>.</p>
-<div class="sourceCode" id="cb180"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb224"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">hetGenotype</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="st">"X"</span>, <span class="fl">4L</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="st">"Y"</span>, <span class="fl">3L</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="st">"Z"</span>, <span class="fl">4L</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  locus <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"L"</span>, <span class="fl">1L</span><span class="op">:</span><span class="fl">4L</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"L"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1L</span>, <span class="fl">2L</span>, <span class="fl">3L</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"L"</span>, <span class="fl">1L</span><span class="op">:</span><span class="fl">4L</span><span class="op">)</span><span class="op">)</span>,</span>
@@ -2627,11 +3066,11 @@ shape as <strong>markerKinship</strong>. This example uses three animals
 <span><span class="op">)</span></span>
 <span><span class="va">hetGenotype</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/checkMarkerGenotypeFile.html">checkMarkerGenotypeFile</a></span><span class="op">(</span><span class="va">hetGenotype</span><span class="op">)</span></span>
 <span><span class="va">hetMatrix</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/buildMarkerGenotypeMatrix.html">buildMarkerGenotypeMatrix</a></span><span class="op">(</span><span class="va">hetGenotype</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb181"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb225"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/markerObservedHeterozygosity.html">markerObservedHeterozygosity</a></span><span class="op">(</span><span class="va">hetMatrix</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##         X         Y         Z </span></span>
 <span><span class="co">## 0.7500000 0.3333333 0.2500000</span></span></code></pre>
-<div class="sourceCode" id="cb183"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb227"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/markerExpectedHeterozygosity.html">markerExpectedHeterozygosity</a></span><span class="op">(</span><span class="va">hetMatrix</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## $perLocus</span></span>
 <span><span class="co">##        L1        L2        L3        L4 </span></span>
@@ -2662,10 +3101,10 @@ for a true parent.</p>
 pedigree in which <em>C</em>’s recorded dam (<em>P</em>) is correct, but
 <em>C</em>’s recorded sire has been (deliberately, for this example)
 misrecorded as the unrelated <em>U</em>.</p>
-<div class="sourceCode" id="cb185"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb229"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pedigree</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"P"</span>, <span class="st">"C"</span>, <span class="st">"U"</span><span class="op">)</span>, sire <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="cn">NA</span>, <span class="st">"U"</span>, <span class="cn">NA</span><span class="op">)</span>,</span>
 <span>                        dam <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="cn">NA</span>, <span class="st">"P"</span>, <span class="cn">NA</span><span class="op">)</span>, stringsAsFactors <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb186"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb230"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/markerParentageExclusion.html">markerParentageExclusion</a></span><span class="op">(</span><span class="va">genotypeMatrix</span>, <span class="va">pedigree</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##   id parentId role exclusionCount nLoci flagged</span></span>
 <span><span class="co">## 1  C        P  dam              0    10   FALSE</span></span>
@@ -2692,7 +3131,7 @@ overwrite. Candidates default to <strong>getPotentialParents</strong>’s
 own demographically -eligible list (breeding age, gestation window,
 proven-breeder preference) for the flagged offspring/role, or can be
 supplied explicitly, as below.</p>
-<div class="sourceCode" id="cb188"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb232"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">likelihoodGenotype</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"O"</span>, <span class="st">"O"</span>, <span class="st">"D"</span>, <span class="st">"D"</span>, <span class="st">"C1"</span>, <span class="st">"C1"</span>, <span class="st">"C2"</span>, <span class="st">"C2"</span><span class="op">)</span>,</span>
 <span>  locus <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"L1"</span>, <span class="st">"L2"</span>, <span class="st">"L1"</span>, <span class="st">"L2"</span>, <span class="st">"L1"</span>, <span class="st">"L2"</span>, <span class="st">"L1"</span>, <span class="st">"L2"</span><span class="op">)</span>,</span>
@@ -2707,7 +3146,7 @@ supplied explicitly, as below.</p>
 <em>C2</em>; <em>C1</em> is an unrecorded candidate.
 <strong>markerParentageExclusion</strong> first shows why <em>C2</em> is
 worth a second look:</p>
-<div class="sourceCode" id="cb189"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb233"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/markerParentageExclusion.html">markerParentageExclusion</a></span><span class="op">(</span><span class="va">likelihoodMatrix</span>, <span class="va">likelihoodPed</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##   id parentId role exclusionCount nLoci flagged</span></span>
 <span><span class="co">## 1  O        D  dam              0     2   FALSE</span></span>
@@ -2716,7 +3155,7 @@ worth a second look:</p>
 <code>maxExclusions = 2</code> tolerance, so it is not
 <code>flagged</code> here – but 1 conflicting locus is still worth
 ranking against alternatives:</p>
-<div class="sourceCode" id="cb191"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb235"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/markerParentageLikelihood.html">markerParentageLikelihood</a></span><span class="op">(</span><span class="va">likelihoodMatrix</span>, <span class="va">likelihoodPed</span>, id <span class="op">=</span> <span class="st">"O"</span>,</span>
 <span>                           role <span class="op">=</span> <span class="st">"sire"</span>, candidates <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"C1"</span>, <span class="st">"C2"</span><span class="op">)</span>,</span>
 <span>                           minLoci <span class="op">=</span> <span class="fl">1L</span><span class="op">)</span></span></code></pre></div>
@@ -2755,7 +3194,7 @@ and <em>X9</em> (in Center B’s pedigree, <em>pedB</em>) are the same
 physical animal – Center B recorded it as a founder (both parents
 <code>NA</code>) because it never knew <em>T1</em>’s real parents, which
 Center A does have.</p>
-<div class="sourceCode" id="cb193"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb237"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pedA</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"P1"</span>, <span class="st">"P2"</span>, <span class="st">"T1"</span><span class="op">)</span>, sire <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="cn">NA</span>, <span class="cn">NA</span>, <span class="st">"P1"</span><span class="op">)</span>, dam <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="cn">NA</span>, <span class="cn">NA</span>, <span class="st">"P2"</span><span class="op">)</span>,</span>
 <span>  stringsAsFactors <span class="op">=</span> <span class="cn">FALSE</span></span>
@@ -2765,7 +3204,7 @@ Center A does have.</p>
 <span>  stringsAsFactors <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">mapping</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>idA <span class="op">=</span> <span class="st">"T1"</span>, idB <span class="op">=</span> <span class="st">"X9"</span>, stringsAsFactors <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb194"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb238"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/checkCrossCenterMapping.html">checkCrossCenterMapping</a></span><span class="op">(</span><span class="va">pedA</span>, <span class="va">pedB</span>, <span class="va">mapping</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## [1] type    ids     message</span></span>
 <span><span class="co">## &lt;0 rows&gt; (or 0-length row.names)</span></span></code></pre>
@@ -2775,7 +3214,7 @@ inputs without error, as it is below. A mapping with real problems
 (here, <em>idB</em> <code>"X9"</code> mapped twice, and an <em>idA</em>
 value <code>"NOPE"</code> that doesn’t exist in <em>pedA</em>) instead
 reports both problems at once, rather than only the first:</p>
-<div class="sourceCode" id="cb196"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb240"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">badMapping</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>idA <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"T1"</span>, <span class="st">"NOPE"</span><span class="op">)</span>, idB <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"X9"</span>, <span class="st">"X9"</span><span class="op">)</span>,</span>
 <span>                          stringsAsFactors <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/checkCrossCenterMapping.html">checkCrossCenterMapping</a></span><span class="op">(</span><span class="va">pedA</span>, <span class="va">pedB</span>, <span class="va">badMapping</span><span class="op">)</span></span></code></pre></div>
@@ -2800,7 +3239,7 @@ trusting the absence of a collision, not merely the absence of a
 <p>With the mapping validated above,
 <strong>resolveCrossCenterIds</strong> merges the two centers’ pedigrees
 into one, preferring whichever side actually recorded a parent.</p>
-<div class="sourceCode" id="cb198"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb242"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/resolveCrossCenterIds.html">resolveCrossCenterIds</a></span><span class="op">(</span><span class="va">pedA</span>, <span class="va">pedB</span>, <span class="va">mapping</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##   id sire  dam</span></span>
 <span><span class="co">## 1 P1 &lt;NA&gt; &lt;NA&gt;</span></span>
@@ -2823,7 +3262,7 @@ are in allele frequency, at each locus genotyped by both, plus a single
 pooled summary across loci. The pooled value is a ratio of summed
 numerators and denominators, not a mean of the per-locus ratios, which
 Bhatia et al. show is materially biased.</p>
-<div class="sourceCode" id="cb200"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb244"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">centerAGenotype</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="st">"CA1"</span>, <span class="fl">2L</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="st">"CA2"</span>, <span class="fl">2L</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="st">"CA3"</span>, <span class="fl">2L</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="st">"CA4"</span>, <span class="fl">2L</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  locus <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"L1"</span>, <span class="st">"L2"</span><span class="op">)</span>, <span class="fl">4L</span><span class="op">)</span>,</span>
@@ -2841,7 +3280,7 @@ Bhatia et al. show is materially biased.</p>
 <span><span class="op">)</span></span>
 <span><span class="va">matrixA</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/buildMarkerGenotypeMatrix.html">buildMarkerGenotypeMatrix</a></span><span class="op">(</span><span class="fu"><a href="../reference/checkMarkerGenotypeFile.html">checkMarkerGenotypeFile</a></span><span class="op">(</span><span class="va">centerAGenotype</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">matrixB</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/buildMarkerGenotypeMatrix.html">buildMarkerGenotypeMatrix</a></span><span class="op">(</span><span class="fu"><a href="../reference/checkMarkerGenotypeFile.html">checkMarkerGenotypeFile</a></span><span class="op">(</span><span class="va">centerBGenotype</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb201"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb245"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/markerFst.html">markerFst</a></span><span class="op">(</span><span class="va">matrixA</span>, <span class="va">matrixB</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## $perLocus</span></span>
 <span><span class="co">##         L1         L2 </span></span>
@@ -2866,7 +3305,7 @@ the linkage-aware metrics below:
 <strong>checkLinkageMarkerGenotypeFile</strong> keeps the same
 structural checks (column shape, no duplicate <em>id</em> x
 <em>locus</em> rows) but drops the biallelic restriction.</p>
-<div class="sourceCode" id="cb203"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb247"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">strGenotype</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"W"</span>, <span class="st">"X"</span>, <span class="st">"Y"</span>, <span class="st">"Z"</span><span class="op">)</span>,</span>
 <span>  locus <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"L1"</span>, <span class="st">"L1"</span>, <span class="st">"L1"</span>, <span class="st">"L1"</span><span class="op">)</span>,</span>
@@ -2877,7 +3316,7 @@ structural checks (column shape, no duplicate <em>id</em> x
 <p>This locus has 4 distinct alleles (A, B, C, D) across the four
 animals – <strong>checkLinkageMarkerGenotypeFile</strong> accepts
 it:</p>
-<div class="sourceCode" id="cb204"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb248"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/checkLinkageMarkerGenotypeFile.html">checkLinkageMarkerGenotypeFile</a></span><span class="op">(</span><span class="va">strGenotype</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##   id locus allele1 allele2</span></span>
 <span><span class="co">## 1  W    L1       A       B</span></span>
@@ -2886,7 +3325,7 @@ it:</p>
 <span><span class="co">## 4  Z    L1       A       D</span></span></code></pre>
 <p>The same data fed to <strong>checkMarkerGenotypeFile</strong> instead
 fails, exactly as that function is designed to:</p>
-<div class="sourceCode" id="cb206"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb250"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/checkMarkerGenotypeFile.html">checkMarkerGenotypeFile</a></span><span class="op">(</span><span class="va">strGenotype</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `checkMarkerGenotypeFile()`:</span></span></span>
 <span><span class="co">## <span style="color: #BBBB00;">!</span> Marker genotype file has one or more loci with more than two distinct alleles (the KING-robust estimator requires biallelic markers): L1.</span></span></code></pre>
@@ -2899,7 +3338,7 @@ sidecar table and classifies each locus’s own coverage as
 <code>"partial"</code> (one of the two), or <code>"none"</code>
 (neither) – downstream functions then decide for themselves which loci
 they can use, rather than requiring complete metadata up front.</p>
-<div class="sourceCode" id="cb208"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb252"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">locusMetadata</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  locus <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"L1"</span>, <span class="st">"L2"</span>, <span class="st">"L3"</span><span class="op">)</span>,</span>
 <span>  chrom <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"1"</span>, <span class="st">"1"</span>, <span class="cn">NA</span><span class="op">)</span>,</span>
@@ -2932,7 +3371,7 @@ those pairs. Despite the “marker” name shared with the rest of this
 section, it needs no genotype data at all – only a kinship matrix, the
 pedigree, and the species’ chromosome count and total autosomal genetic
 map length (in Morgans).</p>
-<div class="sourceCode" id="cb210"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb254"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">smallPed</span> <span class="op">&lt;-</span> <span class="fu">nprcgenekeepr</span><span class="fu">::</span><span class="va"><a href="../reference/smallPed.html">smallPed</a></span></span>
 <span><span class="va">smallPed</span><span class="op">$</span><span class="va">gen</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/findGeneration.html">findGeneration</a></span><span class="op">(</span><span class="va">smallPed</span><span class="op">$</span><span class="va">id</span>, <span class="va">smallPed</span><span class="op">$</span><span class="va">sire</span>, <span class="va">smallPed</span><span class="op">$</span><span class="va">dam</span><span class="op">)</span></span>
 <span><span class="va">smallPedKmat</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/kinship.html">kinship</a></span><span class="op">(</span><span class="va">smallPed</span><span class="op">$</span><span class="va">id</span>, <span class="va">smallPed</span><span class="op">$</span><span class="va">sire</span>, <span class="va">smallPed</span><span class="op">$</span><span class="va">dam</span>, <span class="va">smallPed</span><span class="op">$</span><span class="va">gen</span>,</span>
@@ -2994,7 +3433,7 @@ secondary, exploratory statistic in a pair with
 <strong>markerRealizedRelatednessVariance</strong> above – classical LD
 theory assumes random mating, which a pedigreed colony violates, so
 every row of its output carries a fixed caveat saying so.</p>
-<div class="sourceCode" id="cb212"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb256"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ldGenotype</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/checkLinkageMarkerGenotypeFile.html">checkLinkageMarkerGenotypeFile</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"W"</span>, <span class="st">"X"</span>, <span class="st">"Y"</span>, <span class="st">"Z"</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span>,</span>
 <span>  locus <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"L1"</span>, <span class="st">"L2"</span><span class="op">)</span>, each <span class="op">=</span> <span class="fl">4</span><span class="op">)</span>,</span>
@@ -3007,7 +3446,7 @@ every row of its output carries a fixed caveat saying so.</p>
 <span>  locus <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"L1"</span>, <span class="st">"L2"</span><span class="op">)</span>, chrom <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"1"</span>, <span class="st">"1"</span><span class="op">)</span>, pos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="cn">NA</span>, <span class="cn">NA</span><span class="op">)</span>,</span>
 <span>  stringsAsFactors <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb213"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb257"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/markerLdBlock.html">markerLdBlock</a></span><span class="op">(</span><span class="va">ldGenotypeMatrix</span>, <span class="va">ldLocusMetadata</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##   locus1 locus2 chrom Dprime        r2 nUsed idsUsed</span></span>
 <span><span class="co">## 1     L1     L2     1      1 0.3333333     4    &lt;NA&gt;</span></span>
@@ -3034,7 +3473,7 @@ and <strong>obfuscateLdBlocks</strong> closes it: it remaps
 elsewhere in the package’s de-identification family. A row whose
 <em>idsUsed</em> contains an id absent from the map <code><a href="https://rdrr.io/r/base/stop.html" class="external-link">stop()</a></code>s
 loudly rather than silently leaking it.</p>
-<div class="sourceCode" id="cb215"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb259"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ldBlockResult</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  locus1 <span class="op">=</span> <span class="st">"L1"</span>, locus2 <span class="op">=</span> <span class="st">"L2"</span>, chrom <span class="op">=</span> <span class="st">"1"</span>, Dprime <span class="op">=</span> <span class="fl">0.5</span>, r2 <span class="op">=</span> <span class="fl">0.3</span>,</span>
 <span>  nUsed <span class="op">=</span> <span class="fl">2L</span>, idsUsed <span class="op">=</span> <span class="st">"F1,F2"</span>, caveat <span class="op">=</span> <span class="st">"Descriptive statistic only."</span>,</span>
@@ -3042,10 +3481,10 @@ loudly rather than silently leaking it.</p>
 <span><span class="op">)</span></span>
 <span><span class="va">obfuscatedTwinPed</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/obfuscatePed.html">obfuscatePed</a></span><span class="op">(</span><span class="va">twinPed</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"id"</span>, <span class="st">"sire"</span>, <span class="st">"dam"</span>, <span class="st">"sex"</span>, <span class="st">"gen"</span><span class="op">)</span><span class="op">]</span>,</span>
 <span>                                   map <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb216"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb260"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/obfuscateLdBlocks.html">obfuscateLdBlocks</a></span><span class="op">(</span><span class="va">ldBlockResult</span>, <span class="va">obfuscatedTwinPed</span><span class="op">$</span><span class="va">map</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##   locus1 locus2 chrom Dprime  r2 nUsed       idsUsed                      caveat</span></span>
-<span><span class="co">## 1     L1     L2     1    0.5 0.3     2 23M4TN,6ZYRB6 Descriptive statistic only.</span></span></code></pre>
+<span><span class="co">## 1     L1     L2     1    0.5 0.3     2 ABDN6Q,1ZF5DF Descriptive statistic only.</span></span></code></pre>
 <p>The real ids <em>F1</em>/<em>F2</em> (reusing the twin-pedigree ids
 from the <strong>Pedigree Diagram</strong> section above) no longer
 appear in <em>idsUsed</em> – every other column (the statistics
@@ -3069,14 +3508,14 @@ a placeholder and <code>FALSE</code> for a real animal. <code>NA</code>
 (or leaving the argument out) reads that id by its shape.</p>
 <p>The aliases are random; the seed is fixed here only so the printed
 values are reproducible.</p>
-<div class="sourceCode" id="cb218"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb262"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ids</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"U1234"</span>, <span class="st">"A100"</span>, <span class="st">"U0007"</span>, <span class="st">"B200"</span><span class="op">)</span></span>
 <span><span class="va">isPlaceholder</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="cn">FALSE</span>, <span class="cn">FALSE</span>, <span class="cn">TRUE</span>, <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/obfuscateId.html">obfuscateId</a></span><span class="op">(</span><span class="va">ids</span>, size <span class="op">=</span> <span class="fl">6L</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##    U1234     A100    U0007     B200 </span></span>
 <span><span class="co">## "UJNV6H" "68YXCH" "UGZN1S" "09N27H"</span></span></code></pre>
-<div class="sourceCode" id="cb220"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb264"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/obfuscateId.html">obfuscateId</a></span><span class="op">(</span><span class="va">ids</span>, size <span class="op">=</span> <span class="fl">6L</span>, placeholder <span class="op">=</span> <span class="va">isPlaceholder</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##    U1234     A100    U0007     B200 </span></span>
@@ -3088,6 +3527,126 @@ gets a plain alias (random, so it could begin with <code>U</code> by
 chance; with this seed it does not), while <em>U0007</em>, marked
 <code>TRUE</code>, keeps a placeholder-shaped one. The argument must be
 logical and the same length as <em>id</em>, or the call stops.</p>
+</div>
+<div class="section level3">
+<h3 id="genomic-runs-of-homozygosity">Genomic Runs of Homozygosity<a class="anchor" aria-label="anchor" href="#genomic-runs-of-homozygosity"></a>
+</h3>
+<p>The Shiny application’s <strong>Genomic ROH (F_ROH)</strong> tab
+estimates inbreeding from a marker panel instead of the recorded
+pedigree. A run of homozygosity (ROH) is a stretch of consecutive loci,
+in order of position along a chromosome, at which an animal carries two
+copies of the same allele; a long run usually means that both copies
+came from one ancestor. <strong>computeGenomicROH</strong> finds the
+runs of each animal and gives <em>fRoh</em>, the share of the genome
+they cover.</p>
+<p>The package ships a made-up sequence panel for this:
+<code>example_sequence_genotypes.csv</code>, in the long format
+described above, and its locus file
+<code>example_sequence_locus_metadata.csv</code>, which gives each locus
+a chromosome and a position. <strong>checkSequenceGenotypeFile</strong>
+makes the checks of <strong>checkMarkerGenotypeFile</strong> for a panel
+of sequence scale: it also rejects an allele written as a literal
+<code>"."</code> (the VCF mark for a missing call), and it warns, rather
+than stops, when the panel has more loci than <code>maxLoci</code>.
+Given the locus file as <code>locusMetadata</code>, it checks that file
+as well. <strong>buildMarkerGenotypeMatrix</strong> then pivots the
+genotypes as before.</p>
+<div class="sourceCode" id="cb266"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">seqGenotypeFile</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"examples"</span>,</span>
+<span>                               <span class="st">"example_sequence_genotypes.csv"</span>,</span>
+<span>                               package <span class="op">=</span> <span class="st">"nprcgenekeepr"</span><span class="op">)</span></span>
+<span><span class="va">seqLocusFile</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"examples"</span>,</span>
+<span>                            <span class="st">"example_sequence_locus_metadata.csv"</span>,</span>
+<span>                            package <span class="op">=</span> <span class="st">"nprcgenekeepr"</span><span class="op">)</span></span>
+<span><span class="va">seqLocusMetadata</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="va">seqLocusFile</span>, stringsAsFactors <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="va">seqGenotype</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/checkSequenceGenotypeFile.html">checkSequenceGenotypeFile</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="va">seqGenotypeFile</span>, stringsAsFactors <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>,</span>
+<span>  locusMetadata <span class="op">=</span> <span class="va">seqLocusMetadata</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">seqMatrix</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/buildMarkerGenotypeMatrix.html">buildMarkerGenotypeMatrix</a></span><span class="op">(</span><span class="va">seqGenotype</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">seqMatrix</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">## [1]   50 1000</span></span></code></pre>
+<p>The panel holds 50 animals, <em>S001</em> to <em>S050</em>, genotyped
+at 1,000 SNPs on 20 chromosomes. A run counts as an ROH segment only
+when it holds at least <code>minSnp</code> loci and spans at least
+<code>minBp</code> base pairs, the two thresholds PLINK uses; the
+defaults are 50 loci and 1,000,000 base pairs.</p>
+<div class="sourceCode" id="cb268"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">rohDefault</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/computeGenomicROH.html">computeGenomicROH</a></span><span class="op">(</span><span class="va">seqMatrix</span>, <span class="va">seqLocusMetadata</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">rohDefault</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">##     id nSegments totalRohLength fRoh</span></span>
+<span><span class="co">## 1 S001         0              0    0</span></span>
+<span><span class="co">## 2 S002         0              0    0</span></span>
+<span><span class="co">## 3 S003         0              0    0</span></span>
+<span><span class="co">## 4 S004         0              0    0</span></span>
+<span><span class="co">## 5 S005         0              0    0</span></span>
+<span><span class="co">## 6 S006         0              0    0</span></span></code></pre>
+<p>At the defaults, none of the 50 animals has a run. That is expected
+here: the example’s genotypes were drawn at random, locus by locus, so
+any run in it is chance, and the defaults are set to pass over runs that
+short. The next call lowers <code>minSnp</code> to the value the Colony
+Manager’s Guide uses for its picture of the tab, only to show what a
+filled table looks like; for a real panel, start from the defaults.</p>
+<div class="sourceCode" id="cb270"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">rohTable</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/computeGenomicROH.html">computeGenomicROH</a></span><span class="op">(</span><span class="va">seqMatrix</span>, <span class="va">seqLocusMetadata</span>, minSnp <span class="op">=</span> <span class="fl">3L</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">rohTable</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">##     id nSegments totalRohLength       fRoh</span></span>
+<span><span class="co">## 1 S001         9       13441342 0.05351475</span></span>
+<span><span class="co">## 2 S002        12       17551043 0.06987693</span></span>
+<span><span class="co">## 3 S003         7       10165183 0.04047120</span></span>
+<span><span class="co">## 4 S004         8       10634926 0.04234141</span></span>
+<span><span class="co">## 5 S005         6        8266468 0.03291174</span></span>
+<span><span class="co">## 6 S006         8       11280220 0.04491056</span></span></code></pre>
+<p>Now each of the 50 animals has at least one segment, and the values
+match those in the guide’s picture. <em>nSegments</em> counts an
+animal’s segments and <em>totalRohLength</em> adds up their spans.
+<em>fRoh</em> divides that sum by the length of genome the locus file
+covers, one length for every animal, so the values compare across the
+panel; here they run from 0.033 to 0.083. A locus without both a
+chromosome and a position cannot be placed and is left out with a
+warning, as the part on locus metadata above says.</p>
+</div>
+<div class="section level3">
+<h3 id="de-identifying-sequence-genotypes-and-roh-results">De-identifying Sequence Genotypes and ROH Results<a class="anchor" aria-label="anchor" href="#de-identifying-sequence-genotypes-and-roh-results"></a>
+</h3>
+<p>The genotype matrix and the ROH table both name real animals, so the
+application exports them only de-identified, as it does the LD-block
+results. <strong>obfuscateGenotypeMatrix</strong> replaces the row names
+of the matrix, and <strong>obfuscateGenomicROH</strong> the <em>id</em>
+column of the table, with the aliases that <strong>obfuscatePed</strong>
+gives the same animals (its <em>map</em> output), so the exported files
+line up with an exported pedigree. The allele calls and the ROH values
+stay as they are: an allele call cannot be altered without making it
+wrong, so only the ids are hidden. An id missing from the map stops the
+call, so a real id cannot slip through.</p>
+<p>In a colony, the map comes from the colony’s own pedigree. The
+example’s animals are in no pedigree the package ships, so this one
+lists them as founders, with no sire or dam. The aliases are drawn at
+random, so the seed fixes them for this document.</p>
+<div class="sourceCode" id="cb272"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">seqPed</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">seqMatrix</span><span class="op">)</span>, sire <span class="op">=</span> <span class="cn">NA</span>, dam <span class="op">=</span> <span class="cn">NA</span>,</span>
+<span>                     stringsAsFactors <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1L</span><span class="op">)</span></span>
+<span><span class="va">seqObfuscated</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/obfuscatePed.html">obfuscatePed</a></span><span class="op">(</span><span class="va">seqPed</span>, map <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb273"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">hiddenMatrix</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/obfuscateGenotypeMatrix.html">obfuscateGenotypeMatrix</a></span><span class="op">(</span><span class="va">seqMatrix</span>, <span class="va">seqObfuscated</span><span class="op">$</span><span class="va">map</span><span class="op">)</span></span>
+<span><span class="va">hiddenRoh</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/obfuscateGenomicROH.html">obfuscateGenomicROH</a></span><span class="op">(</span><span class="va">rohTable</span>, <span class="va">seqObfuscated</span><span class="op">$</span><span class="va">map</span><span class="op">)</span></span>
+<span><span class="va">hiddenMatrix</span><span class="op">[</span><span class="fl">1L</span><span class="op">:</span><span class="fl">3L</span>, <span class="fl">1L</span><span class="op">:</span><span class="fl">4L</span><span class="op">]</span></span></code></pre></div>
+<pre><code><span><span class="co">##        SNP0001 SNP0002 SNP0003 SNP0004</span></span>
+<span><span class="co">## JNV6H6 "A/G"   "C/C"   "A/C"   "T/T"  </span></span>
+<span><span class="co">## 8YXCHG "A/A"   "C/T"   "A/C"   "G/T"  </span></span>
+<span><span class="co">## ZN1S09 "A/A"   "C/T"   "A/C"   "G/T"</span></span></code></pre>
+<div class="sourceCode" id="cb275"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">hiddenRoh</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">##       id nSegments totalRohLength       fRoh</span></span>
+<span><span class="co">## 1 JNV6H6         9       13441342 0.05351475</span></span>
+<span><span class="co">## 2 8YXCHG        12       17551043 0.06987693</span></span>
+<span><span class="co">## 3 ZN1S09         7       10165183 0.04047120</span></span>
+<span><span class="co">## 4 N27HXE         8       10634926 0.04234141</span></span>
+<span><span class="co">## 5 JNAN5L         6        8266468 0.03291174</span></span>
+<span><span class="co">## 6 RVSG3Y         8       11280220 0.04491056</span></span></code></pre>
+<p>The row names and the <em>id</em> column now hold aliases; the allele
+calls, the segment counts and <em>fRoh</em> are the ones above.</p>
 </div>
 </div>
 <div class="section level2">
@@ -3104,14 +3663,14 @@ set <strong>rhesusGenotypes</strong> calls the designation columns
 label: it is never split or compared with MHC region names. A trailing
 <code>?</code> marks an uncertain call, and an empty cell is a missing
 one.</p>
-<div class="sourceCode" id="cb222"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb277"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mhcChecked</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/checkMhcHaplotypeFile.html">checkMhcHaplotypeFile</a></span><span class="op">(</span><span class="va">rhesusGenotypes</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">rhesusGenotypes</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## [1] "id"          "first_name"  "second_name"</span></span></code></pre>
-<div class="sourceCode" id="cb224"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb279"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">mhcChecked</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## [1] "id"         "haplotype1" "haplotype2"</span></span></code></pre>
-<div class="sourceCode" id="cb226"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb281"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">mhcChecked</span>, <span class="fl">3L</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##       id haplotype1  haplotype2</span></span>
 <span><span class="co">## 1 I67LRJ  A004_B002  A004_B048a</span></span>
@@ -3127,12 +3686,12 @@ whole. A haplotype is flagged rare (<em>isRare</em>) when its frequency
 is at or below <em>rareFrequencyThreshold</em>, default 0.01, or its
 carrier count is at or below <em>rareCarrierThreshold</em>, default 2.
 Both defaults are working filters, not scientific claims.</p>
-<div class="sourceCode" id="cb228"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb283"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mhcFrequency</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mhcHaplotypeFrequency.html">mhcHaplotypeFrequency</a></span><span class="op">(</span><span class="va">mhcChecked</span><span class="op">)</span></span>
 <span><span class="va">mhcFrequency</span><span class="op">$</span><span class="va">counts</span></span></code></pre></div>
 <pre><code><span><span class="co">##   nAnimals nCalls nMissing nUncertain denominator</span></span>
 <span><span class="co">## 1       31     62        0          2          60</span></span></code></pre>
-<div class="sourceCode" id="cb230"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb285"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">mhcFrequency</span><span class="op">$</span><span class="va">summary</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##     haplotype nCopies nCarriers nUncertain  frequency isRare</span></span>
 <span><span class="co">## 1  A001_B001a       3         3          0 0.05000000  FALSE</span></span>
@@ -3151,7 +3710,7 @@ carrying animal. By default it lists only the haplotypes flagged rare;
 column is <code>TRUE</code> when the animal’s only calls of that
 haplotype are uncertain, a provisional carrier that is listed here but
 is not counted as a carrier above.</p>
-<div class="sourceCode" id="cb232"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb287"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">rareCarriers</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mhcHaplotypeCarriers.html">mhcHaplotypeCarriers</a></span><span class="op">(</span><span class="va">mhcChecked</span><span class="op">)</span></span>
 <span><span class="va">allCarriers</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mhcHaplotypeCarriers.html">mhcHaplotypeCarriers</a></span><span class="op">(</span><span class="va">mhcChecked</span>, rareOnly <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">rareCarriers</span><span class="op">)</span></span></code></pre></div>
@@ -3162,7 +3721,7 @@ is not counted as a carrier above.</p>
 <span><span class="co">## 4 A002a_B015a 4A4EC5     FALSE</span></span>
 <span><span class="co">## 5 A002a_B024a FHHNGA     FALSE</span></span>
 <span><span class="co">## 6 A002a_B069a 7UMJ31     FALSE</span></span></code></pre>
-<div class="sourceCode" id="cb234"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb289"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>rare <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">rareCarriers</span><span class="op">)</span>, all <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">allCarriers</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## rare  all </span></span>
 <span><span class="co">##   32   61</span></span></code></pre>
@@ -3174,7 +3733,7 @@ output) and leaves the haplotype labels and the <em>uncertain</em>
 column unchanged, because a haplotype name is shared nomenclature and
 not an animal identifier. An id missing from the map stops the call, so
 a real id cannot slip through.</p>
-<div class="sourceCode" id="cb236"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb291"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1L</span><span class="op">)</span></span>
 <span><span class="va">obfuscated</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/obfuscatePed.html">obfuscatePed</a></span><span class="op">(</span><span class="va">rhesusPedigree</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"id"</span>, <span class="st">"sire"</span>, <span class="st">"dam"</span>, <span class="st">"sex"</span><span class="op">)</span><span class="op">]</span>,</span>
 <span>                           map <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
@@ -3189,11 +3748,11 @@ a real id cannot slip through.</p>
 <span><span class="co">## 6 A002a_B069a 4RBLMI     FALSE</span></span></code></pre>
 <p>The aliases are drawn at random, so the seed fixes them for this
 document.</p>
-<div class="sourceCode" id="cb238"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb293"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">elapsed_time</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_elapsed_time_str.html">get_elapsed_time_str</a></span><span class="op">(</span><span class="va">start_time</span><span class="op">)</span></span></code></pre></div>
-<p>The current date and time is 2026-11-13 06:16:32.061949. The
-processing time for this document was 17 seconds..</p>
-<div class="sourceCode" id="cb239"><pre class="downlit sourceCode r">
+<p>The current date and time is 2026-12-16 20:18:42.750384. The
+processing time for this document was 19 seconds..</p>
+<div class="sourceCode" id="cb294"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html" class="external-link">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## R version 4.6.2 (2026-10-29)</span></span>
 <span><span class="co">## Platform: x86_64-pc-linux-gnu</span></span>

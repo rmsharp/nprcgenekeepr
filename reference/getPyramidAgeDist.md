@@ -38,6 +38,13 @@ birth is not in the fifth column and of class `Date`, `POSIXct` or
 `character`, the error message reports that the birth column is of the
 wrong class.
 
+Birth and exit dates held as text are read as
+[`qcStudbook`](https://github.com/rmsharp/nprcgenekeepr/reference/qcStudbook.md)
+reads them, in the form `YYYY-MM-DD` (or `YYYYMMDD`); a date that cannot
+be read stops with an error naming its rows. A blank exit means the
+animal has not left; an exit of `"9999999999"` marks it `DECEASED` with
+an unknown exit date.
+
 The lubridate package is used here because of the way the modern
 Gregorian calendar is constructed, there is no straightforward
 arithmetic method that produces a person’s age, stated according to

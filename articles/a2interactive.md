@@ -191,7 +191,7 @@ list or are ancestors of those individuals.
 
 ``` r
 
-trimmedPed <- trimPedigree(focalAnimals, breederPed)
+trimmedPed <- trimPedigree(probands = focalAnimals, ped = breederPed)
 nrow(breederPed)
 ```
 
@@ -212,7 +212,8 @@ parental information. (*Currently genotypic information is ignored by
 
 ``` r
 
-trimmedPedInformative <- trimPedigree(focalAnimals, breederPed,
+trimmedPedInformative <- trimPedigree(
+  probands = focalAnimals, ped = breederPed,
   removeUninformative = TRUE
 )
 nrow(trimmedPedInformative)
@@ -832,12 +833,16 @@ version 3.0.0, with no focal animals entered, the Pedigree Browser takes
 the living animals as the population: those whose status is ALIVE, or,
 in a pedigree with no status column, those with no exit date.
 **setPopulation** still flags every animal when given no IDs, so to
-match the application give it the IDs of the living animals.
+match the application give it the IDs of the living animals. The
+application also passes the untrimmed pedigree to **reportGV** as
+`offspringPed`, so the offspring columns count every offspring in the
+studbook, not only those left after the trim; the call below does the
+same.
 
 ``` r
 
 probands <- ped$id[ped$population]
-ped <- trimPedigree(probands, ped,
+ped <- trimPedigree(probands = probands, ped = ped,
   removeUninformative = FALSE,
   addBackParents = FALSE
 )
@@ -846,15 +851,21 @@ ped <- trimPedigree(probands, ped,
 The arguments to **reportGV** are all optional except for *ped*, but you
 may often want to use non-default values. The principal arguments are
 described below. Further arguments (**updateProgress**, `breedingTable`,
-`gestationTable`, `breedingAgeDefault`, `gestationDefault`,
-`kinshipOverrides`, **twinRelations**, `guCutoff`, `zScoreCutoff` and
-`axisPriority`) are described in
+`gestationTable`, `breedingAgeDefault`, `gestationDefault` and
+**twinRelations**) are described in
 [`?reportGV`](https://github.com/rmsharp/nprcgenekeepr/reference/reportGV.md).
+The tutorial shows `guCutoff`, `zScoreCutoff` and `axisPriority` under
+*Ranking Scheme* and `kinshipOverrides` under *Kinship Overrides*, both
+below.
 
 - **ped** Pedigree information in data.frame format
 
 - **guIter** Integer indicating the number of iterations for the
-  gene-drop analysis. Default is 1000 iterations
+  gene-drop analysis. Default is 1000 iterations. How many iterations
+  are enough depends on the pedigree: the vignette *Gene-Drop Iteration
+  Convergence*
+  ([`vignette("gvaConvergence", package = "nprcgenekeepr")`](https://github.com/rmsharp/nprcgenekeepr/articles/gvaConvergence.md))
+  shows how **gvaConvergence** finds the number for yours.
 
 - **guThresh** Integer indicating the threshold number of animals for
   defining a unique allele. Default considers an allele “unique” if it
@@ -875,7 +886,8 @@ geneticValue <- reportGV(ped,
   guIter = 50L,
   guThresh = 3L,
   byID = TRUE,
-  updateProgress = NULL
+  updateProgress = NULL,
+  offspringPed = breederPed
 )
 summary(geneticValue)
 ```
@@ -887,7 +899,7 @@ summary(geneticValue)
     ## Total Founders: 263 
     ## Founder Equivalents: 241.84 
     ## Founder Genome Equivalents: 164.01 +/- 0.04 
-    ## Live Offspring: 4052 
+    ## Live Offspring: 327 
     ## High Value Individuals: 1593 
     ## Low Value Individuals: 729
 
@@ -897,8 +909,9 @@ that the full pedigree has for the focal animals.
 
 ``` r
 
+set.seed(1L)
 trimmedGeneticValue <- reportGV(trimmedPed,
-  guIter = 50L,
+  guIter = 200L,
   guThresh = 3L,
   byID = TRUE,
   updateProgress = NULL
@@ -912,10 +925,10 @@ summary(trimmedGeneticValue)
     ## Female Founders: 17
     ## Total Founders: 20 
     ## Founder Equivalents: 109.67 
-    ## Founder Genome Equivalents: 47.49 +/- 0.32 
-    ## Live Offspring: 321 
-    ## High Value Individuals: 233 
-    ## Low Value Individuals: 94
+    ## Founder Genome Equivalents: 48.05 +/- 0.15 
+    ## Live Offspring: 235 
+    ## High Value Individuals: 237 
+    ## Low Value Individuals: 90
 
 Three of the summary’s lines need a word of explanation. *Individuals in
 Pedigree* counts the animals analyzed: here the 327 focal animals, not
@@ -925,11 +938,8 @@ while *Founder Equivalents* and *Founder Genome Equivalents* count every
 animal with both parents unknown as a founder, so they can exceed the
 founder count (see
 [`?reportGV`](https://github.com/rmsharp/nprcgenekeepr/reference/reportGV.md)).
-*Live Offspring* adds up, over the animals analyzed, each one’s
-offspring that are also among the animals analyzed, alive or not; an
-offspring whose sire and dam were both analyzed counts once for each,
-which is why the whole pedigree’s count above is larger than its number
-of animals.
+*Live Offspring* counts the living animals whose sire or dam was
+analyzed, each once.
 
 It is clear that limiting your analysis to the animals of interest
 reduces the effort required to examine the animals of interest.
@@ -1003,10 +1013,10 @@ The names of the object within the genetic value report object
 names(trimmedGeneticValue)
 ```
 
-    ##  [1] "report"          "kinship"         "gu"              "fe"             
-    ##  [5] "fg"              "fgSE"            "neGD"            "neSexRatio"     
-    ##  [9] "neVariance"      "maleFounders"    "femaleFounders"  "nMaleFounders"  
-    ## [13] "nFemaleFounders" "total"
+    ##  [1] "report"           "kinship"          "gu"               "fe"              
+    ##  [5] "fg"               "fgSE"             "neGD"             "neSexRatio"      
+    ##  [9] "neVariance"       "maleFounders"     "femaleFounders"   "nMaleFounders"   
+    ## [13] "nFemaleFounders"  "total"            "nLivingOffspring"
 
 The *report* object (an R dataframe) can in-turn be examined.
 
@@ -1046,16 +1056,16 @@ knitr::kable(rpt[1L:10L, ])
 
 | Ego ID | Sex | Age (in years) | Birth Date | Exit Date | Breeding Colony Member | Origin | Sire ID | Dam ID | Individual Mean Kinship | Z-score (Mean Kinship) | Genome Uniqueness (%) | NA | Total Offspring | Living Offspring | NA | NA | Value Designation | Rank |
 |:---|:---|---:|:---|:---|:---|:---|:---|:---|---:|---:|---:|---:|---:|---:|:---|:---|:---|---:|
-| KZM9RB | M | 30.1 | 1989-05-03 | NA | TRUE |  | UWTJQ0 | BLLUWW | 0.00329 | -2.30 | 92 | 2.618615 | 0 | 0 | one unknown parent | TRUE | High Value | 1 |
-| CLSVU6 | F | 23.9 | 1995-08-02 | NA | TRUE |  | ULV9M7 | SUFWJI | 0.00951 | -1.18 | 90 | 2.857143 | 1 | 1 | one unknown parent | FALSE | High Value | 2 |
-| 1SPLS8 | F | 7.9 | 2011-07-26 | NA | TRUE |  | U9APLW | 142GKP | 0.01066 | -0.97 | 84 | 3.331973 | 0 | 0 | one unknown parent | FALSE | High Value | 3 |
-| WK89I9 | F | 21.1 | 1998-05-26 | NA | TRUE |  | U5QF9U | KZX47Z | 0.01212 | -0.71 | 80 | 3.499271 | 0 | 0 | one unknown parent | FALSE | High Value | 4 |
-| 8YP6PA | M | 5.0 | 2014-07-04 | NA | TRUE |  | UD26S6 | PU7RSG | 0.01208 | -0.72 | 77 | 3.559982 | 0 | 0 | one unknown parent | FALSE | High Value | 5 |
-| 01QRQ4 | F | 18.2 | 2001-04-04 | NA | TRUE |  | VDBGDP | TH7HTY | 0.00373 | -2.23 | 74 | 3.568570 | 0 | 0 | known | FALSE | High Value | 6 |
-| IZDV8K | M | 7.7 | 2011-09-29 | NA | TRUE |  | U5B4PI | PI4VHT | 0.01173 | -0.78 | 74 | 3.568570 | 0 | 0 | one unknown parent | FALSE | High Value | 7 |
-| R6HV9A | M | 22.1 | 1997-05-13 | NA | TRUE |  | HPSHXC | BCJJKN | 0.00625 | -1.77 | 73 | 4.783048 | 0 | 0 | known | FALSE | High Value | 8 |
-| CFD12A | M | 20.8 | 1998-08-25 | NA | TRUE |  | U79BJ1 | WFQENR | 0.01139 | -0.84 | 71 | 3.525418 | 0 | 0 | one unknown parent | FALSE | High Value | 9 |
-| 3MMZD4 | M | 12.2 | 2007-03-24 | NA | TRUE |  | K7900I | 5W3NTM | 0.00536 | -1.93 | 70 | 4.040610 | 0 | 0 | known | FALSE | High Value | 10 |
+| KZM9RB | M | 30.1 | 1989-05-03 | NA | TRUE |  | UWTJQ0 | BLLUWW | 0.00329 | -2.30 | 86.75 | 1.564264 | 0 | 0 | one unknown parent | TRUE | High Value | 1 |
+| CLSVU6 | F | 23.9 | 1995-08-02 | NA | TRUE |  | ULV9M7 | SUFWJI | 0.00951 | -1.18 | 86.25 | 1.582628 | 1 | 1 | one unknown parent | FALSE | High Value | 2 |
+| 3MMZD4 | M | 12.2 | 2007-03-24 | NA | TRUE |  | K7900I | 5W3NTM | 0.00536 | -1.93 | 77.00 | 2.031164 | 0 | 0 | known | FALSE | High Value | 3 |
+| 1SPLS8 | F | 7.9 | 2011-07-26 | NA | TRUE |  | U9APLW | 142GKP | 0.01066 | -0.97 | 77.25 | 1.765011 | 0 | 0 | one unknown parent | FALSE | High Value | 4 |
+| WK89I9 | F | 21.1 | 1998-05-26 | NA | TRUE |  | U5QF9U | KZX47Z | 0.01212 | -0.71 | 75.50 | 1.771848 | 0 | 0 | one unknown parent | FALSE | High Value | 5 |
+| 01QRQ4 | F | 18.2 | 2001-04-04 | NA | TRUE |  | VDBGDP | TH7HTY | 0.00373 | -2.23 | 73.50 | 1.769010 | 0 | 0 | known | FALSE | High Value | 6 |
+| IZDV8K | M | 7.7 | 2011-09-29 | NA | TRUE |  | U5B4PI | PI4VHT | 0.01173 | -0.78 | 73.75 | 1.769986 | 0 | 0 | one unknown parent | FALSE | High Value | 7 |
+| 8YP6PA | M | 5.0 | 2014-07-04 | NA | TRUE |  | UD26S6 | PU7RSG | 0.01208 | -0.72 | 71.75 | 1.757164 | 0 | 0 | one unknown parent | FALSE | High Value | 8 |
+| CFD12A | M | 20.8 | 1998-08-25 | NA | TRUE |  | U79BJ1 | WFQENR | 0.01139 | -0.84 | 70.50 | 1.743257 | 0 | 0 | one unknown parent | FALSE | High Value | 9 |
+| CHK1ZX | F | 7.8 | 2011-09-06 | NA | TRUE |  | U8Z49E | 3SKITJ | 0.01175 | -0.78 | 70.00 | 1.736397 | 0 | 0 | one unknown parent | FALSE | High Value | 10 |
 
 We start the next lines of code by getting a fresh copy of the genetic
 value report since we changed all of the numeric values to characters in
@@ -1114,6 +1124,210 @@ zs <- rpt[, "zScores"]
 
 Creation of boxplots for the *mean kinship* and *z-scores* is left as an
 exercise.
+
+### Ranking Scheme
+
+**reportGV** ranks the animals it analyzes in tiers. That is the order
+the Genetic Value Analysis tab shows when its *Ranking Scheme* is set to
+*Categorical (priority order)*. The tab’s default, *Combined (kinship -
+uniqueness)*, ranks each animal by its mean kinship minus its genome
+uniqueness, each measured in standard deviations from the average, and
+puts founders of unknown origin last; **rankCombined** puts
+**reportGV**’s report in that order.
+
+In the tiered order, founders with a recorded *origin* (animals brought
+in) come first. Next come the animals whose genome uniqueness is above
+`guCutoff`, and then, of the animals left, those whose mean-kinship
+z-score is at or below `zScoreCutoff`. All of these are rated *High
+Value*. The rest are *Low Value*, ranked by z-score, while founders with
+no recorded origin are *Undetermined* and get no rank.
+`axisPriority = "mk"` lets the low-kinship tier take its animals before
+the high-uniqueness tier, so an animal that qualifies for both is placed
+by its mean kinship.
+
+The example uses the colony the tutorial reads at its start, shipped
+with the package as **examplePedigree**, and the same focal animals:
+living animals with at least one recorded parent. None of them is a
+founder, so every one is ranked. Genome uniqueness comes from a gene
+drop, a random simulation, so each call below first sets the same seed
+with **set.seed**. The runs then share one gene drop and differ only in
+how they rank. The first call spells out the three arguments at the
+values **reportGV** uses when they are left out.
+
+``` r
+
+rankPed <- nprcgenekeepr::examplePedigree
+rankFocal <- rankPed$id[!(is.na(rankPed$sire) & is.na(rankPed$dam)) &
+  is.na(rankPed$exit)]
+rankPed <- trimPedigree(
+  probands = rankFocal, ped = setPopulation(rankPed, rankFocal)
+)
+set.seed(1L)
+rankGV <- reportGV(rankPed,
+  guIter = 200L,
+  guThresh = 3L,
+  byID = TRUE,
+  updateProgress = NULL,
+  guCutoff = 10.0,
+  zScoreCutoff = 0.25,
+  axisPriority = "gu"
+)
+head(rankGV$report[, c("id", "gu", "zScores", "value", "rank")])
+```
+
+    ##       id    gu    zScores      value rank
+    ## 1 KZM9RB 89.25 -2.3044922 High Value    1
+    ## 2 CLSVU6 86.25 -1.1796107 High Value    2
+    ## 3 1SPLS8 81.00 -0.9714998 High Value    3
+    ## 4 3MMZD4 78.75 -1.9312870 High Value    4
+    ## 5 WK89I9 77.00 -0.7077708 High Value    5
+    ## 6 8YP6PA 72.00 -0.7154549 High Value    6
+
+With mean kinship first, the same animals are ranked by z-score instead.
+
+``` r
+
+set.seed(1L)
+rankGVMkFirst <- reportGV(rankPed,
+  guIter = 200L,
+  guThresh = 3L,
+  byID = TRUE,
+  updateProgress = NULL,
+  axisPriority = "mk"
+)
+head(rankGVMkFirst$report[, c("id", "gu", "zScores", "value", "rank")])
+```
+
+    ##       id    gu   zScores      value rank
+    ## 1 KZM9RB 89.25 -2.304492 High Value    1
+    ## 2 01QRQ4 70.75 -2.225909 High Value    2
+    ## 3 G2GYST 66.50 -2.016622 High Value    3
+    ## 4 3MMZD4 78.75 -1.931287 High Value    4
+    ## 5 RVHVTZ 61.50 -1.917683 High Value    5
+    ## 6 Q8U9LB 65.00 -1.876467 High Value    6
+
+Of the 327 animals, only 96 keep their place. Raising `guCutoff` and
+lowering `zScoreCutoff` narrows both tiers, so fewer animals are rated
+*High Value*.
+
+``` r
+
+set.seed(1L)
+rankGVStrict <- reportGV(rankPed,
+  guIter = 200L,
+  guThresh = 3L,
+  byID = TRUE,
+  updateProgress = NULL,
+  guCutoff = 30.0,
+  zScoreCutoff = -0.5
+)
+rbind(
+  default = table(rankGV$report$value),
+  stricter = table(rankGVStrict$report$value)
+)
+```
+
+    ##          High Value Low Value
+    ## default         234        93
+    ## stricter        145       182
+
+### Kinship Overrides
+
+Outside information, such as genotyping, can show that two animals are
+more closely related than the pedigree records. **readKinshipOverrides**
+reads such values from a CSV or Excel file with the columns *id1*, *id2*
+and *kinship*, where *kinship* is the kinship coefficient, not the
+relatedness (twice the kinship). The table goes to **reportGV** as
+`kinshipOverrides`, which puts each value into the kinship matrix before
+mean kinship is worked out; the Genetic Value Analysis tab takes the
+same file. The example says that the two top-ranked animals above, which
+the pedigree gives no common ancestor, are half siblings, writes that to
+a temporary file, and runs the analysis again with the same seed.
+
+``` r
+
+overridePair <- rankGV$report$id[1L:2L]
+overrideFile <- tempfile(fileext = ".csv")
+write.csv(
+  data.frame(id1 = overridePair[1L], id2 = overridePair[2L], kinship = 0.125),
+  overrideFile,
+  row.names = FALSE
+)
+overrides <- readKinshipOverrides(overrideFile)
+overrides
+```
+
+    ##      id1    id2 kinship
+    ## 1 KZM9RB CLSVU6   0.125
+
+``` r
+
+set.seed(1L)
+overriddenGV <- reportGV(rankPed,
+  guIter = 200L,
+  guThresh = 3L,
+  byID = TRUE,
+  updateProgress = NULL,
+  kinshipOverrides = overrides
+)
+```
+
+    ## 1 kinship override(s) applied.
+
+``` r
+
+unlink(overrideFile)
+data.frame(
+  id = overridePair,
+  meanKinshipBefore = rankGV$report$indivMeanKin[
+    match(overridePair, rankGV$report$id)
+  ],
+  meanKinshipAfter = overriddenGV$report$indivMeanKin[
+    match(overridePair, overriddenGV$report$id)
+  ]
+)
+```
+
+    ##       id meanKinshipBefore meanKinshipAfter
+    ## 1 KZM9RB       0.003292539      0.003674802
+    ## 2 CLSVU6       0.009512525      0.009933014
+
+The pair’s kinship is now 0.125 where the pedigree gave none, and each
+animal’s mean kinship rises. Every other kinship value is unchanged.
+
+### Skewness and Kurtosis
+
+Beside the usual summary of mean kinship and of genome uniqueness, the
+Summary Statistics tab gives two numbers for the shape of each spread
+across the analyzed animals: skewness (**calcSkewness**), which is
+positive when a few animals with unusually high values stretch the upper
+tail, and excess kurtosis (**calcKurtosis**), which is above zero when
+the tails are heavier than those of a normal distribution. They describe
+the spread, not the colony’s genetic health. The next chunk gives both
+for the first run above.
+
+``` r
+
+distributionShape <- data.frame(
+  measure = c("Mean kinship", "Genome uniqueness"),
+  skewness = c(
+    calcSkewness(rankGV$report$indivMeanKin),
+    calcSkewness(rankGV$report$gu)
+  ),
+  kurtosis = c(
+    calcKurtosis(rankGV$report$indivMeanKin),
+    calcKurtosis(rankGV$report$gu)
+  )
+)
+distributionShape
+```
+
+    ##             measure  skewness   kurtosis
+    ## 1      Mean kinship 0.2407794 -0.4068307
+    ## 2 Genome uniqueness 1.0810279  0.1248809
+
+Genome uniqueness is the more skewed of the two: a minority of animals
+with high genome uniqueness stretches its upper tail.
 
 ### X-Chromosome Kinship
 
@@ -1429,7 +1643,10 @@ Rules* sections below), and it returns a list with the items **group**,
 solutions, best first) and, when **withKin** is **TRUE**, `groupKin`;
 see
 [`?groupAddAssign`](https://github.com/rmsharp/nprcgenekeepr/reference/groupAddAssign.md)
-for their descriptions.
+for their descriptions. The parts *Comparing the Groupings Kept* and
+*Exhaustive Enumeration*, at the end of this section, show
+**candidates** and **exhaustive**; *Ancestry Rules While Forming
+Groups*, after the mate-pair section, shows **ancestryRules**.
 
 - **candidates** Character vector of IDs of the animals available for
   use in forming the groups. The animals that may be present in
@@ -1778,6 +1995,130 @@ for (line in lines) print(line)
 Examination of this table shows that of the 184 females 166 are included
 in the six groups.
 
+### Comparing the Groupings Kept
+
+Each call of **groupAddAssign** keeps more than one grouping. The
+**candidates** item of its result (not the argument of the same name,
+which lists the animals to place) holds up to `maxCandidates` different
+groupings, 5 unless you ask for another number; the app’s **Candidates
+to retain** is the same setting. They are listed best first. A
+grouping’s **score** is the size of its smallest group, so two groupings
+can have the same score and still place different animals. The **group**
+and **score** items used above are those of the first grouping, so a
+colony manager can look past it to another that suits the animals’
+housing or history better.
+
+The call below repeats the sex-ratio call with `maxCandidates` raised
+above its default. It sets the seed first, so the tutorial shows the
+same groupings each time it is built.
+
+``` r
+
+set.seed(1L)
+keptGrp <- groupAddAssign(
+  kmat = trimmedGeneticValue[["kinship"]],
+  ped = trimmedPed,
+  candidates = candidates,
+  iter = 10L,
+  numGp = 6L,
+  sexRatio = 9.0,
+  maxCandidates = 10L
+)
+keptScores <- vapply(keptGrp$candidates, function(kept) kept$score,
+                     numeric(1L))
+keptScores
+```
+
+    ##  [1] 25 25 25 25 25 25 22 20 19 16
+
+10 groupings were kept, and 6 of them share the best score. The table
+below gives the size of each group in the first two groupings; its last
+row counts the animals each left unused. The last line confirms that
+**group** is the first grouping.
+
+``` r
+
+groupSizes <- sapply(head(keptGrp$candidates, 2L),
+                     function(kept) lengths(kept$group))
+colnames(groupSizes) <- c("first", "second")
+groupSizes
+```
+
+    ##      first second
+    ## [1,]    29     35
+    ## [2,]    25     25
+    ## [3,]    25     25
+    ## [4,]    25     25
+    ## [5,]    25     25
+    ## [6,]    32     25
+    ## [7,]   119    120
+
+``` r
+
+identical(keptGrp$group, keptGrp$candidates[[1L]]$group)
+```
+
+    ## [1] TRUE
+
+### Exhaustive Enumeration
+
+A random search can miss the largest group when there are few candidates
+and many of them are related. With **exhaustive** set to `TRUE`,
+**groupAddAssign** instead lists every maximal group: every group of
+animals the random search would accept together, to which no other
+candidate can be added. It draws nothing at random, so it needs no seed.
+The app’s **Exhaustive enumeration mode** is the same search.
+
+It forms a single group, so **numGp** stays at its default, **harem** at
+`FALSE` and **sexRatio** at its default of none. It refuses more
+candidates than `maxExhaustiveCandidates` (20 by default) and stops
+after `exhaustiveTimeLimit` seconds (10 by default). The time it needs
+grows quickly with the number of candidates, so the call below uses only
+the first few of the tutorial’s candidates.
+
+``` r
+
+fewCandidates <- head(candidates, 12L)
+exhaustiveGrp <- groupAddAssign(
+  kmat = trimmedGeneticValue[["kinship"]],
+  ped = trimmedPed,
+  candidates = fewCandidates,
+  exhaustive = TRUE
+)
+exhaustiveGrp$exhaustive
+```
+
+    ## [1] TRUE
+
+``` r
+
+exhaustiveGrp$examined
+```
+
+    ## [1] 3
+
+``` r
+
+exhaustiveGrp$retentionRule
+```
+
+    ## [1] "top-5 by score (min group size), N = 3"
+
+``` r
+
+vapply(exhaustiveGrp$candidates, function(kept) kept$score, numeric(1L))
+```
+
+    ## [1] 10  9  9
+
+The result has three more items than a random search gives:
+**exhaustive** is `TRUE` when the search finished inside its time limit,
+**examined** is the number of maximal groups found, and `retentionRule`
+says which of them **candidates** keeps, the best `maxCandidates` by
+score. Here the search finished, found 3 maximal groups among 12
+candidates, and the largest holds 10 animals. A random search of the
+same candidates can match that size but never exceed it.
+
 ## Individual Mate-Pair Analysis
 
 **groupAddAssign**, used throughout the previous section, forms whole
@@ -1827,19 +2168,19 @@ matePairs$pairs
 ```
 
     ##   sireId  damId  kinship markerKinship sireIndivMeanKin sireGu damIndivMeanKin
-    ## 1 HLQ9SY 01QRQ4 0.000000            NA       0.01162094     34     0.003727064
-    ## 2 HLQ9SY CLSVU6 0.000000            NA       0.01162094     34     0.009512525
-    ## 3 HLQ9SY 1SPLS8 0.000000            NA       0.01162094     34     0.010663266
-    ## 4 HLQ9SY 5IAFMK 0.000000            NA       0.01162094     34     0.021478402
-    ## 5 HLQ9SY XFWVVX 0.000000            NA       0.01162094     34     0.011650809
-    ## 6 HLQ9SY 6X6BG9 0.015625            NA       0.01162094     34     0.023037318
+    ## 1 HLQ9SY 01QRQ4 0.000000            NA       0.01162094     29     0.003727064
+    ## 2 HLQ9SY CLSVU6 0.000000            NA       0.01162094     29     0.009512525
+    ## 3 HLQ9SY 1SPLS8 0.000000            NA       0.01162094     29     0.010663266
+    ## 4 HLQ9SY 5IAFMK 0.000000            NA       0.01162094     29     0.021478402
+    ## 5 HLQ9SY XFWVVX 0.000000            NA       0.01162094     29     0.011650809
+    ## 6 HLQ9SY 6X6BG9 0.015625            NA       0.01162094     29     0.023037318
     ##   damGu
-    ## 1    74
-    ## 2    90
-    ## 3    84
-    ## 4    28
-    ## 5    24
-    ## 6    13
+    ## 1 73.50
+    ## 2 86.25
+    ## 3 77.25
+    ## 4 21.75
+    ## 5 21.50
+    ## 6 17.75
 
 With only one male in this slice, every eligible pair shares the same
 sire, so *sireIndivMeanKin*/*sireGu* are identical across rows (both
@@ -2057,6 +2398,180 @@ ancViolationsOverridden$violations
     ## 2     2  I2  H1    INDIAN    HYBRID  HYBRID-INDIAN    block  violation
     ## 3     2  I2  U1    INDIAN   UNKNOWN INDIAN-UNKNOWN     flag  violation
 
+### Ancestry Rules While Forming Groups
+
+**reportAncestryViolations** checks groups that already exist.
+**groupAddAssign** can apply the same rules while it forms groups: given
+**ancestryRules**, it never places the two animals of a *block* rule in
+one group, just as it keeps related animals apart. A *flag* rule does
+not change the search, so a flagged pair can still share a group, and
+the report lists it. The pedigree must carry an *ancestry* column.
+
+The calls below form two groups from the 10 animals of the ancestry
+pedigree, first without the rules and then with them. Each call starts
+from the same seed, so the rules are the only difference between the
+two.
+
+``` r
+
+set.seed(1L)
+ancGroupsNoRules <- groupAddAssign(
+  candidates = ancPed$id,
+  kmat = ancKmat,
+  ped = ancPed,
+  iter = 100L,
+  numGp = 2L
+)
+set.seed(1L)
+ancGroups <- groupAddAssign(
+  candidates = ancPed$id,
+  kmat = ancKmat,
+  ped = ancPed,
+  iter = 100L,
+  numGp = 2L,
+  ancestryRules = ancestryRules
+)
+ancGroupsNoRules$group
+```
+
+    ## [[1]]
+    ## [1] "J2" "U1" "I2" "I1" "H1"
+    ## 
+    ## [[2]]
+    ## [1] "C2" "C1" "A1" "J1" "O1"
+    ## 
+    ## [[3]]
+    ## [1] NA
+
+``` r
+
+ancGroups$group
+```
+
+    ## [[1]]
+    ## [1] "O1" "I1" "U1" "I2"
+    ## 
+    ## [[2]]
+    ## [1] "C2" "J2" "J1" "C1"
+    ## 
+    ## [[3]]
+    ## [1] "A1" "H1"
+
+As before, the last element of each list holds the animals left unused,
+so the checks below leave it out.
+
+``` r
+
+ancGroupCheckNoRules <- reportAncestryViolations(
+  head(ancGroupsNoRules$group, -1L), ancPed, ancestryRules)
+ancGroupCheck <- reportAncestryViolations(
+  head(ancGroups$group, -1L), ancPed, ancestryRules)
+table(ancGroupCheckNoRules$violations$severity)
+```
+
+    ## 
+    ## block  flag 
+    ##     4     3
+
+``` r
+
+ancGroupCheck$violations
+```
+
+    ##   group id1 id2 ancestry1 ancestry2           rule severity    status
+    ## 1     1  I1  U1    INDIAN   UNKNOWN INDIAN-UNKNOWN     flag violation
+    ## 2     1  I2  U1    INDIAN   UNKNOWN INDIAN-UNKNOWN     flag violation
+    ## 3     1  I1  O1    INDIAN     OTHER   INDIAN-OTHER     flag violation
+    ## 4     1  I2  O1    INDIAN     OTHER   INDIAN-OTHER     flag violation
+
+Without the rules, 4 pairs named by a *block* rule share a group. With
+them none does; any pair the second report lists, 4 here, is one a
+*flag* rule names.
+
+## Potential Parents
+
+Some animals born at the center have a sire or a dam that was never
+recorded. **getPotentialParents** lists, for each of them, the animals
+that could be the missing parent, as the app’s **Potential Parents** tab
+does. A possible sire is a male old enough to breed who had not left the
+colony before the animal was conceived. A possible dam is a female old
+enough to breed who was present at the birth and did not deliver another
+offspring within a gestation period of it; when some such females gave
+birth near that time, only they are listed. The breeding ages and the
+gestation period come from the pedigree’s *species* column when it has
+one, with fallbacks when it does not (see
+[`?getPotentialParents`](https://github.com/rmsharp/nprcgenekeepr/reference/getPotentialParents.md)).
+
+The function looks only at animals marked as born at the center, those
+whose *fromCenter* value is `TRUE`, and a pedigree without that column
+gives `NULL`. It converts *birth* and *exit* dates held as text, as in a
+pedigree read by **read.csv** alone, the way **qcStudbook** does. The
+package ships its rhesus example pedigree with a *fromCenter* column, so
+the code below reads that file through **qcStudbook**.
+
+``` r
+
+fcPed <- qcStudbook(
+  read.csv(system.file("extdata", "examples", "rhesusPedigree_fromCenter.csv",
+                       package = "nprcgenekeepr"),
+           stringsAsFactors = FALSE),
+  minSireAge = 2, minDamAge = 2, reportChanges = FALSE, reportErrors = FALSE)
+table(fcPed$fromCenter)
+```
+
+    ## 
+    ## TRUE 
+    ##  375
+
+``` r
+
+potentialParents <- getPotentialParents(fcPed)
+length(potentialParents)
+```
+
+    ## [1] 50
+
+``` r
+
+potentialParents[[1L]]
+```
+
+    ## $id
+    ## [1] "1X40V5"
+    ## 
+    ## $sires
+    ## [1] "CAN12C"
+    ## 
+    ## $dams
+    ## [1] "6XYG9B" "79QBRD" "KNIBZ7" "P2VQJR"
+    ## 
+    ## $damBasis
+    ## [1] "provenBreeder"
+
+``` r
+
+table(vapply(potentialParents, function(entry) entry$damBasis, character(1L)),
+      useNA = "ifany")
+```
+
+    ## 
+    ## provenBreeder          <NA> 
+    ##            40            10
+
+50 animals get an entry. Each gives the animal’s *id*, its possible
+*sires* and *dams* (empty for a parent already recorded) and `damBasis`:
+`"provenBreeder"` when the dams are females who gave birth near that
+time, `"eligibleFemale"` when there were none and every eligible female
+is listed, and `NA` when no dam is listed. A parent recorded under a
+stand-in ID for an unknown animal, one **qcStudbook** marks in its
+*placeholder* column, counts as missing. An animal without a birth date
+gets no entry and is never listed as a parent; 85 of the file’s animals
+have none.
+
+The list is the form **createSimKinships** takes. It simulates the
+kinships the possible parents could give, and the vignette *Simulated
+Kinships with Partial Parentage* shows that next step.
+
 ## Pedigree Errors
 
 As stated earlier you can see which types of errors are detected by
@@ -2128,7 +2643,7 @@ ped <- qcStudbook(pedOne, minSireAge = 0.0, minDamAge = 0.0)
 ```
 
     ## Error in `qcStudbook()`:
-    ## ! Parents with low age at birth of offspring are listed in /tmp/RtmpVFCvRz/lowParentAge.csv.
+    ## ! Parents with low age at birth of offspring are listed in /tmp/RtmpXE9BjR/lowParentAge.csv.
 
 The contents of *lowParentAge.csv* is shown below.
 
@@ -2163,9 +2678,9 @@ ped[ped$id %in% c("s2", "d2", "o3", "o4"), ]
 ```
 
     ##   id sire  dam sex gen      birth exit  age recordStatus placeholder
-    ## 2 d2 <NA> <NA>   F   0 2006-04-13 <NA> 20.6     original       FALSE
-    ## 4 s2 <NA> <NA>   M   0 2006-06-19 <NA> 20.4     original       FALSE
-    ## 7 o3   s2   d2   F   1 2012-04-11 <NA> 14.6     original       FALSE
+    ## 2 d2 <NA> <NA>   F   0 2006-04-13 <NA> 20.7     original       FALSE
+    ## 4 s2 <NA> <NA>   M   0 2006-06-19 <NA> 20.5     original       FALSE
+    ## 7 o3   s2   d2   F   1 2012-04-11 <NA> 14.7     original       FALSE
     ## 8 o4   s2   d2   M   1 2015-09-16 <NA> 11.2     original       FALSE
 
 However, the preferred method of creating the standardized studbook
@@ -2981,7 +3496,7 @@ obfuscateLdBlocks(ldBlockResult, obfuscatedTwinPed$map)
 ```
 
     ##   locus1 locus2 chrom Dprime  r2 nUsed       idsUsed                      caveat
-    ## 1     L1     L2     1    0.5 0.3     2 23M4TN,6ZYRB6 Descriptive statistic only.
+    ## 1     L1     L2     1    0.5 0.3     2 ABDN6Q,1ZF5DF Descriptive statistic only.
 
 The real ids *F1*/*F2* (reusing the twin-pedigree ids from the
 **Pedigree Diagram** section above) no longer appear in *idsUsed* –
@@ -3032,6 +3547,149 @@ gets a plain alias (random, so it could begin with `U` by chance; with
 this seed it does not), while *U0007*, marked `TRUE`, keeps a
 placeholder-shaped one. The argument must be logical and the same length
 as *id*, or the call stops.
+
+### Genomic Runs of Homozygosity
+
+The Shiny application’s **Genomic ROH (F_ROH)** tab estimates inbreeding
+from a marker panel instead of the recorded pedigree. A run of
+homozygosity (ROH) is a stretch of consecutive loci, in order of
+position along a chromosome, at which an animal carries two copies of
+the same allele; a long run usually means that both copies came from one
+ancestor. **computeGenomicROH** finds the runs of each animal and gives
+*fRoh*, the share of the genome they cover.
+
+The package ships a made-up sequence panel for this:
+`example_sequence_genotypes.csv`, in the long format described above,
+and its locus file `example_sequence_locus_metadata.csv`, which gives
+each locus a chromosome and a position. **checkSequenceGenotypeFile**
+makes the checks of **checkMarkerGenotypeFile** for a panel of sequence
+scale: it also rejects an allele written as a literal `"."` (the VCF
+mark for a missing call), and it warns, rather than stops, when the
+panel has more loci than `maxLoci`. Given the locus file as
+`locusMetadata`, it checks that file as well.
+**buildMarkerGenotypeMatrix** then pivots the genotypes as before.
+
+``` r
+
+seqGenotypeFile <- system.file("extdata", "examples",
+                               "example_sequence_genotypes.csv",
+                               package = "nprcgenekeepr")
+seqLocusFile <- system.file("extdata", "examples",
+                            "example_sequence_locus_metadata.csv",
+                            package = "nprcgenekeepr")
+seqLocusMetadata <- read.csv(seqLocusFile, stringsAsFactors = FALSE)
+seqGenotype <- checkSequenceGenotypeFile(
+  read.csv(seqGenotypeFile, stringsAsFactors = FALSE),
+  locusMetadata = seqLocusMetadata
+)
+seqMatrix <- buildMarkerGenotypeMatrix(seqGenotype)
+dim(seqMatrix)
+```
+
+    ## [1]   50 1000
+
+The panel holds 50 animals, *S001* to *S050*, genotyped at 1,000 SNPs on
+20 chromosomes. A run counts as an ROH segment only when it holds at
+least `minSnp` loci and spans at least `minBp` base pairs, the two
+thresholds PLINK uses; the defaults are 50 loci and 1,000,000 base
+pairs.
+
+``` r
+
+rohDefault <- computeGenomicROH(seqMatrix, seqLocusMetadata)
+head(rohDefault)
+```
+
+    ##     id nSegments totalRohLength fRoh
+    ## 1 S001         0              0    0
+    ## 2 S002         0              0    0
+    ## 3 S003         0              0    0
+    ## 4 S004         0              0    0
+    ## 5 S005         0              0    0
+    ## 6 S006         0              0    0
+
+At the defaults, none of the 50 animals has a run. That is expected
+here: the example’s genotypes were drawn at random, locus by locus, so
+any run in it is chance, and the defaults are set to pass over runs that
+short. The next call lowers `minSnp` to the value the Colony Manager’s
+Guide uses for its picture of the tab, only to show what a filled table
+looks like; for a real panel, start from the defaults.
+
+``` r
+
+rohTable <- computeGenomicROH(seqMatrix, seqLocusMetadata, minSnp = 3L)
+head(rohTable)
+```
+
+    ##     id nSegments totalRohLength       fRoh
+    ## 1 S001         9       13441342 0.05351475
+    ## 2 S002        12       17551043 0.06987693
+    ## 3 S003         7       10165183 0.04047120
+    ## 4 S004         8       10634926 0.04234141
+    ## 5 S005         6        8266468 0.03291174
+    ## 6 S006         8       11280220 0.04491056
+
+Now each of the 50 animals has at least one segment, and the values
+match those in the guide’s picture. *nSegments* counts an animal’s
+segments and *totalRohLength* adds up their spans. *fRoh* divides that
+sum by the length of genome the locus file covers, one length for every
+animal, so the values compare across the panel; here they run from 0.033
+to 0.083. A locus without both a chromosome and a position cannot be
+placed and is left out with a warning, as the part on locus metadata
+above says.
+
+### De-identifying Sequence Genotypes and ROH Results
+
+The genotype matrix and the ROH table both name real animals, so the
+application exports them only de-identified, as it does the LD-block
+results. **obfuscateGenotypeMatrix** replaces the row names of the
+matrix, and **obfuscateGenomicROH** the *id* column of the table, with
+the aliases that **obfuscatePed** gives the same animals (its *map*
+output), so the exported files line up with an exported pedigree. The
+allele calls and the ROH values stay as they are: an allele call cannot
+be altered without making it wrong, so only the ids are hidden. An id
+missing from the map stops the call, so a real id cannot slip through.
+
+In a colony, the map comes from the colony’s own pedigree. The example’s
+animals are in no pedigree the package ships, so this one lists them as
+founders, with no sire or dam. The aliases are drawn at random, so the
+seed fixes them for this document.
+
+``` r
+
+seqPed <- data.frame(id = rownames(seqMatrix), sire = NA, dam = NA,
+                     stringsAsFactors = FALSE)
+set.seed(1L)
+seqObfuscated <- obfuscatePed(seqPed, map = TRUE)
+```
+
+``` r
+
+hiddenMatrix <- obfuscateGenotypeMatrix(seqMatrix, seqObfuscated$map)
+hiddenRoh <- obfuscateGenomicROH(rohTable, seqObfuscated$map)
+hiddenMatrix[1L:3L, 1L:4L]
+```
+
+    ##        SNP0001 SNP0002 SNP0003 SNP0004
+    ## JNV6H6 "A/G"   "C/C"   "A/C"   "T/T"  
+    ## 8YXCHG "A/A"   "C/T"   "A/C"   "G/T"  
+    ## ZN1S09 "A/A"   "C/T"   "A/C"   "G/T"
+
+``` r
+
+head(hiddenRoh)
+```
+
+    ##       id nSegments totalRohLength       fRoh
+    ## 1 JNV6H6         9       13441342 0.05351475
+    ## 2 8YXCHG        12       17551043 0.06987693
+    ## 3 ZN1S09         7       10165183 0.04047120
+    ## 4 N27HXE         8       10634926 0.04234141
+    ## 5 JNAN5L         6        8266468 0.03291174
+    ## 6 RVSG3Y         8       11280220 0.04491056
+
+The row names and the *id* column now hold aliases; the allele calls,
+the segment counts and *fRoh* are the ones above.
 
 ## MHC Haplotype Reporting
 
@@ -3171,8 +3829,8 @@ document.
 elapsed_time <- get_elapsed_time_str(start_time)
 ```
 
-The current date and time is 2026-11-13 06:16:32.061949. The processing
-time for this document was 17 seconds..
+The current date and time is 2026-12-16 20:18:42.750384. The processing
+time for this document was 19 seconds..
 
 ``` r
 

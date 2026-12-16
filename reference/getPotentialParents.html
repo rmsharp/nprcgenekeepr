@@ -31,7 +31,7 @@
     <li><a class="dropdown-item" href="../articles/kinship2-fidelity-validation.html">Fidelity Validation Against kinship2</a></li>
     <li><a class="dropdown-item" href="../articles/offline-focal-animal-workflow.html">Building a Focal-Animal Pedigree Offline</a></li>
     <li><a class="dropdown-item" href="../articles/pedigree-diagram.html">The Pedigree Diagram Tab</a></li>
-    <li><a class="dropdown-item" href="../articles/simulatedKValues.html">Quick Example of Simulated Kinships with Partial Parentage</a></li>
+    <li><a class="dropdown-item" href="../articles/simulatedKValues.html">Simulated Kinships with Partial Parentage</a></li>
     <li><a class="dropdown-item" href="../articles/studbook-quality-control.html">Studbook Quality Control</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -74,7 +74,14 @@
 <dd><p>the pedigree information in data.frame format. Pedigree
 (req. fields: id, sire, dam, sex, birth, exit, fromCenter; the
 <code>species</code> field is optional). The <code>gen</code> and <code>population</code>
-fields are not used. This requires complete pedigree information.</p></dd>
+fields are not used. This requires complete pedigree information.
+<code>birth</code> and <code>exit</code> may also be text in the form
+<code>YYYY-MM-DD</code>, as <code><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv()</a></code> reads them; such dates are
+converted as <code><a href="qcStudbook.html">qcStudbook()</a></code> converts them. They may also be
+date-times (<code>POSIXct</code> or <code>POSIXlt</code>), as
+<code><a href="https://readxl.tidyverse.org/reference/read_excel.html" class="external-link">readxl::read_excel()</a></code> reads an Excel date column; each becomes the
+day it is in its column's time zone, or in the session's when the column
+sets none.</p></dd>
 
 
 <dt id="arg-minsireage">minSireAge<a class="anchor" aria-label="anchor" href="#arg-minsireage"></a></dt>

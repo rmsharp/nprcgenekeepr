@@ -75,9 +75,9 @@ focalAnimals <- breederPed$id[!(is.na(breederPed$sire) &
   is.na(breederPed$dam)) &
   is.na(breederPed$exit)]
 ped <- setPopulation(ped = breederPed, ids = focalAnimals)
-trimmedPed <- trimPedigree(focalAnimals, breederPed)
+trimmedPed <- trimPedigree(probands = focalAnimals, ped = breederPed)
 probands <- ped$id[ped$population]
-ped <- trimPedigree(probands, ped,
+ped <- trimPedigree(probands = probands, ped = ped,
   removeUninformative = FALSE,
   addBackParents = FALSE
 )
@@ -101,7 +101,7 @@ summary(geneticValue)
 #> Total Founders: 20 
 #> Founder Equivalents: 109.67 
 #> Founder Genome Equivalents: 47.22 +/- 0.28 
-#> Live Offspring: 321 
+#> Live Offspring: 235 
 #> High Value Individuals: 240 
 #> Low Value Individuals: 87 
 summary(trimmedGeneticValue)
@@ -112,7 +112,7 @@ summary(trimmedGeneticValue)
 #> Total Founders: 20 
 #> Founder Equivalents: 116.8 
 #> Founder Genome Equivalents: 65.90 +/- 0.19 
-#> Live Offspring: 1004 
+#> Live Offspring: 327 
 #> High Value Individuals: 285 
 #> Low Value Individuals: 237 
 ```

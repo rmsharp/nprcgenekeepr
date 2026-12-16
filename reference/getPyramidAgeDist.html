@@ -43,7 +43,7 @@ packaged qcPed example data are used."><meta property="og:image" content="https:
     <li><a class="dropdown-item" href="../articles/kinship2-fidelity-validation.html">Fidelity Validation Against kinship2</a></li>
     <li><a class="dropdown-item" href="../articles/offline-focal-animal-workflow.html">Building a Focal-Animal Pedigree Offline</a></li>
     <li><a class="dropdown-item" href="../articles/pedigree-diagram.html">The Pedigree Diagram Tab</a></li>
-    <li><a class="dropdown-item" href="../articles/simulatedKValues.html">Quick Example of Simulated Kinships with Partial Parentage</a></li>
+    <li><a class="dropdown-item" href="../articles/simulatedKValues.html">Simulated Kinships with Partial Parentage</a></li>
     <li><a class="dropdown-item" href="../articles/studbook-quality-control.html">Studbook Quality Control</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -104,6 +104,11 @@ and are renamed accordingly. Any further columns are dropped. If birth is
 not in the fifth column and of class <code>Date</code>, <code>POSIXct</code> or
 <code>character</code>, the error message reports that the birth column is of
 the wrong class.</p>
+<p>Birth and exit dates held as text are read as <code><a href="qcStudbook.html">qcStudbook</a></code>
+reads them, in the form <code>YYYY-MM-DD</code> (or <code>YYYYMMDD</code>); a date
+that cannot be read stops with an error naming its rows. A blank exit means
+the animal has not left; an exit of <code>"9999999999"</code> marks it
+<code>DECEASED</code> with an unknown exit date.</p>
 <p>The lubridate package is used here because of the way the modern Gregorian
 calendar is constructed, there is no straightforward arithmetic method
 that produces a person’s age, stated according to common usage — common

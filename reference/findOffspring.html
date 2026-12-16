@@ -31,7 +31,7 @@
     <li><a class="dropdown-item" href="../articles/kinship2-fidelity-validation.html">Fidelity Validation Against kinship2</a></li>
     <li><a class="dropdown-item" href="../articles/offline-focal-animal-workflow.html">Building a Focal-Animal Pedigree Offline</a></li>
     <li><a class="dropdown-item" href="../articles/pedigree-diagram.html">The Pedigree Diagram Tab</a></li>
-    <li><a class="dropdown-item" href="../articles/simulatedKValues.html">Quick Example of Simulated Kinships with Partial Parentage</a></li>
+    <li><a class="dropdown-item" href="../articles/simulatedKValues.html">Simulated Kinships with Partial Parentage</a></li>
     <li><a class="dropdown-item" href="../articles/studbook-quality-control.html">Studbook Quality Control</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -97,7 +97,7 @@ animal in <code>probands</code>. The names are set to the IDs from
 <span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">breederPed</span><span class="op">$</span><span class="va">dam</span><span class="op">)</span><span class="op">)</span> <span class="op">&amp;</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">breederPed</span><span class="op">$</span><span class="va">exit</span><span class="op">)</span><span class="op">]</span></span></span>
 <span class="r-in"><span><span class="va">ped</span> <span class="op">&lt;-</span> <span class="fu"><a href="setPopulation.html">setPopulation</a></span><span class="op">(</span>ped <span class="op">=</span> <span class="va">breederPed</span>, ids <span class="op">=</span> <span class="va">focalAnimals</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">trimmedPed</span> <span class="op">&lt;-</span> <span class="fu"><a href="trimPedigree.html">trimPedigree</a></span><span class="op">(</span><span class="va">focalAnimals</span>, <span class="va">breederPed</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">trimmedPed</span> <span class="op">&lt;-</span> <span class="fu"><a href="trimPedigree.html">trimPedigree</a></span><span class="op">(</span>probands <span class="op">=</span> <span class="va">focalAnimals</span>, ped <span class="op">=</span> <span class="va">breederPed</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">probands</span> <span class="op">&lt;-</span> <span class="va">ped</span><span class="op">$</span><span class="va">id</span><span class="op">[</span><span class="va">ped</span><span class="op">$</span><span class="va">population</span><span class="op">]</span></span></span>
 <span class="r-in"><span><span class="va">totalOffspring</span> <span class="op">&lt;-</span> <span class="fu">findOffspring</span><span class="op">(</span><span class="va">probands</span>, <span class="va">ped</span><span class="op">)</span></span></span>
 </code></pre></div>

@@ -19,7 +19,9 @@ An object of class `list` of length 3.
 It is a list of three data frames: `highGu`, `lowMk` and `lowVal`. Each
 has the 13 columns `id`, `sex`, `age`, `birth`, `exit`, `population`,
 `first_name`, `second_name`, `indivMeanKin`, `zScores`, `gu`,
-`totalOffspring` and `livingOffspring`.
+`totalOffspring` and `livingOffspring`. Its `livingOffspring` values
+were later updated to each animal's living offspring, as `reportGV` now
+counts them; every other value is as it was made.
 
 ## Examples
 

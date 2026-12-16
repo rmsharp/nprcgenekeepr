@@ -10,6 +10,10 @@ was created using the following commands.
 
 - save(qcPedGvReport, file = "data/qcPedGvReport.RData")
 
+Its `livingOffspring` column and `nLivingOffspring` were later updated
+to what `reportGV` now gives, without a new gene drop; every other value
+is as the commands above made it.
+
 ## Usage
 
 ``` r
@@ -19,7 +23,7 @@ qcPedGvReport
 ## Format
 
 An object of class `list` (inherits from `nprcgenekeeprGV`) of length
-14.
+15.
 
 ## Examples
 

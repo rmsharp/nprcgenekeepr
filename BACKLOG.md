@@ -6,94 +6,30 @@ inventory & future plans → `ROADMAP.md`. (Methodology file model — see
 
 ## Up Next
 
-**A build test that the CRAN package leaves out the manual** (Mark,
-S1161, 2026-11-12: “add test(s) to provide full test coverage”, scope
-“This change, end to end”; READY, Effort S) – S1161 took the 2020 manual
-off CRAN with two `.Rbuildignore` lines (`^vignettes/a3manual\.`,
-`^vignettes/manual_components(/|$)`).
-`tests/testthat/test_rbuildignore.R` checks only that the patterns
-match, as R’s rule reads them; what the built tarball holds was checked
-by hand (S1161: no manual file, exactly three vignettes in `inst/doc`).
-The test builds a clean export (as the `tarball_size_clean_export` gate
-in `methodology/.quality-gates.json` does), lists the tarball and checks
-both facts. A build takes about 2 minutes, so the test is opt-in (an
-environment variable, as the browser and perf tests are). It passes on
-arrival, so RED shows it can fail with a mutant (one `.Rbuildignore`
-line removed).
+*N1-N3 are the nprcgenekeepr sessions of pedkindraw’s plan
+(`/Users/rmsharp/Development/pedkindraw/docs/planning/gaps-and-shared-code-plan.md`
+§3.4, §5.2; rulings R98-R101), which Mark starts here; from S1189 they
+come first (Mark, 2026-11-18). N1 DONE S1189, N2 DONE S1190
+(`CHANGELOG.md`).*
 
-**Demonstrate in the scripting tutorial the 3.0.0 script features no
-vignette shows** (Mark, S1162, 2026-11-12: scope pick “Fix 26; new
-sections later”; READY, Effort L, an estimate, likely more than one
-session) – S1162 checked the three CRAN vignettes against 3.0.0
-(`docs/audits/CRAN_VIGNETTES_3.0.0_CHECK_2026-11-12.md`, finding A12)
-and fixed the other 26 findings. These 3.0.0 features have script
-functions and no demonstration in `vignettes/a2interactive.Rmd` or the
-other two: the Ranking Scheme
-([`reportGV()`](https://github.com/rmsharp/nprcgenekeepr/reference/reportGV.md)’s
-`guCutoff`, `zScoreCutoff` and `axisPriority`, only listed); kinship
-overrides
-([`readKinshipOverrides()`](https://github.com/rmsharp/nprcgenekeepr/reference/readKinshipOverrides.md));
-Skewness and Kurtosis
-([`calcSkewness()`](https://github.com/rmsharp/nprcgenekeepr/reference/calcSkewness.md),
-[`calcKurtosis()`](https://github.com/rmsharp/nprcgenekeepr/reference/calcKurtosis.md));
-Genomic ROH
-([`checkSequenceGenotypeFile()`](https://github.com/rmsharp/nprcgenekeepr/reference/checkSequenceGenotypeFile.md),
-[`computeGenomicROH()`](https://github.com/rmsharp/nprcgenekeepr/reference/computeGenomicROH.md),
-[`obfuscateGenomicROH()`](https://github.com/rmsharp/nprcgenekeepr/reference/obfuscateGenomicROH.md));
-[`obfuscateGenotypeMatrix()`](https://github.com/rmsharp/nprcgenekeepr/reference/obfuscateGenotypeMatrix.md);
-[`groupAddAssign()`](https://github.com/rmsharp/nprcgenekeepr/reference/groupAddAssign.md)’s
-`candidates`, `exhaustive` and `ancestryRules`;
-[`getPotentialParents()`](https://github.com/rmsharp/nprcgenekeepr/reference/getPotentialParents.md)
-(named in `simulatedKValues.Rmd`, never run: it needs `birth`, `exit`
-and `fromCenter`, so not `smallPed`); and a pointer from the tutorial’s
-Genetic Value section to the convergence vignette for choosing `guIter`.
-A new tutorial section needs a place in
-`test_inventoryTutorialSections.R` (S1158). Fixes reach CRAN’s page only
-with the next release. **First step:** Mark picks the order and how many
-features go in each session.
-
-**What `livingOffspring` and “Live Offspring” count** (Mark, S1162,
-2026-11-12: “file”; DECISION NEEDED – rename the labels or count only
-living offspring, Effort S) –
-[`reportGV()`](https://github.com/rmsharp/nprcgenekeepr/reference/reportGV.md)’s
-`livingOffspring` column counts each analyzed animal’s offspring that
-are themselves in the analyzed population, alive or not
-(`offspringCounts(considerPop = TRUE)`, `R/offspringCounts.R:48-51`).
-That is a count of living offspring only when the population is the
-living animals, the app’s default since 3.0.0 when no focal animals are
-entered. With focal animals entered it counts offspring among the focal
-animals, and a script that flags every animal
-(`setPopulation(ped, NULL)`, as `vignettes/a2interactive.Rmd` does)
-counts all offspring. Three names say “living”: the column itself (shown
-as `livingOffspring` in the app’s rankings table,
-`R/modGeneticValue.R:424-431`),
-[`headerDisplayNames()`](https://github.com/rmsharp/nprcgenekeepr/reference/headerDisplayNames.md)’s
-“Living Offspring” (`R/headerDisplayNames.R:38`, used by the tutorial’s
-table) and [`summary()`](https://rdrr.io/r/base/summary.html)’s “Live
-Offspring” line (`R/summary.nprcgenekeeprErr.R:236`). That line sums the
-column, so an offspring with both parents analyzed counts twice: the
-tutorial’s whole-pedigree run prints 4,052 for 3,694 animals. S1162
-explained the count in the tutorial
-(`vignettes/a2interactive.Rmd:810-820`), which must change with any
-rename. **First step:** Mark decides between renaming and counting only
-living offspring, and whether the summary line should count each
-offspring once; a column rename also touches
-`tests/testthat/test_reportGV.R:16,41` and
-`tests/testthat/test_idsAsText.R`.
-
-**`simulatedKValues.Rmd` has two different titles** (Mark, S1162,
-2026-11-12: “file”; DECISION NEEDED – which title, Effort S) – the page
-is titled “Quick Example of Simulated Kinships with Partial Parentage”
-(`vignettes/simulatedKValues.Rmd:2`), while its `\VignetteIndexEntry` is
-“Simulated Kinships with Partial Parentage” (`:11`). CRAN’s package page
-lists the second (read 2026-11-12), and so does
-`vignette(package = "nprcgenekeepr")`.
-[`rmarkdown::html_vignette`](https://pkgs.rstudio.com/rmarkdown/reference/html_vignette.html)
-warns of the difference at every render; `devtools::check()` does not.
-The other two CRAN vignettes’ titles match. Shipped in 3.0.0. **First
-step:** Mark picks the title both lines use; a test can hold the two
-equal for every vignette in `cranVignettes`
-(`tests/testthat/helper-rbuildignore.R`).
+**N3: nprcgenekeepr imports pedkindraw** (BLOCKED – on CRAN accepting
+pedkindraw; Effort M, 2 sessions, a guess; R98, R100) –
+`Imports: pedkindraw`, the 22 shared exports re-exported, the 82 copied
+definitions and 43 copied test files deleted (its 7 internals and
+[`addIdRecords()`](https://github.com/rmsharp/nprcgenekeepr/reference/addIdRecords.md)
+kept), NEWS for its users. Also retire
+`tests/testthat/test_pedkindrawNamedCalls.R` (S1190’s guard) and update
+`test_getParentsOffspringHelp.R:85-95`, which pins nprcgenekeepr’s
+ids-first order. Decide whether
+`tests/testthat/helper-live-render-positions.R` goes too: pedkindraw
+copied it whole, its one test user here is the copied
+`test_positionMatingUnitForest.R`, and
+`test_helper_live_render_positions_noChrome.R`, `_teardown.R` and
+`_timeout.R` test the helper itself. If it stays, port pedkindraw’s
+`.closeChrome()`: the close at `:126` can print “Unhandled promise
+error: Chromote: timed out waiting for response to command
+Browser.close” after the tests run in RStudio (pedkindraw S105, R177);
+`_teardown.R:75` requires today’s `chromeParent$close()` call.
 
 **Earlier-snapshots follow-up after \#170: build cost on a larger
 colony** (BLOCKED – needs a studbook above 3,694 rows from the owner,
@@ -121,43 +57,51 @@ focal-id server filter is incompatible with the client-side
 connected-component walk).
 
 **Work with LabKey (Josh Eckels) to update the LabKey integration**
-(owner-requested 2026-09-26; BLOCKED – needs the owner to make contact,
-and the deferred technical work also needs a live LabKey server; Effort
-M, not a coding task until scoped) – companion to “Act on the LabKey
-integration research recommendations” above, which records what is DONE
-(Recs \#1-#5), what is unobserved (the live ONPRC/SNPRC server version)
-and what was deferred pending per-center confirmation (server-side
-filtering / `executeSql`, consuming the centers’ `study.Pedigree` /
-`ehr.kinship` queries, a non-LabKey EHR provider). Nothing in this
-repository records any contact with LabKey yet. **Suggested first step
-(the owner’s):** talk with Josh Eckels about the current LabKey API and
-`Rlabkey` direction and what he would change or add on the LabKey side,
-using the deferred questions from that item as the agenda; then decide
-which package changes follow and file each as its own item. Research
-base: `docs/research/labkey-integration-options-2026-06-19.md`.
+(owner-requested 2026-09-26; BLOCKED – on Josh’s reply to Mark’s letter,
+sent 2026-12-15 (S1198); then a session with Mark on the reply, Effort
+S, a guess; not a coding task until scoped) – plan and send log:
+`docs/planning/labkey-integration-letter-plan.md` (S1197-S1198). The
+letter proposed one shared pedigree query (plan S1, Mark offered a pull
+request), genetic value in the EHR’s nightly kinship job using the
+kinship it already computes (S2 with S3; the 31.5 GB stated as
+unmeasured arithmetic, with an offer to measure first) and Mark’s own
+addition, pedkindraw for the EHR’s `Pedigree.r` drawing report; it asked
+about LabKey versions and the Rlabkey floor, script sign-in, a test EHR
+server (S5, S6) and what LabKey would change on its side. Kept for a
+later conversation: fetching only the focal animals’ families (S4) and
+writing results back into the EHR (S7). **After the reply** (plan
+section 7.2): each strategy Mark and Josh agree on gets its own BACKLOG
+item and planning session. The deferred technical work in “Act on the
+LabKey integration research recommendations” above (server-side
+filtering / `executeSql`, the centers’ `study.Pedigree` / `ehr.kinship`
+queries, a non-LabKey EHR provider) still needs a live LabKey server,
+which a test server (S6) or Mark’s offer to connect to SNPRC’s LabKey
+EHR before his Working Group talk may provide. Research base:
+`docs/research/labkey-integration-options-2026-06-19.md`.
 
 **Build a kinship2-similar standalone pedigree package from this
-repository’s code** (RECURRING – the drift watch only, Effort S; the
-package’s own work is carried in `rmsharp/pedkindraw` from 2026-11-11,
-Mark’s direction, and its open work goes to that repository’s
-`methodology/BACKLOG.md`) – purpose (Mark, S742): a standalone
-near-equivalent of kinship2 carrying this package’s drawing, annotation
-and interactivity; nprcgenekeepr may use it later, not the primary goal.
-Phases 1-4 ran here (S1121-S1128); Phase 5 and Phase 6a ran in the clone
-at `/Users/rmsharp/Development/pedkindraw` (its S1-S3). The plan
-(`docs/planning/standalone-pedigree-package-plan.md`, rulings R1-R15 and
-C2), the contract and the comparison studies stay here, frozen;
-pedkindraw copies them and keeps its own copies up to date (its
-`docs/planning/planning-handover-plan.md`). **The one duty left here**
-(plan section 5): a fix to a function pedkindraw copied (its
-`tools/compareWithNprcgenekeepr.R` lists them) that is not yet mirrored
-there gets a line in this file naming it. **Not yet mirrored (S1159):**
-[`drawPedigreeDiagram()`](https://github.com/rmsharp/nprcgenekeepr/reference/drawPedigreeDiagram.md)’s
-legend fill, GREEN `a85311021` and REFACTOR `4283e3502`: the five sex
-rows open white and every outline vis.js’s blue, via `color.background`
-(pedkindraw’s `R/drawPedigreeDiagram.R:162` still has
-`color = c(NA, NA, NA, NA, NA, ...)`; its Phase 9 item renders this
-function).
+repository’s code** (RECURRING – a standing rule until the switch,
+Effort S; the package’s own work is carried in `rmsharp/pedkindraw` from
+2026-11-11, Mark’s direction, and its open work goes to that
+repository’s `methodology/BACKLOG.md`) – purpose (Mark, S742): a
+standalone near-equivalent of kinship2 carrying this package’s drawing,
+annotation and interactivity; nprcgenekeepr may use it later, not the
+primary goal. Phases 1-4 ran here (S1121-S1128); Phase 5 and Phase 6a
+ran in the clone at `/Users/rmsharp/Development/pedkindraw` (its S1-S3).
+The plan (`docs/planning/standalone-pedigree-package-plan.md`, rulings
+R1-R15 and C2), the contract and the comparison studies stay here,
+frozen; pedkindraw copies them and keeps its own copies up to date (its
+`docs/planning/planning-handover-plan.md`). **The rule here until the
+switch** (R101, pedkindraw’s
+`docs/planning/gaps-and-shared-code-plan.md` section 6): a change to any
+of the 91 functions pedkindraw copied (its
+`tools/compareWithNprcgenekeepr.R` lists them) starts in pedkindraw;
+nprcgenekeepr does not change its copies, except a fix its users need
+before the switch, ported from pedkindraw in a session Mark decides on.
+pedkindraw’s Orient reports any commit here to a copied file. Calls
+outside the copies name the arguments whose order pedkindraw changed
+(R98; `tests/testthat/test_pedkindrawNamedCalls.R`). At the switch (N3
+above) this item goes with the copies.
 
 **`BACKLOG.md`’s own ledger-size housekeeping – editorial compression,
 not a `methodology_trim.py` config** (found S518, 2026-08-11, READY,
@@ -183,27 +127,42 @@ item as written; (6) re-read the compressed result end to end.
 
 ## Outreach
 
-**NPRC outreach & announcement plan** (DECISION NEEDED – Mark’s review
-of the Working Group email and the send timing; Effort N/A, not a coding
-task) – plan with drafts:
+**NPRC outreach & announcement plan** (BLOCKED – on the Working Group
+setting the talk’s date at its 2026-12-18 meeting (Eric Vallender
+proposed Friday 2027-02-19, tentatively, and named no length or format)
+and on Mark’s review of S1199’s slides; then READY: revise the slides
+with Mark, Effort S, a guess; not a coding task) – plan with drafts:
 `docs/planning/nprc-outreach-announcement-plan.md` (S413; 3.0.0 text
-S1112; S1160 filled the CRAN date, 2026-11-01, checked the drafts
-against the published 3.0.0, and added a question asking each center
-whether it uses the package, which the papers need). **Sent:** Mark sent
-the first colony-manager email (A2) on 2026-11-12, to Texas Biomed (send
-log, end of the plan’s §7). **Still before each send:** Mark’s review of
-the Working Group email (A), the greeting and signature lines, and a
-re-check of the contact list, still as of 2026-07-28 (owner’s rulings
-S1112 and S1160). Two items remain genuinely unresolved after dedicated
-research, not just undone: the Working Group’s current (2026) chair
-could not be confirmed (recommended action: ask `support@nhprc.org`
-directly, see the plan’s §3/§8); and a colony-manager contact could not
-be named at 3 of 7 centers (Southwest, Tulane, Washington – the role is
-undocumented by name on each center’s own site). **Next steps are
-owner-executed, real-world actions** (review/edit the drafts, confirm
-exact recipients, send) per the plan’s own §7 – pick this up in a future
-session only if the owner wants help drafting a specific follow-up, not
-as a general “send the emails” coding task.
+S1112; S1160 the CRAN date and a question asking each center whether it
+uses the package, which the papers need; S1192 the group’s 2015
+recommendations and Mark’s help with direct LabKey EHR imports; S1196
+the chair and the talk; S1199 his answer and the slides). **Sent:** A2
+to Texas Biomed on 2026-11-12; a note to Dr. Ross, SNPRC’s director, on
+2026-12-03, who added Eric Vallender (Texas Biomed); he chairs the
+group, now the Genetics, Genomics, and New Model Development Working
+Group (third Fridays, 2:00 Central); Mark’s reply accepting the talk on
+2026-12-14 (send log at the end of the plan’s §7). **The talk:** S1199
+made one slide deck with speaker notes for all three lengths (15 minutes
+from Appendix C, with the 14-species gestation table; 30 adds a live
+demonstration; 45 adds marker genetics, MHC, sharing between centers and
+LabKey), a private page for Mark, not in this repository (its address in
+S1199’s handoff); Mark fills in the bracketed date on the first slide
+and his email address on the last. Eric also offered to put Mark in
+touch with Texas Biomed’s LabKey staff: Daniel Nicolalde (sent A2 on
+2026-11-12) and a new colony administrator who starts in the new year.
+Mark offered to connect to SNPRC’s LabKey EHR beforehand for the live
+demonstration (if SNPRC agrees, that is the live LabKey server the two
+delayed LabKey items wait on). Appendix A was not sent; it may serve as
+a pre-read or a follow-up (change the group’s name first). **Still
+open:** whether to ask Eric about listing the package on the group’s
+resources page; whether A2 keeps “(MIT license)” (3.0.0 still holds the
+kinship2-derived code); A2’s “Together, these” opening (Claude suggested
+“nprcgenekeepr calculates”). **Before each A2 send:** the greeting and
+signature lines and a re-check of the contact list, still as of
+2026-07-28 (owner’s rulings S1112 and S1160); the roster’s Tulane entry
+still names Eric Vallender (plan §6). A colony-manager contact could not
+be named at 3 of 7 centers (Southwest, Tulane, Washington). Every send
+is Mark’s own action (plan §8 item 5).
 
 **Develop paper(s) for peer-reviewed journals** (owner-requested
 2026-09-26; scoping DONE S1113; BLOCKED – on Mark finding out whether

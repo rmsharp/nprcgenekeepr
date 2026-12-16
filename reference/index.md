@@ -172,6 +172,8 @@ Funtions designed for interactive use
   : Print an nprcgenekeepr summary object
 - [`qcStudbook()`](https://github.com/rmsharp/nprcgenekeepr/reference/qcStudbook.md)
   : Run quality control on a studbook or pedigree
+- [`rankCombined()`](https://github.com/rmsharp/nprcgenekeepr/reference/rankCombined.md)
+  : Rank animals by the app's Combined (kinship - uniqueness) score
 - [`rankSubjects()`](https://github.com/rmsharp/nprcgenekeepr/reference/rankSubjects.md)
   : Rank animals by genetic value
 - [`kinMatrix2LongForm()`](https://github.com/rmsharp/nprcgenekeepr/reference/kinMatrix2LongForm.md)
@@ -608,7 +610,7 @@ Funtions designed for interactive use
 - [`obfuscateTwinRelations()`](https://github.com/rmsharp/nprcgenekeepr/reference/obfuscateTwinRelations.md)
   : De-identify a twin/zygosity relations table
 - [`offspringCounts()`](https://github.com/rmsharp/nprcgenekeepr/reference/offspringCounts.md)
-  : Tabulate offspring counts, optionally by population
+  : Tabulate offspring counts, optionally with the living offspring
 - [`plotSnapshotTrends()`](https://github.com/rmsharp/nprcgenekeepr/reference/plotSnapshotTrends.md)
   : Plot colony genetic-health trends from a snapshot history
 - [`previewBackfillSupport()`](https://github.com/rmsharp/nprcgenekeepr/reference/previewBackfillSupport.md)
@@ -618,6 +620,8 @@ Funtions designed for interactive use
   : Process qcStudbook Result into UI-Friendly Format
 - [`qcStudbook()`](https://github.com/rmsharp/nprcgenekeepr/reference/qcStudbook.md)
   : Run quality control on a studbook or pedigree
+- [`rankCombined()`](https://github.com/rmsharp/nprcgenekeepr/reference/rankCombined.md)
+  : Rank animals by the app's Combined (kinship - uniqueness) score
 - [`rankSubjects()`](https://github.com/rmsharp/nprcgenekeepr/reference/rankSubjects.md)
   : Rank animals by genetic value
 - [`readAncestryRules()`](https://github.com/rmsharp/nprcgenekeepr/reference/readAncestryRules.md)

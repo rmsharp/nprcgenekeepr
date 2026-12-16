@@ -23,7 +23,13 @@ a data.frame with one row of summary statistics for each pair of IDs.
 Pairs whose simulated kinship values include `NA` are left out, and a
 data.frame with no rows and no columns is returned when every pair is
 left out. The columns are as follows: `id_1`, `id_2`, `min`,
-`secondQuartile`, `mean`, `median`, `thirdQuartile`, `max`, and `sd`.
+`secondQuartile`, `mean`, `median`, `thirdQuartile`, `max`, `sd`, and
+`se`.
+
+`se` is the standard error of the pair's mean kinship: `sd` divided by
+the square root of the number of simulations. It shows how far the mean
+could still move with more simulations, and is `NA`, as `sd` is, for a
+single simulation.
 
 The five-number-summary columns are taken from
 [`fivenum`](https://rdrr.io/r/stats/fivenum.html): `secondQuartile` is

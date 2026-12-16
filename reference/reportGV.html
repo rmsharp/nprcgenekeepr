@@ -31,7 +31,7 @@
     <li><a class="dropdown-item" href="../articles/kinship2-fidelity-validation.html">Fidelity Validation Against kinship2</a></li>
     <li><a class="dropdown-item" href="../articles/offline-focal-animal-workflow.html">Building a Focal-Animal Pedigree Offline</a></li>
     <li><a class="dropdown-item" href="../articles/pedigree-diagram.html">The Pedigree Diagram Tab</a></li>
-    <li><a class="dropdown-item" href="../articles/simulatedKValues.html">Quick Example of Simulated Kinships with Partial Parentage</a></li>
+    <li><a class="dropdown-item" href="../articles/simulatedKValues.html">Simulated Kinships with Partial Parentage</a></li>
     <li><a class="dropdown-item" href="../articles/studbook-quality-control.html">Studbook Quality Control</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -71,7 +71,8 @@
 <span>  twinRelations <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  guCutoff <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  zScoreCutoff <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  axisPriority <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  axisPriority <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  offspringPed <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -181,6 +182,15 @@ passed through to <code>orderReport</code> (internal), naming which axis's
 cutoff-filter is applied first when ranking. <code>NULL</code> (the default)
 resolves to <code>"gu"</code>, today's behavior.</p></dd>
 
+
+<dt id="arg-offspringped">offspringPed<a class="anchor" aria-label="anchor" href="#arg-offspringped"></a></dt>
+<dd><p>Pedigree to count each analyzed animal's offspring in,
+for <code>totalOffspring</code>, <code>livingOffspring</code> and
+<code>nLivingOffspring</code>. It needs <code>id</code>, <code>sire</code> and <code>dam</code>
+columns and every analyzed animal. <code>NULL</code> (the default) counts in
+<code>ped</code>. The Genetic Value tab passes the pedigree it received, before
+cutting it to the analyzed animals and their ancestors.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -213,7 +223,15 @@ breeders; <code>NA</code> when fewer than two living breeders; see
 and
 <code>femaleFounders</code> (dataframes of the known male and female founder
 records), <code>nMaleFounders</code> and <code>nFemaleFounders</code> (the counts of
-those founders), and <code>total</code> (the total number of known founders).
+those founders), <code>total</code> (the total number of known founders), and
+<code>nLivingOffspring</code> (the number of different living animals in
+<code>offspringPed</code> whose sire or dam is in the population; <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code>
+prints it as Live Offspring).
+The report's <code>totalOffspring</code> column counts each animal's offspring in
+<code>offspringPed</code>, and <code>livingOffspring</code> those of them that are
+living, whether or not they are in the population. An animal is living
+when its <code>status</code> is <code>"ALIVE"</code> or, with no <code>status</code> column,
+when it has no <code>exit</code> date.
 <code>fg</code>, <code>fgSE</code> and <code>neGD</code> come from a gene drop that ignores
 genotypes; it is the same gene drop that gives <code>gu</code> when the pedigree
 has none.
@@ -263,9 +281,9 @@ and <code><a href="calcGU.html">calcGU</a></code> itself is unchanged.</p>
 <span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">breederPed</span><span class="op">$</span><span class="va">dam</span><span class="op">)</span><span class="op">)</span> <span class="op">&amp;</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">breederPed</span><span class="op">$</span><span class="va">exit</span><span class="op">)</span><span class="op">]</span></span></span>
 <span class="r-in"><span><span class="va">ped</span> <span class="op">&lt;-</span> <span class="fu"><a href="setPopulation.html">setPopulation</a></span><span class="op">(</span>ped <span class="op">=</span> <span class="va">breederPed</span>, ids <span class="op">=</span> <span class="va">focalAnimals</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">trimmedPed</span> <span class="op">&lt;-</span> <span class="fu"><a href="trimPedigree.html">trimPedigree</a></span><span class="op">(</span><span class="va">focalAnimals</span>, <span class="va">breederPed</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">trimmedPed</span> <span class="op">&lt;-</span> <span class="fu"><a href="trimPedigree.html">trimPedigree</a></span><span class="op">(</span>probands <span class="op">=</span> <span class="va">focalAnimals</span>, ped <span class="op">=</span> <span class="va">breederPed</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">probands</span> <span class="op">&lt;-</span> <span class="va">ped</span><span class="op">$</span><span class="va">id</span><span class="op">[</span><span class="va">ped</span><span class="op">$</span><span class="va">population</span><span class="op">]</span></span></span>
-<span class="r-in"><span><span class="va">ped</span> <span class="op">&lt;-</span> <span class="fu"><a href="trimPedigree.html">trimPedigree</a></span><span class="op">(</span><span class="va">probands</span>, <span class="va">ped</span>,</span></span>
+<span class="r-in"><span><span class="va">ped</span> <span class="op">&lt;-</span> <span class="fu"><a href="trimPedigree.html">trimPedigree</a></span><span class="op">(</span>probands <span class="op">=</span> <span class="va">probands</span>, ped <span class="op">=</span> <span class="va">ped</span>,</span></span>
 <span class="r-in"><span>  removeUninformative <span class="op">=</span> <span class="cn">FALSE</span>,</span></span>
 <span class="r-in"><span>  addBackParents <span class="op">=</span> <span class="cn">FALSE</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>

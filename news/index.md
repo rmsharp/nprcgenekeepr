@@ -2,6 +2,16 @@
 
 ## nprcgenekeepr 3.0.0.9000 (development version)
 
+### Input
+
+- [`checkParentAge()`](https://github.com/rmsharp/nprcgenekeepr/reference/checkParentAge.md)
+  reads birth dates held as text as
+  [`qcStudbook()`](https://github.com/rmsharp/nprcgenekeepr/reference/qcStudbook.md)
+  does, in the form YYYY-MM-DD, and stops on one it cannot read, naming
+  its row. Before, such a date counted as missing with no message, so
+  that parent’s offspring went unchecked; dates such as 03-15-2001, read
+  before, now stop it too. Script only.
+
 ### Pedigree Diagram
 
 - [`makeColonyOverview()`](https://github.com/rmsharp/nprcgenekeepr/reference/makeColonyOverview.md)
@@ -55,6 +65,82 @@
   the computer’s language setting. Before, the choice could differ
   between computers. Ids made of capitals and digits, like the package’s
   example data, get the same choice as before. Script only.
+- [`createSimKinships()`](https://github.com/rmsharp/nprcgenekeepr/reference/createSimKinships.md)
+  and
+  [`cumulateSimKinships()`](https://github.com/rmsharp/nprcgenekeepr/reference/cumulateSimKinships.md)
+  work out each simulated pedigree’s generations after drawing its
+  parents. Before, an animal given a parent from its own or a later
+  generation could get wrong kinships with no message (in the
+  `simulatedKValues` vignette’s example, all 200 simulated pedigrees
+  tried were wrong). Script only.
+- The example pedigree `smallPed` has correct generation numbers; 8 of
+  its 17 animals had wrong ones, which made
+  [`kinship()`](https://github.com/rmsharp/nprcgenekeepr/reference/kinship.md)
+  give 0 for two related pairs. Script only.
+- [`summarizeKinshipValues()`](https://github.com/rmsharp/nprcgenekeepr/reference/summarizeKinshipValues.md)
+  adds a column `se`, the standard error of each pair’s mean kinship
+  over the simulations, which shows how far that mean could still move
+  with more simulations. The `simulatedKValues` vignette shows it.
+  Script only.
+
+### Age-Sex Pyramid
+
+- [`getPyramidAgeDist()`](https://github.com/rmsharp/nprcgenekeepr/reference/getPyramidAgeDist.md)
+  reads birth and exit dates held as text as
+  [`qcStudbook()`](https://github.com/rmsharp/nprcgenekeepr/reference/qcStudbook.md)
+  does, in the form YYYY-MM-DD, and stops on one it cannot read, naming
+  its row. Before, such a date counted as missing with no message, so a
+  living animal could be counted as deceased, or a dead one aged to
+  today; dates such as 03-15-2001 now stop it too. Script only.
+- [`getPyramidAgeDist()`](https://github.com/rmsharp/nprcgenekeepr/reference/getPyramidAgeDist.md)
+  counts an animal with a blank exit cell, as
+  [`read.csv()`](https://rdrr.io/r/utils/read.table.html) gives for one
+  still present, as alive. Before, blank exit cells marked every animal
+  deceased. Script only.
+
+### Genetic Value Analysis
+
+- [`rankCombined()`](https://github.com/rmsharp/nprcgenekeepr/reference/rankCombined.md)
+  puts a genetic value report in the Genetic Value tab’s default
+  Combined order (mean kinship minus genome uniqueness, each in standard
+  deviations from the average), so a script ranks animals as the app
+  does.
+- The Genetic Value tab’s default Combined order measures mean kinship
+  and genome uniqueness in standard deviations from the average before
+  subtracting, so both count. Before, genome uniqueness, a percentage,
+  decided the order almost alone; mean kinship only separated animals
+  with equal uniqueness.
+- The Genetic Value tab’s Total Offspring column counts all of each
+  animal’s offspring in the studbook. Before, it left out offspring that
+  were not analyzed and had no analyzed descendants.
+- Its Living Offspring column counts each animal’s living offspring in
+  the studbook, whether or not they were analyzed. Before, it counted
+  the animal’s offspring among the animals analyzed, alive or not.
+  `offspringCounts(considerPop = TRUE)` gives the same count.
+- [`reportGV()`](https://github.com/rmsharp/nprcgenekeepr/reference/reportGV.md)
+  can count offspring in a pedigree other than the one it analyzes, so a
+  script that cuts its pedigree as the tab does gets the tab’s offspring
+  counts.
+- [`summary()`](https://rdrr.io/r/base/summary.html) of a genetic value
+  report counts each living offspring once in its Live Offspring line;
+  before, an offspring with both parents analyzed counted twice. A
+  report saved with an earlier version prints no Live Offspring line.
+  Script only.
+
+### Potential Parents
+
+- [`getPotentialParents()`](https://github.com/rmsharp/nprcgenekeepr/reference/getPotentialParents.md)
+  converts birth and exit dates held as text, as in a pedigree read by
+  [`read.csv()`](https://rdrr.io/r/utils/read.table.html) alone. Before,
+  text birth dates stopped it with a message from R’s internals, and
+  text exit dates with blank cells gave a wrong list with no error.
+  Script only.
+- [`getPotentialParents()`](https://github.com/rmsharp/nprcgenekeepr/reference/getPotentialParents.md)
+  converts birth and exit dates held as date-times, as
+  [`readxl::read_excel()`](https://readxl.tidyverse.org/reference/read_excel.html)
+  reads an Excel date column, each to the day it is in its own time
+  zone. Before, date-time birth dates gave a wrong list with no error.
+  Script only.
 
 ### Documentation
 

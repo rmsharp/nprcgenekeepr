@@ -11,7 +11,7 @@ pedWithGenotypeReport
 ## Format
 
 An object of class `list` (inherits from `nprcgenekeeprGV`) of length
-14.
+15.
 
 ## Source
 
@@ -27,6 +27,10 @@ unit tests. It was created using the following commands.
   guIter = 10000)
 
 - save(pedWithGenotypeReport, file = "data/pedWithGenotypeReport.RData")
+
+Its `livingOffspring` column and `nLivingOffspring` were later updated
+to what `reportGV` now gives, without a new gene drop; every other value
+is as the commands above made it.
 
 ## Examples
 

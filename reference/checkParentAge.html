@@ -31,7 +31,7 @@
     <li><a class="dropdown-item" href="../articles/kinship2-fidelity-validation.html">Fidelity Validation Against kinship2</a></li>
     <li><a class="dropdown-item" href="../articles/offline-focal-animal-workflow.html">Building a Focal-Animal Pedigree Offline</a></li>
     <li><a class="dropdown-item" href="../articles/pedigree-diagram.html">The Pedigree Diagram Tab</a></li>
-    <li><a class="dropdown-item" href="../articles/simulatedKValues.html">Quick Example of Simulated Kinships with Partial Parentage</a></li>
+    <li><a class="dropdown-item" href="../articles/simulatedKValues.html">Simulated Kinships with Partial Parentage</a></li>
     <li><a class="dropdown-item" href="../articles/studbook-quality-control.html">Studbook Quality Control</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -74,7 +74,10 @@
 information. It needs the columns <code>id</code>, <code>sire</code>, <code>dam</code>,
 <code>birth</code> and <code>exit</code>; <code>species</code> is optional (see
 <code>minSireAge</code>). Without <code>exit</code> the function fails with an
-uninformative error.</p></dd>
+uninformative error. A <code>birth</code> held as text must be in the form
+<code>YYYY-MM-DD</code> (or <code>YYYYMMDD</code>), as <code><a href="qcStudbook.html">qcStudbook</a></code> reads
+it; a blank cell is a missing date, and a date that cannot be read stops
+with an error naming its rows.</p></dd>
 
 
 <dt id="arg-minsireage">minSireAge<a class="anchor" aria-label="anchor" href="#arg-minsireage"></a></dt>
@@ -104,8 +107,8 @@ minimum parent age. Supplying it sets both <code>minSireAge</code> and
 returned instead of stopping (or returning <code>sb</code>) when the input cannot
 be checked: the data frame has no rows, lacks <code>id</code>, <code>sire</code> or
 <code>dam</code>, or <code>birth</code> is not of class <code>Date</code>,
-<code>POSIXct</code> or <code>character</code>. It does not change the result for
-valid input.</p></dd>
+<code>POSIXct</code> or <code>character</code>, or a <code>birth</code> held as text cannot
+be read. It does not change the result for valid input.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -114,8 +117,9 @@ valid input.</p></dd>
 parent was younger than the minimum breeding age (<code>minSireAge</code> or
 <code>minDamAge</code>, or the species floor when they are <code>NULL</code>) at the
 animal's birth. It contains all of the columns
-in the original <code>sb</code> dataframe, with <code>exit</code> converted to
-character and the rows reordered, plus the following added columns:</p><ol><li><p><code>sireBirth</code> – sire's birth date</p></li>
+in the original <code>sb</code> dataframe, with <code>birth</code> converted to
+<code>Date</code>, <code>exit</code> converted to character and the rows reordered,
+plus the following added columns:</p><ol><li><p><code>sireBirth</code> – sire's birth date</p></li>
 <li><p><code>sireAge</code> – age of sire in years on the date indicated by
 <code>birth</code>.</p></li>
 <li><p><code>damBirth</code> – dam's birth date</p></li>

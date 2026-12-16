@@ -31,7 +31,7 @@
     <li><a class="dropdown-item" href="../articles/kinship2-fidelity-validation.html">Fidelity Validation Against kinship2</a></li>
     <li><a class="dropdown-item" href="../articles/offline-focal-animal-workflow.html">Building a Focal-Animal Pedigree Offline</a></li>
     <li><a class="dropdown-item" href="../articles/pedigree-diagram.html">The Pedigree Diagram Tab</a></li>
-    <li><a class="dropdown-item" href="../articles/simulatedKValues.html">Quick Example of Simulated Kinships with Partial Parentage</a></li>
+    <li><a class="dropdown-item" href="../articles/simulatedKValues.html">Simulated Kinships with Partial Parentage</a></li>
     <li><a class="dropdown-item" href="../articles/studbook-quality-control.html">Studbook Quality Control</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -61,7 +61,7 @@
 
     <div class="section level2">
     <h2 id="format">Format<a class="anchor" aria-label="anchor" href="#format"></a></h2>
-    <p>An object of class <code>list</code> (inherits from <code>nprcgenekeeprGV</code>) of length 14.</p>
+    <p>An object of class <code>list</code> (inherits from <code>nprcgenekeeprGV</code>) of length 15.</p>
     </div>
     <div class="section level2">
     <h2 id="source">Source<a class="anchor" aria-label="anchor" href="#source"></a></h2>
@@ -74,7 +74,10 @@ It was created using the following commands.</p><ul><li><p>set.seed(10)</p></li>
 guIter = 10000)</p></li>
 <li><p>save(pedWithGenotypeReport,
 file = "data/pedWithGenotypeReport.RData")</p></li>
-</ul></div>
+</ul><p>Its <code>livingOffspring</code> column and <code>nLivingOffspring</code> were later
+updated to what <code>reportGV</code> now gives, without a new gene drop; every
+other value is as the commands above made it.</p>
+    </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>

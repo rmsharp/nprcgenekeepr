@@ -20,7 +20,8 @@ reportGV(
   twinRelations = NULL,
   guCutoff = NULL,
   zScoreCutoff = NULL,
-  axisPriority = NULL
+  axisPriority = NULL,
+  offspringPed = NULL
 )
 ```
 
@@ -133,6 +134,15 @@ reportGV(
   first when ranking. `NULL` (the default) resolves to `"gu"`, today's
   behavior.
 
+- offspringPed:
+
+  Pedigree to count each analyzed animal's offspring in, for
+  `totalOffspring`, `livingOffspring` and `nLivingOffspring`. It needs
+  `id`, `sire` and `dam` columns and every analyzed animal. `NULL` (the
+  default) counts in `ped`. The Genetic Value tab passes the pedigree it
+  received, before cutting it to the analyzed animals and their
+  ancestors.
+
 ## Value
 
 An object of class `nprcgenekeeprGV`: a list with elements `report` (a
@@ -166,14 +176,21 @@ living breeders; `NA` when fewer than two living breeders; see
 [`calcNeVariance`](https://github.com/rmsharp/nprcgenekeepr/reference/calcNeVariance.md)),
 `maleFounders` and `femaleFounders` (dataframes of the known male and
 female founder records), `nMaleFounders` and `nFemaleFounders` (the
-counts of those founders), and `total` (the total number of known
-founders). `fg`, `fgSE` and `neGD` come from a gene drop that ignores
-genotypes; it is the same gene drop that gives `gu` when the pedigree
-has none. The founder lists hold only *known* founders: an animal with
-both parents unknown whose id was generated to stand in for an unknown
-parent is left out, because that placeholder may be a known founder,
-another animal in the population, or an animal outside it. `fe` and
-`fg`, by contrast, count every animal with both parents unknown as a
+counts of those founders), `total` (the total number of known founders),
+and `nLivingOffspring` (the number of different living animals in
+`offspringPed` whose sire or dam is in the population;
+[`summary()`](https://rdrr.io/r/base/summary.html) prints it as Live
+Offspring). The report's `totalOffspring` column counts each animal's
+offspring in `offspringPed`, and `livingOffspring` those of them that
+are living, whether or not they are in the population. An animal is
+living when its `status` is `"ALIVE"` or, with no `status` column, when
+it has no `exit` date. `fg`, `fgSE` and `neGD` come from a gene drop
+that ignores genotypes; it is the same gene drop that gives `gu` when
+the pedigree has none. The founder lists hold only *known* founders: an
+animal with both parents unknown whose id was generated to stand in for
+an unknown parent is left out, because that placeholder may be a known
+founder, another animal in the population, or an animal outside it. `fe`
+and `fg`, by contrast, count every animal with both parents unknown as a
 separate, unrelated founder (see
 [`calcFEFG`](https://github.com/rmsharp/nprcgenekeepr/reference/calcFEFG.md)),
 so they can differ from `total`. `report` also carries a `flagged`
@@ -218,9 +235,9 @@ focalAnimals <- breederPed$id[!(is.na(breederPed$sire) &
   is.na(breederPed$dam)) &
   is.na(breederPed$exit)]
 ped <- setPopulation(ped = breederPed, ids = focalAnimals)
-trimmedPed <- trimPedigree(focalAnimals, breederPed)
+trimmedPed <- trimPedigree(probands = focalAnimals, ped = breederPed)
 probands <- ped$id[ped$population]
-ped <- trimPedigree(probands, ped,
+ped <- trimPedigree(probands = probands, ped = ped,
   removeUninformative = FALSE,
   addBackParents = FALSE
 )

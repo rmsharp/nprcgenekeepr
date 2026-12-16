@@ -22,7 +22,16 @@ getPotentialParents(
   the pedigree information in data.frame format. Pedigree (req. fields:
   id, sire, dam, sex, birth, exit, fromCenter; the `species` field is
   optional). The `gen` and `population` fields are not used. This
-  requires complete pedigree information.
+  requires complete pedigree information. `birth` and `exit` may also be
+  text in the form `YYYY-MM-DD`, as
+  [`read.csv()`](https://rdrr.io/r/utils/read.table.html) reads them;
+  such dates are converted as
+  [`qcStudbook()`](https://github.com/rmsharp/nprcgenekeepr/reference/qcStudbook.md)
+  converts them. They may also be date-times (`POSIXct` or `POSIXlt`),
+  as
+  [`readxl::read_excel()`](https://readxl.tidyverse.org/reference/read_excel.html)
+  reads an Excel date column; each becomes the day it is in its column's
+  time zone, or in the session's when the column sets none.
 
 - minSireAge:
 

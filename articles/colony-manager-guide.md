@@ -126,7 +126,7 @@ flowchart LR
 
 **Two ways to use it.** Everything in this pipeline is available both
 through the Shiny application walked in [Section 5](#sec-practice) and
-as directly callable R functions – `NAMESPACE` exports 239 functions
+as directly callable R functions – `NAMESPACE` exports 240 functions
 (counted when this article is rendered). An open GitHub issue
 ([\#37](https://github.com/rmsharp/nprcgenekeepr/issues/37)) tracks,
 function by function, which exports the Shiny app itself exercises
@@ -253,40 +253,36 @@ there is at least one warning and green when there are none. When the
 check finds errors, the app opens the “Errors” sub-tab for you and shows
 a red notice in the lower right corner, “QC found N error(s). Check the
 Errors tab.” (N is the number of errors); when it finds only warnings,
-it opens the “Warnings” sub-tab and shows a yellow notice, “QC found 2
-warning(s). Check the Warnings tab.” (here 2 is the number of warnings).
-The notice closes by itself after a few seconds, and the sub-tab it
-names is already open; you click “QC Summary” for the counts. For the
-shipped example pedigree read as CSV, the counts are **Records
-Processed: 3,694, Errors: 0, Warnings: 2**. The first warning, “Column
-name case changed”, names the two columns (`recordStatus` and
-`fromCenter`) whose names were changed to lowercase. The second,
-“Animals with no birth date”, says that 1,432 of the 3,694 animals (all
-of them founders) have no birth date, so their age is unknown and the
-age-based checks and counts – the parent-age check, the Age-Sex Pyramid
-and the breeding-age counts – cannot use them. Another warning, “Animals
-with a death or departure before birth”, appears only when a file has
-animals whose death or departure date is earlier than their birth date:
-it says how many, names the first five, and notes that their age comes
-out zero or negative. The shipped example has none, and a death or
-departure on the birth day is not flagged. A warning never stops the
-pedigree from being used.
+it opens the “Warnings” sub-tab and shows a yellow notice, “QC found N
+warning(s). Check the Warnings tab.” (N is the number of warnings). The
+notice closes by itself after a few seconds, and the sub-tab it names is
+already open; you click “QC Summary” for the counts. For the shipped
+example pedigree read as CSV, the counts are **Records Processed: 3,694,
+Errors: 0, Warnings: 1**. The one warning, “Animals with no birth date”,
+says that 1,432 of the 3,694 animals (all of them founders) have no
+birth date, so their age is unknown and the age-based checks and counts
+– the parent-age check, the Age-Sex Pyramid and the breeding-age counts
+– cannot use them. Another warning, “Animals with a death or departure
+before birth”, appears only when a file has animals whose death or
+departure date is earlier than their birth date: it says how many, names
+the first five, and notes that their age comes out zero or negative. The
+shipped example has none, and a death or departure on the birth day is
+not flagged. A warning never stops the pedigree from being used.
 
 ![QC Summary sub-tab showing Records Processed 3694 in a dark blue box,
-Errors 0 in a green box and Warnings 2 in an orange box, above a green
+Errors 0 in a green box and Warnings 1 in an orange box, above a green
 message that the data passed quality
 control.](shiny_app_use/read_and_check_pedigree.png)
 
 QC Summary after reading and checking the example pedigree.
 
 The picture below shows the Warnings sub-tab as the app opens it for
-this file: one row for each of the two warnings, with the yellow notice
-still on screen in the lower right corner.
+this file: one row for its one warning, with the yellow notice still on
+screen in the lower right corner.
 
-![Input tab with the Warnings sub-tab open, showing a table of two
-warnings, Column name case changed and Animals with no birth date, and a
-yellow notice in the lower right corner that reads QC found 2
-warning(s). Check the Warnings
+![Input tab with the Warnings sub-tab open, showing a table of one
+warning, Animals with no birth date, and a yellow notice in the lower
+right corner that reads QC found 1 warning(s). Check the Warnings
 tab.](shiny_app_use/read_and_check_pedigree_warnings.png)
 
 The Warnings sub-tab as the app opens it after reading and checking the
@@ -740,12 +736,12 @@ search (the default **Number of simulations** is 10), the exact number
 and composition of groups formed varies from run to run rather than
 reproducing identically – this particular run produced 6 groups, each
 drawn toward the target ratio where enough candidates of each sex were
-available, and a seventh box that lists the seven animals that fit no
+available, and a seventh box that lists the two animals that fit no
 group.
 
 ![Breeding Group Formation Groups sub-tab showing 6 groups formed in one
 run using a Custom sex ratio of 2.5 females per male, plus a seventh box
-listing the seven animals that fit no group; the exact group count and
+listing the two animals that fit no group; the exact group count and
 composition vary between
 runs.](shiny_app_use/breeding_group_sex_ratio_specification.png)
 

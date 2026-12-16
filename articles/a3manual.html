@@ -45,7 +45,7 @@
     <li><a class="dropdown-item" href="../articles/kinship2-fidelity-validation.html">Fidelity Validation Against kinship2</a></li>
     <li><a class="dropdown-item" href="../articles/offline-focal-animal-workflow.html">Building a Focal-Animal Pedigree Offline</a></li>
     <li><a class="dropdown-item" href="../articles/pedigree-diagram.html">The Pedigree Diagram Tab</a></li>
-    <li><a class="dropdown-item" href="../articles/simulatedKValues.html">Quick Example of Simulated Kinships with Partial Parentage</a></li>
+    <li><a class="dropdown-item" href="../articles/simulatedKValues.html">Simulated Kinships with Partial Parentage</a></li>
     <li><a class="dropdown-item" href="../articles/studbook-quality-control.html">Studbook Quality Control</a></li>
   </ul>
 </li>
@@ -623,11 +623,11 @@ rare when it is carried by at most this many animals in all, counting
 the animal itself (choices 1-5, default 4).</p></li>
 <li><p><strong>Ranking Scheme</strong>: “Combined (kinship -
 uniqueness)” (the default) ranks animals by mean kinship minus genome
-uniqueness. “Categorical (priority order)” sorts animals into tiers
-instead and shows three more controls: the priority axis (genome
-uniqueness first or mean kinship first), the high-uniqueness cutoff
-(default 10), and the low-kinship z-score cutoff (default
-0.25).</p></li>
+uniqueness, each measured in standard deviations from the average.
+“Categorical (priority order)” sorts animals into tiers instead and
+shows three more controls: the priority axis (genome uniqueness first or
+mean kinship first), the high-uniqueness cutoff (default 10), and the
+low-kinship z-score cutoff (default 0.25).</p></li>
 <li><p><strong>Kinship Overrides (optional)</strong>: Upload a CSV or
 Excel file with the columns <code>id1</code>, <code>id2</code> and
 <code>kinship</code> to replace the pedigree-derived kinship for the

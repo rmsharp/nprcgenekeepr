@@ -33,7 +33,7 @@ using the counts of kinship values list from countKinshipValues."><meta property
     <li><a class="dropdown-item" href="../articles/kinship2-fidelity-validation.html">Fidelity Validation Against kinship2</a></li>
     <li><a class="dropdown-item" href="../articles/offline-focal-animal-workflow.html">Building a Focal-Animal Pedigree Offline</a></li>
     <li><a class="dropdown-item" href="../articles/pedigree-diagram.html">The Pedigree Diagram Tab</a></li>
-    <li><a class="dropdown-item" href="../articles/simulatedKValues.html">Quick Example of Simulated Kinships with Partial Parentage</a></li>
+    <li><a class="dropdown-item" href="../articles/simulatedKValues.html">Simulated Kinships with Partial Parentage</a></li>
     <li><a class="dropdown-item" href="../articles/studbook-quality-control.html">Studbook Quality Control</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -85,8 +85,13 @@ left out. The columns are as follows:
 <code>mean</code>,
 <code>median</code>,
 <code>thirdQuartile</code>,
-<code>max</code>, and
-<code>sd</code>.</p>
+<code>max</code>,
+<code>sd</code>, and
+<code>se</code>.</p>
+<p><code>se</code> is the standard error of the pair's mean kinship: <code>sd</code>
+divided by the square root of the number of simulations. It shows how far
+the mean could still move with more simulations, and is <code>NA</code>, as
+<code>sd</code> is, for a single simulation.</p>
 <p>The five-number-summary columns are taken from
 <code><a href="https://rdrr.io/r/stats/fivenum.html" class="external-link">fivenum</a></code>: <code>secondQuartile</code> is the lower hinge
 (<code>fivenum()[2]</code>, approximately the first quartile) and

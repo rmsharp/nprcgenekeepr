@@ -57,7 +57,7 @@ summary(reportGV(ped, guIter = 10))
 #> Total Founders: 4 
 #> Founder Equivalents: 3.56 
 #> Founder Genome Equivalents: 2.82 +/- 0.15 
-#> Live Offspring: 8 
+#> Live Offspring: 4 
 #> High Value Individuals: 1 
 #> Low Value Individuals: 3 
 ```

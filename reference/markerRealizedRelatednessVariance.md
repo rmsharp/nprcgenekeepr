@@ -124,7 +124,7 @@ markerRealizedRelatednessVariance(kmat, ped, nChr = 20L, mapLength = 28)
 #> 146   I   J   0.250 Parent-Offspring 0.50 0.0000000000 0.00000000
 #> 149   I   M   0.125    Half-Siblings 0.25 0.0009175099 0.03029043
 #> 182   K   L   0.250 Parent-Offspring 0.50 0.0000000000 0.00000000
-#> 218   M   N   0.000 Parent-Offspring 0.00 0.0000000000 0.00000000
+#> 218   M   N   0.250 Parent-Offspring 0.50 0.0000000000 0.00000000
 #> 220   M   P   0.250 Parent-Offspring 0.50 0.0000000000 0.00000000
 #> 254   O   P   0.250 Parent-Offspring 0.50 0.0000000000 0.00000000
 ```

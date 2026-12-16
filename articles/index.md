@@ -29,7 +29,7 @@
   Offline](https://github.com/rmsharp/nprcgenekeepr/articles/offline-focal-animal-workflow.md):
 - [The Pedigree Diagram
   Tab](https://github.com/rmsharp/nprcgenekeepr/articles/pedigree-diagram.md):
-- [Quick Example of Simulated Kinships with Partial
+- [Simulated Kinships with Partial
   Parentage](https://github.com/rmsharp/nprcgenekeepr/articles/simulatedKValues.md):
 - [Studbook Quality
   Control](https://github.com/rmsharp/nprcgenekeepr/articles/studbook-quality-control.md):

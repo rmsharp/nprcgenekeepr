@@ -1808,7 +1808,7 @@ the helper design changes for every later slice). Confirmed firsthand:
 shinytest2 0.5.0 exposes `get_js`/`wait_for_js`/`get_value`; `jsonlite`
 is NOT a dep → the helper quotes labels with base-R
 `encodeString(x, quote="'")`, not
-[`jsonlite::toJSON`](https://jeroen.r-universe.dev/jsonlite/reference/fromJSON.html).
+[`jsonlite::toJSON`](https://rdrr.io/pkg/jsonlite/man/fromJSON.html).
 **(e)** Verticality + ordering: 8e-1 load-bearing
 (mechanism+spike+wrong-tab fix+first file) → 8e-2/8e-3 (static-UI
 conversion, independent) → 8e-4 (namespace, prereq for) → 8e-6 (real
@@ -8640,7 +8640,7 @@ old-HTML-Tidy/no-V8, CRAN-absent), timings all comfortable, regression
 read 0 failed / 0 error. The interesting work was the `inst/WORDLIST`
 reconciliation the plan listed almost as an afterthought (“confirm only
 EHR/Raboin/kinships remain after the `mulatta` fix”). Reality:
-[`spelling::spell_check_package()`](https://docs.ropensci.org/spelling//reference/spell_check_package.html)
+[`spelling::spell_check_package()`](https://docs.ropensci.org/spelling/reference/spell_check_package.html)
 flagged **37** words — the dictionary had drifted ~35 legitimate code
 identifiers behind the S100–S133 work (`changedCols`, `femaleSires`,
 `qcResult`, …) — i.e. the plan’s stated expectation was wrong by an
@@ -12600,7 +12600,7 @@ S813 added `a2interactive.Rmd` demos naming `ancestryRule`,
 words reached master (1 check ERROR, 1 test failure, both red on the
 first push). How to apply: for any `vignettes/*.Rmd` or `man/` prose
 edit, run `test_wordlist_coverage.R` (or
-[`spelling::spell_check_package()`](https://docs.ropensci.org/spelling//reference/spell_check_package.html))
+[`spelling::spell_check_package()`](https://docs.ropensci.org/spelling/reference/spell_check_package.html))
 before close-out, and put new code identifiers in `inst/WORDLIST`.
 
 #### Learning 832
@@ -14861,7 +14861,7 @@ plus their descendants), and the vermillion union is the third row, not
 “the top union”. All of this was wrong in the committed pictures’
 captions too; only recounting from the data found it. **(3) A
 spelling-guard failure from new text:**
-[`spelling::spell_check_package()`](https://docs.ropensci.org/spelling//reference/spell_check_package.html)
+[`spelling::spell_check_package()`](https://docs.ropensci.org/spelling/reference/spell_check_package.html)
 splits an ID like `8LKBV9` at its digits and flags the fragments “FJIB”
 and “LKBV” unless the ID sits in code backticks, so a caption edit
 failed `test_wordlist_coverage.R` in the full suite (3,284 blocks, 1
@@ -16071,7 +16071,7 @@ asserts the colony script holds exactly one
 (`test_captureHarness.R:779`), so a new step clicks with
 `click_element_safe()`; a RED pin on a script line should count
 mentions, not one spelling. (b)
-[`spelling::spell_check_package()`](https://docs.ropensci.org/spelling//reference/spell_check_package.html)
+[`spelling::spell_check_package()`](https://docs.ropensci.org/spelling/reference/spell_check_package.html)
 reads the `.qmd` guide, so a British “misspelt” failed
 `test_wordlist_coverage.R` only in the full suite; run the spell check
 after writing prose. (c) A mutation harness that restores with
@@ -17368,7 +17368,7 @@ Breeding Groups page. A real-app run launched with
 it ends at once. The longer “Unused animals” label narrows the four
 columns by about 19 px. **(7) Docs:** a help sentence that names a
 returned item in plain text is flagged by
-[`spelling::spell_check_package()`](https://docs.ropensci.org/spelling//reference/spell_check_package.html)
+[`spelling::spell_check_package()`](https://docs.ropensci.org/spelling/reference/spell_check_package.html)
 (`test_wordlist_coverage.R` failed at
 `modGeneticDiversityServer.Rd:25`); mark the name `\code{}`, which
 `roxygenText()` strips, so the pin and the owner’s words are unchanged.
@@ -22782,7 +22782,7 @@ commit; `test_roxygenVersion.R` now fails a local run whenever the
 installed roxygen2 differs from `DESCRIPTION` (skips on CRAN and CI).
 Third: `test_wordlist_coverage.R` reads `NEWS.md`, help pages and
 vignettes through
-[`spelling::spell_check_package()`](https://docs.ropensci.org/spelling//reference/spell_check_package.html)
+[`spelling::spell_check_package()`](https://docs.ropensci.org/spelling/reference/spell_check_package.html)
 without naming a file, so a grep for the tests that read a changed text
 file misses it; S1142 ran its suite before its NEWS commit and handed
 off a red test (a quoted `speciesGestation`), so run that test, or the
@@ -23367,3 +23367,1391 @@ the RED-state files in a scratch tree (same 27 failures) to show the
 refactor kept them strong. **(7)** `spelling` checks names written in
 `_emphasis_` or `__bold__` but not in backticks: five names in the new
 text went into `inst/WORDLIST`.
+
+#### Learning 1128
+
+**S1163 (2026-11-13), the build test that the CRAN package leaves out
+the 2020 manual (Mark’s picks, each first try: picker option 1, scope
+“Both, with switch”, the three TDD gates): measure a build before
+quoting its time, and give a claim made in option text its own mutant.**
+**(1)** The item’s “about 2 minutes” was a guess. Base `R CMD build`,
+started with [`system2()`](https://rdrr.io/r/base/system2.html) and
+`R_LIBS` set from [`.libPaths()`](https://rdrr.io/r/base/libPaths.html)
+(now `localChildLibraries()`, `tests/testthat/helper-freshR.R`), built
+the package and its vignettes in 25-27 s here under renv and left
+`git status --ignored` unchanged, so a test in `tests/testthat` needs no
+`pkgbuild` call (`pkgbuild` is not in `DESCRIPTION`, and R CMD check
+reads a test’s `pkg::` calls as dependencies). **(2)** Copy the tracked
+files with `git ls-files` and
+[`file.copy()`](https://rdrr.io/r/base/files.html) (S1161’s clean
+export), not `git archive HEAD`: the copy builds uncommitted edits, so a
+`.Rbuildignore` mutant is applied in place, run in a fresh R and
+restored from its saved bytes. **(3)** The working-tree build catches
+one mistake the copy cannot. With the manual’s line deleted (mutant A),
+both builds shipped 4 manual paths: the git-ignored `a3manual.html`,
+`.md` and `.R` in `vignettes/` added none (why was not read in R’s
+source). With the line narrowed to `^vignettes/a3manual\.Rmd$` (mutant
+C), the copy passed and the working tree shipped those 3 files. The
+scope option had claimed this before any run; mutant C, added to RED,
+tested it. **(4)** `devtools::check()` at 0/0/0 does not say whether
+`freshInstalledR()`’s blocks ran: install to a scratch library and run
+their files with `test_file(..., load_package = "installed")` (S1142).
+**(5)** `SESSION_NOTES.md` sat 133 B under its 45,000 B alarm at Phase
+0, less than a claim stub, so the claim condensed two old summaries
+whose gotchas tests now enforce. Leave 400 B or more of room at
+close-out.
+
+#### Learning 1129
+
+**S1164 (2026-11-13), the scripting tutorial’s Genetic Value additions
+(Mark’s picks, each first try: picker option 1, order “Genetic Value
+four”, ranking gap “Say so; file a function”, and the PRE-RED,
+RED-\>GREEN, back-to-RED and GREEN-\>REFACTOR gates): measure an
+example’s data before choosing it, and check a new place’s required
+names against the file’s own prose rules before committing RED.**
+**(1)** The app’s default population, the living animals of
+`examplePedigree`, made a weak ranking example: 1,372 of its 1,704
+animals are founders with no recorded origin, rated Undetermined and
+unranked, and `axisPriority = "mk"` moved about 10 animals. The
+tutorial’s own focal rule (living, at least one recorded parent; 327
+analyzed) left only 96 in place. **(2)** A gene drop at 50 iterations
+gave “Founder genome equivalents undefined” on 6 of 30 seeds, at 200 on
+none of 30; each new chunk sets `set.seed(1L)` before
+[`reportGV()`](https://github.com/rmsharp/nprcgenekeepr/reference/reportGV.md),
+checked by `expectChunkSeeded()` (`tests/testthat/helper-pageText.R`).
+**(3)** RED required the Kinship Overrides prose to name the columns
+`id1` and `id2`, while the places’ no-digits rule refused any digit, so
+no text could pass both; GREEN found it and a back-to-RED gate fixed the
+rule (`withoutNames()` skips names of letters then digits; a mutant with
+a bare 327 still fails). **(4)** Reading the module before writing
+showed the app’s default Combined ranking lives only in
+`R/modGeneticValue.R:386-393`;
+[`reportGV()`](https://github.com/rmsharp/nprcgenekeepr/reference/reportGV.md)
+gives the Categorical tiers, so the section says so and a BACKLOG item
+asks for a function both can call. **(5)** A probe that evaluates the
+tutorial’s chunks after `setwd("vignettes")` leaves
+`vignettes/Rplots.pdf` (git-ignored, not build-ignored), which
+`devtools::check()` reports as a NOTE: open `pdf(NULL)` in such a probe,
+or run it from the scratchpad.
+
+#### Learning 1130
+
+**S1165 (2026-11-13), the scripting tutorial’s breeding-group parts and
+Potential Parents (Mark’s picks, each first try: picker option 1, “Own
+section”, and the PRE-RED, RED-\>GREEN, back-to-RED, GREEN-\>REFACTOR
+and file-the-findings questions): read the data a check names before
+RED, and give a check a mutant that can reach it.** **(1)** RED required
+every listed sire or dam to belong to an animal whose parent is `NA`; in
+`rhesusPedigree_fromCenter.csv` 11 animals have a parent recorded under
+a placeholder ID, which
+[`getPotentialParents()`](https://github.com/rmsharp/nprcgenekeepr/reference/getPotentialParents.md)
+counts as missing
+([`removeAutoGenIds()`](https://github.com/rmsharp/nprcgenekeepr/reference/removeAutoGenIds.md)),
+so GREEN’s draft failed and a back-to-RED gate fixed the check. A first
+explanation of the animals with no entry (“born too early”) was also
+wrong: all 85 lack a birth date. Reading `ped` around each claimed case
+before RED would have caught both. **(2)** A place that builds on the
+tutorial’s earlier objects can run those chunks itself: from
+`vignettes/` (`get-file-name` reads a relative path, as knitr runs it)
+under one pinned seed (`withTutorialSeed()`); without the seed the
+50-iteration `trimmed-genetic-value-analysis` chunk warned on 1 of 5
+seeds. **(3)** A REFACTOR mutant (`guCutoff` 10 to 12) passed S1164’s
+defaults check, because it orders `qcPedGvReport`, whose `gu` is 0 for
+all 280 animals: a check whose input cannot show the difference is not a
+check. Filed as a BACKLOG item. **(4)** Exhaustive enumeration’s time
+grows steeply: 12 candidates 0.28 s, 18 took 6.5 s, 20 reached the 10 s
+limit unfinished; the tutorial uses 12. **(5)**
+[`getPotentialParents()`](https://github.com/rmsharp/nprcgenekeepr/reference/getPotentialParents.md)
+on a pedigree read by
+[`read.csv()`](https://rdrr.io/r/utils/read.table.html) alone stops with
+“non-numeric argument to binary operator” (text birth dates); the
+tutorial runs
+[`qcStudbook()`](https://github.com/rmsharp/nprcgenekeepr/reference/qcStudbook.md)
+first. Filed as a BACKLOG item.
+
+#### Learning 1131
+
+**S1166 (2026-11-14), the scripting tutorial’s last part, Genomic ROH
+and the de-identification of sequence data (Mark’s picks, each first
+try: picker option 1, “End of Marker Genetics”, and the PRE-RED,
+RED-\>GREEN and GREEN-\>REFACTOR gates): check the page’s spelling
+convention before drafting, and tie an example to the guide’s own
+picture when both show it.** **(1)** The first GREEN draft failed
+`test_wordlist_coverage.R` on seven names written in italics. The
+tutorial’s convention since S1164: a new function name goes into
+`inst/WORDLIST` (a sorted batch appended at the end), and an argument
+name goes in backticks (`` `minSnp` ``), which the spell check skips.
+`git show c645a1fde -- inst/WORDLIST` shows the precedent. **(2)** The
+guide’s Genomic ROH picture lowers `minSnp` to 3 on the shipped panel,
+and the tutorial uses the same setting, so its table matches the picture
+(S001: 9 segments, 13,441,342 bp). A test reads the guide caption’s two
+numbers (its default equal to `formals(computeGenomicROH)$minSnp`, its
+lowered value equal to the chunk’s) through `sourceLines()`, which skips
+where the guide is not shipped. **(3)** `example_sequence_genotypes.csv`
+holds 50 made-up animals whose genotypes were drawn at random locus by
+locus: no animal has a run at the defaults (50, 1e6), and all 50 have
+one at `minSnp` 3. The whole place runs in 0.3 s. Its ids are in no
+shipped pedigree, so
+[`obfuscatePed()`](https://github.com/rmsharp/nprcgenekeepr/reference/obfuscatePed.md)’s
+map comes from a founders-only pedigree of the 50 ids, which gives no
+warning. **(4)** A mutant script that asserts each anchor occurs once
+and restores the file in `finally` stopped safely on
+`axisPriority = "mk"`, which the prose holds too. Anchor on the chunk
+line before it. **(5)** With this part, all eight features of finding
+A12 are in the tutorial (S1164-S1166), and the BACKLOG item is finished.
+
+#### Learning 1132
+
+**S1167 (2026-11-14),
+[`rankCombined()`](https://github.com/rmsharp/nprcgenekeepr/reference/rankCombined.md),
+the script function for the Genetic Value tab’s default Combined ranking
+(Mark’s picks, each first try: picker option 3, “rankCombined()
+(Recommended)”, the PRE-RED, RED-\>GREEN and GREEN-\>REFACTOR gates, and
+filing all three things noticed): a real-data check must be able to fail
+on the value it is about, and a mutant is how to find out.** **(1)** The
+RED real-data block ranked `qcPed`’s
+[`reportGV()`](https://github.com/rmsharp/nprcgenekeepr/reference/reportGV.md)
+report, whose genome uniqueness is 0 for all 280 animals (S1165 had
+noted this in the session notes), so it could not see the sign of `gu`:
+GREEN’s mutant M1 (`indivMeanKin + gu`) failed six hand-built blocks but
+passed that one. REFACTOR ran the same rules on the tutorial’s 327 focal
+animals at 20 iterations (`gu` 0-77.5, 0.22 s) as well, and M1 then
+failed it too. Before choosing a real-data fixture, check that the
+column under test varies in it (`pedWithGenotypeReport$report` is also
+all 0). **(2)** A delegation test needs a stand-in whose answer the real
+rule never gives: the module test’s
+[`rankCombined()`](https://github.com/rmsharp/nprcgenekeepr/reference/rankCombined.md)
+stand-in reverses the order and adds a marker column, and the mutant
+that put the formula back inline (M3) failed exactly that block. **(3)**
+Before asking where the order should live, `git grep` found a second
+text that tells readers scripts get only the tiered order
+(`vignettes/articles/genetic-value-analysis.qmd:183-189`), which the
+BACKLOG item had not listed; naming it at the scope question kept the
+doc change inside the session. **(4)** The Combined score subtracts a
+percentage (`gu`, 0-88.5) from a coefficient (`indivMeanKin`, under
+0.04), so on the tutorial’s animals it is identical to “highest `gu`
+first, mean kinship breaking ties”; Mark filed it as a decision item,
+and the module’s Categorical branch returning before its `setDataReady`
+signal as a ready item. **(5)** The `a2interactive.Rmd` checklist defers
+a new export’s demonstration to a dedicated pass; the tutorial’s one
+sentence that would otherwise be false was changed in this session.
+
+#### Learning 1133
+
+**S1168 (2026-11-15), the 2026-11-13 `shinytest2` failure fixed at its
+cause (Mark’s picks, each first try: picker option 1, “get_html_safe()
+waits (Recommended)” at the scope question, the PRE-RED, RED-\>GREEN and
+GREEN-\>REFACTOR gates, and “RED addendum first” at the TDD-defect
+question): fix a race at the one reader every caller shares, and make
+RED reproduce it on purpose.** **(1)** S623 (issue \#163) diagnosed this
+gap, a DT table fetching its rows after its module’s data-ready signal,
+and fixed the four reads that had failed, with a warning comment; 23
+reads stayed open, among them this one (written 2026-06-10, before S623)
+and one changed after it (2026-09-21). All of them went through
+`get_html_safe()`, so S1168 put the wait there. When a class of failure
+turns up at one call site, count the call sites and look for the
+function they share before fixing the one. **(2)** A race passes most
+runs, so a RED that waits for it to fail proves nothing. Holding the
+slow side back on purpose (a `jQuery.ajax` wrapper that delays DT’s
+`session/<token>/dataobj` request 3 s, `holdTableRowsJs()`) made the
+Value Designation block fail 2 of 2 exactly as CI did, and pass once the
+reader waited. **(3)** The pre-RED inventory of tests naming the helper
+was cut with `head -10` and missed `test_helper_shinytest2.R:167`, which
+pins the helper’s formals, so GREEN failed an existing test and stopped
+for a RED addendum (the kept gotcha “never cut an inventory grep with a
+per-file head”, S1068-S1071, broken). Before RED on a function, list
+every test file that names it, uncut, and read the ones that pin its
+signature. **(4)** A mutant must remove what the check looks for: M1
+swapped the element for the page but kept the selector text in the
+script, so the “names the selector” check passed; M1’, which dropped the
+selector, failed it.
+
+#### Learning 1134
+
+**S1169 (2026-11-15), the tutorial’s Ranking Scheme defaults check sees
+a changed value (Mark’s picks, each first try: picker option 1, the
+PRE-RED, RED-\>GREEN and GREEN-\>REFACTOR gates): a “same as the
+defaults” check proves something only on input where another value gives
+another answer, so keep a check that nearby values differ beside it.**
+**(1)** The check compared `orderReport()` with and without the
+tutorial’s spelled-out values on `qcPedGvReport`, whose 280 animals all
+have `gu` 0. The item named `guCutoff` as unseen; trying a mutant of
+every tier before RED found `axisPriority = "mk"` unseen too, and only
+`zScoreCutoff` changes moved the order. Before scoping a “check cannot
+see X” item, try a mutant of every value the check covers, not only the
+one named. **(2)** For a tests-only “the check is blind” item, RED is a
+check on the same input that a nearby value of each argument gives a
+different result (3 of 5 failed on the old report); GREEN changes only
+the input. That check stays in the suite as the kept mutants, so the
+input cannot quietly go back to a blind one. **(3)** The tutorial’s own
+run cost nothing extra: `runPlace()` caches each place, and
+[`reportGV()`](https://github.com/rmsharp/nprcgenekeepr/reference/reportGV.md)
+on the 327 focal animals at 200 iterations takes 0.24 s, so the check
+reads the numbers the tutorial shows instead of a separate stand-in.
+**(4)** A mutant of the chunk fails two expectations, the defaults
+comparison and the nearby value that is then the real default; read
+which line failed, not only the count. **(5)** The item’s “234 High
+Value at the defaults” measured 240 in a replica of the place (same seed
+and RNG kinds); not traced.
+
+#### Learning 1135
+
+**S1170 (2026-11-15), a Categorical run on the Genetic Value tab sends
+the “data ready” signal (Mark’s picks, each first try: picker option 1,
+scope “Genetic Value tab”, the PRE-RED, RED-\>GREEN and GREEN-\>REFACTOR
+gates, and “file it” for the 14 copies): a “send it when done” line at
+the end of a reactive is skipped by every early
+[`return()`](https://rdrr.io/r/base/function.html) above it, so guard
+the step instead of returning, and test the signal on a session that
+keeps it.** **(1)** Shiny’s `testServer()` session drops custom messages
+(`MockShinySession$sendCustomMessage` is a no-op), so no server test
+could see the signal. Pass `testServer(session = s)` a
+`MockShinySession$new()` whose `sendCustomMessage` binding is replaced
+([`unlockBinding()`](https://rdrr.io/r/base/bindenv.html), base R; R6 is
+not in `DESCRIPTION`, so no subclass); a module’s scoped session reaches
+it through the proxy (`tests/testthat/test_modGeneticValue.R`,
+`recordingSession()`). **(2)** The browser tests skip when `data-ready`
+never flips (“did not complete”), so a missed signal shows as a skip,
+never a failure; that is why nothing caught it. **(3)** shinytest2
+0.5.1’s `AppDriver` loads the package with
+`pkgload::load_all(pkgload::pkg_path())` from the driver’s working
+directory, unless
+[`testthat::is_checking()`](https://testthat.r-lib.org/reference/is_testing.html):
+a driver run inside the repository tests the working tree whatever
+`R_LIBS` holds, and a scratch install changes only the driver process.
+The first pre-fix control, run from the project root, “passed”; from the
+scratchpad it timed out (30.3 s, `data-ready` false). The app log line
+“Overriding [`library()`](https://rdrr.io/r/base/library.html) /
+[`require()`](https://rdrr.io/r/base/library.html) to load local
+package” tells which. **(4)** `devtools::check()` gave 1 error, the two
+wall-clock benchmarks at load average about 240; alone both files
+passed.
+
+#### Learning 1136
+
+**S1171 (2026-11-15), the Input tab sends the “data ready” signal when
+an uploaded file cannot be read (Mark’s picks, each first try: picker
+option 1, scope “Unreadable file only”, helper “One shared helper file”,
+the PRE-RED, RED-\>GREEN and GREEN-\>REFACTOR gates): put a test tool
+the next tab will need in a `helper-*.R` file, not inside one test file,
+and compare before/after app pictures only when they are taken the same
+time after the click.** **(1)** S1170’s `recordingSession()` was local
+to `test_modGeneticValue.R`, so the Input tab’s tests could not call it;
+`test_file()` and `test_dir()` give each test file its own environment
+and share only `helper-*.R`. RED copied it, REFACTOR moved both copies
+to `tests/testthat/helper-dataReady.R` with `dataReadyMessage(session)`,
+the expected message each set-up built by hand. **(2)** Get Data has two
+outcomes with no signal before the fix: an unreadable file (fixed) and
+no file chosen, which Mark ruled stays silent because nothing is read or
+stored; a test pins it. **(3)** In the real app the pre-fix picture,
+taken after the 30 s wait, showed no notices because they close after 10
+s, so it could not be compared with the fix’s picture taken at 0.1 s;
+and `document.body.innerText` leaves out a hidden tab’s text (the read
+error shows on the Input tab, the upload ran from Home), so read the tab
+after switching to it. **(4)**
+[`pkgbuild::build()`](https://pkgbuild.r-lib.org/reference/build.html)
+run from the scratchpad fails; run it from the project root (kept gotcha
+S1158, walked into again).
+
+#### Learning 1137
+
+**S1172 (2026-11-15),
+[`rankCombined()`](https://github.com/rmsharp/nprcgenekeepr/reference/rankCombined.md)’s
+help example shows genome uniqueness (Mark’s picks, each first try:
+picker option 1, example data “Real analysis”, the PRE-RED, RED-\>GREEN
+and GREEN-\>REFACTOR gates): before picking an example’s iteration
+count, count its warnings over several seeds and time it warm and fresh;
+on a few hundred animals more iterations cost almost nothing and buy a
+silent example.** **(1)** On the shipped 327 focal animals
+[`reportGV()`](https://github.com/rmsharp/nprcgenekeepr/reference/reportGV.md)
+warned on 14 of 20 seeds at 20 iterations, 2 of 10 at 50, 0 of 10 at 100
+and 0 of 30 at 200; warm medians were 0.04 s at 20 and 0.07 s at 200,
+and the whole example took 0.22-0.25 s in a fresh process (first-call
+start-up, not the iterations; load average about 6). **(2)**
+[`nprcgenekeepr::focalAnimals`](https://github.com/rmsharp/nprcgenekeepr/reference/focalAnimals.md)
+is the tutorial’s 327 focal animals (living, at least one recorded
+parent), so an example can use it instead of rebuilding the set; its
+`id` is a factor
+([`as.character()`](https://rdrr.io/r/base/character.html)). The shipped
+`finalRpt` tables vary in `gu` (0-50), but the first six rows of their
+Combined order all have `gu` 50. **(3)** A help-example test runs the
+man page’s code (`exampleLines()`) with `runExampleCode()`
+(`tests/testthat/helper-pageText.R`, S1172 REFACTOR: a fresh
+environment, the seed put back) and checks what the example prints
+([`head()`](https://rdrr.io/r/utils/head.html) of its object), not its
+code text. **(4)** To show that a tests-only REFACTOR changed no count,
+start R at the project root (`load_all(".")`) and point `test_file()` at
+the same file in a scratch `git worktree` of the GREEN commit: helpers
+load from that file’s folder and `exampleLines()` reads that worktree’s
+`man/`; never start R inside the worktree (its `.Rprofile` bootstraps
+renv). **(5)** An R string with `\\.` inside `Rscript -e "..."` fails
+(“unrecognized escape”); put such code in a script file (kept gotcha
+S947-S988, walked into again).
+
+#### Learning 1138
+
+**S1173 (2026-11-15), the plan for one place for the tabs’ “data ready”
+box and message (`docs/planning/data-ready-signal-plan.md`; Mark’s
+picks, each first try: picker option 1, scope “Message and box”,
+“Approve as written”, “Don’t file”): a server-side signal has a UI half,
+and both inventories need more than one search.** **(1)** Before scoping
+a consolidation of `sendCustomMessage()` copies, grep for what the
+message names (`"moduleContainer"`): it found the 12 identical boxes
+each tab’s UI builds, which the BACKLOG item did not mention; Mark took
+both halves (D1). **(2)** Map browser waits with every call form: a grep
+for the literal `#<id>-moduleContainer` found waits on 9 tabs, mostly in
+the guide’s hand-run picture scripts, while the browser tests reach a
+tab through `wait_for_module_ready(app, "<id>")`
+(`tests/testthat/helper-shinytest2.R:132`); only the union showed the 5
+tabs a browser test covers. **(3)** Count source copies with exact parse
+tokens
+([`utils::getParseData()`](https://rdrr.io/r/utils/getParseData.html),
+token text equal to the marker) rather than a text grep: it skips
+comments and look-alikes such as `R/appUI.R`’s `"data-ready.js"`, and it
+gives a scan test its starting allowlist (15 / 27 / 12 tokens in 12
+files at `9530243d4`). **(4)** A strict-TDD refactor campaign gets a
+real RED in every session from a scan whose allowlist of files still to
+convert shrinks (the shape of `test_sexCodes.R:97-126`); the pins of
+each place that sends pass before and after the change and show that the
+behavior did not change. **(5)** A Markdown code span holding a
+backtick-quoted R name needs double-backtick delimiters
+(`` div(`data-ready` = "false") ``).
+
+#### Learning 1139
+
+**S1174 (2026-11-16), the data-ready plan’s Phase 1: `R/dataReady.R`
+(`dataReadyContainer()`, `signalDataReady()`), the Genetic Value and
+Input tabs converted (Mark’s picks, each first try: picker option 1, the
+PRE-RED-\>RED, RED-\>GREEN and GREEN-\>REFACTOR gates): a “no behavior
+change” check needs a control run of today’s code before it can be
+trusted, and a test that passes at RED needs a mutant.** **(1)** Shiny’s
+`tabsetPanel()` gives each render new random numbers
+(`data-tabsetid="4454"`, pane ids `tab-4454-1`), so
+[`identical()`](https://rdrr.io/r/base/identical.html) of two
+`as.character(mod<Tab>UI("t"))` renders of the SAME code is FALSE. Blank
+`data-tabsetid="[0-9]+"` and `tab-[0-9]+-` first, and show with a
+control (two renders of today’s code) that the blanked pages compare
+equal before comparing before/after. **(2)** A plan’s “these test files
+run on CRAN” claim needs each file’s top-level `skip_on_cran()` read,
+not only `tests/testthat/slowTestFiles.txt`: the four files the plan
+named (`test_modInput_coverage.R:15`, `test_modBreedingGroups.R:6`,
+`test_modMatePair.R:19`, `test_modCrossCenterIdentity.R:17`) all skip on
+CRAN. **(3)** A pin that passes at RED (it holds today’s behavior) is
+shown able to fail by a deletion mutant: delete the one message
+(`R/modInput.R:459`), `load_all()`, run the block with
+`test_file(desc = )`, restore the file from its saved bytes
+([`readBin()`](https://rdrr.io/r/base/readBin.html)/[`writeBin()`](https://rdrr.io/r/base/readBin.html)
+in `finally`), and confirm `git diff` is empty. **(4)**
+`testServer(<server>, args = list(id = "tab"))` fixes the module id, so
+a test can compare a hand-written selector (`"#tab-moduleContainer"`)
+instead of one built from `session$ns`; a do-nothing
+`moduleServer(id, function(input, output, session) NULL)` is enough to
+test a session helper. **(5)** The browser files skip when a wait times
+out (`if (!wait_for_module_ready(...)) skip(...)`), so “0 skipped” is
+the evidence that the box turned ready in Chrome; “0 failed” alone is
+not.
+
+#### Learning 1140
+
+**S1175 (2026-11-16), the data-ready plan’s Phase 2: the Pedigree,
+Pyramid, Summary Statistics and Genetic Diversity tabs converted to
+`dataReadyContainer()`/`signalDataReady()` (Mark’s picks, each first
+try: picker option 1, the PRE-RED-\>RED, RED-\>GREEN and
+GREEN-\>REFACTOR gates, REFACTOR “Yes, one shared driver”): a test that
+a message is NOT sent must first make sure the code that would send it
+ran.** **(1)**
+[`shiny::testServer()`](https://rdrr.io/pkg/shiny/man/testServer.html)
+runs an `observe()` only on a flush (`session$setInputs()` or
+`session$flushReact()`). With the data present and no flush, the
+Pyramid, Summary Statistics and Genetic Diversity observers sent 0
+signals; Pedigree sent 1 only because its set-up calls `setInputs()`. So
+a “none before” block for an observer-sent signal passes vacuously
+unless its driver flushes before the data arrives; a probe before RED
+found this. **(2)** Pass the tab’s data argument as a
+`shiny::reactiveVal(NULL)` and set it inside the `testServer()`
+expression: one session then shows the transition the app makes (0
+signals while the data is missing, exactly 1 once it arrives).
+`dataReadyOnArrival()` (`tests/testthat/helper-dataReady.R`) is that
+driver; it fits a tab whose data arrives as a module argument, not one
+whose data is an input such as Marker Genetics’ genotype upload
+(`test_modMarkerGenetics.R:81-104`). **(3)** Pair each “after” block
+with a deletion mutant of the send and each “none before” block with a
+deletion mutant of its `req()` guard (8 of 8 red, at RED and again after
+REFACTOR). A mutant script anchored on the code GREEN replaces must also
+find the converted form (`signalDataReady(session)`); its
+[`stopifnot()`](https://rdrr.io/r/base/stopifnot.html) anchor check
+stopped all 8 runs before editing anything when it did not. **(4)** A
+tab no committed browser test waits on can still be observed in Chrome:
+a scratch `test_file()` that sources
+`tests/testthat/helper-shinytest2.R` by absolute path, run against a
+scratch install, walked Get Data, Run Analysis and Form Groups in 18 s
+and read all four boxes after each step, which turned the plan’s
+“inference” into an observation. **(5)** Before writing a
+forward-looking note (“its driver can reuse X”), read what the next
+target’s trigger depends on: S1175 committed such a note about Marker
+Genetics and corrected it in the close-out commit.
+
+#### Learning 1141
+
+**S1176 (2026-11-16), the data-ready plan’s Phase 3: the Marker
+Genetics, Breeding Groups and Mate Pair tabs converted to
+`dataReadyContainer()`/`signalDataReady()` (Mark’s picks, each first
+try: picker option 1, the PRE-RED-\>RED, RED-\>GREEN and
+GREEN-\>REFACTOR gates, REFACTOR “Yes, one shared driver core”): when a
+tab’s data is an input, its “held back” mutant is the event’s own guard,
+and a browser test that skips on a missing signal cannot show that the
+signal arrived.** **(1)** All three tabs, and all of Phase 4’s, get
+their data from an input (a file upload or a button press), not a module
+argument, so S1175’s `dataReadyOnArrival()` did not fit.
+`dataReadyOnInput()` sets the tab’s other inputs, flushes, then sends
+the trigger through `session$setInputs()`, which flushes itself;
+REFACTOR moved both drivers’ shared body into
+`dataReadyRun(server, args, setup, arrive)`
+(`tests/testthat/helper-dataReady.R`). **(2)** The “none before” mutant
+depends on the trigger. For an observer that waits on data it is
+deleting the `req()` line (Marker Genetics, as S1175’s four tabs). A
+button tab has no such line, so the mutant is `ignoreNULL = FALSE` on
+its `eventReactive()` (Breeding Groups) or `observeEvent()` (Mate Pair),
+which runs the handler before the press; it also turns the “after” block
+red (two messages), and in Mate Pair one unrelated block (the
+`kinshipFor()` call count). **(3)** The plan said Breeding Groups’
+`runFormation()` is “read by the observer at `:900`”. Line `:900` is the
+call inside the `breedingGroups` reactive, and the observers that pull
+it on a flush were at `:1105` and `:1159` (the `:872` observer, which
+RED’s commit message also named, reads only `groupResults()`, which
+`runFormation()` itself sets). A citation that names a construct needs
+its line read, and so does one this session writes; the plan’s section
+5.3 note that four test files run on CRAN was also wrong (each skips at
+the top of the file). Both corrected in the plan. **(4)**
+`test-e2e-mate-pair-analysis-module.R:104-105` skips, not fails, when
+Mate Pair’s signal does not arrive within 60 s, so a run counts only
+with 0 skipped; `test-e2e-breeding-groups-ancestry.R:63-64` asserts
+`expect_true(ready)` (14 s), a better Breeding Groups pick than “the
+shortest”. **(5)** GREEN’s commit message gave the message lines from an
+estimate, two off each (`:1361` for `:1363`); amended before any push.
+Take line numbers from a `grep` of the committed file.
+
+#### Learning 1142
+
+**S1177 (2026-11-16), the data-ready plan’s Phase 4, its last: the
+Cross-Center Identity, De-Identified Export and Snapshot Trends tabs
+converted to `dataReadyContainer()`/`signalDataReady()` (Mark’s picks,
+each first try: picker option 1, the PRE-RED-\>RED, RED-\>GREEN and
+GREEN-\>REFACTOR gates): a box that never goes back to “false” hides
+every message after the first, and a backlog claim about what a file
+calls is a guess until it is counted.** **(1)**
+`inst/www/js/data-ready.js` sets `data-ready` to `"false"` only in the
+`setDataLoading` handler, which nothing in `R/` sends, so once Snapshot
+Trends’ history upload has made its box ready,
+`test-e2e-snapshot-trends-module.R`‘s later waits (`:71`, after Generate
+Snapshot) return at once and show nothing about that message. The
+handler stamps `data-ready-timestamp` on every message; a scratch
+browser check that waits for a new stamp saw all three Snapshot Trends
+messages (upload, Generate Snapshot, Build Earlier Snapshots) and the
+two tabs no committed browser test watches. Noticed, not filed: whether
+that test should wait on the stamp is Mark’s to decide. **(2)** The
+BACKLOG item said four converted files no longer call `div()`, so `div`
+could leave their `@importFrom` lines (written S1175, carried S1176).
+R’s parser finds a bare `div()` call in every converted tab file
+(`R/modPyramid.R:52`, `R/modGeneticValue.R:107`,
+`R/modSummaryStats.R:788`, `R/modInput.R:187`). Count calls with
+[`utils::getParseData()`](https://rdrr.io/r/utils/getParseData.html)
+(`SYMBOL_FUNCTION_CALL`, and drop those whose previous token is `$` or
+`::`); a macOS `grep -E` with `\s` or `\(` counted 0 in files that
+plainly hold the call, and a plain parser count includes `tags$div()`.
+**(3)** One “none before” driver that starts the tab with every sender’s
+data in place (an analysis, a full pedigree and a start year) covers
+Snapshot Trends’ three senders in one block: `ignoreNULL = FALSE` on
+Generate Snapshot or on Build Earlier Snapshots each turns it red. A
+history upload cannot be made to fire early that way: with
+`ignoreNULL = FALSE` on it the block stays green (measured), since with
+no file the read fails inside the
+[`tryCatch()`](https://rdrr.io/r/base/conditions.html) and sends
+nothing, so its guard is the “after” block’s deletion mutant alone.
+**(4)** Emptying the scan’s allowlist at RED leaves its stale-entry
+check with no expectations, which testthat reports as a skip (“empty
+test”); RED and GREEN counts therefore show 1 skipped until REFACTOR
+removes the block, and the full suite’s skips return to 228. \####
+Learning 1143 **S1178 (2026-11-16/17), what `livingOffspring` and “Live
+Offspring” count (Mark’s rulings D1-D4, each first try: count living
+offspring, analyzed or not; the summary line counts each once from a new
+[`reportGV()`](https://github.com/rmsharp/nprcgenekeepr/reference/reportGV.md)
+element `nLivingOffspring`; `offspringCounts(considerPop = TRUE)`
+follows, argument kept; the three shipped results get the new counts
+only): a claim about the app is measured through the app’s own path, and
+the Genetic Value tab cuts its pedigree before it counts.** **(1)** The
+tab passes
+[`reportGV()`](https://github.com/rmsharp/nprcgenekeepr/reference/reportGV.md)
+the analyzed animals and their ancestors only
+(`trimToAnalysisPopulation()`, `R/modGeneticValue.R:308`), so with focal
+animals entered a living offspring that is neither analyzed nor an
+ancestor is never counted. The ruling question’s “209 living females: 8
+mothers short by 10” was measured on `trimPedigree(focal)`, which a
+script comment called “trimmed as the app does”; the Phase 3E check
+through `modGeneticValueServer`, fed the Pedigree tab’s own
+`processedPedigree()`/`applyFocalTrim()` steps, found 53 rows still
+short by 73 (with no focal animals, 0), and the approved NEWS bullet
+overclaimed until Mark re-ruled its wording and filed the tab fix.
+Measure an app figure with
+[`shiny::testServer()`](https://rdrr.io/pkg/shiny/man/testServer.html)
+on the tab’s server before it goes into option text. **(2)** Updating a
+shipped `.RData` object without rerunning its gene drop: a `data-raw/`
+script that stops unless every other value is
+[`identical()`](https://rdrr.io/r/base/identical.html) (compare a data
+frame’s attributes in name order: assigning a column moves `row.names`
+after `class`) and refuses a second run. **(3)** A help `\link{}` to an
+`@noRd` function is a `devtools::check()` WARNING that neither
+`document()` nor lint shows; `tools:::.check_Rd_xrefs(dir = ".")` finds
+it in seconds. The word list holds “probands” but not “proband” or
+“proband’s” (“animal’s” is used in 24 help pages). **(4)** Before a gate
+run, `ps` for orphans (parent PID 1): three `vitest` workers from
+another project’s mutation run had spun at about 100% CPU for 20 hours;
+Mark allowed stopping them, and idle went from 0% to 83.6%
+(`memory_pressure -Q` 51% free). **(5)** Two picker options that can
+both be done must say so: Mark asked “how 1 precluded 2” of “size by
+hand, timing owed” and “idle and run all gates”.
+
+#### Learning 1144
+
+**S1179 (2026-11-17), the Genetic Value tab’s offspring counts (Mark’s
+rulings D1 “Both count everything”, D2 “New
+[`reportGV()`](https://github.com/rmsharp/nprcgenekeepr/reference/reportGV.md)
+argument” `offspringPed`, each first try, and all three TDD gates first
+try): measure every column a filed item names, in the default case too,
+and look for copies of a function’s argument list before adding an
+argument.** **(1)** The item said `totalOffspring` “has the same limit”
+but S1178 had measured only Living Offspring (“no focal animals, 0
+short”). Measured before the ruling question through
+`modGeneticValueServer`, Total Offspring was short in the app’s default
+run, 122 of 332 rows (366 against 823 in the studbook), as it has been
+since the 1.0.7 app (`inst/application/server.r:288`); that larger
+defect decided D1, and moving Living alone would have left 44 rows with
+more living than total offspring. **(2)** Two `test_modGeneticValue.R`
+tests mocked
+[`reportGV()`](https://github.com/rmsharp/nprcgenekeepr/reference/reportGV.md)
+with a copy of its whole argument list (`:1850`, `:1903`), so the new
+argument broke them in GREEN (“unused argument”); before adding an
+argument, put `git grep -n '<fn> = function('` in the PRE-RED inventory.
+They now take `...` and read settings with `[[ ]]` (REFACTOR). **(3)**
+An `expect_error()` pattern holding the new argument’s name would match
+R’s own “unused argument (offspringPed = …)” in RED and pass; pin the
+whole message with `fixed = TRUE`. **(4)** The app’s tab wiring runs
+without a browser: `shiny::testServer(appServer)` with only
+`modInputServer` mocked (the stand-in must return `isReady` and
+`debugMode` besides the eight data reactives), focal animals through
+`pedigree-focalAnimalIds` then `pedigree-updateFocalAnimals`, the run
+through `geneticValue-runAnalysis`, the report in
+`shared$geneticValues`; a control run with the tab’s change removed
+showed the script sees the old shortfall. **(5)** The tutorial’s “to
+match the application” paragraph (`vignettes/a2interactive.Rmd:746-754`)
+is a parity promise: an app-only fix would have broken it for these
+columns, so the approach went to Mark beside the ruling (memory: check
+parity promises before app-only design).
+
+#### Learning 1145
+
+**S1180 (2026-11-17), `simulatedKValues.Rmd`’s two titles made one
+(Mark’s picks, each first try: picker option 1, the short title, no NEWS
+line, and all three TDD gates): before asking which of two copies of a
+value wins, find which reader shows each copy; and re-measure only the
+gates whose input the session changed.** **(1)** A vignette’s YAML
+`title:` heads the page and names it in the website’s article list
+(pkgdown 2.2.1’s `article_metadata()`); its `\VignetteIndexEntry` names
+it in CRAN’s list and in
+[`vignette()`](https://rdrr.io/r/utils/vignette.html)
+([`tools::vignetteInfo()`](https://rdrr.io/r/tools/vignetteInfo.html)).
+rmarkdown 2.32’s `vignette_pre_processor()` warns when
+`!identical(metadata[["title"]], tools::vignetteInfo(input)[["title"]])`,
+at every render except under R CMD check
+(`rmarkdown.html_vignette.check_title` defaults to
+`!xfun::is_R_CMD_check()`), which is why `devtools::check()` never
+showed it. The test (`test_vignetteLightTemplate.R`) makes the same
+comparison with R’s own reader, `indexEntry()` in `helper-pageText.R`.
+**(2)** Runtime check: knit the before and after copies from the
+scratchpad under `load_all()`, counting warnings with
+[`withCallingHandlers()`](https://rdrr.io/r/base/conditions.html) (1
+against 0; about 3 s each, nothing written into `vignettes/`). **(3)**
+`tarball_size_clean_export` builds `git archive HEAD`, and `tests/` and
+`vignettes/` ship, so a test or vignette edit changes its input;
+`quality_ratchet.py` has no single-gate mode, so run that gate’s own
+command by hand and cite the last idle run for the perf gates when
+`git diff <run sha>..HEAD` over `R/`, `tools/perf/`, `inst/`, `data/`,
+`DESCRIPTION` and `NAMESPACE` is empty. **(4)** Before swapping
+hand-written regex readers for a shared one (REFACTOR, 3 copies to 1),
+compare both on every file they could read (all five vignettes equal),
+and run mutants after (2 of 2 red, the vignette restored from saved
+text). One repeated slip: `\{` inside `Rscript -e` does not parse; put
+such code in a script file.
+
+#### Learning 1146
+
+**S1181 (2026-11-17),
+[`getPotentialParents()`](https://github.com/rmsharp/nprcgenekeepr/reference/getPotentialParents.md)
+converts text and factor `birth` and `exit` dates (Mark’s picks, each
+first try: picker option 1, the ruling “Convert dates”, all three TDD
+gates, “File both”): before offering a fix for the one date column and
+type an item names, probe every date column the function reads in every
+class it can arrive as; and before asking for an idle-machine perf run,
+check whether any perf scenario executes the changed file.** **(1)** The
+item named text `birth`, which stops with R’s “non-numeric argument to
+binary operator”. Probing found a worse case the item did not name: text
+`exit` with blank cells, what
+[`read.csv()`](https://rdrr.io/r/utils/read.table.html) gives once some
+animals have left, ran with no error and listed 11 of 50 animals and 18
+possible sires, against 50 and 690 with real dates. Factor `birth`
+returned `NULL` with 50+ warnings; POSIXct `birth` gave 1,033 sires
+against 729 (it subtracts days as seconds); numeric day numbers were
+right. So both ruling options covered `exit`, and each option could say
+what it fixed. **(2)** Convert before any row is removed, so
+[`convertDate()`](https://github.com/rmsharp/nprcgenekeepr/reference/convertDate.md)‘s
+“Column’
+
+’ has invalid dates on row(s) .” counts rows as the caller passed them
+(a mutant moving the conversion after the missing-birth filter turned
+the exit row test red; 3 of 3 mutants red). Convert on an
+[`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) copy so a
+data.table caller is not changed by reference
+(`identical(dt, data.table::copy(dt))` is `TRUE`, measured, so the test
+can compare directly). **(3)** S1180’s rule cites the last idle perf run
+when `git diff <run sha>..HEAD` over the perf inputs is empty. Here it
+listed `R/getPotentialParents.R` and its helpers file, but `git grep`
+over `tools/perf/` and one level of callers
+([`modPotentialParentsServer()`](https://github.com/rmsharp/nprcgenekeepr/reference/modPotentialParentsServer.md),
+[`markerParentageLikelihood()`](https://github.com/rmsharp/nprcgenekeepr/reference/markerParentageLikelihood.md))
+showed no scenario runs them, so S1179’s run was cited with that reason
+and only `tarball_size_clean_export` was re-measured by hand (3,528,627
+B). **(4)**
+[`checkParentAge()`](https://github.com/rmsharp/nprcgenekeepr/reference/checkParentAge.md)
+and
+[`getPyramidAgeDist()`](https://github.com/rmsharp/nprcgenekeepr/reference/getPyramidAgeDist.md)
+read text dates with `anytime()` and turn an unreadable one into `NA`
+silently; moving them to
+[`convertDate()`](https://github.com/rmsharp/nprcgenekeepr/reference/convertDate.md)
+changes their behavior, so it went to `BACKLOG.md` (Mark: “File both”),
+not into REFACTOR. **(5)** The 5-file cap split GREEN in two commits:
+code and help, then tutorial, NEWS and a stale test comment.
+
+#### Learning 1147
+
+**S1182 (2026-11-17), trimming `HANDOFFS.md` again (Mark’s picks, each
+first try: picker option 1, “Force, clean day seam”): a plain trim
+passes only while the ledger is smaller than it was just before the last
+trim, so whether `--force` is needed is known at Phase 0, and every
+choice can be priced there with dry runs.** **(1) The rule.**
+`methodology_trim.py`’s SRF is the regrowth since the last trim over
+what that trim removed, and a plain run is refused above 1.0 (S1088:
+0.9998 passed, 1.0038 refused). That reduces to a size: the plain run
+passes while the file is under its size just before the last trim. All
+five `HANDOFFS.md` trims since S1031 fit: S1031 (207,726 B against
+197,004 B, `--force`), S1065 (199,306 against 207,726, plain), S1106
+(197,992 against 199,306, plain), S1144 (200,024 against 197,992,
+`--force`, only 3,416 B past the warn line), S1182 (223,387 against
+200,024, `--force`). The next plain trim passes until 223,387 B, about 5
+receipts past the 196,608 B warn line. **(2) `--check` prints the SRF
+but not the refusal**, and my picker said “may need `--force`” although
+1.1351 already settled it; Learning 1054 asked for the choice in the
+picker. Dry runs write nothing, so the plain, `--force` and
+`--force --cut <yesterday>` runs can all be priced at Phase 0 and the
+picker option can carry the choice. Here the default cut split today’s
+receipts (`CUT_STRADDLES_DAY`: S1179 archived, S1180-S1182 kept), and
+`--cut 2026-11-16` kept all four for 5,763 B more (Mark’s pick). **(3)
+Learning 997’s order held:** the claim (with its own `CHANGELOG.md`
+entry) committed first, the pending stub stays live under either cut,
+the trim committed alone, and the proof read “41 before = 4 retained +
+37 archived; added by the trim commit: 0” before and after that commit.
+Four test files read the ledgers or list the new path
+(`test_archivePointersResolve.R`, `test_contextBudgetLedgers.R`,
+`test_handoffsReceiptPlacement.R`, `test_workflowPathsIgnore.R`): 36
+blocks, 0 failed. **(4) The rate, not the level:** 193,591 B in 7 days
+since S1144 (38 receipts of about 5,000 B, about 27.7 KB a day; S1031
+measured 22). At that pace the warn line returns about 2026-11-23 (an
+extrapolation). No open `BACKLOG.md` item names receipt length; not
+filed, since that is Mark’s call.
+
+#### Learning 1148
+
+**S1183 (2026-11-17), the tutorial’s trimmed analysis seeds itself and
+runs 200 iterations (Mark’s picks, each first try: picker option 1, “200
+runs and a seed”, the PRE-RED-\>RED, RED-\>GREEN and GREEN-\>REFACTOR
+gates): the tutorial and its tests draw with different sample kinds, so
+measure a seed under both before offering it, and read the skip count,
+not only failures, in every before/after run.** **(1) Two sample
+kinds.** The render’s setup chunk calls `set_seed(1L)`, which sets
+`sample.kind = "Rounding"` for the whole document, while the tests’
+`withTutorialSeed()` pins “Rejection”; the gene drop draws with
+[`sample()`](https://rdrr.io/r/base/sample.html) (`R/geneDrop.R:145`),
+so the same seed gives different draws. Measured on the 704-row
+`trimmedPed` at 50 iterations: 31 of 100 seeds warned “Founder genome
+equivalents undefined” under Rounding and 18 of 100 under Rejection;
+seed 1 warned under Rejection only. Had the picker offered “add
+`set.seed(1L)`” from one kind’s measurement, the chunk would have passed
+the render and failed `test_inventoryTutorialSections.R`. At 200
+iterations 2 of 1,000 seeds still warned in each kind (Rounding 162,
+549; Rejection 237, 810), so a higher count alone lowers the chance
+without removing it; only the seed makes the page independent of the
+chunks before it. The RED behavior block runs the chunk from four
+starting states chosen from these lists (seed 4, which warns at 50 under
+both kinds, and 162/237, which warn at 200 without a seed), so it fails
+both one-part fixes (mutants: 2 and 3 blocks red). **(2) Lazy arguments
+and `with_dir()`.** The REFACTOR helper
+`runEarlierChunks(lines, labels, run)` changes folder; a first draft
+passed `tutorialLines()` unevaluated, R read it inside `with_dir()`,
+`sourceLines()` could not find the file and the behavior block skipped
+(“a2interactive.Rmd not present”). Nothing failed: only the skip count
+(0 at GREEN, 1 after) showed it. `force(lines)` before the folder
+changes fixed it; the same 727 expectations as the GREEN version
+confirmed no behavior change. **(3) What a chunk change reaches.**
+Rendering the tutorial to the scratchpad before and after
+(`rmarkdown::render(..., output_dir =, intermediates_dir = <scratch>, knit_root_dir = normalizePath("vignettes"), envir = new.env(parent = globalenv()))`,
+9 s each; `md_document()` refuses the page’s widgets, so render HTML and
+strip tags) and diffing the text lists every changed output: here only
+`trimmedGeneticValue`’s summary, report table and the mate-pair table’s
+`sireGu`/`damGu`, because every later random chunk seeds itself (the
+temporary path and timestamp differ at every build). The full-pedigree
+chunk (`full-geneticValue`, 50 iterations) warned on 0 of 50 seeds, so
+it stayed out of scope.
+
+#### Learning 1149
+
+**S1184 (2026-11-17), the Combined ranking scores mean kinship minus
+genome uniqueness, each in standard deviations (Mark’s picks, each first
+try: picker option 1, “z-scores”, the PRE-RED-\>RED, RED-\>GREEN and
+GREEN-\>REFACTOR gates, wording “Drafts with the reason”): a difference
+of two columns on different scales is a one-column sort in disguise, and
+the test that pins “both count” is that rescaling one column leaves the
+order unchanged.** **(1)** Before asking, compare the score’s order with
+the plain sort on the dominant column (`order(-gu, indivMeanKin)`): it
+was identical on three colonies (tutorial 327, example 332, jmac 339
+living, 1,000 iterations), and `gu / 100` changed nothing, which rules
+out “just fix the units”. `git log -S` on the formula found its origin,
+a placeholder in the module scaffold (`6457a3a37`) on random 0-1 data;
+the original app ranked by
+[`reportGV()`](https://github.com/rmsharp/nprcgenekeepr/reference/reportGV.md)’s
+tiers. Showing Mark the top-20 overlap and the top 20’s average kinship
+and uniqueness per option got a first-try pick. **(2)** A z-score rule
+has three readings (over every row, over the ranked rows only, or the
+raw difference); one four-animal input gave three different orders
+(A,C,B,U; A,B,C,U; B,C,A,U), so a test pins the reading, and a column
+with no spread (`qcPed`’s `gu` is 0 for all 280 animals) needs an
+explicit 0, since [`scale()`](https://rdrr.io/r/base/scale.html) gives
+NaN and leaves the incoming order. **(3)** A mutant swapped into the
+loaded namespace must also replace the `package:nprcgenekeepr` copy that
+`load_all()` attaches (tests call that copy), and must be checked to
+differ: [`deparse()`](https://rdrr.io/r/base/deparse.html) breaks
+`a - b` as `"a - "` with a trailing space, so a
+[`sub()`](https://rdrr.io/r/base/grep.html) on `"-\n"` silently left two
+mutants identical and they “passed”. Assert the attached copy’s
+[`body()`](https://rdrr.io/r/base/body.html) equals the mutant. **(4)**
+Learning 1120’s real-app recipe refined: start the driver from the
+scratchpad (from the project root shinytest2 overrides
+[`library()`](https://rdrr.io/r/base/library.html) with `load_all()`,
+S1170), with `Rscript --vanilla` and renv’s two library paths (printed
+by [`.libPaths()`](https://rdrr.io/r/base/libPaths.html) at the project
+root) set explicitly in both the driver and the scratch `app.R`; the
+[`find.package()`](https://rdrr.io/r/base/find.package.html) guard
+caught the first attempt. A 2,700-px window and the selector
+`#geneticValue-moduleContainer .dataTables_wrapper` show the kinship and
+uniqueness columns.
+
+#### Learning 1150
+
+**S1185 (2026-11-17),
+[`getPotentialParents()`](https://github.com/rmsharp/nprcgenekeepr/reference/getPotentialParents.md)
+converts date-time `birth` and `exit` to dates, each the day it is in
+the column’s own time zone (Mark’s picks, each first try: picker option
+1, “convert”, the PRE-RED-\>RED, RED-\>GREEN and GREEN-\>REFACTOR gates,
+“Add two tests”, “Use both drafts”): with the package loaded, R compares
+a date-time with a date correctly, and a probe run outside the package
+does not; only arithmetic in days goes wrong.** **(1)** `lubridate`,
+which the package imports, makes `POSIXct >= Date` compare by the
+date-time’s own zone with no warning; plain R (and plain `data.table`)
+warns “Incompatible methods” and compares seconds with days, always
+TRUE. So a date-time `exit` already gave the right candidates; the bug
+was `birth - 365 * floor` and the gestation windows, counted in seconds.
+Probe with
+[`pkgload::load_all()`](https://pkgload.r-lib.org/reference/load_all.html),
+never in a bare R session, before calling a comparison wrong. **(2)**
+`c(NA, <Date>)` is plain numbers ([`c()`](https://rdrr.io/r/base/c.html)
+dispatches on its first argument): a probe fixture built that way held
+day numbers and made Claude tell Mark, before the ruling, that a
+date-time exit listed animals that had left; RED caught it (two blocks
+passed) and the RED commit recorded the correction. Build dates as
+`base + c(NA, -1L, 0L)` and print
+[`class()`](https://rdrr.io/r/base/class.html) before trusting a probe.
+**(3)** A uniform shift of the whole `birth` column leaves
+[`getPotentialParents()`](https://github.com/rmsharp/nprcgenekeepr/reference/getPotentialParents.md)’s
+answer unchanged, so a time-zone test needs a mix: date-time `birth`
+with `Date` `exit` and animals that left the day before and the day of
+the birth (`departureBoundaryPed()`); R’s default
+[`as.Date()`](https://rdrr.io/r/base/as.Date.html) (UTC) reads Tokyo
+midnights a day early and 23:50 Chicago a day late, and each fails that
+fixture. **(4)** A `POSIXct` with `tzone` “” (`as.POSIXct(text)`) and
+one with no `tzone` at all
+([`Sys.time()`](https://rdrr.io/r/base/Sys.time.html),
+[`.POSIXct()`](https://rdrr.io/r/base/base-internal.html)) take
+different paths; a `POSIXlt` column survives `ped$x <- ...` and stops
+`as.data.table()` with “malformed data.table”. **(5)** Mutants run right
+after GREEN’s code commit, before the docs, found two lines no RED test
+reached (the `exit` conversion, which matters only for `POSIXlt`, and
+the no-`tzone` branch); Mark took “add two tests”, written as a RED
+addendum and each shown red by its own mutant.
+
+#### Learning 1151
+
+**S1186 (2026-11-17),
+[`checkParentAge()`](https://github.com/rmsharp/nprcgenekeepr/reference/checkParentAge.md)
+and
+[`getPyramidAgeDist()`](https://github.com/rmsharp/nprcgenekeepr/reference/getPyramidAgeDist.md)
+read text dates with
+[`convertDate()`](https://github.com/rmsharp/nprcgenekeepr/reference/convertDate.md)
+and stop on one they cannot read, and
+[`getPyramidAgeDist()`](https://github.com/rmsharp/nprcgenekeepr/reference/getPyramidAgeDist.md)
+counts a blank exit cell as still present (Mark’s picks, each first try:
+picker option 1, D1 “Same rule as QC”, D2 “Yes, include it”, the
+PRE-RED-\>RED, RED-\>GREEN and GREEN-\>REFACTOR gates, wording “Use
+these drafts”): before moving a reader to a stricter rule, measure what
+the old reader got right as well as what it got wrong, and grep the
+tests for the formats they rely on.** **(1)** `anytime()` reads US-style
+text (03-15-2001, 3/15/2001) and named months correctly and
+[`convertDate()`](https://github.com/rmsharp/nprcgenekeepr/reference/convertDate.md)
+refuses them; `test_checkParentAge.R` relied on 03-15-2001 giving 6
+rows, so option D1 had to name that cost. `anytime()` is silently wrong
+on day-first text: 132 of `qcPed`’s 233 births unreadable and 87 read as
+another real date (04-03-2001 as April 3), 16 of 64 flagged rows.
+**(2)** Probing every column the function reads (Learning 1146 (1))
+found a second silent fault the item did not name:
+[`getPyramidAgeDist()`](https://github.com/rmsharp/nprcgenekeepr/reference/getPyramidAgeDist.md)
+set the status before blank exit cells became `NA`, so a
+[`read.csv()`](https://rdrr.io/r/utils/read.table.html) exit column with
+blanks made all 46 living animals DECEASED. Mark took it into the same
+session (D2). A [`read.csv()`](https://rdrr.io/r/utils/read.table.html)
+of `rhesusPedigree_fromCenter.csv` gives an all-`NA` logical exit, which
+stops with a clear class error: loud, so not this class, and not filed.
+**(3)** The item said the app never meets these paths. Not quite:
+`qcStudbook(reportErrors = TRUE)` returns the pedigree unconverted when
+every original record has an invalid date
+(`R/getDateErrorsAndConvertDatesInPed.R:45`), so
+[`checkParentAge()`](https://github.com/rmsharp/nprcgenekeepr/reference/checkParentAge.md)
+receives text. Today such an upload shows R’s “replacement has 0 rows,
+data has 1” (no `exit` column). With
+[`convertDate()`](https://github.com/rmsharp/nprcgenekeepr/reference/convertDate.md)
+and an unreadable birth it shows “Invalid date values 1, 2, 3, 4, 4”
+(measured with an in-memory mutant through
+[`runQcStudbook()`](https://github.com/rmsharp/nprcgenekeepr/reference/runQcStudbook.md)).
+**(4)** A mutant that moves code earlier must also remove the later
+copy, or the later lines overwrite it: the “status before the exit is
+read” mutant read 0 red until it was rebuilt with two substitutions
+(`mutant.R` takes from/to pairs). A mutant that breaks a test file’s
+top-level code reads “1 red of 4: NA”: red, but not through the block
+written to pin it. **(5)** The ratchet’s idle run was cited instead of
+rerun, for this reason: a trace showed `examplePedigree`,
+`rhesusPedigree` and the jmac studbook all reach
+[`checkParentAge()`](https://github.com/rmsharp/nprcgenekeepr/reference/checkParentAge.md)
+with `Date` births through
+[`qcStudbook()`](https://github.com/rmsharp/nprcgenekeepr/reference/qcStudbook.md)
+(the changed text branch is never timed), and no `tools/perf/` scenario
+calls
+[`getPyramidAgeDist()`](https://github.com/rmsharp/nprcgenekeepr/reference/getPyramidAgeDist.md).
+
+#### Learning 1152
+
+**S1187 (2026-11-18), the colony-manager guide’s ranking and group
+pictures retaken after S1184’s z-score Combined order (Mark’s picks,
+each first try: picker option 1, scope “Ranking + group”, the
+PRE-RED-\>RED, RED-\>GREEN and GREEN-\>REFACTOR gates): before following
+a “scratch install first” instruction for a capture script, check which
+package copy its app runs; and compare every retaken picture with its
+committed copy by pixels before scoping, because an unseeded full run
+changes far more than the item names.** **(1)**
+`vignettes/articles/colony-manager-guide-screenshots.R` run from the
+project root starts its app from the repository’s `inst/shinytest`
+(pkgload’s [`system.file()`](https://rdrr.io/r/base/system.file.html)),
+and shinytest2 then `load_all()`s the working tree: the app’s own log
+(`app$get_logs()`) says “Loading nprcgenekeepr” and “Overriding
+[`library()`](https://rdrr.io/r/base/library.html) /
+[`require()`](https://rdrr.io/r/base/library.html) to load local
+package”. renv’s installed copy was 2.0.0.9000, built 2026-10-29, with
+no
+[`rankCombined()`](https://github.com/rmsharp/nprcgenekeepr/reference/rankCombined.md),
+so the BACKLOG item’s “the script loads the INSTALLED package” was wrong
+for capture. A scratch install was still needed to render the guide,
+whose `summary-export-tables` chunk calls
+[`library(nprcgenekeepr)`](https://rmsharp.github.io/nprcgenekeepr/); a
+copy of the `.qmd` plus `shiny_app_use/` rendered in the scratchpad with
+`R_LIBS=<scratch lib>:<renv libs>` and
+`RENV_CONFIG_AUTOLOADER_ENABLED=false` (45 images, none missing).
+**(2)** 31 of 35 retaken pictures differed. Finding the first and last
+differing pixel row (Pillow `ImageChops.difference()` per row) sorted
+them in one pass: 11 differ only by 1 px of height at the bottom edge or
+a temporary file name; the Input tab’s four are 68 px taller (the
+one-file genotype paragraph rewritten S971-S974); the three Genetic
+Value pictures 45 px taller (S1184’s help wording, which
+`gva_calculating.png` shows too though the item named only two
+pictures); the Home tab still said “Version 2.0.0.9000”; the rest are
+gene drop and group formation, since the script sets neither
+`NPRC_GVA_SEED` nor `NPRC_BG_SEED`. Those counts are what let the scope
+question offer 9, 3 or 31 pictures with consequences. **(3)** The
+sex-ratio picture’s leftover count changes with every retake (six, four,
+six, seven, now two) and is pinned at
+`tests/testthat/test_guideBreedingGroupsWording.R:368`, `:379`; REFACTOR
+took the repeated count out of `test_defaultPopulationWording.R`’s
+comment, so the next retake edits one test file. **(4)** A path guard
+written `Rscript -e '... Sys.getenv("X") ...' X=<path>` passes
+`X=<path>` as an argument, not an environment variable, so
+`startsWith(p, "")` is TRUE and the guard checks nothing; set the
+variable before `Rscript`. **(5)** The Phase 0 report said the ratchet’s
+results file was absent:
+`ls -la .quality-gates* methodology/.quality-gates*` in zsh stops at the
+first glob with no match, so the second was never listed. The file was
+there and its hashes matched the receipt; list each path in its own
+command or use `ls -la methodology/ | grep`.
+
+#### Learning 1153
+
+**S1188 (2026-11-18), the 22 other colony-manager guide pictures (Mark’s
+picks, each first try: picker option 1, scope “The 9 out of date”, Home
+date “Retake with today’s date”, wording “Use all five”, the
+PRE-RED-\>RED, RED-\>GREEN and GREEN-\>REFACTOR gates): read every
+differing region of a retaken picture, however small, before calling it
+noise; and a code fix that changes what the app shows for the shipped
+example leaves the guide’s words wrong until someone retakes the
+pictures.** **(1)** S1187’s BACKLOG item put
+`read_and_check_pedigree.png` among “11 that differ by 1 px of height or
+a temporary file name”. Its differing box was 21 x 30 px, and it was the
+QC Summary’s Warnings count, 2 now 1. The “small untraced” Warnings
+picture had lost a whole row. Cropping old beside new around each
+bounding box (scratchpad `crops.py`) and reading every crop found it;
+sorting by box size alone would not have. **(2)** The cause was S1020
+(2026-10-20): QC stopped reporting a case change for headers already
+spelled `recordStatus` and `fromCenter` (`test_runQcStudbook.R:267`,
+`:277`), so the example gives one warning and the Changed Columns tab no
+longer shows in the menu bar. The guide’s paragraph
+(`colony-manager-guide.qmd:242-249`), a sentence and two alt texts
+described two warnings for a month, and `test_captureHarness.R` pinned
+the old words. Grep the guide for what a fix changes in the example’s
+output. Not filed, for Mark. **(3)**
+[`getVersion()`](https://github.com/rmsharp/nprcgenekeepr/reference/getVersion.md)
+takes the version from the loaded package but the date from
+[`sessioninfo::package_info()`](https://sessioninfo.r-lib.org/reference/package_info.html),
+which read renv’s installed 2.0.0.9000 build (2026-10-29) while the
+capture app `load_all()`ed 3.0.0.9000. A scratch install of HEAD on
+`R_LIBS` ahead of renv’s library, with
+`RENV_CONFIG_AUTOLOADER_ENABLED=false` set before `Rscript`, made it
+read “3.0.0.9000 (2026-11-18)”; a run then takes about 1.5 minutes.
+**(4)** The script is still unseeded: 8 of the 9 pictures S1187 copied
+in differed again in S1188’s first run, while 7 of S1188’s 9 came out
+identical in both runs (only the Home date and `ss_first_view.png`’s
+gene-drop table moved). **(5)** A file filter `grepl("/test", path)`
+keeps `tests/testthat/helper-*.R` (its folder is `tests/`); filter on
+`startsWith(basename(path), "test")`.
+
+#### Learning 1154
+
+**S1189 (2026-11-18), N1 of pedkindraw’s plan, the stale generations in
+the kinship simulation and `smallPed`’s wrong ones (Mark declined the
+first picker and said the next items coordinate with pedkindraw; then
+each pick first try but one: N1, “Plain stop (Recommended)”, the three
+TDD gates, the NEWS lines “Use both”; the standard-error item bounced
+once):
+[`kinship()`](https://github.com/rmsharp/nprcgenekeepr/reference/kinship.md)
+trusts the generations it is given, so they must come from
+[`findGeneration()`](https://github.com/rmsharp/nprcgenekeepr/reference/findGeneration.md)
+of the very pedigree passed, and work that pedkindraw’s plan assigns to
+nprcgenekeepr lives in pedkindraw’s backlog until a session copies it
+here.** **(1)**
+[`kinship()`](https://github.com/rmsharp/nprcgenekeepr/reference/kinship.md)
+(`R/kinship.R:147`) loops `for (d in 1L:max(pdepth))`: it never computes
+generation 0, and it computes one generation’s animals in row order. A
+stored generation that is too low gives a wrong matrix with no error:
+`smallPed`’s dam N, stored at her son M’s generation but in a later row,
+reset M-N to 0 (0.25), and N-P to 0 (0.125); a drawn parent from the
+same or a later generation did the same in 200 of 200 simulated
+pedigrees (up to 0.375). kinship2, given the same pedigree, is the
+independent check (`test_simulateKinship.R`, 200 seeds). **(2)**
+Correcting the data alone would have made the simulation worse: with the
+right generations, E, J, K and N sit at 0, which
+[`kinship()`](https://github.com/rmsharp/nprcgenekeepr/reference/kinship.md)
+skips, so every draw for them was ignored (a probe gave identical
+matrices for two draws). Probe each fix alone and both together before
+ordering the commits. **(3)** The first probe hit Learning 1149 (3)
+again: under `load_all()` a swapped internal must replace the attached
+copy too, or tests that call it directly run the original. The sign was
+a result the mechanism could not give. **(4)** zsh does not split an
+unquoted `$FILES` into words, so 34 paths reached R as one argument;
+pipe the list through `xargs`. **(5)** The first picker missed N1-N3,
+which pedkindraw’s `methodology/BACKLOG.md` (“nprcgenekeepr sessions”)
+and its plan section 5.2 had listed since its S41; read that section at
+Phase 0 (now in `BACKLOG.md`). An option naming “N2” bounced because
+Mark did not recall it; describe the work, not the plan’s id. **(6)**
+Not filed, for Mark: a pedigree with a loop already in it (not from a
+draw) now stops in
+[`kinship()`](https://github.com/rmsharp/nprcgenekeepr/reference/kinship.md)
+with “pdepth must not be missing for any animal” and no warning, since
+`simulatedGenerations()` silences
+[`findGeneration()`](https://github.com/rmsharp/nprcgenekeepr/reference/findGeneration.md)’s
+warning;
+[`qcStudbook()`](https://github.com/rmsharp/nprcgenekeepr/reference/qcStudbook.md)
+input should not have one (not measured).
+
+#### Learning 1155
+
+**S1190 (2026-11-18), N2 of pedkindraw’s plan, named arguments in the 35
+calls to
+[`getProbandPedigree()`](https://github.com/rmsharp/nprcgenekeepr/reference/getProbandPedigree.md),
+[`getDescendantPedigree()`](https://github.com/rmsharp/nprcgenekeepr/reference/getDescendantPedigree.md),
+[`trimPedigree()`](https://github.com/rmsharp/nprcgenekeepr/reference/trimPedigree.md)
+and
+[`hasBothParents()`](https://github.com/rmsharp/nprcgenekeepr/reference/hasBothParents.md)
+outside the copied code (Mark’s picks each first try: option 1, “Name
+them too”, “Reading check + run tests”, the three TDD gates, the step
+back to RED for the 35th call, “Cite the last run”): a skip list of
+“copied files” must be read from each copied file’s own header, and the
+faithful check for an argument-order change is a run with the other
+package’s functions swapped in.** **(1)** pedkindraw copies some files
+only in part: its header says “its lines 132-150 only”
+(`helper-outcome.R`, `helper-diagramSolver.R`, both from
+`tests/testthat/helper-perfCampaign.R`;
+`test_kinshipHasBothParentsHelp.R` leaves out the source’s lines 29-81).
+Skipping the whole of `helper-perfCampaign.R` hid nprcgenekeepr’s own
+positional call at line 107 (`exampleGroupInput()`); the parse
+inventory, which classed files the same way, missed it too (34, not 35).
+Read `grep -h "Copied from nprcgenekeepr" -A3` for “only” before
+treating a file as copied. pedkindraw’s Orient log check builds its
+patterns from pedkindraw’s own file names, so an edit outside the copied
+lines of a partly copied file here is not flagged there. **(2)** What
+found it: pedkindraw’s committed `HEAD` (`git archive`, since another
+session was working there) installed with
+`R CMD INSTALL --no-docs --library=<scratch>` from the scratchpad with
+`R_LIBS` set to renv’s library; then, under `load_all()`, its 8 changed
+functions assigned into both `asNamespace("nprcgenekeepr")` and
+`package:nprcgenekeepr` (Learning 1149 (3)), with a
+[`stopifnot()`](https://rdrr.io/r/base/stopifnot.html) that the swap
+took, and the whole suite run (8 min). Every failure left is in a copied
+file or in `test_getParentsOffspringHelp.R`, nprcgenekeepr’s own check
+that its functions take the ids first (scratch `swapsuite.R`, recipe in
+the S1190 receipt). **(3)** A function defined at the top of a test file
+shadows a helper of the same name inside that file only: the new file’s
+`codeLinesOf(root, file)` hid `helper-pageText.R`’s
+`codeLinesOf(lines)`; the suite stayed green, so grep
+`^name <- function` in `tests/testthat/helper-*.R` before naming one.
+**(4)** A lock meant to pass at RED failed at RED (`test_kinship.R`, a
+copied file, names
+[`kinship()`](https://github.com/rmsharp/nprcgenekeepr/reference/kinship.md)’s
+`fatherId` on purpose): run every RED block before telling Mark which
+pass. **(5)** zsh again (Learning 1154 (4)): `set -- $pair` does not
+split either; a shell function with explicit arguments does. **(6)**
+Mark ruled the timing gates need not run for a change that only names
+arguments in measured code (R matches names before the body runs); cite
+the last idle run and re-measure the tarball and CHANGELOG gates by
+hand.
+
+#### Learning 1156
+
+**S1191 (2026-11-18), the standard error of each pair’s mean simulated
+kinship:
+[`summarizeKinshipValues()`](https://github.com/rmsharp/nprcgenekeepr/reference/summarizeKinshipValues.md)‘s
+new last column `se` (sd / sqrt(number of simulations)) and the
+`simulatedKValues` vignette’s comparison tables (Mark’s picks each first
+try: the SE item, “Function column + vignette (Recommended)”, the three
+TDD gates, with the vignette’s three texts and the NEWS line quoted
+inside the RED-\>GREEN question): a data frame’s `$` falls back to
+partial matching, so a test of a new column must read it with
+`[[ ]]`.\*\* **(1)** While `se` did not exist, `stats$se` returned
+`secondQuartile` (data frame `$` partial-matches, silently unless
+`warnPartialMatchDollar` is set), so the first RED draft’s
+`expect_type(stats$se, "double")` passed; all `se` reads now use
+`[["se"]]` (`tests/testthat/test_summarizeKinshipValues.R:63-64`). The
+same fallback meant a script writing `stats$se` before S1191 got
+`secondQuartile` with no message; it now gets the standard error.
+**(2)** At 10 simulations the standard error is itself rough: on the
+vignette’s seed-1 runs, 29 of 113 pairs’ 10-simulation means were more
+than twice their combined standard error from the 500-simulation means,
+against 3 of 113 for 100 against 500 (the vignette now prints both
+counts). One seed only; the pairs share draws, so the count may vary
+widely between seeds (inference, not measured).** (3)\*\* Quoting the
+drafted texts inside the RED-\>GREEN gate question (not in prose above
+it) got them approved in the same pick as the gate. **(4)** The spell
+check (`test_wordlist_coverage.R`) reads vignette italics as words
+(`_se_`, `_sd_`, `_seKin_short_` were flagged) but skips code spans:
+write column names in backticks. **(5)** `devtools::run_examples()`
+started from the scratchpad fails (R stops with: The package “quadprog”
+is required; renv is off outside the project); run one page’s example
+from the project root after `load_all()` via
+[`tools::Rd2ex()`](https://rdrr.io/r/tools/Rd2HTML.html) and
+[`sys.source()`](https://rdrr.io/r/base/sys.source.html). **(6)**
+pedkindraw’s `tools/compareWithNprcgenekeepr.R` finds copied functions
+by each file’s “Copied from nprcgenekeepr” header; its `R/` holds no
+simulation file, so R101 did not apply to
+[`summarizeKinshipValues()`](https://github.com/rmsharp/nprcgenekeepr/reference/summarizeKinshipValues.md)
+(checked before the scope question).
+
+#### Learning 1157
+
+**S1192 (2026-12-03), NPRC outreach review (Mark’s pick, picker option
+4): both outreach drafts cite the Working Group’s own 2015
+recommendations and offer Mark’s help with direct LabKey EHR imports;
+Mark decided to ask Corinna Ross, SNPRC’s director, who to contact, and
+sent her a note; outward text is checked against the released tag, not
+`master`.** **(1)** pedkindraw’s `methodology/BACKLOG.md` holds seven
+items for nprcgenekeepr sessions, and only `:114` sits under its
+“nprcgenekeepr sessions” heading; `:292`, `:299`, `:308`, `:317`, `:324`
+and `:413` sit elsewhere, each ending “For an nprcgenekeepr session”
+(grep `nprcgenekeepr session`). S1191’s “no READY code item” read this
+repository’s BACKLOG alone; the items arrived after it (pedkindraw
+S80-S105). Measured at `3e06730c5`:
+[`makePedigreeMatingLayout()`](https://github.com/rmsharp/nprcgenekeepr/reference/makePedigreeMatingLayout.md)
+stops on one animal whose sire has no row (`.orderRootSubtrees()`’s
+message), and
+[`qcStudbook()`](https://github.com/rmsharp/nprcgenekeepr/reference/qcStudbook.md)
+adds a row for the missing parent first, so the app does not reach it; a
+founders-only repeated id drew without error (pedkindraw’s “node stack
+overflow” case was not re-run). **(2)**
+`inst/extdata/reference/Master_Genetic_metrics_2_14_15.pdf` is the NHP
+Genetics and Genomics Working Group’s “Recommendations for the genetic
+management of nonhuman primate colonies at the National Primate Research
+Centers” (February 2015; Jeffrey Rogers, Chairman). The Working Group’s
+page links the identical file (SHA-256 `4d25cea3...c883cc`) at
+`https://www.nprcresearch.org/research/attachment/Master_Genetic_metrics_2_14_15.pdf`,
+so the comments at `.gitignore:57` and `.Rbuildignore:117` calling it
+“unpublished” are wrong (not edited; reported to Mark). The same page
+lists “NHP Genetics and Genomics Resources” without nprcgenekeepr, which
+the plan’s section 5 item 4 missed (it had read nprc.org’s genetics
+page). **(3)** Check every claim in outward text with
+`git show v3.0.0:<file>`: CRAN’s users have 3.0.0, and `master` is 200
+commits ahead. Mark asked for “all metrics”; at `v3.0.0` no file in `R/`
+names segregating sites, nucleotide diversity or marker ancestry, which
+the PDF anticipates (page 5), so Claude proposed “all of the
+pedigree-based metrics” with that count, and Mark picked it first try.
+**(4)** The LabKey paragraph claims only what `v3.0.0` holds
+([`getLkDirectRelatives()`](https://github.com/rmsharp/nprcgenekeepr/reference/getLkDirectRelatives.md)
+from `study.demographics`, the app’s focal-animal upload without a
+pedigree file, the site configuration file,
+[`setLabKeyDefaults()`](https://github.com/rmsharp/nprcgenekeepr/reference/setLabKeyDefaults.md)’s
+API key or `.netrc`); live servers were never observed (BACKLOG’s LabKey
+item), hence “much of” and “a first test”. **(5)** A name Mark types
+goes into the plan as the source spells it: the consortium’s contact
+page says “Corinna Ross” (Mark wrote “Corrina”); say which spelling was
+used and why. **(6)** A one-line “still open” summary made of shorthand
+labels (“the A2 ‘these’ wording”) drew “Explain”: restate each open item
+in plain sentences, with its choices, whenever it is listed again.
+
+#### Learning 1158
+
+**S1193 (2026-12-03), pedkindraw’s notes for nprcgenekeepr sorted by
+whether the switch settles them (Mark’s pick “Record the two
+leftovers”): two items recorded in `BACKLOG.md`, a line added to N3;
+documents only.** **(1)** The first picker (layout crash, browser-close
+message, record the rest, outreach) came back “wants to clarify”: “Which
+of these options would be needed if we refactored so that pedkindraw was
+used?” While a switch is pending (N3: nprcgenekeepr imports pedkindraw
+and deletes its copies), say in each option whether the switch settles
+it: a file pedkindraw copied
+(`/Users/rmsharp/Development/pedkindraw/tests/testthat/` headers read
+“Copied from nprcgenekeepr”) goes at the switch, and ruling R100 keeps
+nprcgenekeepr’s own copies of seven internals (`isAddedRecord()` among
+them). Answered with a table (option, still needed, why) and re-posed,
+it was picked first try. **(2)** A sibling repository’s note about this
+one is a lead, not a count: pedkindraw said three mockery tests and one
+timing runner; here `test_isAddedRecord.R` has five (`:113`-`:175`) and
+all three runners (`runTiming.R:79`, `runDrawingTiming.R:129`,
+`runVersionTiming.R:93`) write each run’s end as `started`. Re-count at
+`HEAD` here and scan the class (six more files call `mockery::` with no
+`skip_if_not_installed("mockery")`) before recording. **(3)** macOS
+`grep -E` has no `\s`: a comment filter `'^[0-9]+:\s*#'` silently
+dropped two `BACKLOG.md` readers; use `[[:space:]]`. `BACKLOG.md`’s
+readers are `test_docsAuditLooseEnds.R` and `test_docsAuditSixRulings.R`
+(14 blocks); the `test_perfBudget_*.R` hits only check that it exists.
+**(4)** testthat 3.3.2’s `test_code()` turns a `packageNotFoundError`
+into a skip only when `on_cran()`, so a Suggests package used without
+`skip_if_not_installed()` errors off CRAN (read with
+`deparse(testthat:::test_code)`).
+
+#### Learning 1159
+
+**S1194 (2026-12-03/04), tests that use mockery skip where it is not
+installed (Mark’s picks “All 15 in 6 files” and “Check that reads test
+files”): `skip_if_not_installed("mockery")` first in 15 tests in 6
+files; the guard is `tests/testthat/test_mockerySkips.R`, its checker
+`mockeryTests()` in `tests/testthat/helper-mockerySkips.R`.** **(1)** A
+RED test that asserts a list is empty must also be shown able to pass:
+`paste0(character(0), ":", integer(0))` is `":"`, so the suite test
+compared a one-element vector with `character(0L)` and could never pass.
+It surfaced only at GREEN and cost a step back to RED. Build such a list
+with `sprintf("%s:%d", ...)` (nothing in, nothing out), compare its
+[`toString()`](https://rdrr.io/r/base/toString.html) with `""` so a
+failure names each item, and in RED run the assertion once on an empty
+input. **(2)** Check a new static check against a real run before
+trusting its count: the first `mockeryTests()` flagged 17 tests, two of
+them callers of `elapsedText()`
+(`test_docsAuditSlice6eMinorFixes.R:89`), which skips before its own
+[`mockery::stub()`](https://rdrr.io/pkg/mockery/man/stub.html); the run
+with mockery hidden gave 2 skips there. A function that skips first now
+guards its callers (a second RED step). **(3)** Hiding a package to test
+“not installed”: mockery is also in R’s system library
+(`/Library/Frameworks/R.framework/Versions/4.6/Resources/library`), and
+[`.libPaths()`](https://rdrr.io/r/base/libPaths.html) always appends
+`.Library`, so the first try still found it (the
+`stopifnot(!requireNamespace("mockery", quietly = TRUE))` line stopped
+that run, as it should). Recipe: a scratch folder of symlinks to every
+package in renv’s library and in the system library except the hidden
+one; in an `Rscript --vanilla` run from the scratchpad,
+`unlockBinding(".Library", baseenv()); assign(".Library", lib, envir = baseenv()); .libPaths(lib)`,
+stop unless [`requireNamespace()`](https://rdrr.io/r/base/ns-load.html)
+fails, then `pkgload::load_all(<project root>)` and
+[`testthat::test_file()`](https://testthat.r-lib.org/reference/test_file.html).
+About 3-4 s for 3-4 files; nothing outside the scratchpad changes.
+**(4)** Mark answered every question first try: the scope box carried
+both counts (file scan and hidden run, 15 each), and each step back to
+RED was asked in a `TDD: GREEN→RED` box after its cause was measured.
+
+#### Learning 1160
+
+**S1195 (2026-12-04/05), the version comparison records each run’s
+launch as `started` (Mark’s picks “Version script only”, “Leave them,
+add a note”, “Row functions, tested”): `runLimited()` returns `launched`
+(`tools/pedigreeComparison/timingHarness.R`), `versionRunRow()`
+(`versionTiming.R`) writes it, `runVersionTiming.R` calls it.** **(1)**
+Before scoping a fix to a tool a sibling repository copied, check
+whether the sibling already fixed its copies and whether this
+repository’s studies are frozen, and put that in the scope question.
+pedkindraw had fixed `runTiming.R` and `runDrawingTiming.R` (its S81,
+S83), and `BACKLOG.md` calls the comparison studies frozen; Mark asked
+mid-RED “Are these timing scripts to compare to kinship2 and
+Pedixplorer?” and narrowed the fix to the one script no copy covers.
+Nothing had been written, so it cost one round, not rework. **(2)** A
+trial that checks something other than speed must not inherit a timing
+script’s idle wait: `waitForQuiet(80, Inf, memFloor = 50)` has no time
+limit, and the trial sat 23 hours on a machine 22-53% idle without one
+run. Run a scratch copy that differs only in the floor, prove it with
+`diff` (one line), and say its timings are discarded; offer that at the
+gate when Phase 0 or the gate’s own reading shows a busy machine.
+**(3)** A launch-time check that tells the fix from the bug: the last
+row’s `started` + `realSeconds` lands at or before the script’s own
+`end` line (7.0 s after a 6.14 s run here), where the old code put the
+last `started` at the `end` line itself; “each run ends before the next
+starts” alone passes under both. **(4)** Finding what keeps a Mac busy,
+no sudo: `top -l 2 -s 3 -o cpu -stats pid,cpu,mem,time,command` (the
+second sample), `ps -o ppid=,etime=,rss=` for age and owner, and
+per-process disk writes over 10 s from `proc_pid_rusage(pid, 2, ...)`
+through Python `ctypes` (`rusage_info_v2`, the 18th 64-bit field after
+the 16-byte uuid is `ri_diskio_byteswritten`); root processes are
+unreadable. Here `fseventsd` held 22.8 GB at 100% CPU with little disk
+writing, and `audioanalyticsd` ran 76% after 31 days up: runaways a
+restart clears.
+
+#### Learning 1161
+
+**S1196 (2026-12-14), the NPRC Working Group invites a talk (Mark’s
+pick, picker option 3): Dr. Ross added Eric Vallender, who chairs the
+group, now the Genetics, Genomics, and New Model Development Working
+Group; Mark accepted for its meeting of 2027-01-15, offering talks of
+about 15, 30 or 45 minutes and a LabKey connection with SNPRC
+beforehand; `docs/planning/nprc-outreach-announcement-plan.md` records
+the thread.** **(1)** When a reply names a new contact, grep the plan’s
+roster for that name before recording anything. Eric Vallender was
+already in §6 under Tulane (S413’s research), so the roster held a stale
+entry for the very person who answered; it surfaced only through a
+privacy grep for his address. **(2)** A private email thread recorded in
+a public repository keeps names, roles, dates and what was asked, never
+email addresses, street addresses or phone numbers.
+`gh repo view --json visibility` first: this repository is public, and
+Mark’s pasted thread held his home address and mobile number. **(3)** A
+reply drafted for Mark is shown as paste-ready plain text with notes
+after it. Mark made three edits in one prose message and sent the next
+version as written; an optional paragraph (the 14 species in
+`speciesGestation`) he moved to the talk, not the reply, so record such
+a choice where the later work will look (Appendix C’s note). **(4)** A
+new task raised mid-session (a letter to Josh Eckels at LabKey) goes
+into its `BACKLOG.md` item as READY with the owner’s own framing
+(“planning first, so integration strategies can be proposed”), not
+drafted the same session; the methodology fork’s newer runner (not yet
+synced here) says a new task in the conversation is a new session.
+
+#### Learning 1162
+
+**S1197 (2026-12-14), the LabKey integration letter plan (Mark’s picks:
+picker option 1, “Two sessions”, then the three letter ideas Claude
+recommended): `docs/planning/labkey-integration-letter-plan.md`, seven
+candidate strategies drawn from public LabKey sources read that day; the
+letter itself is the next session’s.** **(1)** Check each outside claim
+at its own source before drafting from a research note or a file’s name.
+Three claims in the first draft were wrong: `PedigreeUp.r` and
+`PedigreeDown.r` “walk up and down from an animal” (they draw with
+`visPedigree`, and only the descendant one asks the server, through
+`study.demographicsOffspring` with an id filter); “SNPRC and NIRC return
+observed parents” (the June note’s executive summary says so, but its
+§4.3 says SNPRC’s parents query also uses genetic calls); and Josh
+Eckels’s \#1233 as demographics work (it is not). A read of each source
+caught all three before the plan went to Mark. **(2)** A dated note goes
+stale in months: Rlabkey moved from 3.4.6 (the June note) to 3.5.1, and
+LabKey’s pull request \#1198 (2026-09-21) rewrote the EHR’s nightly
+kinship job without kinship2 (2,773-62,757 animals; 16 s at 11 GB for
+the largest). The June note knew neither, and \#1198 became the letter’s
+main hook. Re-read the outside world before planning from a dated note.
+**(3)** Recipes:
+`gh api "repos/LabKey/ehrModules/git/trees/develop?recursive=1" --jq '.tree[].path'`
+lists a module’s files (1,933);
+`gh api "repos/<repo>/contents/<path>?ref=develop" --jq .content | base64 -d`
+reads one file; `gh api users/<login> --jq '{login,name,company}'` ties
+an account to a person; CRAN serves no HTML NEWS for Rlabkey, so read
+`NEWS` from the source tarball as text (`tar -xzf <tgz> Rlabkey/NEWS`)
+in its own scratch folder. **(4)** When recording a pick, attribute only
+what was asked. Claude first wrote that section 4 recommended Q8 as the
+letter’s closing question; it did not, and Mark was not asked about Q8,
+so the plan now says Claude drafts it and Mark can drop it.
+
+#### Learning 1163
+
+**S1198 (2026-12-14 to 15), the letter to Josh Eckels (LabKey), drafted
+and sent (Mark’s pick, picker option 1; plan
+`docs/planning/labkey-integration-letter-plan.md` section 7.1; Mark
+edited the draft, added a pedkindraw paragraph and an opening line, and
+sent it from his own email).** **(1)** When the owner adds a claim to
+outward text, check it against the recipient’s own recent work before
+polishing the wording. Mark’s paragraph offered pedkindraw as a kinship2
+replacement for LabKey’s kinship, but \#1198’s description says the
+nightly job already runs its own recursion without kinship2; reading the
+EHR’s report scripts on `develop` found where kinship2 is still loaded
+(`Pedigree.r`), and the pitch moved there. **(2)** A speed or memory
+claim built from two reports is a combination, so say which code each
+measured. “Same values, less memory, similar or greatly reduced time”
+held: kinship2 against the pre-rewrite code
+(`docs/research/pedigree-package-comparison-2026-11.md` finding 11: 29.2
+s and 12.96 GiB against 30.5 s and 19.49 GiB at 30,000 animals), and the
+rewrite against 3.0.0
+(`docs/research/cleanroom-vs-3.0.0-comparison-2026-11.md` section 1:
+identical output, same kinship time and memory). But “greatly reduced
+time” was true only of shrinking, which the recipient does not use.
+pedkindraw’s
+[`kinship()`](https://github.com/rmsharp/nprcgenekeepr/reference/kinship.md)
+is that code with renamed arguments and one more input check (`diff` of
+the two `R/kinship.R`). **(3)** Check who wrote a pull request before
+writing “your”: `gh pr view <n> --repo <repo> --json author` showed
+\#1198 was another LabKey engineer’s, not Josh’s. **(4)** A 647-word
+first draft overran the plan’s “about one page”; count words (`wc -w`)
+before showing a letter.
+
+#### Learning 1164
+
+**S1199 (2026-12-16), the Working Group talk as one slide deck with
+speaker notes for 15, 30 and 45 minutes, and Eric Vallender’s reply
+recorded (Mark’s pick, picker option 1; plan Appendix C; the deck is a
+private Claude artifact, not in the repository).** **(1)** When handing
+over a deck, say in the same message that every slide carries speaker
+notes, and print them: the handover named the link and the slide count
+but not the notes, so Mark asked “provide speaker notes” and then
+“Speaker notes can be added in a new session” while all 21 slides
+already had them. **(2)** Check each click path against the module code
+before a slide states it: the backup picture shows File Type “Excel”
+with a .csv chosen, because `R/modInput.R:331-350` reads by the file’s
+extension first and uses File Type only for Text; the Breeding Groups
+button is “Form Groups” (`R/modBreedingGroups.R:150`), not “form the
+groups”. **(3)** A figure from one gene-drop run is that run’s: the
+trends slide’s numbers come from
+[`backfillColonySnapshots()`](https://github.com/rmsharp/nprcgenekeepr/reference/backfillColonySnapshots.md)
+at `set.seed(1)` and 1,000 iterations (49 yearly snapshots, 10.7 s), and
+its notes warn that the live run will differ. **(4)** The Slides type’s
+preview wants Playwright, which this Mac lacks; chromote with script
+execution off stood in, without the deck’s fonts, and
+`screenshot(selector = "section")` crops to the content box, so a
+slide’s padding and page number are not in the picture.

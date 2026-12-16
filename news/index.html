@@ -31,7 +31,7 @@
     <li><a class="dropdown-item" href="../articles/kinship2-fidelity-validation.html">Fidelity Validation Against kinship2</a></li>
     <li><a class="dropdown-item" href="../articles/offline-focal-animal-workflow.html">Building a Focal-Animal Pedigree Offline</a></li>
     <li><a class="dropdown-item" href="../articles/pedigree-diagram.html">The Pedigree Diagram Tab</a></li>
-    <li><a class="dropdown-item" href="../articles/simulatedKValues.html">Quick Example of Simulated Kinships with Partial Parentage</a></li>
+    <li><a class="dropdown-item" href="../articles/simulatedKValues.html">Simulated Kinships with Partial Parentage</a></li>
     <li><a class="dropdown-item" href="../articles/studbook-quality-control.html">Studbook Quality Control</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -52,6 +52,11 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="3.0.0.9000" id="nprcgenekeepr-3009000-development-version">nprcgenekeepr 3.0.0.9000 (development version)<a class="anchor" aria-label="anchor" href="#nprcgenekeepr-3009000-development-version"></a></h2>
 <div class="section level3">
+<h3 id="input-3-0-0-9000">Input<a class="anchor" aria-label="anchor" href="#input-3-0-0-9000"></a></h3>
+<ul><li>
+<code><a href="../reference/checkParentAge.html">checkParentAge()</a></code> reads birth dates held as text as <code><a href="../reference/qcStudbook.html">qcStudbook()</a></code> does, in the form YYYY-MM-DD, and stops on one it cannot read, naming its row. Before, such a date counted as missing with no message, so that parent’s offspring went unchecked; dates such as 03-15-2001, read before, now stop it too. Script only.</li>
+</ul></div>
+<div class="section level3">
 <h3 id="pedigree-diagram-3-0-0-9000">Pedigree Diagram<a class="anchor" aria-label="anchor" href="#pedigree-diagram-3-0-0-9000"></a></h3>
 <ul><li>
 <code><a href="../reference/makeColonyOverview.html">makeColonyOverview()</a></code> and <code><a href="../reference/drawColonyOverview.html">drawColonyOverview()</a></code> draw a colony too large for the Diagram as its maternal lines: one circle per line, sized by its number of animals and gray when none is living, linked where one line’s sires fathered young in another. <code><a href="../reference/getMaternalLinePedigree.html">getMaternalLinePedigree()</a></code> returns one line and the sires of its young as a pedigree the Diagram’s functions can draw. When a pedigree is too large to draw, the Diagram tab shows this overview, and clicking a line draws that line and the sires of its young.</li>
@@ -70,6 +75,37 @@
 <li>
 <code><a href="../reference/shrinkPedigree.html">shrinkPedigree()</a></code> now stops with a plain message for a pedigree it cannot use (for example, a missing or repeated id, or a sire or dam that is not in the pedigree). Before, some such inputs stopped with a message from R’s internals and some gave a result. Script only.</li>
 <li>When <code><a href="../reference/shrinkPedigree.html">shrinkPedigree()</a></code> must choose between animals that score the same, it now picks the first id in byte order (capital letters before lower case), whatever the computer’s language setting. Before, the choice could differ between computers. Ids made of capitals and digits, like the package’s example data, get the same choice as before. Script only.</li>
+<li>
+<code><a href="../reference/createSimKinships.html">createSimKinships()</a></code> and <code><a href="../reference/cumulateSimKinships.html">cumulateSimKinships()</a></code> work out each simulated pedigree’s generations after drawing its parents. Before, an animal given a parent from its own or a later generation could get wrong kinships with no message (in the <code>simulatedKValues</code> vignette’s example, all 200 simulated pedigrees tried were wrong). Script only.</li>
+<li>The example pedigree <code>smallPed</code> has correct generation numbers; 8 of its 17 animals had wrong ones, which made <code><a href="../reference/kinship.html">kinship()</a></code> give 0 for two related pairs. Script only.</li>
+<li>
+<code><a href="../reference/summarizeKinshipValues.html">summarizeKinshipValues()</a></code> adds a column <code>se</code>, the standard error of each pair’s mean kinship over the simulations, which shows how far that mean could still move with more simulations. The <code>simulatedKValues</code> vignette shows it. Script only.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="age-sex-pyramid-3-0-0-9000">Age-Sex Pyramid<a class="anchor" aria-label="anchor" href="#age-sex-pyramid-3-0-0-9000"></a></h3>
+<ul><li>
+<code><a href="../reference/getPyramidAgeDist.html">getPyramidAgeDist()</a></code> reads birth and exit dates held as text as <code><a href="../reference/qcStudbook.html">qcStudbook()</a></code> does, in the form YYYY-MM-DD, and stops on one it cannot read, naming its row. Before, such a date counted as missing with no message, so a living animal could be counted as deceased, or a dead one aged to today; dates such as 03-15-2001 now stop it too. Script only.</li>
+<li>
+<code><a href="../reference/getPyramidAgeDist.html">getPyramidAgeDist()</a></code> counts an animal with a blank exit cell, as <code><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv()</a></code> gives for one still present, as alive. Before, blank exit cells marked every animal deceased. Script only.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="genetic-value-analysis-3-0-0-9000">Genetic Value Analysis<a class="anchor" aria-label="anchor" href="#genetic-value-analysis-3-0-0-9000"></a></h3>
+<ul><li>
+<code><a href="../reference/rankCombined.html">rankCombined()</a></code> puts a genetic value report in the Genetic Value tab’s default Combined order (mean kinship minus genome uniqueness, each in standard deviations from the average), so a script ranks animals as the app does.</li>
+<li>The Genetic Value tab’s default Combined order measures mean kinship and genome uniqueness in standard deviations from the average before subtracting, so both count. Before, genome uniqueness, a percentage, decided the order almost alone; mean kinship only separated animals with equal uniqueness.</li>
+<li>The Genetic Value tab’s Total Offspring column counts all of each animal’s offspring in the studbook. Before, it left out offspring that were not analyzed and had no analyzed descendants.</li>
+<li>Its Living Offspring column counts each animal’s living offspring in the studbook, whether or not they were analyzed. Before, it counted the animal’s offspring among the animals analyzed, alive or not. <code>offspringCounts(considerPop = TRUE)</code> gives the same count.</li>
+<li>
+<code><a href="../reference/reportGV.html">reportGV()</a></code> can count offspring in a pedigree other than the one it analyzes, so a script that cuts its pedigree as the tab does gets the tab’s offspring counts.</li>
+<li>
+<code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> of a genetic value report counts each living offspring once in its Live Offspring line; before, an offspring with both parents analyzed counted twice. A report saved with an earlier version prints no Live Offspring line. Script only.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="potential-parents-3-0-0-9000">Potential Parents<a class="anchor" aria-label="anchor" href="#potential-parents-3-0-0-9000"></a></h3>
+<ul><li>
+<code><a href="../reference/getPotentialParents.html">getPotentialParents()</a></code> converts birth and exit dates held as text, as in a pedigree read by <code><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv()</a></code> alone. Before, text birth dates stopped it with a message from R’s internals, and text exit dates with blank cells gave a wrong list with no error. Script only.</li>
+<li>
+<code><a href="../reference/getPotentialParents.html">getPotentialParents()</a></code> converts birth and exit dates held as date-times, as <code><a href="https://readxl.tidyverse.org/reference/read_excel.html" class="external-link">readxl::read_excel()</a></code> reads an Excel date column, each to the day it is in its own time zone. Before, date-time birth dates gave a wrong list with no error. Script only.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="documentation-3-0-0-9000">Documentation<a class="anchor" aria-label="anchor" href="#documentation-3-0-0-9000"></a></h3>

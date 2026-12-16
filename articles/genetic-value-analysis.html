@@ -49,7 +49,7 @@
     <li><a class="dropdown-item" href="../articles/kinship2-fidelity-validation.html">Fidelity Validation Against kinship2</a></li>
     <li><a class="dropdown-item" href="../articles/offline-focal-animal-workflow.html">Building a Focal-Animal Pedigree Offline</a></li>
     <li><a class="dropdown-item" href="../articles/pedigree-diagram.html">The Pedigree Diagram Tab</a></li>
-    <li><a class="dropdown-item" href="../articles/simulatedKValues.html">Quick Example of Simulated Kinships with Partial Parentage</a></li>
+    <li><a class="dropdown-item" href="../articles/simulatedKValues.html">Simulated Kinships with Partial Parentage</a></li>
     <li><a class="dropdown-item" href="../articles/studbook-quality-control.html">Studbook Quality Control</a></li>
   </ul>
 </li>
@@ -121,7 +121,7 @@
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">breederPed</span><span class="op">$</span><span class="va">dam</span><span class="op">)</span><span class="op">)</span> <span class="op">&amp;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">breederPed</span><span class="op">$</span><span class="va">exit</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="va">breederPed</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/setPopulation.html">setPopulation</a></span><span class="op">(</span>ped <span class="op">=</span> <span class="va">breederPed</span>, ids <span class="op">=</span> <span class="va">focalAnimals</span><span class="op">)</span></span>
-<span><span class="va">trimmedPed</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/trimPedigree.html">trimPedigree</a></span><span class="op">(</span><span class="va">focalAnimals</span>, <span class="va">breederPed</span><span class="op">)</span></span>
+<span><span class="va">trimmedPed</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/trimPedigree.html">trimPedigree</a></span><span class="op">(</span>probands <span class="op">=</span> <span class="va">focalAnimals</span>, ped <span class="op">=</span> <span class="va">breederPed</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">focalAnimals</span><span class="op">)</span>  <span class="co"># animals in the population of interest</span></span>
 <span><span class="co">#&gt; [1] 327</span></span>
@@ -138,10 +138,10 @@
 <span>  byID     <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">gv</span><span class="op">)</span></span>
-<span><span class="co">#&gt;  [1] "report"          "kinship"         "gu"              "fe"             </span></span>
-<span><span class="co">#&gt;  [5] "fg"              "fgSE"            "neGD"            "neSexRatio"     </span></span>
-<span><span class="co">#&gt;  [9] "neVariance"      "maleFounders"    "femaleFounders"  "nMaleFounders"  </span></span>
-<span><span class="co">#&gt; [13] "nFemaleFounders" "total"</span></span></code></pre></div>
+<span><span class="co">#&gt;  [1] "report"           "kinship"          "gu"               "fe"              </span></span>
+<span><span class="co">#&gt;  [5] "fg"               "fgSE"             "neGD"             "neSexRatio"      </span></span>
+<span><span class="co">#&gt;  [9] "neVariance"       "maleFounders"     "femaleFounders"   "nMaleFounders"   </span></span>
+<span><span class="co">#&gt; [13] "nFemaleFounders"  "total"            "nLivingOffspring"</span></span></code></pre></div>
 </div>
 <blockquote>
 <p>The small <code>guIter</code> above keeps this article quick to render. For real analyses use <code>guIter &gt;= 1000</code>; the genome-uniqueness estimates stabilize only with many iterations.</p>
@@ -239,7 +239,7 @@
 <span><span class="co">#&gt;        207        120</span></span></code></pre></div>
 </div>
 <blockquote>
-<p>Scripting <code><a href="../reference/reportGV.html">reportGV()</a></code> directly, as above, always returns this categorical tiered scheme. The Shiny app’s Genetic Value Analysis tab defaults to a different <strong>combined score</strong> instead (<code>rank(indivMeanKin - gu)</code>, a single continuous ranking that also balances both metrics, but without discrete cutoffs or tiers). Select “Categorical” from the app’s Ranking Scheme control – with its Priority axis and cutoff sub-controls – to reproduce the tiered ordering shown here.</p>
+<p>Scripting <code><a href="../reference/reportGV.html">reportGV()</a></code> directly, as above, always returns this categorical tiered scheme. The Shiny app’s Genetic Value Analysis tab defaults to a different <strong>combined score</strong> instead (mean kinship minus genome uniqueness, each measured in standard deviations from the average: a single continuous ranking that also balances both metrics, but without discrete cutoffs or tiers). Select “Categorical” from the app’s Ranking Scheme control – with its Priority axis and cutoff sub-controls – to reproduce the tiered ordering shown here. In a script, <code>rankCombined(rpt)</code> puts the report in that combined order.</p>
 </blockquote>
 </section><section class="level2"><h2 id="sec-diversity">Colony-level diversity<a class="anchor" aria-label="anchor" href="#sec-diversity"></a>
 </h2>

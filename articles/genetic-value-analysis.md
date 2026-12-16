@@ -96,7 +96,7 @@ focalAnimals <- breederPed$id[!(is.na(breederPed$sire) &
   is.na(breederPed$dam)) &
   is.na(breederPed$exit)]
 breederPed <- setPopulation(ped = breederPed, ids = focalAnimals)
-trimmedPed <- trimPedigree(focalAnimals, breederPed)
+trimmedPed <- trimPedigree(probands = focalAnimals, ped = breederPed)
 
 length(focalAnimals)  # animals in the population of interest
 #> [1] 327
@@ -114,10 +114,10 @@ gv <- reportGV(trimmedPed,
   byID     = TRUE
 )
 names(gv)
-#>  [1] "report"          "kinship"         "gu"              "fe"             
-#>  [5] "fg"              "fgSE"            "neGD"            "neSexRatio"     
-#>  [9] "neVariance"      "maleFounders"    "femaleFounders"  "nMaleFounders"  
-#> [13] "nFemaleFounders" "total"
+#>  [1] "report"           "kinship"          "gu"               "fe"              
+#>  [5] "fg"               "fgSE"             "neGD"             "neSexRatio"      
+#>  [9] "neVariance"       "maleFounders"     "femaleFounders"   "nMaleFounders"   
+#> [13] "nFemaleFounders"  "total"            "nLivingOffspring"
 ```
 
 > The small `guIter` above keeps this article quick to render. For real
@@ -227,11 +227,13 @@ table(rpt$value)
 > [`reportGV()`](https://github.com/rmsharp/nprcgenekeepr/reference/reportGV.md)
 > directly, as above, always returns this categorical tiered scheme. The
 > Shiny app’s Genetic Value Analysis tab defaults to a different
-> **combined score** instead (`rank(indivMeanKin - gu)`, a single
-> continuous ranking that also balances both metrics, but without
-> discrete cutoffs or tiers). Select “Categorical” from the app’s
-> Ranking Scheme control – with its Priority axis and cutoff
-> sub-controls – to reproduce the tiered ordering shown here.
+> **combined score** instead (mean kinship minus genome uniqueness, each
+> measured in standard deviations from the average: a single continuous
+> ranking that also balances both metrics, but without discrete cutoffs
+> or tiers). Select “Categorical” from the app’s Ranking Scheme control
+> – with its Priority axis and cutoff sub-controls – to reproduce the
+> tiered ordering shown here. In a script, `rankCombined(rpt)` puts the
+> report in that combined order.
 
 ## Colony-level diversity
 

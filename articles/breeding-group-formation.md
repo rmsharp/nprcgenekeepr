@@ -70,7 +70,7 @@ focalAnimals <- breederPed$id[!(is.na(breederPed$sire) &
   is.na(breederPed$dam)) &
   is.na(breederPed$exit)]
 breederPed <- setPopulation(ped = breederPed, ids = focalAnimals)
-trimmedPed <- trimPedigree(focalAnimals, breederPed)
+trimmedPed <- trimPedigree(probands = focalAnimals, ped = breederPed)
 
 length(focalAnimals)
 #> [1] 327

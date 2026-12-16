@@ -37,7 +37,7 @@ orderReport."><meta property="og:image" content="https://github.com/rmsharp/nprc
     <li><a class="dropdown-item" href="../articles/kinship2-fidelity-validation.html">Fidelity Validation Against kinship2</a></li>
     <li><a class="dropdown-item" href="../articles/offline-focal-animal-workflow.html">Building a Focal-Animal Pedigree Offline</a></li>
     <li><a class="dropdown-item" href="../articles/pedigree-diagram.html">The Pedigree Diagram Tab</a></li>
-    <li><a class="dropdown-item" href="../articles/simulatedKValues.html">Quick Example of Simulated Kinships with Partial Parentage</a></li>
+    <li><a class="dropdown-item" href="../articles/simulatedKValues.html">Simulated Kinships with Partial Parentage</a></li>
     <li><a class="dropdown-item" href="../articles/studbook-quality-control.html">Studbook Quality Control</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -78,7 +78,10 @@ is at the state just prior to calling <code>rankSubjects</code> inside
 <code>lowVal</code>. Each has the 13 columns <code>id</code>, <code>sex</code>, <code>age</code>,
 <code>birth</code>, <code>exit</code>, <code>population</code>, <code>first_name</code>,
 <code>second_name</code>, <code>indivMeanKin</code>, <code>zScores</code>, <code>gu</code>,
-<code>totalOffspring</code> and <code>livingOffspring</code>.</p>
+<code>totalOffspring</code> and <code>livingOffspring</code>.
+Its <code>livingOffspring</code> values were later updated to each animal's
+living offspring, as <code>reportGV</code> now counts them; every other value is
+as it was made.</p>
     </div>
 
     <div class="section level2">
