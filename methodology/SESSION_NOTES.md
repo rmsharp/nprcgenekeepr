@@ -10,22 +10,23 @@
 ## ACTIVE TASK
 
 ### What Session 1199 Did
-**Deliverable:** the Working Group talk: a slide deck with speaker notes, the 15-minute core plus the 30- and
-45-minute add-ons (Eric named no length), and Eric's reply recorded (IN PROGRESS; Mark's pick, picker option 1).
-**Started:** 2026-12-16 13:47 CST
-**Status:** Session claimed. Work beginning.
-**Ledger:** `CHANGELOG: pending` -- the claim commit's `CHANGELOG.md` entry says (in progress); Phase 3F records the rest.
+**Deliverable: the Working Group talk, 21 slides with speaker notes for 15, 30 and 45 minutes, DONE (picker 1).**
+A private Claude artifact, not in the repo (slug `90d5fd56-4719-478f-9f01-afde50cd7eeb`); Eric's reply in the plan's
+send log. Claim `8c4243fcf`; work `fabd127a4`; plan banner and `BACKLOG.md:95` in the close-out commit. Learning 1164.
+**S1198: 8/10** (said 50 commits ahead; 1 after a fetch). **Self: 8/10** (handover hid where the notes were; Mark asked).
+**Gotchas:** Mark fills the cover's bracketed date and his email on slide 21; trends figures are seed 1, 1,000 iterations.
+**Next:** the group sets the date on 2026-12-18 (`BACKLOG.md:95`); N3 once CRAN lists pedkindraw (`:12`); sync READY.
 
 ### Sessions 947-1198 (condensed S950 to S1199; full record in `CHANGELOG.md` and `HANDOFFS.md`)
-S1198: the letter to Josh Eckels, sent by Mark 2026-12-15 (plan `labkey-integration-letter-plan.md` §8; Learning 1163).
 **Gotchas kept:** the outreach plan holds Jeffrey Rogers's address (S413 pushed; S1196's 3 unpushed); Mark told, no ruling.
-S1189-S1197 (Learnings 1154-1162): pedkindraw's N1 (simulated generations, `smallPed`'s `gen`) and N2 (35 named
+S1189-S1198 (Learnings 1154-1163): pedkindraw's N1 (simulated generations, `smallPed`'s `gen`) and N2 (35 named
 calls, guard `test_pedkindrawNamedCalls.R`) (S1189-S1190); `summarizeKinshipValues()`'s `se` column (S1191); outreach
 drafts cite the 2015 recommendations, Mark asked Corinna Ross who to contact (S1192); pedkindraw's notes sorted by
 whether N3 settles them (S1193); mockery tests skip where it is not installed, guard `test_mockerySkips.R` (S1194);
 the version comparison records each run's launch as `started` (S1195; the other two runners keep end times, Mark);
 Eric Vallender's Working Group invited Mark to talk, his acceptance sent (S1196, plan send log `:413`); the LabKey
-letter plan, Mark picked three of seven ideas (S1197, `docs/planning/labkey-integration-letter-plan.md` §6).
+letter plan, Mark picked three of seven ideas (S1197, `docs/planning/labkey-integration-letter-plan.md` §6); the
+letter to Josh Eckels, sent by Mark 2026-12-15 (S1198, that plan's §8).
 **Gotchas kept:** public repo: no addresses or phone numbers from Mark's pasted threads (1161); the plan's 31.5 GB is
 arithmetic, unmeasured (1162); run a RED "list is
 empty" check on empty input; hide a package via `.Library` (1159 (1), (3));
@@ -334,9 +335,8 @@ animal IDs in code backticks in `.qmd` text; the `status` column is optional (Le
 seventh-label scan test (unfiled); `rhub` is in neither `renv.lock` nor `DESCRIPTION`.
 
 ### Sessions 873-910 (condensed S911 to S1051; full record in `CHANGELOG.md` and `HANDOFFS.md`)
-S873-S910: the `sexCodes` adoption, `getPotentialParents()` helpers (S881), PED_GV builds, the red-CI diagnosis (`docs/audits/CI_RED_MASTER_DIAGNOSIS_2026-10-04.md`), `HANDOFFS.md`
-trims (S892, S897), pushes by SHA and the end of push-only sessions (S905), the `paths-ignore` list (`test_workflowPathsIgnore.R`, S899), `KJ5HST/methodology#93`, `qcdRhesusPed()`
-(S905), `isAddedRecord()` (S908), Candidate C closed (S910). Evaluations 8-9/10, self 8/10.
+S873-S910: `sexCodes`, `getPotentialParents()` helpers, PED_GV builds, the red-CI diagnosis (`docs/audits/`), `HANDOFFS.md`
+trims, no push-only sessions (S905), `paths-ignore` (S899), Candidate C closed (S910). Evaluations 8-9/10, self 8/10.
 **Gotchas kept:** push by SHA (`git push origin <sha>:master`) when a claim commit sits on top; `gh run list --commit` needs the full SHA, and a "no run" result needs a wait and a control query; date
 ledger entries by local time (`date`); `gh issue view --comments` fails here (use `gh api repos/<repo>/issues/<n>/comments`); `gh run view --log-failed` omits test-coverage's testthat output (use
 `--log`); macOS `sed -i` needs an extension argument (edit scratch files with Python); an `Edit` whose `old_string` ends mid-line leaves a ragged line; edit

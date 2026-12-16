@@ -34,6 +34,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-16 · [ad hoc] S1199 DONE: the Working Group talk, one slide deck of 21 slides with speaker notes on each, for 15, 30 and 45 minutes (Eric named no length), made as a private Claude artifact for Mark, not in the repository; its numbers measured on the example colony and its click paths checked against the module code. Eric Vallender's reply (tentatively 2027-02-19; an offer of Texas Biomed's LabKey staff) recorded in the plan's send log (work `fabd127a4`); the plan's banner and the BACKLOG outreach item now say the slides are done and the item waits on the group's date and Mark's review. Learning 1164.
+
 ### 2026-12-16 · [ad hoc] S1199 claim (in progress): the Working Group talk, a slide deck with speaker notes (15-minute core plus 30- and 45-minute add-ons) and Eric Vallender's reply recorded (BACKLOG outreach item, Mark's pick, picker option 1; plan Appendix C). Not a coding task. Phase 0 reconcile: nothing to backfill (frontier `9dde7f722` is HEAD). CI: last 10 `master` runs green. pedkindraw still in CRAN's new-package queue. Methodology sync preview: 9 files (reported, not synced).
 
 ### 2026-12-15 · [ad hoc] S1198 DONE: the letter to Josh Eckels (LabKey), drafted by Claude from the plan's section 6 picks, reviewed again after Mark's edits, and sent by Mark from his own email (reported 2026-12-15). Recorded in `docs/planning/labkey-integration-letter-plan.md` (banner, section 7.1 DONE, section 8 send log; no addresses). The BACKLOG item is now BLOCKED on Josh's reply. Work `4c1141590`. Learning 1163.

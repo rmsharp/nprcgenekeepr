@@ -92,29 +92,33 @@ which Mark starts here; from S1189 they come first (Mark, 2026-11-18). N1 DONE S
       what is still open in an item as written; (6) re-read the compressed result end to end.
 
 ## Outreach
-- [ ] **NPRC outreach & announcement plan** (BLOCKED -- on Eric Vallender's answer on the talk's
-      date, length and format: on 2026-12-14 Mark accepted his invitation to present to the Working
-      Group and offered its meeting of 2027-01-15 and talks of about 15, 30 or 45 minutes; then
-      READY: prepare the talk with Mark, Effort M, a guess; not a coding task) -- plan with drafts:
+- [ ] **NPRC outreach & announcement plan** (BLOCKED -- on the Working Group setting the talk's
+      date at its 2026-12-18 meeting (Eric Vallender proposed Friday 2027-02-19, tentatively, and
+      named no length or format) and on Mark's review of S1199's slides; then READY: revise the
+      slides with Mark, Effort S, a guess; not a coding task) -- plan with drafts:
       `docs/planning/nprc-outreach-announcement-plan.md` (S413; 3.0.0 text S1112; S1160 the CRAN
       date and a question asking each center whether it uses the package, which the papers need;
       S1192 the group's 2015 recommendations and Mark's help with direct LabKey EHR imports; S1196
-      the chair and the talk). **Sent:** A2 to Texas Biomed on 2026-11-12; a note to Dr. Ross,
-      SNPRC's director, on 2026-12-03, who added Eric Vallender (Texas Biomed); he chairs the
-      group, now the Genetics, Genomics, and New Model Development Working Group (third Fridays,
-      2:00 Central); Mark's reply accepting the talk on 2026-12-14 (send log at the end of the
-      plan's §7). **The talk:** the plan's Appendix C is the 15-minute core; Mark wants it to say
-      the gestation table covers 14 species (`speciesGestation`), kept out of the reply; Mark
-      offered to connect to SNPRC's LabKey EHR beforehand for the live demonstration (if SNPRC
-      agrees, that is the live LabKey server the two delayed LabKey items wait on). Appendix A was
-      not sent; it may serve as a pre-read or a follow-up (change the group's name first). **Still
-      open:** whether to ask Eric about listing the package on the group's resources page; whether
-      A2 keeps "(MIT license)" (3.0.0 still holds the kinship2-derived code); A2's "Together, these"
-      opening (Claude suggested "nprcgenekeepr calculates"). **Before each A2 send:** the greeting
-      and signature lines and a re-check of the contact list, still as of 2026-07-28 (owner's
-      rulings S1112 and S1160); the roster's Tulane entry still names Eric Vallender (plan §6). A
-      colony-manager contact could not be named at 3 of 7 centers (Southwest, Tulane, Washington).
-      Every send is Mark's own action (plan §8 item 5).
+      the chair and the talk; S1199 his answer and the slides). **Sent:** A2 to Texas Biomed on
+      2026-11-12; a note to Dr. Ross, SNPRC's director, on 2026-12-03, who added Eric Vallender
+      (Texas Biomed); he chairs the group, now the Genetics, Genomics, and New Model Development
+      Working Group (third Fridays, 2:00 Central); Mark's reply accepting the talk on 2026-12-14
+      (send log at the end of the plan's §7). **The talk:** S1199 made one slide deck with speaker
+      notes for all three lengths (15 minutes from Appendix C, with the 14-species gestation table; 30
+      adds a live demonstration; 45 adds marker genetics, MHC, sharing between centers and LabKey), a
+      private page for Mark, not in this repository (its address in S1199's handoff); Mark fills in
+      the bracketed date on the first slide and his email address on the last. Eric also offered to
+      put Mark in touch with Texas Biomed's LabKey staff: Daniel Nicolalde (sent A2 on 2026-11-12) and
+      a new colony administrator who starts in the new year. Mark offered to connect to SNPRC's LabKey
+      EHR beforehand for the live demonstration (if SNPRC agrees, that is the live LabKey server the
+      two delayed LabKey items wait on). Appendix A was not sent; it may serve as a pre-read or a
+      follow-up (change the group's name first). **Still open:** whether to ask Eric about listing the
+      package on the group's resources page; whether A2 keeps "(MIT license)" (3.0.0 still holds the
+      kinship2-derived code); A2's "Together, these" opening (Claude suggested "nprcgenekeepr
+      calculates"). **Before each A2 send:** the greeting and signature lines and a re-check of the
+      contact list, still as of 2026-07-28 (owner's rulings S1112 and S1160); the roster's Tulane
+      entry still names Eric Vallender (plan §6). A colony-manager contact could not be named at 3 of
+      7 centers (Southwest, Tulane, Washington). Every send is Mark's own action (plan §8 item 5).
 
 - [ ] **Develop paper(s) for peer-reviewed journals** (owner-requested 2026-09-26; scoping DONE
       S1113; BLOCKED -- on Mark finding out whether any center uses the package; Effort L,

@@ -5,9 +5,9 @@
 > 2027-01-15 at 2:00 Central, talks of about 15, 30 or 45 minutes, and to work with SNPRC beforehand to connect to its
 > LabKey EHR for the live demonstration. Eric answered (shown to Claude in S1199): the group discusses scheduling
 > Mark at its next meeting, tentatively for **Friday 2027-02-19**; he named no length or format; and he offered to put
-> Mark in touch with Texas Biomed's LabKey staff to see what integration is doable (send log, §7). S1199 is preparing
-> the talk as slides with speaker notes for all three lengths (Appendix C), kept as a private page for Mark, not in this
-> repository. The Appendix A announcement was never sent; the talk replaces it as the first Working Group contact.
+> Mark in touch with Texas Biomed's LabKey staff to see what integration is doable (send log, §7). S1199 prepared
+> the talk as one slide deck with speaker notes for all three lengths (Appendix C), a private page for Mark, not in this
+> repository; Mark fills in the date and his email address on it. The Appendix A announcement was never sent; the talk replaces it as the first Working Group contact.
 > Earlier: Mark sent A2 to Texas Biomed on 2026-11-12; CRAN published **3.0.0 on 2026-11-01**,
 > its `NEWS.md` the one at tag `v3.0.0`, and S1160 checked the drafts against it (every link returned 200 on 2026-11-12).
 > **Before any further send:** (1) re-check the contact list, which is still "as of 2026-07-28" (owner's rulings S1112
@@ -17,7 +17,7 @@
 **Status:** DRAFT — CRAN published 3.0.0 on 2026-11-01 (Phase 0 DONE); contact roster from S413,
 re-check owed at send time; text checked against 3.0.0 (S1160); Mark sent one colony-manager email
 (A2) on 2026-11-12, and on 2026-12-14 accepted the Working Group chair's invitation to present (send
-log, §7); the chair proposed 2027-02-19, tentatively, and named no length, so S1199 is preparing all three (Appendix C)
+log, §7); the chair proposed 2027-02-19, tentatively, and named no length, so S1199 prepared all three (Appendix C)
 **Owner:** R. Mark Sharp, Ph.D. (package maintainer)
 **Sessions:** S413 (2026-07-28, the plan and roster); S1112 (2026-10-31, the text for 3.0.0);
 S1160 (2026-11-12, the CRAN date, the check against 3.0.0, the package-use question); S1192
